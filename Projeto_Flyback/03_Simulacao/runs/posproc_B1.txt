@@ -1,0 +1,43 @@
+calculos ok
+partida_90V {'vcc_inicial': 8.401000022888184, 'vcc_min': 8.304902076721191, 't_vcc_min_ms': 1.940187502802419, 't_vo_11v4_ms': 5.316132195606625, 'vo_max': 12.062235196328402, 'vds_max': 274.8965987206102, 'ip_max': 3.057875871658325, 't_fim_ms': 100.0}
+partida_264V {'vcc_inicial': 8.401000022888184, 'vcc_min': 8.318163871765137, 't_vcc_min_ms': 1.597689812981851, 't_vo_11v4_ms': 4.108049881000003, 'vo_max': 12.064594159895933, 'vds_max': 517.3571283288047, 'ip_max': 3.6878020763397217, 't_fim_ms': 100.0}
+degrau_90V {'subida': {'t_retorno_1pct_ms': 0.0, 't_retorno_0p5pct_ms': 4.48113177561403, 'vo_antes': 12.060362385697317, 'vo_extremo': 11.94517472440748, 'desvio_mV': -115.1876612898377, 'vo_final': 12.042916982654289, 'ip_max': 2.0508995056152344}, 'descida': {'t_retorno_1pct_ms': 0.0, 't_retorno_0p5pct_ms': 3.845790734095522, 'vo_antes': 12.046322684512269, 'vo_extremo': 12.162266547677063, 'desvio_mV': 115.94386316479444, 'vo_final': 12.076281173033324, 'ip_max': 1.982308268547058}}
+degrau_264V {'subida': {'t_retorno_1pct_ms': 0.0, 't_retorno_0p5pct_ms': 4.292954641516647, 'vo_antes': 12.061510274523409, 'vo_extremo': 11.946532611225848, 'desvio_mV': -114.97766329756054, 'vo_final': 12.042472826932336, 'ip_max': 2.0527615547180176}, 'descida': {'t_retorno_1pct_ms': 0.0, 't_retorno_0p5pct_ms': 3.5202127867303146, 'vo_antes': 12.04634103296718, 'vo_extremo': 12.162197880741587, 'desvio_mV': 115.85684777440797, 'vo_final': 12.076343507547275, 'ip_max': 1.9934957027435303}}
+ctr05_90V {'subida': {'t_retorno_1pct_ms': 4.203148589888656, 't_retorno_0p5pct_ms': 7.999917714782686, 'vo_antes': 12.065135797665977, 'vo_extremo': 11.864536176857655, 'desvio_mV': -200.5996208083225, 'vo_final': 12.03154207456562, 'ip_max': 2.0502443313598633}, 'descida': {'t_retorno_1pct_ms': 3.646439921610761, 't_retorno_0p5pct_ms': 7.99994459899997, 'vo_antes': 12.038512366092105, 'vo_extremo': 12.241540246699515, 'desvio_mV': 203.0278806074097, 'vo_final': 12.095574591925807, 'ip_max': 2.006427764892578}}
+-> runs/transitorios.json
+{
+ "t_on_ms": 60.0,
+ "t_off_ms": 380.0,
+ "eventos": [
+  [
+   268.2,
+   "off"
+  ],
+  [
+   395.1,
+   "on"
+  ]
+ ],
+ "vcc_fim": 13.101703643798828,
+ "t_fim_ms": 420.0,
+ "vcc_no_curto": 15.554846763610842,
+ "t_ate_uvlo_ms": 208.1599231656508,
+ "t_recarga_ms": 126.9667026079554,
+ "religou_apos_remocao": true
+}
+ok /mnt/c/Users/mateu/ELP2/Projeto_Flyback/03_Simulacao/analise
+ok bulk_min_90V
+ok ctr05_90V
+ok degrau_264V
+ok degrau_90V
+ok llk3pct_264V
+ok partida_264V
+ok partida_90V
+Traceback (most recent call last):
+  File "/mnt/c/Users/mateu/ELP2/Projeto_Flyback/03_Simulacao/plota.py", line 82, in <module>
+    fig_ciclo(caso, d)
+    ~~~~~~~~~^^^^^^^^^
+  File "/mnt/c/Users/mateu/ELP2/Projeto_Flyback/03_Simulacao/plota.py", line 27, in fig_ciclo
+    ax[0].plot(tt, w["v(drain)"], "C3"); ax[0].set_ylabel("v_DS (V)")
+                   ~^^^^^^^^^^^^
+KeyError: 'v(drain)'

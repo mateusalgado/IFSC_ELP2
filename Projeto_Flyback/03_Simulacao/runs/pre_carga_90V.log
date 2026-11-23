@@ -1,17 +1,17 @@
 LTspice 26.1.1 for Windows
-Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B\pre_carga_90V.net
-Start Time: Mon Nov  9 20:37:17 2026
+Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\pre_carga_90V.net
+Start Time: Mon Nov 23 17:43:33 2026
 solver = Normal
 Maximum thread count: 20
 tnom = 27
 temp = 27
 method = trap
 Per .tran options, skipping operating point for transient analysis.
-Total elapsed time: 1.057 seconds.
+Total elapsed time: 0.821 seconds.
 Total iterations: 430554
 
 Files loaded:
-C:\Users\mateu\ELP2_sim_runs\REV_B\pre_carga_90V.net
+C:\Users\mateu\ELP2_sim_runs\REV_B1\pre_carga_90V.net
 
 t_uv: V(vcc)=8.4 AT 7.33892109311
 b_uv: V(bc)=125.726091856 at 7.33892109311

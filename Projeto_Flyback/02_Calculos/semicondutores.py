@@ -33,15 +33,18 @@ MOSFETS = {
 }
 # ---- diodos de saida (modelo V0 + Rd I a 125 C) ----
 DIODOS = {
-    "STPS20H100CT (ST, 2×10 A, 100 V) – ânodos em paralelo": dict(v0=0.55, rd=0.0045, rthjc=0.45, vrrm=100, tj=175, pn="STPS20H100CT"),
+    "STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo": dict(v0=0.62, rd=0.006, rthjc=1.3, vrrm=150, tj=175, pn="STPS20150CT"),   # rev. B1 [VF conferir no datasheet]
+    "STPS20H100CT (ST, 2×10 A, 100 V) – ânodos em paralelo": dict(v0=0.55, rd=0.0045, rthjc=1.3, vrrm=100, tj=175, pn="STPS20H100CT"),
     "STPS20H100CT (ST) – uma perna": dict(v0=0.55, rd=0.009, rthjc=0.9, vrrm=100, tj=175, pn="STPS20H100CT"),
     "MBR20100CT (onsemi/Vishay, 2×10 A, 100 V) – paralelo": dict(v0=0.62, rd=0.006, rthjc=1.0, vrrm=100, tj=150, pn="MBR20100CT"),
     "MBR10100 (onsemi, 10 A, 100 V)": dict(v0=0.65, rd=0.012, rthjc=2.0, vrrm=100, tj=150, pn="MBR10100G"),
 }
-PONTE = dict(nome="GBU4J (Vishay, 4 A / 600 V)", v0=0.75, rd=0.06, rthja=20.0, pn="GBU4J-E3/51")
+PONTE = dict(nome="GBU4J (Vishay, 4 A / 600 V)", v0=0.75, rd=0.06, rthja=26.0, pn="GBU4J-E3/51")   # RthJA 26 C/W (Vishay GBU, PCI com 12x12 mm de cobre)
 DISSIPADORES = {  # RthSA em conveccao natural, TO-220
     "sem dissipador": None,
-    "clip Aavid 574502B00000G (TO-220, 19×13 mm)": 24.0,
+    # rev. B1: dissipadores de clip de mola (Aavid 574502B, Boyd 5768) nao prendem o TO-220FP (corpo mais espesso);
+    # adota-se perfil U parafusado M3 pelo furo do encapsulamento, com pinos de solda a 11,9 mm do centro (longe do dreno)
+    "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)": 18.0,
     "Same Sky HSE17-252525P (25×25×25 mm)": 12.6,
     "Same Sky HSE15-644225P (64×42×25 mm)": 7.0,
 }
@@ -61,7 +64,7 @@ def perdas_mosfet(m, p, vds_on, vds_clamp, r_g_ext=10.0, r_drv_sink=10.0):
 
 
 def dissipador(P, rthjc, rthja, isolado):
-    rthcs = 0.3 if isolado else R_THCS          # FullPAK: sem mica -> interface direta; TO-220: pasta + mica
+    rthcs = 1.0 if isolado else R_THCS          # rev. B1: FullPAK parafusado com pasta ~1 C/W; TO-220 com pasta direto no dissipador 0,5 C/W
     rthsa_max = (TJ_PROJ - TA) / P - rthjc - rthcs
     tj_sem = TA + P * rthja
     if tj_sem <= 100.0:            # sem dissipador so se Tj ficar abaixo de 100 C (margem sobre a meta de 125 C)
@@ -81,7 +84,7 @@ def main():
     print("# Semicondutores: pré-escolha, perdas e dissipadores\n")
     print("## Pré-escolha (Aula 03: tensão de bloqueio, corrente de pico e média, pior caso)\n")
     print(f"- MOSFET: Vds máx (264 VAC + grampo) = {vds_clamp:.0f} V → classe **650 V** ({100*vds_clamp/650:.0f} %); Ip = {fb['Ip_max']:.2f} A, Ip,rms = {fb['Ip_rms_max']:.3f} A → ID ≥ 4 A ; TO-220 (dissipador possível)")
-    print(f"- Diodo de saída: Vrev = {fb['Vd_rev_max']:.0f} V → Schottky **100 V** ({fb['Vd_rev_max']:.0f} %); Is,pk = {fb['Is_pk_max']:.1f} A, Is,med = {IO:.0f} A, Is,rms = {fb['Is_rms_max']:.2f} A → ≥ 10 A ; Schottky (sem recuperação reversa, Aula 02)")
+    print(f"- Diodo de saída: Vrev = {fb['Vd_rev_max']:.0f} V calculado (89 V simulado com a oscilação) → Schottky **150 V** ({100*fb['Vd_rev_max']/150:.0f} % calc.); Is,pk = {fb['Is_pk_max']:.1f} A, Is,med = {IO:.0f} A, Is,rms = {fb['Is_rms_max']:.2f} A → ≥ 10 A ; Schottky (sem recuperação reversa, Aula 02)")
     print(f"- Ponte: VRRM ≥ 1,5·{fb['vbulk_max']:.0f} = {1.5*fb['vbulk_max']:.0f} V → **600 V** ; I_med/diodo = {ent['protecoes']['ponte']['i_med_max']:.2f} A, I_pico = {ent['protecoes']['ponte']['i_pico_max']:.1f} A, surto de inrush {ent['protecoes']['i_inrush_pico_264V']:.0f} A → 2–4 A (IFSM ≥ 100 A)")
 
     # ---- MOSFETs ----
@@ -98,11 +101,11 @@ def main():
     print(md_table(["MOSFET", "RDS(on) 25 °C (mΩ)", "Qg (nC)", "P cond (W)", "P on/Coss (W)", "P off (W)", "P gate (W)", "P tot 90 V (W)", "P tot 264 V (W)",
                     "RθJC", "RθSA máx", "dissipador", "Tj (°C)", "custo"], rows))
     # escolha: menor perda total entre os que dispensam dissipador grande; criterio: P_total pior caso
-    # rev. B: entre perdas equivalentes (±0,05 W) prefere-se o encapsulamento isolado (FullPAK): o dissipador clip fica sem potencial do dreno (~500 V)
+    # rev. B: entre perdas equivalentes (±0,05 W) prefere-se o encapsulamento isolado (FullPAK): o dissipador fica sem potencial do dreno (~500 V)
     escolhido_m = min(res_m, key=lambda k: (round(res_m[k]["pior"]["P_total"], 1), not res_m[k]["dados"]["isolado"]))
     m = res_m[escolhido_m]
     print(f"\n**Escolhido: {escolhido_m}** – menor perda total ({m['pior']['P_total']:.2f} W), RθJC = {m['dados']['rthjc']} °C/W, "
-          f"{'encapsulamento isolado TO-220FP (sem mica; dissipador clip sem tensão)' if m['dados']['isolado'] else 'TO-220 padrão (mica + pasta; dissipador no potencial do dreno)'} ; dissipador: **{m['dissipador']}** → Tj ≈ {m['tj']:.0f} °C (meta ≤ {TJ_PROJ:.0f} °C)")
+          f"{'encapsulamento isolado TO-220FP (sem mica; dissipador parafusado sem potencial do dreno)' if m['dados']['isolado'] else 'TO-220 padrão (mica + pasta; dissipador no potencial do dreno)'} ; dissipador: **{m['dissipador']}** → Tj ≈ {m['tj']:.0f} °C (meta ≤ {TJ_PROJ:.0f} °C)")
     print(f"- tf efetivo (carga de gate, Ig,off = Vpl/(Rg+Rg,int+Rdrv)) = {m['pior']['tf_eff_ns']:.0f} ns ; sem dissipador Tj seria {TA + m['pior']['P_total']*m['dados']['rthja']:.0f} °C")
 
     # ---- diodo de saida ----
@@ -114,7 +117,7 @@ def main():
         res_d[nome] = dict(P=P, dissipador=dis, rthsa=rsa, rthsa_max=rsa_max, tj=tj, dados=d)
         rows.append([nome, fmt(d["v0"], 2), fmt(d["rd"] * 1e3, 1), fmt(P, 2), fmt(d["rthjc"], 2), fmt(rsa_max, 1), dis, fmt(tj, 0)])
     print(md_table(["Diodo", "V0 (V)", "Rd (mΩ)", "P (W)", "RθJC", "RθSA máx", "dissipador", "Tj (°C)"], rows))
-    escolhido_d = "STPS20H100CT (ST, 2×10 A, 100 V) – ânodos em paralelo"
+    escolhido_d = "STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo"   # rev. B1: 100 V ficava a 86-89 % na simulacao (oscilacao)
     d = res_d[escolhido_d]
     print(f"\n**Escolhido: {escolhido_d}** – P = {d['P']:.2f} W, dissipador **{d['dissipador']}** → Tj ≈ {d['tj']:.0f} °C (mesma prática das Tarefas 1 e 2; Tj máx 175 °C)")
 
@@ -159,7 +162,7 @@ def main():
         componentes=[
             dict(ref="Q1", valor=escolhido_m.split(" ")[0], descricao="MOSFET 650 V", pn=escolhido_m.split(" ")[0], qtd=1),
             dict(ref="HS1", valor=m["dissipador"], descricao="dissipador do MOSFET", pn="", qtd=0 if m["dissipador"] == "sem dissipador" else 1),
-            dict(ref="D1", valor="STPS20H100CT", descricao="Schottky de saída 2×10 A/100 V (pernas em paralelo)", pn="STPS20H100CT", qtd=1),
+            dict(ref="D1", valor="STPS20150CT", descricao="Schottky de saída 2×10 A/150 V (pernas em paralelo)", pn="STPS20150CT", qtd=1),
             dict(ref="HS2", valor=d["dissipador"], descricao="dissipador do diodo", pn="", qtd=0 if d["dissipador"] == "sem dissipador" else 1),
             dict(ref="BR1", valor="GBU4J", descricao="ponte retificadora 4 A/600 V", pn=PONTE["pn"], qtd=1)]))
 

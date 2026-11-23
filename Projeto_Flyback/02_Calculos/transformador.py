@@ -11,17 +11,19 @@ import matplotlib.pyplot as plt
 
 from params import *
 
-B_MAX = 0.25        # T (ferrite IP12R Thornton; 0,3 T na aula a 20 kHz -> reduzido por perdas a 65 kHz)
+B_MAX = 0.20        # T. Rev. B1: no limite de corrente do UC3845 (Vth ate 1,1 V + atraso de 300 ns) Ip chega a ~3,4 A;
+                    # B escala com Ip, entao 0,20 T nominal da ~0,32 T no limite, abaixo da saturacao do IP12R a 100 C (~0,39 T).
+                    # Com 0,25 T (rev. B) o limite levava a 0,34-0,43 T: saturacao em partida, sobrecarga e curto.
 KW = 0.4            # fator de utilizacao da janela
 KP = 0.3            # fator de ocupacao do primario (flyback)
 J = 450.0           # A/cm2
 KH, KE = 4e-5, 4e-10
 MU0 = 4e-7 * math.pi
-V_AUX = 15.0        # tensao do enrolamento auxiliar (VCC do UC3845)
+V_AUX = 16.0        # tensao do auxiliar. Rev. B1: folga para R_aux = 47 ohm manter VCC > UVLO em carga leve (ver uc3845.py)
 VF_AUX = 0.9
 I_AUX_RMS = 0.05    # A (consumo do UC3845 + gate) - estimativa
 V_MOSFET = 650.0    # classe de tensao do MOSFET
-V_DIODO = 100.0     # classe de tensao do diodo Schottky de saida
+V_DIODO = 150.0     # classe de tensao do diodo Schottky de saida (rev. B1: 100 -> 150 V, ver semicondutores.py)
 
 # nucleo: Ae, Aw, le, lt, Ve, AeAw  (cm2, cm2, cm, cm, cm3, cm4)
 NUCLEOS = {
@@ -55,10 +57,16 @@ def projeto(nucleo, fb, B=B_MAX):
     vb_max = fb["vbulk_max"]
     def margem(ns):
         nr = Np / ns
-        vds = vb_max + 1.5 * nr * (VO + VF_DIODE_OUT)
+        vds = vb_max + 1.8 * nr * (VO + VF_DIODE_OUT)        # grampo a K_CLAMP = 1,8·Vr (mesmo de flyback.py e snubber.py)
         vd = VO + vb_max / nr
         return max(vds / V_MOSFET, vd / V_DIODO)
     cands_ns = sorted({max(1, math.floor(Np / n_calc)), max(1, math.ceil(Np / n_calc))})
+    # rev. B1: so aceita Ns que mantem a operacao em MCD no vale de projeto (D + D2 < 1)
+    def mcd(ns):
+        lp = MU0 * Np ** 2 * Ae * 1e-4 / lg
+        ip = math.sqrt(2 * PIN / (lp * FS))
+        return ip * lp * FS * (1 / vb_min + 1 / ((Np / ns) * (VO + VF_DIODE_OUT))) < 1.0
+    cands_ns = [c for c in cands_ns if mcd(c)] or cands_ns
     Ns = min(cands_ns, key=margem)
     n_real = Np / Ns
     Naux = max(1, round(Ns * (V_AUX + VF_AUX) / (VO + VF_DIODE_OUT)))
@@ -119,7 +127,8 @@ def main():
     for nome in ("E-30/7", "E-30/14", "E-42/15"):
         r = projeto(nome, fb)
         cands[nome] = r
-        ok = "sim" if (r["Kocup"] <= 1.0 and r["dT"] <= 40 and r["AeAw"] >= aeaw_min) else "não"
+        ok = ("sim" if (r["Kocup"] <= 0.7 and r["dT"] <= 40 and r["AeAw"] >= aeaw_min) else
+              "sim (Kocup e ΔT)" if (r["Kocup"] <= 0.7 and r["dT"] <= 40) else "não")
         rows.append([nome, fmt(r["AeAw"], 2), fmt(r["lg_mm"], 2), r["Np"], r["Ns"], r["Naux"], fmt(r["n_real"], 2),
                      fmt(r["Lp_real"] * 1e6, 0), fmt(r["B_real"], 3), f"{r['nf_p']}×{r['awg_p']}", f"{r['nf_s']}×{r['awg_s']}",
                      fmt(r["P_nuc"], 2), fmt(r["P_cu"], 2), fmt(r["dT"], 1), fmt(r["Kocup"], 2), ok])
@@ -127,8 +136,18 @@ def main():
     print(md_table(["Núcleo", "AeAw", "lg (mm)", "Np", "Ns", "Naux", "n", "Lp (µH)", "B pico (T)", "fio prim.", "fio sec.",
                     "P núcleo (W)", "P cobre (W)", "ΔT (°C)", "Kocup", "atende"], rows))
 
-    escolhido = next(nome for nome in ("E-30/7", "E-30/14", "E-42/15")
-                     if cands[nome]["Kocup"] <= 1.0 and cands[nome]["dT"] <= 40 and cands[nome]["AeAw"] >= aeaw_min)
+    # rev. B1: o AeAw minimo e a estimativa inicial do metodo (k_w, k_p tipicos); a verificacao final da Aula 04C e
+    # K_ocup <= 0,7 e Delta T <= 40 C. Com B = 0,20 T o E-30/7 fica 15 % abaixo do AeAw estimado, mas atende K_ocup e Delta T;
+    # o E-30/14 exigiria N_s = 4 (n = 6,75) e levaria o dreno a 524 V (81 % de 650 V). Adota-se o E-30/7 (o mesmo carretel).
+    NUCLEO_ADOTADO = "E-30/7"
+    if cands[NUCLEO_ADOTADO]["Kocup"] <= 0.7 and cands[NUCLEO_ADOTADO]["dT"] <= 40:
+        escolhido = NUCLEO_ADOTADO
+    else:
+        escolhido = next(nome for nome in ("E-30/7", "E-30/14", "E-42/15")
+                         if cands[nome]["Kocup"] <= 0.7 and cands[nome]["dT"] <= 40 and cands[nome]["AeAw"] >= aeaw_min)
+    if cands[escolhido]["AeAw"] < aeaw_min:
+        print(f"\n> Nota (rev. B1): {escolhido} tem AeAw = {cands[escolhido]['AeAw']:.2f} cm⁴, {100*(1-cands[escolhido]['AeAw']/aeaw_min):.0f} % abaixo da estimativa inicial "
+              f"{aeaw_min:.3f} cm⁴, mas a verificação final do método atende: K_ocup = {cands[escolhido]['Kocup']:.2f} ≤ 0,7 e ΔT = {cands[escolhido]['dT']:.1f} °C ≤ 40 °C.")
     r = cands[escolhido]
     print(f"\n## Núcleo escolhido: **{escolhido}** (Thornton NEE-{escolhido[2:]}, material IP12R)\n")
     print(f"- Entreferro total lg = 2·µ0·W/(B²·Ae) = **{r['lg_mm']:.2f} mm** (espaçador de {r['lg_espacador_mm']:.2f} mm em cada perna externa, ou {r['lg_mm']:.2f} mm só na perna central)")
@@ -142,7 +161,7 @@ def main():
     print(f"- Llk estimada (3 %) = {r['Llk_est']*1e6:.1f} µH ; tensão refletida Vr = {r['Vr']:.1f} V")
 
     rows = []
-    for B in (0.20, 0.25, 0.30):
+    for B in (0.18, 0.20, 0.25):
         rb = projeto(escolhido, fb, B)
         rows.append([fmt(B, 2), rb["Np"], rb["Ns"], fmt(rb["lg_mm"], 2), fmt(rb["Lp_real"] * 1e6, 0), fmt(rb["P_nuc"], 2), fmt(rb["P_cu"], 2), fmt(rb["dT"], 1), fmt(rb["Kocup"], 2)])
     print(f"\n## Sensibilidade à densidade de fluxo ({escolhido})\n")

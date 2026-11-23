@@ -3,24 +3,18 @@
  "t_off_ms": 380.0,
  "eventos": [
   [
-   222.8,
+   268.2,
    "off"
   ],
   [
-   352.5,
+   395.1,
    "on"
-  ],
-  [
-   372.8,
-   "off"
   ]
  ],
- "vcc_fim": 7.898576259613037,
+ "vcc_fim": 13.101703643798828,
  "t_fim_ms": 420.0,
- "vcc_no_curto": 14.238400459289553,
- "t_ate_uvlo_ms": 162.76435283989923,
- "t_recarga_ms": 129.74281946668378,
- "t_ligado_ms": 20.31886692818641,
- "duty_falha_pct": 13.540342919190998,
- "religou_apos_remocao": false
+ "vcc_no_curto": 15.554846763610842,
+ "t_ate_uvlo_ms": 208.1599231656508,
+ "t_recarga_ms": 126.9667026079554,
+ "religou_apos_remocao": true
 }

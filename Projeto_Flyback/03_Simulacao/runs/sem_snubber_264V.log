@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
-Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B\sem_snubber_264V.net
-Start Time: Mon Nov  9 20:50:22 2026
+Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\sem_snubber_264V.net
+Start Time: Mon Nov 23 17:55:22 2026
 Options:reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
 solver = Normal
 Maximum thread count: 20
@@ -12,36 +12,39 @@ abstol = 1e-08
 reltol = 0.005
 volttol = 1e-05
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 13.958 seconds.
-Total iterations: 3539120
+Total elapsed time: 10.684 seconds.
+Total iterations: 2659293
 
 Files loaded:
-C:\Users\mateu\ELP2_sim_runs\REV_B\sem_snubber_264V.net
+C:\Users\mateu\ELP2_sim_runs\REV_B1\sem_snubber_264V.net
 
-vo_avg: AVG(V(vo,sgnd))=12.1940320933 FROM 0.02 TO 0.025
-vo_pp: PP(V(vo,sgnd))=0.0106039251414 FROM 0.024381953 TO 0.025
-vo_min: MIN(V(vo,sgnd))=12.1558947696 FROM 0.02 TO 0.025
-vo_max: MAX(V(vo,sgnd))=12.2378865319 FROM 0.02 TO 0.025
-vbulk_min: MIN(V(bulk))=361.774108887 FROM 0.02 TO 0.025
-vbulk_max: MAX(V(bulk))=369.892608643 FROM 0.02 TO 0.025
-ip_pk: MAX(I(L_p))=2.04511117935 FROM 0.02 TO 0.025
-ip_rms: RMS(I(L_p))=0.392604343076 FROM 0.02 TO 0.025
-is_pk: MAX(I(D_out))=15.7108020782 FROM 0.02 TO 0.025
-is_rms: RMS(I(D_out))=4.91254165977 FROM 0.02 TO 0.025
-is_avg: AVG(I(D_out))=2.99943958949 FROM 0.02 TO 0.025
-ic1_rms: RMS(I(C_o1))=3.91132062546 FROM 0.02 TO 0.025
-vds_max: MAX(V(drain,sw))=854.423510964 FROM 0.02 TO 0.025
-vd_min: MIN(V(secn,vout))=-85.6988935471 FROM 0.02 TO 0.025
-vcc_avg: AVG(V(vcc))=14.8340941831 FROM 0.02 TO 0.025
-vcomp_avg: AVG(V(comp))=3.22542208989 FROM 0.02 TO 0.025
-iin_rms: RMS(I(V_ac))=0.507133110552 FROM 0.02 TO 0.025
-iin_pk: MAX(-I(V_ac))=1.65971875191 FROM 0.02 TO 0.025
-pin: AVG(-V(L,N)*I(V_ac))=69.106346944 FROM 0.02 TO 0.025
-po: AVG(V(vo,sgnd)*I(Rload))=37.1737280449 FROM 0.02 TO 0.025
-pmos: AVG(V(drain,sw)*Id(M1))=1.90989847403 FROM 0.02 TO 0.025
-pdiode: AVG(V(secn,vout)*I(D_out))=1.71257484824 FROM 0.02 TO 0.025
+vo_avg: AVG(V(vo,sgnd))=12.1904775955 FROM 0.02 TO 0.025
+vo_pp: PP(V(vo,sgnd))=0.00807835083469 FROM 0.024381953 TO 0.025
+vo_min: MIN(V(vo,sgnd))=12.1548002693 FROM 0.02 TO 0.025
+vo_max: MAX(V(vo,sgnd))=12.2342254628 FROM 0.02 TO 0.025
+vbulk_min: MIN(V(bulk))=361.72555542 FROM 0.02 TO 0.025
+vbulk_max: MAX(V(bulk))=369.791992188 FROM 0.02 TO 0.025
+ip_pk: MAX(I(L_p))=2.04156303406 FROM 0.02 TO 0.025
+ip_rms: RMS(I(L_p))=0.392525008848 FROM 0.02 TO 0.025
+is_pk: MAX(I(D_out))=14.8581762314 FROM 0.02 TO 0.025
+is_rms: RMS(I(D_out))=4.84884261977 FROM 0.02 TO 0.025
+is_avg: AVG(I(D_out))=2.99975454193 FROM 0.02 TO 0.025
+ic1_rms: RMS(I(C_o1))=3.82999112281 FROM 0.02 TO 0.025
+vds_max: MAX(V(drain,sw))=851.025533409 FROM 0.02 TO 0.025
+vd_min: MIN(V(secn,vout))=-87.5196456909 FROM 0.02 TO 0.025
+vcc_avg: AVG(V(vcc))=15.7509733421 FROM 0.02 TO 0.025
+vcc_min: MIN(V(vcc))=15.6983919144 FROM 0.02 TO 0.025
+vcc_ini: V(vcc)=15.729835391 at 0.02
+vcc_fim: V(vcc)=15.7439374924 at 0.025
+vcomp_avg: AVG(V(comp))=3.1423564605 FROM 0.02 TO 0.025
+iin_rms: RMS(I(V_ac))=0.510468425065 FROM 0.02 TO 0.025
+iin_pk: MAX(-I(V_ac))=1.66881108284 FROM 0.02 TO 0.025
+pin: AVG(-V(L,N)*I(V_ac))=69.678940469 FROM 0.02 TO 0.025
+po: AVG(V(vo,sgnd)*I(Rload))=37.1520663538 FROM 0.02 TO 0.025
+pmos: AVG(V(drain,sw)*Id(M1))=1.82936801296 FROM 0.02 TO 0.025
+pdiode: AVG(V(secn,vout)*I(D_out))=1.95791623269 FROM 0.02 TO 0.025
 psnub: AVG(0*V(bulk))=0 FROM 0.02 TO 0.025
-pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.334535885539 FROM 0.02 TO 0.025
-ic_bulk_rms: RMS(I(C_bulk))=0.601962858849 FROM 0.02 TO 0.025
-vdrv_avg: AVG(V(drv))=1.39296206032 FROM 0.02 TO 0.025
-ripple_total: PP(V(vo,sgnd))=0.0819917622916 FROM 0.02 TO 0.025
+pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.337339333049 FROM 0.02 TO 0.025
+ic_bulk_rms: RMS(I(C_bulk))=0.604310829665 FROM 0.02 TO 0.025
+vdrv_avg: AVG(V(drv))=1.50725475945 FROM 0.02 TO 0.025
+ripple_total: PP(V(vo,sgnd))=0.0794251934494 FROM 0.02 TO 0.025

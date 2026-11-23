@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
-Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B\regime_264V_50pct.net
-Start Time: Mon Nov  9 20:47:09 2026
+Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\regime_264V_50pct.net
+Start Time: Mon Nov 23 17:52:07 2026
 Options:reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
 solver = Normal
 Maximum thread count: 20
@@ -12,36 +12,39 @@ abstol = 1e-08
 reltol = 0.005
 volttol = 1e-05
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 52.747 seconds.
-Total iterations: 11705878
+Total elapsed time: 41.431 seconds.
+Total iterations: 9808631
 
 Files loaded:
-C:\Users\mateu\ELP2_sim_runs\REV_B\regime_264V_50pct.net
+C:\Users\mateu\ELP2_sim_runs\REV_B1\regime_264V_50pct.net
 
-vo_avg: AVG(V(vo,sgnd))=12.0609920341 FROM 0.066667 TO 0.1
-vo_pp: PP(V(vo,sgnd))=0.00242991779123 FROM 0.099381953 TO 0.1
-vo_min: MIN(V(vo,sgnd))=12.0586304154 FROM 0.066667 TO 0.1
-vo_max: MAX(V(vo,sgnd))=12.0634026175 FROM 0.066667 TO 0.1
-vbulk_min: MIN(V(bulk))=365.719024658 FROM 0.066667 TO 0.1
-vbulk_max: MAX(V(bulk))=370.142456055 FROM 0.066667 TO 0.1
-ip_pk: MAX(I(L_p))=1.47671818733 FROM 0.066667 TO 0.1
-ip_rms: RMS(I(L_p))=0.249058550559 FROM 0.066667 TO 0.1
-is_pk: MAX(I(D_out))=9.17789745331 FROM 0.066667 TO 0.1
-is_rms: RMS(I(D_out))=2.88367466691 FROM 0.066667 TO 0.1
-is_avg: AVG(I(D_out))=1.51034594583 FROM 0.066667 TO 0.1
-ic1_rms: RMS(I(C_o1))=2.47211457515 FROM 0.066667 TO 0.1
-vds_max: MAX(V(drain,sw))=463.559505274 FROM 0.066667 TO 0.1
-vd_min: MIN(V(secn,vout))=-85.4456281662 FROM 0.066667 TO 0.1
-vcc_avg: AVG(V(vcc))=13.6666239094 FROM 0.066667 TO 0.1
-vcomp_avg: AVG(V(comp))=2.647272721 FROM 0.066667 TO 0.1
-iin_rms: RMS(I(V_ac))=0.224551970458 FROM 0.066667 TO 0.1
-iin_pk: MAX(-I(V_ac))=1.04757261276 FROM 0.066667 TO 0.1
-pin: AVG(-V(L,N)*I(V_ac))=22.4082970703 FROM 0.066667 TO 0.1
-po: AVG(V(vo,sgnd)*I(Rload))=18.183441168 FROM 0.066667 TO 0.1
-pmos: AVG(V(drain,sw)*Id(M1))=0.601632273679 FROM 0.066667 TO 0.1
-pdiode: AVG(V(secn,vout)*I(D_out))=0.829607594871 FROM 0.066667 TO 0.1
-psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=0.871267325313 FROM 0.066667 TO 0.1
-pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.0984644684132 FROM 0.066667 TO 0.1
-ic_bulk_rms: RMS(I(C_bulk))=0.312326913982 FROM 0.066667 TO 0.1
-vdrv_avg: AVG(V(drv))=0.905545462246 FROM 0.066667 TO 0.1
-ripple_total: PP(V(vo,sgnd))=0.00477220208995 FROM 0.06666667 TO 0.1
+vo_avg: AVG(V(vo,sgnd))=12.0613114398 FROM 0.066667 TO 0.1
+vo_pp: PP(V(vo,sgnd))=0.00295679683404 FROM 0.099381953 TO 0.1
+vo_min: MIN(V(vo,sgnd))=12.0579642557 FROM 0.066667 TO 0.1
+vo_max: MAX(V(vo,sgnd))=12.0650537641 FROM 0.066667 TO 0.1
+vbulk_min: MIN(V(bulk))=365.689453125 FROM 0.066667 TO 0.1
+vbulk_max: MAX(V(bulk))=370.134674072 FROM 0.066667 TO 0.1
+ip_pk: MAX(I(L_p))=1.46374762058 FROM 0.066667 TO 0.1
+ip_rms: RMS(I(L_p))=0.249365338628 FROM 0.066667 TO 0.1
+is_pk: MAX(I(D_out))=8.88834667206 FROM 0.066667 TO 0.1
+is_rms: RMS(I(D_out))=2.84885579776 FROM 0.066667 TO 0.1
+is_avg: AVG(I(D_out))=1.51049429857 FROM 0.066667 TO 0.1
+ic1_rms: RMS(I(C_o1))=2.43093496053 FROM 0.066667 TO 0.1
+vds_max: MAX(V(drain,sw))=462.914598155 FROM 0.066667 TO 0.1
+vd_min: MIN(V(secn,vout))=-87.1595573425 FROM 0.066667 TO 0.1
+vcc_avg: AVG(V(vcc))=15.1051830901 FROM 0.066667 TO 0.1
+vcc_min: MIN(V(vcc))=15.0907897949 FROM 0.066667 TO 0.1
+vcc_ini: V(vcc)=15.117476707 at 0.066667
+vcc_fim: V(vcc)=15.0967092514 at 0.1
+vcomp_avg: AVG(V(comp))=2.54573068262 FROM 0.066667 TO 0.1
+iin_rms: RMS(I(V_ac))=0.226075795467 FROM 0.066667 TO 0.1
+iin_pk: MAX(-I(V_ac))=1.05312931538 FROM 0.066667 TO 0.1
+pin: AVG(-V(L,N)*I(V_ac))=22.5916064037 FROM 0.066667 TO 0.1
+po: AVG(V(vo,sgnd)*I(Rload))=18.1844044027 FROM 0.066667 TO 0.1
+pmos: AVG(V(drain,sw)*Id(M1))=0.596739649315 FROM 0.066667 TO 0.1
+pdiode: AVG(V(secn,vout)*I(D_out))=0.946975976001 FROM 0.066667 TO 0.1
+psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=0.861168183175 FROM 0.066667 TO 0.1
+pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.0993200989497 FROM 0.066667 TO 0.1
+ic_bulk_rms: RMS(I(C_bulk))=0.313425761234 FROM 0.066667 TO 0.1
+vdrv_avg: AVG(V(drv))=1.02339676464 FROM 0.066667 TO 0.1
+ripple_total: PP(V(vo,sgnd))=0.00708950841727 FROM 0.06666667 TO 0.1

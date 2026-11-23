@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
-Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B\regime_90V_50pct.net
-Start Time: Mon Nov  9 20:39:57 2026
+Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\regime_90V_50pct.net
+Start Time: Mon Nov 23 17:45:45 2026
 Options:reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
 solver = Normal
 Maximum thread count: 20
@@ -12,36 +12,39 @@ abstol = 1e-08
 reltol = 0.005
 volttol = 1e-05
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 67.705 seconds.
-Total iterations: 15816663
+Total elapsed time: 55.019 seconds.
+Total iterations: 13033636
 
 Files loaded:
-C:\Users\mateu\ELP2_sim_runs\REV_B\regime_90V_50pct.net
+C:\Users\mateu\ELP2_sim_runs\REV_B1\regime_90V_50pct.net
 
-vo_avg: AVG(V(vo,sgnd))=12.0607714002 FROM 0.08 TO 0.12
-vo_pp: PP(V(vo,sgnd))=0.0016824981285 FROM 0.11938195 TO 0.12
-vo_min: MIN(V(vo,sgnd))=12.0590645208 FROM 0.08 TO 0.12
-vo_max: MAX(V(vo,sgnd))=12.0622962212 FROM 0.08 TO 0.12
-vbulk_min: MIN(V(bulk))=113.66053009 FROM 0.08 TO 0.12
-vbulk_max: MAX(V(bulk))=124.542915344 FROM 0.08 TO 0.12
-ip_pk: MAX(I(L_p))=1.47199332714 FROM 0.08 TO 0.12
-ip_rms: RMS(I(L_p))=0.424676665327 FROM 0.08 TO 0.12
-is_pk: MAX(I(D_out))=9.52022266388 FROM 0.08 TO 0.12
-is_rms: RMS(I(D_out))=2.8916751906 FROM 0.08 TO 0.12
-is_avg: AVG(I(D_out))=1.51027270633 FROM 0.08 TO 0.12
-ic1_rms: RMS(I(C_o1))=2.47090418573 FROM 0.08 TO 0.12
-vds_max: MAX(V(drain,sw))=226.241171463 FROM 0.08 TO 0.12
-vd_min: MIN(V(secn,vout))=-37.6029920578 FROM 0.08 TO 0.12
-vcc_avg: AVG(V(vcc))=13.2128828128 FROM 0.08 TO 0.12
-vcomp_avg: AVG(V(comp))=2.80240056426 FROM 0.08 TO 0.12
-iin_rms: RMS(I(V_ac))=0.450320020832 FROM 0.08 TO 0.12
-iin_pk: MAX(-I(V_ac))=1.48344159126 FROM 0.08 TO 0.12
-pin: AVG(-V(L,N)*I(V_ac))=21.8935718602 FROM 0.08 TO 0.12
-po: AVG(V(vo,sgnd)*I(Rload))=18.1827758953 FROM 0.08 TO 0.12
-pmos: AVG(V(drain,sw)*Id(M1))=0.230781925824 FROM 0.08 TO 0.12
-pdiode: AVG(V(secn,vout)*I(D_out))=0.83028441545 FROM 0.08 TO 0.12
-psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.04829538876 FROM 0.08 TO 0.12
-pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.295170777621 FROM 0.08 TO 0.12
-ic_bulk_rms: RMS(I(C_bulk))=0.557723423262 FROM 0.08 TO 0.12
-vdrv_avg: AVG(V(drv))=2.75310699344 FROM 0.08 TO 0.12
-ripple_total: PP(V(vo,sgnd))=0.00323170045158 FROM 0.08 TO 0.12
+vo_avg: AVG(V(vo,sgnd))=12.0608258959 FROM 0.08 TO 0.12
+vo_pp: PP(V(vo,sgnd))=0.00177105415582 FROM 0.11938195 TO 0.12
+vo_min: MIN(V(vo,sgnd))=12.0582858708 FROM 0.08 TO 0.12
+vo_max: MAX(V(vo,sgnd))=12.0622856604 FROM 0.08 TO 0.12
+vbulk_min: MIN(V(bulk))=113.589820862 FROM 0.08 TO 0.12
+vbulk_max: MAX(V(bulk))=124.539558411 FROM 0.08 TO 0.12
+ip_pk: MAX(I(L_p))=1.46522283554 FROM 0.08 TO 0.12
+ip_rms: RMS(I(L_p))=0.425171026544 FROM 0.08 TO 0.12
+is_pk: MAX(I(D_out))=9.26513004303 FROM 0.08 TO 0.12
+is_rms: RMS(I(D_out))=2.856447574 FROM 0.08 TO 0.12
+is_avg: AVG(I(D_out))=1.51044448898 FROM 0.08 TO 0.12
+ic1_rms: RMS(I(C_o1))=2.42926848576 FROM 0.08 TO 0.12
+vds_max: MAX(V(drain,sw))=225.657594635 FROM 0.08 TO 0.12
+vd_min: MIN(V(secn,vout))=-38.3403577805 FROM 0.08 TO 0.12
+vcc_avg: AVG(V(vcc))=14.9416901202 FROM 0.08 TO 0.12
+vcc_min: MIN(V(vcc))=14.9228458405 FROM 0.08 TO 0.12
+vcc_ini: V(vcc)=14.9542119495 at 0.08
+vcc_fim: V(vcc)=14.9337129593 at 0.12
+vcomp_avg: AVG(V(comp))=2.76794213861 FROM 0.08 TO 0.12
+iin_rms: RMS(I(V_ac))=0.453515842981 FROM 0.08 TO 0.12
+iin_pk: MAX(-I(V_ac))=1.49208652973 FROM 0.08 TO 0.12
+pin: AVG(-V(L,N)*I(V_ac))=22.0776481929 FROM 0.08 TO 0.12
+po: AVG(V(vo,sgnd)*I(Rload))=18.1829402174 FROM 0.08 TO 0.12
+pmos: AVG(V(drain,sw)*Id(M1))=0.227668853149 FROM 0.08 TO 0.12
+pdiode: AVG(V(secn,vout)*I(D_out))=0.947716447687 FROM 0.08 TO 0.12
+psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.03660903697 FROM 0.08 TO 0.12
+pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.297853203997 FROM 0.08 TO 0.12
+ic_bulk_rms: RMS(I(C_bulk))=0.559743974094 FROM 0.08 TO 0.12
+vdrv_avg: AVG(V(drv))=3.1901747902 FROM 0.08 TO 0.12
+ripple_total: PP(V(vo,sgnd))=0.00399978958603 FROM 0.08 TO 0.12

@@ -49,6 +49,8 @@ MODELOS = f"""
 * RDS(on): 0,36 ohm tipico a 25 C (datasheet) x 1,47 (Tj ~ 72 C prevista, k_T = 2,0 a 125 C) ~ 0,53 ohm -> Rd = 0,51 ohm + canal
 .model STP13N65M2 VDMOS(Rg=6.5 Vto=3.5 Kp=6 Lambda=0.001 Rd=0.51 Rs=0.01 Cgdmax=150p Cgdmin=15p a=0.5 Cgs=560p Cjo=400p m=0.6 Vj=0.8 Is=1e-12 n=1.2 Rds=2e7 mtriode=1.2 ksubthres=0.1)
 .model STPS20H100 D(Is=2e-8 n=1.05 Rs=0.0045 Cjo=1.2n m=0.5 Vj=0.6 bv=100 Ibv=1u)
+* rev. B1: D1 = STPS20150CT (150 V): VF ~0,62 V + 6 mOhm (2 pernas em paralelo), Cj menor [parametros a conferir no datasheet]
+.model STPS20150 D(Is=4e-9 n=1.1 Rs=0.006 Cjo=0.9n m=0.5 Vj=0.6 bv=150 Ibv=1u)
 .model DBR D(Is=1e-9 n=1.5 Rs=0.03 bv=600 Cjo=50p tt=1u)
 .model UF4007 D(Is=1e-9 n=1.6 Rs=0.05 Cjo=20p tt=50n bv=1000)
 .model UF4004 D(Is=1e-9 n=1.6 Rs=0.08 Cjo=15p tt=50n bv=400)
@@ -98,7 +100,8 @@ def netlist(nome, vac=220.0, fline=60.0, carga=1.0, tstop=40e-3, startup=False, 
     rload = VO ** 2 / (PO * carga)
     meas_from = tstop - 2 / fline if meas_from is None else meas_from
     # condicoes iniciais para regime: bulk carregado, saida em 12 V, VCC em 15 V
-    ic = "" if startup else f".ic V(bulk)={vpk*0.95:.1f} V(bulkc)={vpk*0.95:.1f} V(vout)={VO} V(voutc)={VO} V(vo)={VO} V(voc)={VO} V(vcc)=15 V(vccc)=15 V(comp)=2.5 V(sgnd)=0\n"
+    vcc0 = VCC_EQ(carga)
+    ic = "" if startup else f".ic V(bulk)={vpk*0.95:.1f} V(bulkc)={vpk*0.95:.1f} V(vout)={VO} V(voutc)={VO} V(vo)={VO} V(voc)={VO} V(vcc)={vcc0:.2f} V(vccc)={vcc0:.2f} V(comp)=2.5 V(sgnd)=0\n"
     ic_start = ""
     if startup:
         assert handoff, "Gerar a pré-carga e fornecer as condições no cruzamento UVLO"
@@ -138,14 +141,14 @@ K1 L_p L_s L_a {k:.6f}
 M1 drain gate sw sw STP13N65M2
 R_s1 sw 0 {2*RS:.3f}
 R_s2 sw 0 {2*RS:.3f}
-R_cs sw isns 330
-C_cs isns 0 100p
+R_cs sw isns {uc['sense']['R_filt']:.0f}
+C_cs isns 0 {uc['sense']['C_filt']:.3e}
 R_g drv gate {RG:.1f}
 D_g gate drv D1N4148
 R_gs gate sw 10k
 * ---- snubber RCD ----
 {snub}* ---- secundario: Schottky, banco de capacitores, pos-filtro LC, carga ----
-D_out secn vout STPS20H100
+D_out secn vout STPS20150
 R_d secn nrc {RC_D['R']:.1f}
 C_d nrc vout {RC_D['C']:.3e}
 C_o1 voutc sgnd {C1:.3e}
@@ -205,6 +208,9 @@ C_ref vref 0 1u
 .meas TRAN Vds_max MAX V(drain,sw) FROM {meas_from:.4e} TO {tstop:.4e}
 .meas TRAN Vd_min MIN V(secn,vout) FROM {meas_from:.4e} TO {tstop:.4e}
 .meas TRAN Vcc_avg AVG V(vcc) FROM {meas_from:.4e} TO {tstop:.4e}
+.meas TRAN Vcc_min MIN V(vcc) FROM {meas_from:.4e} TO {tstop:.4e}
+.meas TRAN Vcc_ini FIND V(vcc) AT {meas_from:.4e}
+.meas TRAN Vcc_fim FIND V(vcc) AT {tstop:.4e}
 .meas TRAN Vcomp_avg AVG V(comp) FROM {meas_from:.4e} TO {tstop:.4e}
 .meas TRAN Iin_rms RMS I(V_ac) FROM {meas_from:.4e} TO {tstop:.4e}
 .meas TRAN Iin_pk MAX -I(V_ac) FROM {meas_from:.4e} TO {tstop:.4e}
@@ -235,6 +241,15 @@ C_ref vref 0 1u
     return NET / f"{nome}.net"
 
 
+def VCC_EQ(carga):
+    """VCC de equilibrio previsto (uc3845.json, I_CC tipico) para iniciar os casos de regime perto do regime"""
+    tab = {float(r[0]) / 100: float(r[3].replace(",", ".")) for r in uc["partida"].get("vcc_carga", [])}
+    if not tab:
+        return 15.0
+    k = min(tab, key=lambda c: abs(c - carga))
+    return tab[k]
+
+
 CASOS = {}
 
 
@@ -242,6 +257,8 @@ def define_casos():
     for vac, fl in ((90, 50), (127, 60), (220, 60), (264, 60)):
         for carga in (0.1, 0.5, 1.0):
             CASOS[f"regime_{vac}V_{int(carga*100)}pct"] = dict(vac=vac, fline=fl, carga=carga, tstop=6 / fl, meas_from=4 / fl)
+    for vac, fl in ((90, 50), (264, 60)):   # rev. B1: carga muito leve (5 %): VCC do auxiliar com R_aux = 47 ohm
+        CASOS[f"regime_{vac}V_5pct"] = dict(vac=vac, fline=fl, carga=0.05, tstop=8 / fl, meas_from=5 / fl)
     CASOS["bulk_min_90V"] = dict(vac=90, fline=50, tstop=0.12, meas_from=0.08, cbulk=120e-6)
     CASOS["partida_90V"] = dict(vac=90, fline=50, carga=1.0, tstop=100e-3, startup=True, meas_from=0)
     CASOS["partida_264V"] = dict(vac=264, fline=60, carga=1.0, tstop=100e-3, startup=True, meas_from=0)

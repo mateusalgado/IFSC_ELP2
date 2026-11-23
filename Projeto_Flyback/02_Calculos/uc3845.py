@@ -15,7 +15,9 @@ VCC_ON, VCC_OFF = 8.4, 7.6          # V (7,8-9,0 / 7,0-8,2)
 I_START_MAX = 0.5e-3                # A (startup current max)
 I_CC_TYP, I_CC_MAX = 11e-3, 17e-3   # A (operating)
 V_REF = 5.0
-V_CS_TH_MIN, V_CS_TH_TYP = 0.9, 1.0 # V limiar do comparador de corrente
+V_CS_TH_MIN, V_CS_TH_TYP, V_CS_TH_MAX = 0.9, 1.0, 1.1   # V limiar do comparador de corrente (SLUS223)
+T_CS_DELAY_TYP, T_CS_DELAY_MAX = 150e-9, 300e-9         # s atraso do comparador ate a saida (SLUS223)
+B_SAT_100C = 0.39                                         # T saturacao do ferrite IP12R a 100 C (catalogo Thornton) [conferir]
 I_DIS = 8.3e-3                      # A corrente de descarga de CT (tipico)
 DV_OSC = 1.6                        # V excursao de CT (~1,2 a 2,8 V)
 VCC_ZENER = 30.0                    # V (min)
@@ -23,11 +25,12 @@ V_OUT_HI = 13.0                     # V nivel alto da saida com VCC = 15 V
 I_OUT_PK = 1.0                      # A
 
 C_VCC = 220e-6
-R_AUX = 100.0                       # ohm, serie do auxiliar (rev. B: 10 -> 100 ohm para o VCC cair no curto e o CI entrar em hiccup)
+R_AUX = 47.0                        # ohm, serie do auxiliar. Rev. B: 10 -> 100 ohm (hiccup no curto); rev. B1: 100 -> 47 ohm com
+                                    # Naux maior: com 100 ohm o VCC caia abaixo do UVLO em 10 % de carga (o auxiliar so conduz em D2)
 CT = 2.2e-9
 R_G = 10.0
 R_DRV_SRC, R_DRV_SINK = 20.0, 10.0  # ohm, saida do CI (estimado a partir de 1 A de pico)
-R_CS_FILT, C_CS_FILT = 330, 100e-12
+R_CS_FILT, C_CS_FILT = 1000, 100e-12   # rev. B1: tau 33 -> 100 ns (pico de borda sem blanking interno; < ton,min/2)
 E96 = [1.00, 1.02, 1.05, 1.07, 1.10, 1.13, 1.15, 1.18, 1.21, 1.24, 1.27, 1.30, 1.33, 1.37, 1.40, 1.43, 1.47, 1.50, 1.54, 1.58, 1.62, 1.65, 1.69, 1.74, 1.78, 1.82, 1.87, 1.91, 1.96, 2.00, 2.05, 2.10, 2.15, 2.21, 2.26, 2.32, 2.37, 2.43, 2.49, 2.55, 2.61, 2.67, 2.74, 2.80, 2.87, 2.94, 3.01, 3.09, 3.16, 3.24, 3.32, 3.40, 3.48, 3.57, 3.65, 3.74, 3.83, 3.92, 4.02, 4.12, 4.22, 4.32, 4.42, 4.53, 4.64, 4.75, 4.87, 4.99, 5.11, 5.23, 5.36, 5.49, 5.62, 5.76, 5.90, 6.04, 6.19, 6.34, 6.49, 6.65, 6.81, 6.98, 7.15, 7.32, 7.50, 7.68, 7.87, 8.06, 8.25, 8.45, 8.66, 8.87, 9.09, 9.31, 9.53, 9.76]
 
 
@@ -65,7 +68,16 @@ def main():
     print(f"- Ip nominal máx = {Ip:.2f} A ; alvo de limitação = 1,25·Ip = {i_lim_alvo:.2f} A → Rs = 0,9 V/{i_lim_alvo:.2f} = {rs:.3f} Ω → **Rs = {RS} Ω** (2 × {2*RS:.2f} Ω / 1 W em paralelo)")
     print(f"- Limite de corrente resultante: {i_lim_min:.2f} A (Vth mín 0,9 V) a {i_lim_typ:.2f} A (típ. 1,0 V) ; potência em Rs = Ip,rms²·Rs = {p_rs:.2f} W")
     print(f"- Filtro RC de borda: R = {R_CS_FILT:.0f} Ω, C = {C_CS_FILT*1e12:.0f} pF → τ = {tau*1e9:.0f} ns (ton mín = {fb['ton_min_ns']:.0f} ns → τ < ton,mín/2 ✓)")
-    out["sense"] = dict(RS=RS, i_lim_min=i_lim_min, i_lim_typ=i_lim_typ, P_RS=p_rs, R_filt=R_CS_FILT, C_filt=C_CS_FILT, tau_ns=tau * 1e9)
+    # rev. B1: faixa completa do limite (Vth 0,9-1,1 V + sobrepasso do atraso a 264 V~) e densidade de fluxo nesse ponto
+    sl = fb["vbulk_max"] / tr["Lp_real"]                     # A/s no pior caso (bulk maximo)
+    i_lim_max = V_CS_TH_MAX / RS + sl * (T_CS_DELAY_MAX + tau)
+    i_lim_typ_d = V_CS_TH_TYP / RS + sl * (T_CS_DELAY_TYP + tau)
+    b_lim_typ = tr["B_real"] * i_lim_typ_d / tr["Ip_real"]; b_lim_max = tr["B_real"] * i_lim_max / tr["Ip_real"]
+    print(f"- Faixa real do limite (Vth 0,9–1,1 V + atraso {T_CS_DELAY_TYP*1e9:.0f}–{T_CS_DELAY_MAX*1e9:.0f} ns + τ, di/dt = {sl/1e6:.2f} A/µs em 264 V~): "
+          f"{i_lim_min:.2f}–{i_lim_max:.2f} A → B no limite = {b_lim_typ:.2f} T (típ.) a **{b_lim_max:.2f} T** (pior caso) "
+          f"{'< ' if b_lim_max < B_SAT_100C else '≥ '}{B_SAT_100C} T (B_sat do IP12R a 100 °C) {'✓' if b_lim_max < B_SAT_100C else '✗ SATURA'}")
+    out["sense"] = dict(RS=RS, i_lim_min=i_lim_min, i_lim_typ=i_lim_typ, i_lim_typ_atraso=i_lim_typ_d, i_lim_max=i_lim_max, B_lim_typ=b_lim_typ, B_lim_max=b_lim_max,
+                        B_sat_100C=B_SAT_100C, P_RS=p_rs, R_filt=R_CS_FILT, C_filt=C_CS_FILT, tau_ns=tau * 1e9)
 
     # ---- partida e alimentacao ----
     i_cc = I_CC_MAX + 34e-9 * fsw
@@ -102,7 +114,21 @@ def main():
     print("\n### Curto-circuito na saída: desligamento por UVLO e religamento (hiccup)\n")
     print(f"- Com a saída em curto a tensão do auxiliar cai a ≈ {tr['Naux']/tr['Ns']*0.7:.1f} V e, com R_aux = {R_AUX:.0f} Ω, os picos de dispersão não sustentam o VCC: C_VCC descarrega de {v_aux:.1f} V a {VCC_OFF} V com I_CC − I_start, o CI desliga, R_start recarrega C_VCC até {VCC_ON} V e o CI tenta de novo por t_run")
     print(md_table(["Vac", "t até UVLO (ms)", "t recarga (ms)", "t ligado por tentativa (ms)", "ciclo de trabalho da falha (%)"], rows2))
-    out["partida"] = dict(R_start=R_START, C_vcc=C_VCC, R_aux=R_AUX, i_start_min=i_min, t_hold_ms=t_hold * 1e3, V_aux=v_aux, tabela=rows, hiccup=rows2)
+    # ---- rev. B1: VCC em carga leve (o auxiliar so carrega C_VCC durante D2, que depende so da carga em MCD) ----
+    # VCC ~ V_aux,plato - V_D4 - I_CC·R_aux/D2 ;  Ip(carga) = sqrt(2 P_in/(Lp fs)) ; t2 = Ip·Lp/(n (Vo+Vf))
+    v_plato = tr["Naux"] / tr["Ns"] * (VO + VF_DIODE_OUT)
+    rows3 = []
+    for carga in (1.0, 0.5, 0.2, 0.1, 0.05):
+        ip = math.sqrt(2 * PIN * carga / (tr["Lp_real"] * FS))
+        d2 = ip * tr["Lp_real"] / (tr["n_real"] * (VO + VF_DIODE_OUT)) * FS
+        v_typ = v_plato - 0.9 - (I_CC_TYP + 34e-9 * fsw) * R_AUX / d2
+        v_max = v_plato - 0.9 - (I_CC_MAX + 34e-9 * fsw) * R_AUX / d2
+        rows3.append([f"{100*carga:.0f}", fmt(ip, 2), fmt(d2, 3), fmt(v_typ, 1), fmt(v_max, 1), "✓" if v_max > VCC_OFF + 1.0 else "✗"])
+    print(f"\n### VCC em carga leve (rev. B1: R_aux = {R_AUX:.0f} Ω, N_aux/N_s = {tr['Naux']}/{tr['Ns']}, platô do auxiliar {v_plato:.1f} V)\n")
+    print("- VCC ≈ V_aux − V_D4 − I_CC·R_aux/D2 (sem contar o pico de dispersão, que só ajuda); critério: VCC > UVLO + 1 V com I_CC máximo")
+    print(md_table(["carga (%)", "Ip (A)", "D2", "VCC com I_CC típ. (V)", "VCC com I_CC máx. (V)", "> 8,6 V"], rows3))
+    out["partida"] = dict(R_start=R_START, C_vcc=C_VCC, R_aux=R_AUX, i_start_min=i_min, t_hold_ms=t_hold * 1e3, V_aux=v_aux, V_aux_plato=v_plato,
+                          tabela=rows, hiccup=rows2, vcc_carga=rows3)
 
     # ---- driver / gate ----
     print("\n## Acionamento do MOSFET (driver)\n")

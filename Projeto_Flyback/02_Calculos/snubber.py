@@ -59,7 +59,14 @@ def main():
     vc2, vc3 = vc_real(0.02 * Lp, R), vc_real(0.03 * Lp, R)
     P2, P3 = vc2 ** 2 / R, vc3 ** 2 / R
     print(f"\n## Componentes escolhidos (projeto para Llk = 2 %, verificação a 3 %)\n")
-    print(f"- R = **{R/1e3:.0f} kΩ**, potência dissipada {P2:.2f} W (2 %) a {P3:.2f} W (3 %) → 2 resistores de {2*R/1e3:.0f} kΩ / 2 W em paralelo (ou 1 × {R/1e3:.0f} kΩ / 3 W) ; C = **{C*1e9:.0f} nF / 630 V** (poliéster ou cerâmico) ; diodo **UF4007** (1 A, 1000 V, trr 75 ns) ou **MUR160**")
+    i_lim_max = 1.1 / 0.34 + Vb_max / Lp * (300e-9 + 100e-9)      # limite de corrente no pior caso (ver uc3845.py)
+    vcl = vc_real(0.03 * Lp, R) if False else None
+    a_lim = 0.5 * 0.03 * Lp * i_lim_max ** 2 * FS * R
+    vc_lim = (Vr + math.sqrt(Vr ** 2 + 4 * a_lim)) / 2
+    P_lim = vc_lim ** 2 / R
+    print(f"- R = **{R/1e3:.0f} kΩ**, potência dissipada {P2:.2f} W (2 %) a {P3:.2f} W (3 %) em regime; no limite de corrente ({i_lim_max:.2f} A, Llk 3 %) {P_lim:.2f} W "
+          f"({P_lim/2:.2f} W por resistor) → rev. B1: **2 resistores de {2*R/1e3:.0f} kΩ / 3 W em paralelo** (PR03; com 2 W ficavam acima da nominal no limite) ; "
+          f"C = **{C*1e9:.0f} nF / 630 V** (filme de polipropileno) ; diodo **UF4007** (1 A, 1000 V, trr 75 ns) ou **MUR160**")
     print(f"- Tensão de grampo real: {vc2:.0f} V (Llk 2 %) / {vc3:.0f} V (Llk 3 %) → Vds máx = {Vb_max+vc2:.0f} / {Vb_max+vc3:.0f} V (classe 650 V: {100*(Vb_max+vc3)/650:.0f} % no pior caso)")
     print(f"- Pico de corrente no diodo do snubber = Ip = {Ip:.2f} A ; condução ≈ {proj['t_clamp_ns']:.0f} ns por ciclo")
     print("- Alternativa: TVS P6KE180A (Vbr 171–189 V, Vclamp ≈ 246 V @ 24 A) em série com UF4007 → Vds máx ≈ 370 + 246 = 616 V (95 %): **não adotada** (margem insuficiente a 264 VAC)")
@@ -71,16 +78,16 @@ def main():
     Rd = math.sqrt(Llk_sec / (2 * Cj)); Cd = 3 * 2 * Cj
     Pd = Cd * (VO + Vb_max / tr["n_real"]) ** 2 * FS
     print(f"\n## RC de amortecimento no diodo de saída\n")
-    print(f"- Llk refletida ao secundário ≈ {Llk_sec*1e9:.0f} nH ; Cj ≈ {2*Cj*1e12:.0f} pF → f ring ≈ {f_ring/1e6:.1f} MHz ; R = √(L/C) ≈ {Rd:.1f} Ω → **{e24(Rd):.0f} Ω** ; C ≈ 3·Cj → **{2.2e-9*1e9:.1f} nF / 100 V** ; P ≈ C·V²·fs = {Pd:.2f} W → resistor 1/2 W")
+    print(f"- Llk refletida ao secundário ≈ {Llk_sec*1e9:.0f} nH ; Cj ≈ {2*Cj*1e12:.0f} pF → f ring ≈ {f_ring/1e6:.1f} MHz ; R = √(L/C) ≈ {Rd:.1f} Ω → **{e24(Rd):.0f} Ω** ; C ≈ 3·Cj → **{2.2e-9*1e9:.1f} nF / 250 V** (rev. B1: a simulação dá até 89 V no diodo, 89 % de 100 V) ; P ≈ C·V²·fs = {Pd:.2f} W → rev. B1: resistor **2 W** (com 1/2 W ficava acima da nominal)")
 
-    save("snubber", dict(K_CLAMP=K_CLAMP, R=R, C=C, Vc_2pct=vc2, Vc_3pct=vc3, P_2pct=P2, P_3pct=P3, Vds_max_3pct=Vb_max + vc3,
+    save("snubber", dict(K_CLAMP=K_CLAMP, R=R, C=C, Vc_2pct=vc2, Vc_3pct=vc3, P_2pct=P2, P_3pct=P3, Vds_max_3pct=Vb_max + vc3, i_lim_max=i_lim_max, P_lim=P_lim,
                          diodo="UF4007", tabela=res, rc_diodo=dict(R=e24(Rd), C=2.2e-9, P=Pd),
                          componentes=[
-                             dict(ref="R_sn1,R_sn2", valor=f"{2*R/1e3:.0f} kΩ 2 W", descricao="resistor do grampo RCD (2 em paralelo)", pn="Vishay PR02 / Yageo FKN2WSJR", qtd=2),
+                             dict(ref="R_sn1,R_sn2", valor=f"{2*R/1e3:.0f} kΩ 3 W", descricao="resistor do grampo RCD (2 em paralelo)", pn="Vishay PR03", qtd=2),
                              dict(ref="C_sn", valor=f"{C*1e9:.0f} nF 630 V", descricao="capacitor do grampo RCD", pn="EPCOS B32521 / KEMET R82", qtd=1),
                              dict(ref="D_sn", valor="UF4007", descricao="diodo ultrarrápido do grampo", pn="Vishay UF4007-E3/54", qtd=1),
-                             dict(ref="R_d", valor=f"{e24(Rd):.0f} Ω 1/2 W", descricao="RC de amortecimento do diodo de saída", pn="", qtd=1),
-                             dict(ref="C_d", valor=f"{2.2e-9*1e9:.1f} nF 100 V", descricao="RC de amortecimento do diodo de saída", pn="", qtd=1)]))
+                             dict(ref="R_d", valor=f"{e24(Rd):.0f} Ω 2 W", descricao="RC de amortecimento do diodo de saída", pn="Vishay PR02", qtd=1),
+                             dict(ref="C_d", valor=f"{2.2e-9*1e9:.1f} nF 250 V", descricao="RC de amortecimento do diodo de saída (filme PP)", pn="", qtd=1)]))
 
     # figura: P e Vds vs K_CLAMP para Llk 2 %
     ks = np.linspace(1.2, 2.5, 60)
