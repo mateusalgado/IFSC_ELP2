@@ -1,10 +1,21 @@
 {
-  "_comentario": "Modelo para medicoes.json (revisao C). Preencher com as medicoes fisicas [M] do REGISTRO_MEDICOES.md; null = nao medido. Unidades: V, A, W, mV, ms, s, uH, graus C.",
+  "_comentario": "Modelo para medicoes.json (revisao C), referencias da revisao B1 (23/11/2026). Preencher com as medicoes fisicas [M] do REGISTRO_MEDICOES.md; null = nao medido. Unidades: V, A, W, mV, ms, s, uH, graus C. O bloco _esperado_B1 traz os valores de calculo [C] e simulacao [S] para comparacao e nao deve ser editado.",
+  "_esperado_B1": {
+    "trafo": {"nucleo": "NEE-30/15/14 IP12R", "Np": 30, "Ns": 5, "Naux": 7, "Lp_uH": 299, "Lp_aceite_uH": [269, 329], "AL_nH": 333, "Llk_max_uH": 9, "gap_total_mm": 0.46, "espacador_mm": 0.23, "gap_central_mm": 0.56, "relacao_sec_V_5V": 0.83, "relacao_aux_V_5V": 1.17, "B_nominal_T": 0.17, "B_limite_T": [0.27, 0.31], "B_limite_Amin_T": 0.38, "sat_rampa_min_A": 3.8},
+    "regime_S": {"vo": 12.06, "vo_pp_max_mV": 4.1, "excursao_max_mV": 7.6, "ip_pk_100pct": [2.05, 2.06], "vds_max_100pct": {"90V": 246, "127V": 296, "220V": 422, "264V": 481}, "vd_rev_100pct": {"90V": 39, "127V": 49, "220V": 75, "264V": 87}, "eta_pct_100pct": {"90V": 81.9, "127V": 83.9, "220V": 84.5, "264V": 83.9}, "vcc_100pct": [15.4, 15.5], "vcc_min_10pct": [12.8, 13.1], "vcc_min_5pct": 10.7},
+    "regime_C": {"vo": 12.04, "ip_pk": 2.12, "vds_max_100pct": {"90V": 258, "127V": 311, "220V": 442, "264V": 504}, "vd_rev_264V": 75, "eta_pct_100pct": {"90V": 81.9, "127V": 82.9, "220V": 83.0, "264V": 82.7}, "vbulk_min_90V": 104, "i_lim_A": [2.65, 3.73]},
+    "partida_S": {"t_uvlo_s": {"90V": 7.34, "264V": 1.05}, "t_vo_11v4_ms": {"90V": 5.3, "264V": 4.1}, "vds_max_264V": 517, "ip_pk": [3.06, 3.69], "vcc_min": 8.3},
+    "degrau_S_mV": {"subida": -115, "descida": 116},
+    "termico_C": {"q1_tj": 66, "q1_tj_sem_dissipador": 111, "q1_p_W": 1.14, "d1_tj": 80, "d1_tj_sem_dissipador": 166, "d1_p_W": 2.03, "br1_tj": 57, "t1_dT": 24},
+    "curto_220V": {"S_t_ate_uvlo_ms": 208, "S_t_desligado_ms": 127, "C_t_ate_uvlo_ms": 163, "C_t_recarga_ms": 133, "C_t_ligado_ms": 15.5, "C_duty_pct": 10.4, "S_ip_sust_A": 3.5, "S_vds_aplic_V": 562}
+  },
   "identificacao": {"data": null, "bancada": null, "responsavel": null, "instrumentos": {"osciloscopio": null, "sonda_diferencial": null, "multimetro": null, "wattimetro": null, "lcr": null, "carga": null}},
   "divergencias_bom": [],
-  "trafo": {"Lp_uH": null, "Llk_uH": null, "relacao_sec": null, "relacao_aux": null, "isolacao_Mohm": null, "gap_mm": null},
+  "trafo": {"Np": null, "Ns": null, "Naux": null, "rebobinado_de_42_7_9": null, "Lp_uH": null, "Llk_uH": null, "relacao_sec": null, "relacao_aux": null, "isolacao_Mohm": null, "gap_mm": null, "saturacao_rampa_A": null},
+  "pci": {"corrosao_ok": null, "fendas_ok": null, "n_jumpers_W": null, "jumpers_ok": null, "isolacao_aba_d1_ok": null},
   "blocos": {"vbulk_127V": null, "vref": null, "fsw_kHz": null, "duty_max_pct": null, "icc_mA": null},
   "regime": {
+    "90V_5pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "90V_10pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "90V_50pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "90V_100pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
@@ -14,6 +25,7 @@
     "220V_10pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "220V_50pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "220V_100pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
+    "264V_5pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "264V_10pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "264V_50pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null},
     "264V_100pct": {"vo": null, "vo_pp_mV": null, "excursao_mV": null, "ip_pk": null, "vds_max": null, "vd_rev": null, "vcc": null, "pin": null, "eta_pct": null, "vbulk_min": null}
@@ -22,7 +34,7 @@
               "264V": {"t_uvlo_s": null, "t_vo_11v4_ms": null, "vo_max": null, "vds_max": null, "ip_pk": null, "vcc_min": null}},
   "degrau": {"90V": {"subida_mV": null, "subida_t1pct_ms": null, "descida_mV": null, "descida_t1pct_ms": null, "oscilacao": null},
              "264V": {"subida_mV": null, "subida_t1pct_ms": null, "descida_mV": null, "descida_t1pct_ms": null, "oscilacao": null}},
-  "termico_220V_3A_30min": {"ta": null, "q1": null, "d1": null, "br1": null, "r5_r6": null, "t1": null, "c1": null, "c_saida": null},
+  "termico_220V_3A_30min": {"ta": null, "q1": null, "d1": null, "br1": null, "r5_r6": null, "r15": null, "t1": null, "c1": null, "c_saida": null},
   "curto": {"liberado": false, "127V": {"ip_sust": null, "t_uvlo_ms": null, "t_off_ms": null, "t_on_ms": null, "vds_aplic": null, "t_d1_30s": null, "religou": null},
             "220V": {"ip_sust": null, "t_uvlo_ms": null, "t_off_ms": null, "t_on_ms": null, "vds_aplic": null, "t_d1_30s": null, "religou": null}},
   "ocorrencias": []

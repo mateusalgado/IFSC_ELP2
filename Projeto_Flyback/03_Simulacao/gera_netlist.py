@@ -43,6 +43,7 @@ RA, RB, RLED, RBIAS, RZ, CZ, RPU, CPC, CTR = cp["Ra"], cp["Rb"], cp["Rled"], cp[
 C_BULK = ent["C"]; R_SERIE = ent["R_SERIE"]
 RC_D = sn["rc_diodo"]
 VO = 12.0; PO = 36.0
+ICC_MODELO = 11e-3      # consumo do UC3845 no modelo (lote B1); os casos *_icc17 usam 17 mA (maximo do datasheet onsemi)
 
 MODELOS = f"""
 * ---- modelos ----
@@ -61,15 +62,17 @@ MODELOS = f"""
 """
 
 
-def uc3845_sub():
-    """UC3845 comportamental em nivel superior (nos uc_*): pinos externos comp, isns, vcc, drv, vref"""
+def uc3845_sub(icc=None, icc_from=0.0):
+    """UC3845 comportamental em nivel superior (nos uc_*): pinos externos comp, isns, vcc, drv, vref.
+    icc = consumo em operacao (A); padrao ICC_MODELO = 11 mA (lote B1). Datasheet onsemi: 12 mA tip. / 17 mA max."""
+    icc = ICC_MODELO if icc is None else icc
     t_osc = 1 / F_OSC
     return f"""
 * ---- UC3845 comportamental (nos uc_*) ----
 * UVLO com histerese: liga em 8,4 V, desliga em 7,6 V (porta 7 do dispositivo A = saida verdadeira)
 A_uvlo vcc 0 0 0 0 0 uc_on 0 SCHMITT vt=8.0 vh=0.4 vhigh=1 vlow=0 trise=10n tfall=10n
-* consumo: 0,3 mA antes da partida, 11 mA em operacao; zener de 34 V
-B_icc vcc 0 I=if(V(uc_on)>0.5, 11m, 0.5m)
+* consumo: 0,5 mA antes da partida, {icc*1e3:g} mA em operacao (parametro icc); zener de 34 V
+B_icc vcc 0 I=if(V(uc_on)>0.5, {f'if(time<{icc_from:g}, {ICC_MODELO*1e3:g}m, {icc*1e3:g}m)' if icc_from else f'{icc*1e3:g}m'}, 0.5m)
 D_z 0 vcc DZ34
 * referencia 5 V quando ligado
 B_ref vref 0 V=if(V(uc_on)>0.5, 5, 0)
@@ -93,15 +96,22 @@ R_out uc_outi drv 10
 
 
 def netlist(nome, vac=220.0, fline=60.0, carga=1.0, tstop=40e-3, startup=False, snubber=True,
-            step_load=None, short=None, llk=K_LLK, meas_from=None, ctr=CTR, cbulk=C_BULK, phase=0, handoff=None, maxstep=100e-9):
-    """step_load=(t, carga2) ; short=(t_on, t_off)"""
+            step_load=None, short=None, llk=K_LLK, meas_from=None, ctr=CTR, cbulk=C_BULK, phase=0, handoff=None, maxstep=100e-9,
+            icc=None, r_l2=None, r_short=10e-3, d_rev=False, comp0=2.5, vcc0=None, icc_from=0.0):
+    """step_load=(t, carga2) ; short=(t_on, t_off) ; icc = consumo do UC3845 em operacao (A, padrao ICC_MODELO) ;
+    r_l2 = resistor de amortecimento em paralelo com L2 (ohm; None = sem) ; r_short = resistencia do curto (ohm) ;
+    d_rev = Schottky reverso no banco de saida (anodo em SGND, catodo em VOUT), limita V(vout) negativo"""
+    icc = ICC_MODELO if icc is None else icc
+    amort = f"R_l2 vout vo {r_l2:g}\n" if r_l2 else ""
+    if d_rev:
+        amort += "D_rev sgnd vout D1N5822\n.model D1N5822 D(Is=4e-5 n=1.1 Rs=0.02 Cjo=500p bv=40)\n"
     k = math.sqrt(1 - llk)
     vpk = vac * math.sqrt(2)
     rload = VO ** 2 / (PO * carga)
     meas_from = tstop - 2 / fline if meas_from is None else meas_from
     # condicoes iniciais para regime: bulk carregado, saida em 12 V, VCC em 15 V
-    vcc0 = VCC_EQ(carga)
-    ic = "" if startup else f".ic V(bulk)={vpk*0.95:.1f} V(bulkc)={vpk*0.95:.1f} V(vout)={VO} V(voutc)={VO} V(vo)={VO} V(voc)={VO} V(vcc)={vcc0:.2f} V(vccc)={vcc0:.2f} V(comp)=2.5 V(sgnd)=0\n"
+    vcc0 = VCC_EQ(carga) if vcc0 is None else vcc0   # comp0/vcc0: condicoes iniciais (casos de carga leve com I_CC = 17 mA)
+    ic = "" if startup else f".ic V(bulk)={vpk*0.95:.1f} V(bulkc)={vpk*0.95:.1f} V(vout)={VO} V(voutc)={VO} V(vo)={VO} V(voc)={VO} V(vcc)={vcc0:.2f} V(vccc)={vcc0:.2f} V(comp)={comp0:g} V(sgnd)=0\n"
     ic_start = ""
     if startup:
         assert handoff, "Gerar a pré-carga e fornecer as condições no cruzamento UVLO"
@@ -118,7 +128,7 @@ def netlist(nome, vac=220.0, fline=60.0, carga=1.0, tstop=40e-3, startup=False, 
         load += f"S_short vo sgnd ctl_sh 0 SWSHORT\nV_sh ctl_sh 0 PULSE(0 1 {t_on:.4e} 1u 1u {t_off - t_on:.4e} 1)\n"
     snub = (f"D_sn drain snub UF4007\nC_sn snub bulk {C_SN:.3e}\nR_sn snub bulk {R_SN:.1f}\n" if snubber else "* sem snubber\n")
     nl = f"""* Fonte flyback 12 V / 3 A com UC3845 - caso: {nome}
-* VAC = {vac} V, {fline} Hz, carga = {carga*100:.0f} %, Llk = {llk*100:.0f} % de Lp, snubber = {snubber}
+* VAC = {vac} V, {fline} Hz, carga = {carga*100:.0f} %, Llk = {llk*100:.0f} % de Lp, snubber = {snubber}, I_CC = {icc*1e3:g} mA, R em paralelo com L2 = {r_l2}
 .param VPK={vpk:.2f}
 * ---- rede, protecoes, EMI (modo diferencial) e retificador ----
 V_ac L N SINE(0 {{VPK}} {fline} 0 0 {phase})
@@ -154,7 +164,7 @@ C_d nrc vout {RC_D['C']:.3e}
 C_o1 voutc sgnd {C1:.3e}
 R_o1 vout voutc {ESR1:.4f}
 L_pos vout vo {L_POS:.3e} Rser=0.01
-C_o2 voc sgnd {C_POS:.3e}
+{amort}C_o2 voc sgnd {C_POS:.3e}
 R_o2 vo voc {ESR_POS:.3f}
 {load}* referencia do secundario (Y1 + resistor de alta impedancia para o solver)
 C_y sgnd 0 {em['C_Y']:.3e}
@@ -186,11 +196,11 @@ C_vcc2 vcc 0 100n
 D_aux auxn nax UF4004
 R_aux nax vcc {R_AUX:.0f}
 C_ref vref 0 1u
-{uc3845_sub()}{MODELOS}
+{uc3845_sub(icc, icc_from)}{MODELOS}
 .model SW SW(Ron=1m Roff=1Meg Vt=0.5 Vh=0.1)
-.model SWSHORT SW(Ron=10m Roff=1Meg Vt=0.5 Vh=0.1)
+.model SWSHORT SW(Ron={r_short*1e3:g}m Roff=1Meg Vt=0.5 Vh=0.1)
 {ic}{ic_start}.options reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
-.save V(drv) V(l2) I(D_br1) I(D_br2) I(D_br3) I(D_br4) V(vo) V(sgnd) V(vout) V(bulk) V(drain) V(gate) V(sw) V(isns) V(uc_th) V(comp) V(vcc) V(vref) V(l) V(n) V(secn) V(snub) V(ref) V(ka) I(V_ac) I(L_p) I(D_out) I(C_o1) I(C_bulk) I(Rload) I(D_led) Id(M1) I(D_sn) I(L_pos)
+.save V(drv) V(l2) I(D_br1) I(D_br2) I(D_br3) I(D_br4) V(vo) V(sgnd) V(vout) V(bulk) V(drain) V(gate) V(sw) V(isns) V(uc_th) V(comp) V(vcc) V(vref) V(l) V(n) V(secn) V(snub) V(ref) V(ka) I(V_ac) I(L_p) I(D_out) I(C_o1) I(C_bulk) I(Rload) I(D_led) Id(M1) I(D_sn) I(L_pos){' I(R_l2)' if r_l2 else ''}
 .tran 0 {tstop:.4e} 0 {maxstep:.0e}
 * ---- medicoes ----
 .meas TRAN Vo_avg AVG V(vo,sgnd) FROM {meas_from:.4e} TO {tstop:.4e}
@@ -235,7 +245,12 @@ C_ref vref 0 1u
             extra += (f".meas TRAN Iq_{jn} MAX Id(M1) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN Ip_{jn} MAX I(L_p) FROM {t0:.6f} TO {t1:.6f}\n"
                       f".meas TRAN Id1_{jn} MAX I(D_out) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN Id1rms_{jn} RMS I(D_out) FROM {t0:.6f} TO {t1:.6f}\n"
                       f".meas TRAN Vds_{jn} MAX V(drain,sw) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN Vccmin_{jn} MIN V(vcc) FROM {t0:.6f} TO {t1:.6f}\n"
-                      f".meas TRAN Vomax_{jn} MAX V(vo,sgnd) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN Pd1_{jn} AVG V(secn,vout)*I(D_out) FROM {t0:.6f} TO {t1:.6f}\n")
+                      f".meas TRAN Vomax_{jn} MAX V(vo,sgnd) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN Pd1_{jn} AVG V(secn,vout)*I(D_out) FROM {t0:.6f} TO {t1:.6f}\n"
+                      f".meas TRAN Vbanco_min_{jn} MIN V(vout,sgnd) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN IL2max_{jn} MAX I(L_pos) FROM {t0:.6f} TO {t1:.6f}\n"
+                      f".meas TRAN Psnub_{jn} AVG V(snub,bulk)*V(snub,bulk)/{R_SN:.1f} FROM {t0:.6f} TO {t1:.6f}\n")
+            if r_l2:   # resistor de amortecimento: corrente de pico, potencia media e energia por janela
+                extra += (f".meas TRAN IRl2max_{jn} MAX abs(I(R_l2)) FROM {t0:.6f} TO {t1:.6f}\n.meas TRAN PRl2_{jn} AVG I(R_l2)*I(R_l2)*{r_l2:g} FROM {t0:.6f} TO {t1:.6f}\n"
+                          f".meas TRAN ERl2_{jn} INTEG I(R_l2)*I(R_l2)*{r_l2:g} FROM {t0:.6f} TO {t1:.6f}\n")
         nl = nl.replace(".end\n", extra + ".end\n")
     (NET / f"{nome}.net").write_text(nl, encoding="utf-8")
     return NET / f"{nome}.net"
@@ -264,10 +279,30 @@ def define_casos():
     CASOS["partida_264V"] = dict(vac=264, fline=60, carga=1.0, tstop=100e-3, startup=True, meas_from=0)
     CASOS["degrau_90V"] = dict(vac=90, fline=50, carga=0.5, tstop=120e-3, step_load=(80e-3, 1.0), meas_from=80e-3)
     CASOS["degrau_264V"] = dict(vac=264, fline=60, carga=0.5, tstop=120e-3, step_load=(80e-3, 1.0), meas_from=80e-3)
-    CASOS["curto_220V"] = dict(vac=220, fline=60, carga=1.0, tstop=420e-3, short=(60e-3, 380e-3), meas_from=60e-3, maxstep=200e-9)
+    # rev. B1 (T1 E-30/15/14): tstop 420 -> 460 ms; com Naux/Ns = 7/5 o VCC parte de 16,4 V e o religamento do hiccup cai em ~418 ms,
+    # entao 420 ms nao mostrava a recuperacao
+    CASOS["curto_220V"] = dict(vac=220, fline=60, carga=1.0, tstop=460e-3, short=(60e-3, 380e-3), meas_from=60e-3, maxstep=200e-9)
     CASOS["sem_snubber_264V"] = dict(vac=264, fline=60, carga=1.0, tstop=25e-3, snubber=False, meas_from=20e-3)
     CASOS["llk3pct_264V"] = dict(vac=264, fline=60, carga=1.0, tstop=25e-3, llk=0.03, meas_from=20e-3)
     CASOS["ctr05_90V"] = dict(vac=90, fline=50, carga=0.5, tstop=120e-3, ctr=0.5, step_load=(80e-3, 1.0), meas_from=80e-3)
+    # ---- verificacao da B1 (23/11/2026) ----
+    # curto em 264 V (pior tensao no dreno na aplicacao) e a mitigacao proposta: 1 ohm em paralelo com L2 (soldado nas ilhas do L2)
+    CASOS["curto_264V"] = dict(CASOS["curto_220V"], vac=264, tstop=420e-3)
+    CASOS["curto_264V_amort"] = dict(CASOS["curto_220V"], vac=264, r_l2=1.0, tstop=420e-3)
+    # o 1 ohm nao amortece (Z0 = sqrt(L2/C10-12) ~ 33 mohm): sensibilidade ao curto real de bancada (50 mohm) e Schottky reverso no banco
+    CASOS["curto_264V_50m"] = dict(CASOS["curto_220V"], vac=264, r_short=50e-3, short=(60e-3, 100e-3), tstop=120e-3)
+    CASOS["curto_264V_drev"] = dict(CASOS["curto_220V"], vac=264, d_rev=True, short=(60e-3, 100e-3), tstop=120e-3)
+    # efeito do amortecimento em regime (ondulacao) e no degrau de carga (malha)
+    CASOS["regime_264V_100pct_amort"] = dict(CASOS["regime_264V_100pct"], r_l2=1.0)
+    CASOS["degrau_264V_amort"] = dict(CASOS["degrau_264V"], r_l2=1.0)
+    # consumo do UC3845 no maximo do datasheet (17 mA): VCC em carga leve e afundamento na partida
+    # COMP inicial de carga leve (1,8 V) e 12 ciclos de rede: com COMP = 2,5 V a saida sobe a 13,6 V, o CI pula pulsos por ~40 ms
+    # e, com 17 mA, o VCC chega ao UVLO antes do regime (artefato de condicao inicial visto na primeira rodada)
+    # (2.a rodada: COMP = 1,8 V nao bastou; a saida ainda sobe a 13,4 V no inicio). Solucao: o caso parte com 11 mA, acomoda por
+    # 6 ciclos de rede e so entao o consumo passa a 17 mA (icc_from); a medicao e feita nos 3 ultimos de 15 ciclos
+    CASOS["regime_264V_5pct_icc17"] = dict(CASOS["regime_264V_5pct"], icc=17e-3, icc_from=6 / 60, tstop=15 / 60, meas_from=12 / 60)
+    CASOS["regime_90V_5pct_icc17"] = dict(CASOS["regime_90V_5pct"], icc=17e-3, icc_from=6 / 50, tstop=15 / 50, meas_from=12 / 50)
+    CASOS["partida_264V_icc17"] = dict(CASOS["partida_264V"], icc=17e-3)
 
 
 define_casos()

@@ -25,7 +25,7 @@ MOSFETS = {
         vds=650, rds25=0.43, k_t=2.0, qg=17e-9, qgs=3.3e-9, qgd=7e-9, vpl=5.0, coer=27.5e-12, tf=12e-9, rg_int=6.5, rthjc=1.14, rthja=62.5, tj=150, isolado=False,
         preco="≈ US$ 1,3"),
     "STF13N65M2 (ST MDmesh M2, TO-220FP isolado)": dict(
-        vds=650, rds25=0.43, k_t=2.0, qg=17e-9, qgs=3.3e-9, qgd=7e-9, vpl=5.0, coer=27.5e-12, tf=12e-9, rg_int=6.5, rthjc=3.5, rthja=62.5, tj=150, isolado=True,
+        vds=650, rds25=0.43, k_t=2.0, qg=17e-9, qgs=3.3e-9, qgd=7e-9, vpl=5.0, coer=27.5e-12, tf=12e-9, rg_int=6.5, rthjc=5.0, rthja=62.5, tj=150, isolado=True,   # RthJC 5 C/W: ST DocID026893 rev 2 (TO-220FP)
         preco="≈ US$ 1,4"),
     "FCPF190N65S3 (onsemi SuperFET III, TO-220F)": dict(
         vds=650, rds25=0.19, k_t=2.0, qg=34e-9, qgs=11e-9, qgd=13e-9, vpl=5.5, coer=59e-12, tf=14e-9, rg_int=1.5, rthjc=3.5, rthja=62.5, tj=150, isolado=True,
@@ -63,8 +63,12 @@ def perdas_mosfet(m, p, vds_on, vds_clamp, r_g_ext=10.0, r_drv_sink=10.0):
                 P_total=p_cond + p_on + p_off + p_gate)
 
 
-def dissipador(P, rthjc, rthja, isolado):
-    rthcs = 1.0 if isolado else R_THCS          # rev. B1: FullPAK parafusado com pasta ~1 C/W; TO-220 com pasta direto no dissipador 0,5 C/W
+R_THCS_MICA = 1.5   # C/W: mica + pasta (TO-220 com aba no potencial do catodo); faixa usual 1,0-1,5 C/W, adota-se o pior valor
+
+
+def dissipador(P, rthjc, rthja, isolado, rthcs=None):
+    if rthcs is None:
+        rthcs = 1.0 if isolado else R_THCS      # FullPAK parafusado com pasta ~1 C/W; TO-220 com pasta direto no dissipador 0,5 C/W
     rthsa_max = (TJ_PROJ - TA) / P - rthjc - rthcs
     tj_sem = TA + P * rthja
     if tj_sem <= 100.0:            # sem dissipador so se Tj ficar abaixo de 100 C (margem sobre a meta de 125 C)
@@ -113,13 +117,13 @@ def main():
     rows = []; res_d = {}
     for nome, d in DIODOS.items():
         P = d["v0"] * IO + d["rd"] * fb["Is_rms_max"] ** 2
-        dis, rsa, rsa_max, tj = dissipador(P, d["rthjc"], 62.0, False)
+        dis, rsa, rsa_max, tj = dissipador(P, d["rthjc"], 62.0, False, R_THCS_MICA)   # aba do D1 no catodo (VOUT): mica + pasta
         res_d[nome] = dict(P=P, dissipador=dis, rthsa=rsa, rthsa_max=rsa_max, tj=tj, dados=d)
         rows.append([nome, fmt(d["v0"], 2), fmt(d["rd"] * 1e3, 1), fmt(P, 2), fmt(d["rthjc"], 2), fmt(rsa_max, 1), dis, fmt(tj, 0)])
     print(md_table(["Diodo", "V0 (V)", "Rd (mΩ)", "P (W)", "RθJC", "RθSA máx", "dissipador", "Tj (°C)"], rows))
     escolhido_d = "STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo"   # rev. B1: 100 V ficava a 86-89 % na simulacao (oscilacao)
     d = res_d[escolhido_d]
-    print(f"\n**Escolhido: {escolhido_d}** – P = {d['P']:.2f} W, dissipador **{d['dissipador']}** → Tj ≈ {d['tj']:.0f} °C (mesma prática das Tarefas 1 e 2; Tj máx 175 °C)")
+    print(f"\n**Escolhido: {escolhido_d}** – P = {d['P']:.2f} W, dissipador **{d['dissipador']}** → Tj ≈ {d['tj']:.0f} °C com mica + pasta (RθCS = {R_THCS_MICA} °C/W; mesma prática das Tarefas 1 e 2; Tj máx 175 °C)")
 
     # ---- ponte ----
     pb = ent["protecoes"]["ponte"]

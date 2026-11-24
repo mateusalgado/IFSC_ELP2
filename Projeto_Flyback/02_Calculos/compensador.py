@@ -18,7 +18,9 @@ import matplotlib.pyplot as plt
 from params import *
 
 VREF_431 = 2.495
-CTR = 1.0            # PC817 rank B/C (0,8-1,6); projeto no valor central, verificado em 0,5 e 1,6
+CTR = 1.0            # LTV-817M rank A (CTR 0,8-1,6, Lite-On DS-70-96-0016); projeto no valor central, verificado em 0,5 e 1,6
+CTR_RANK_B_MAX = 2.6 # rank B (1,3-2,6): verificado so para justificar a escolha do rank A
+RZ_ADOTADO = 21.5e3  # R18: valor E96 usado no esquematico/BOM; o calculo da ~21 k
 RPU = 4.7e3          # pull-up COMP-VREF (Ohm)
 CP = 1.0e-9          # capacitor no COMP (polo de alta frequencia junto com Cce do opto ~ 1 nF)
 VF_LED = 1.2
@@ -82,7 +84,7 @@ def main():
     Rled = e96((VO - VF_LED - 2.5) / i_led_max)
     i_bias = VF_LED / R_BIAS
     print(f"- R_LED = **{Rled:.0f} Ω** → I_LED máx = {(VO-VF_LED-2.5)/Rled*1e3:.1f} mA (Vka = 2,5 V) ; R_bias = {R_BIAS/1e3:.0f} kΩ em paralelo com o LED → I_ka ≥ {i_bias*1e3:.1f} mA (TL431 exige ≥ 1 mA)")
-    print(f"- COMP: pull-up R_pu = {RPU/1e3:.1f} kΩ ao VREF ; C_p = {CP*1e9:.0f} nF (polo em {1/(2*math.pi*RPU*CP)/1e3:.1f} kHz) ; PC817 CTR = {CTR} (rank B/C)\n")
+    print(f"- COMP: pull-up R_pu = {RPU/1e3:.1f} kΩ ao VREF ; C_p = {CP*1e9:.0f} nF (polo em {1/(2*math.pi*RPU*CP)/1e3:.1f} kHz) ; LTV-817M CTR = {CTR} (rank A, 0,8–1,6)\n")
 
     # planta em plena carga e em 10 %
     f = np.logspace(0, 5, 2000)
@@ -104,9 +106,12 @@ def main():
     # escolhe Rz/Ra para ganho mid-band: Gc_mid ≈ CTR*Rpu/Rled*(1 + Rz/Ra)  -> 1/g_fc (ignorando Cp)
     gc_need = 1 / g_fc
     k = gc_need / (CTR * RPU / Rled) - 1
-    Rz = e96(max(k, 0.1) * Ra); Cz = e12(1 / (2 * math.pi * fz_c * Rz))
+    Rz_calc = max(k, 0.1) * Ra; Cz = e12(1 / (2 * math.pi * fz_c * e96(Rz_calc)))
+    Rz = RZ_ADOTADO
     print(f"\n## Compensador tipo 2 (zero sobre o polo da planta em plena carga, fc alvo = {FC_ALVO/1e3:.1f} kHz)\n")
-    print(f"- |Gvc(fc)| = {20*math.log10(g_fc):.1f} dB → ganho necessário do compensador {20*math.log10(gc_need):.1f} dB → Rz/Ra = {k:.2f} → **Rz = {Rz/1e3:.2f} kΩ**, **Cz = {Cz*1e9:.0f} nF** (fz = {1/(2*math.pi*Rz*Cz):.0f} Hz)")
+    print(f"- |Gvc(fc)| = {20*math.log10(g_fc):.1f} dB → ganho necessário do compensador {20*math.log10(gc_need):.1f} dB → Rz/Ra = {k:.2f} → Rz calculado = {Rz_calc/1e3:.2f} kΩ (E96 mais próximo {e96(Rz_calc)/1e3:.1f} kΩ) ; "
+          f"**adotado Rz = {Rz/1e3:.1f} kΩ (E96, R18 do esquemático)**, **Cz = {Cz*1e9:.0f} nF** → fz = {1/(2*math.pi*Rz*Cz):.1f} Hz (com {e96(Rz_calc)/1e3:.1f} kΩ seria {1/(2*math.pi*e96(Rz_calc)*Cz):.1f} Hz; "
+          f"o ganho médio muda {20*math.log10((Ra+Rz)/(Ra+e96(Rz_calc))):+.1f} dB, desprezível). As margens abaixo usam o valor adotado.")
 
     # verificacao com margens para varias condicoes
     res = {}
@@ -128,17 +133,27 @@ def main():
     print("\n## Margens de estabilidade\n")
     print(md_table(["condição", "fc (kHz)", "margem de fase (°)", "margem de ganho (dB)"], rows))
     ok = all(v["pm"] is not None and v["pm"] >= 45 for v in res.values())
+    # rank B do opto (CTR ate 2,6): calculado so para justificar a compra do rank A
+    Ro = VO ** 2 / PO
+    T = planta(f, Lp, Rs, Ro, Co, esr) * comp(f, Ra, Rz, Cz, Rled, CTR_RANK_B_MAX)
+    fcb, pmb, magb, phb = margens(f, T)
+    gi = np.where(np.diff(np.sign(phb + 180)) != 0)[0]
+    gmb = -magb[gi[0]] if len(gi) else None
+    rank_b = dict(fc=fcb, pm=pmb, gm=gmb)
+    print(f"- Rank do opto: com o rank B (CTR até {CTR_RANK_B_MAX}) a plena carga, fc = {fcb/1e3:.2f} kHz, MF = {pmb:.0f}°, MG = {gmb:.1f} dB (< 6 dB) "
+          f"→ **compra-se o LTV-817M rank A (CTR 80–160 %)**, que fica dentro da faixa analisada (0,5–1,6).")
     print(f"\nCritério MF ≥ 45° em todas as condições: **{'atende' if ok else 'NÃO atende – rever'}**")
     print("- Observação: em 90 VAC/plena carga o conversor entra levemente em MCC (D ≈ 0,44 < 0,5): o ganho da planta cai e surge o zero no semiplano direito em alta frequência (> 10 kHz, fora da banda); a simulação em LTspice verifica o degrau de carga nessa condição.")
     save("compensador", dict(Ra=Ra, Rb=Rb, Rled=Rled, R_bias=R_BIAS, Rz=Rz, Cz=Cz, Rpu=RPU, Cp=CP, CTR=CTR, fc_alvo=FC_ALVO, vo_real=vo_real, margens=res,
+                             Rz_calc=Rz_calc, fz=1 / (2 * math.pi * Rz * Cz), margens_rank_B_ctr2_6=rank_b,
                              componentes=[
                                  dict(ref="U2", valor="TL431", descricao="referência ajustável 2,495 V, TO-92", pn="TI TL431ACLP / onsemi TL431BCLPG", qtd=1),
-                                 dict(ref="U3", valor="PC817", descricao="optoacoplador CTR 80–160 % (rank B/C)", pn="Sharp PC817X2 / Everlight EL817C", qtd=1),
+                                 dict(ref="U3", valor="LTV-817M rank A", descricao="optoacoplador CTR 80–160 % (rank A), terminais 10,16 mm", pn="Lite-On LTV-817M (rank A)", qtd=1),
                                  dict(ref="Ra", valor=f"{Ra/1e3:.2f} kΩ 1 %", descricao="divisor superior", pn="", qtd=1),
                                  dict(ref="Rb", valor=f"{Rb/1e3:.2f} kΩ 1 %", descricao="divisor inferior", pn="", qtd=1),
                                  dict(ref="R_led", valor=f"{Rled:.0f} Ω", descricao="série do LED do opto", pn="", qtd=1),
                                  dict(ref="R_bias", valor=f"{R_BIAS/1e3:.0f} kΩ", descricao="polarização mínima do TL431", pn="", qtd=1),
-                                 dict(ref="Rz", valor=f"{Rz/1e3:.2f} kΩ", descricao="compensador tipo 2", pn="", qtd=1),
+                                 dict(ref="Rz", valor=f"{Rz/1e3:.1f} kΩ 1 %", descricao="compensador tipo 2 (R18)", pn="", qtd=1),
                                  dict(ref="Cz", valor=f"{Cz*1e9:.0f} nF", descricao="compensador tipo 2", pn="", qtd=1),
                                  dict(ref="C_p", valor=f"{CP*1e9:.0f} nF", descricao="polo no COMP", pn="", qtd=1)]))
     print("\nFigura: assets/compensador_bode.png")

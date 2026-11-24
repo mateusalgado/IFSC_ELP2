@@ -103,7 +103,7 @@
  },
  {
   "ref": "T1",
-  "value": "E-30/7 Np53 Ns9 Na12",
+  "value": "E-30/14 Np30 Ns5 Na7",
   "footprint": "fonte:Trafo_EE30_15_14_12pin",
   "lib_id": "fonte:T_Flyback"
  },

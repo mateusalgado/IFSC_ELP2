@@ -36,14 +36,14 @@ LINE Normal 64 -16 40 -16
 CIRCLE Normal -60 -76 -52 -68
 CIRCLE Normal 52 -12 60 -4
 CIRCLE Normal -60 84 -52 92
-TEXT -20 -56 Right 0 53
-TEXT 20 -56 Left 0 9
-TEXT -20 56 Right 0 12
+TEXT -20 -56 Right 0 30
+TEXT 20 -56 Left 0 5
+TEXT -20 56 Right 0 7
 WINDOW 0 -64 -128 Left 2
 WINDOW 3 -64 120 Left 2
-SYMATTR Value T1_EE30_53_9_12
+SYMATTR Value T1_EE30_15_14_30_5_7
 SYMATTR Prefix X
-SYMATTR Description Transformador flyback E-30/15/7 53/9/12 (modelo próprio)
+SYMATTR Description Transformador flyback E-30/15/14 30/5/7 (modelo próprio)
 PIN -96 -80 LEFT 8
 PINATTR PinName P1
 PINATTR SpiceOrder 1

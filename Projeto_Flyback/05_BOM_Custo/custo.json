@@ -1,22 +1,17 @@
 {
- "total_1": 42.730000000000004,
- "total_100": 22.365000000000002,
+ "total_1": 43.000000000000014,
+ "total_100": 24.855000000000004,
  "usd_brl": 5.5,
- "n_itens": 58,
+ "n_itens": 59,
  "blocos": {
   "Entrada e protecoes": {
-   "usd1": 3.0,
-   "usd100": 1.88,
-   "itens": 6
-  },
-  "Mecanica": {
-   "usd1": 2.8000000000000003,
-   "usd100": 1.4200000000000002,
-   "itens": 17
+   "usd1": 3.2,
+   "usd100": 2.08,
+   "itens": 5
   },
   "Filtro EMI": {
-   "usd1": 6.01,
-   "usd100": 3.8699999999999997,
+   "usd1": 5.96,
+   "usd100": 3.85,
    "itens": 6
   },
   "Retificador e bulk": {
@@ -30,33 +25,38 @@
    "itens": 16
   },
   "Snubber RCD": {
-   "usd1": 1.01,
-   "usd100": 0.54,
+   "usd1": 1.25,
+   "usd100": 0.7,
    "itens": 4
   },
   "Potencia primaria": {
-   "usd1": 3.1,
-   "usd100": 2.08,
+   "usd1": 4.1000000000000005,
+   "usd100": 2.7800000000000002,
    "itens": 4
   },
   "Transformador": {
-   "usd1": 4.5,
-   "usd100": 3.0,
-   "itens": 2
+   "usd1": 6.3,
+   "usd100": 4.050000000000001,
+   "itens": 3
   },
   "Secundario": {
-   "usd1": 5.05,
-   "usd100": 3.1399999999999997,
-   "itens": 10
+   "usd1": 6.68,
+   "usd100": 4.21,
+   "itens": 11
   },
   "Realimentacao": {
-   "usd1": 1.21,
-   "usd100": 0.61,
+   "usd1": 1.2600000000000002,
+   "usd100": 0.64,
    "itens": 10
   },
-  "PCI (2 camadas, 140x90 mm, FR-4 1,6 mm)": {
-   "usd1": 9.6,
-   "usd100": 1.9,
+  "Mecanica": {
+   "usd1": 2.8000000000000003,
+   "usd100": 1.4200000000000002,
+   "itens": 15
+  },
+  "PCI (face simples, 110x100 mm, fenolite FR-2 1,6 mm)": {
+   "usd1": 5.0,
+   "usd100": 1.2,
    "itens": 1
   }
  }

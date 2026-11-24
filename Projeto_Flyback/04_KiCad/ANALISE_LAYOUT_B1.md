@@ -63,6 +63,7 @@ Larguras pela IPC-2221 (condutor externo de 35 µm, elevação ≤ 20 °C). Os p
 | Dreno × gate, saída dos pinos do TO-220 | 0,80 | 0,80 (área `pinos_Q1`) | OK: entre os próprios pinos o encapsulamento tem 0,54 mm; as trilhas saem a ≥ 0,8 mm e passam a 2,8 mm fora da área |
 | Alta tensão × alta tensão | 2,59 | 2,50 | OK |
 | Alta tensão × MV | 3,48 | 2,50 | OK |
+| Alta tensão × sinal (BULK × malha de terra do controle, junto ao R3) | 2,50 | 2,50 | OK, no limite: medida exata com a geometria do KiCad (`SHAPE::Collide`); o `mede_layout.py` aproxima ilhas retangulares e dá 2,47 mm. O DRC confere a mesma regra e dá 0 erros |
 | MV × sinal | 0,77–0,78 | 0,60 | OK |
 | Sinal × sinal | 0,50 | 0,40 | OK |
 | **Primário × secundário** | **7,50** | **6,40** | OK (com fendas de 1,2 mm sob Y1/T1 e sob o opto) |

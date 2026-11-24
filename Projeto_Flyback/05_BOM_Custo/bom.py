@@ -9,71 +9,72 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 USD_BRL = 5.50
-PCB_5 = 48.0        # USD: JLCPCB/PCBWay 2 camadas 140x90 mm, 5 pecas (~ $28) + frete (~ $20)
-PCB_100 = 190.0     # USD: 100 pecas (~ $140) + frete
+PCB_5 = 25.0        # USD: fenolite FR-2 face simples 110x100 mm, 5 pecas em fornecedor nacional (estimativa a cotar)
+PCB_100 = 120.0     # USD: 100 pecas (estimativa a cotar)
 
 # (refs, qtd, descricao, valor/especificacao, fabricante, part number, distribuidor/codigo, bloco, USD 1 un, USD 100 un, observacao)
 B = [
- ("J1", 1, "Borne a parafuso 2 vias 5,08 mm (entrada CA)", "MKDS 1,5/2-5,08", "Phoenix Contact", "1715022", "Mouser 651-1715022", "Entrada e protecoes", 0.80, 0.55, ""),
- ("F1", 1, "Fusível cerâmico 5 × 20 mm de ação lenta (em porta-fusível de clipes)", "T 2 A / 250 VCA", "Littelfuse", "0215002.MXP", "Mouser 576-0215002.MXP", "Entrada e protecoes", 0.60, 0.35, "Rev. B (05/11): porta-fusível no protótipo para trocar sem dessoldar nos ensaios; em produto, fusível axial soldado 477 (US$ 2,00). Conferir Icc e curva tempo-corrente."),
- ("F1h", 2, "Clipe para fusível 5 × 20 mm, PTH (par)", "Keystone 3517 (passo 23,11 mm)", "Keystone", "3517", "Mouser 534-3517", "Entrada e protecoes", 0.25, 0.15, "Rev. B (05/11): footprint Fuseholder_Clip-5x20mm_Keystone_3517; alternativa nacional: clipe 5 mm de loja"),
- ("JP1,JP2", 2, "Laço de fio para sonda de corrente (fase da rede; secundário de T1)", "fio 0,8 mm nu, laço de 10 mm elevado 5 mm", "diversos", "-", "fio de sobra (lojas BR)", "Mecanica", 0.00, 0.00, "Rev. B (05/11), Aula 08: pontos de medida de corrente no protótipo; em produto, fio curto rente à placa ou trilha"),
+ ("J1", 1, "Borne a parafuso 2 vias 5,08 mm (entrada CA)", "MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0)", "Phoenix Contact", "1715721", "Mouser 651-1715721", "Entrada e protecoes", 0.80, 0.55, ""),
+ ("F1", 1, "Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA", "T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm)", "Littelfuse", "TR5 lento 2 A 300 VCA (ex.: série 392) [conferir PN]", "Mouser/Farnell série 372", "Entrada e protecoes", 0.90, 0.60, "Tensão nominal ≥ 300 V porque a entrada vai até 264 V (um fusível de 250 V ficaria abaixo da tensão de trabalho). TR5 em soquete (troca sem dessoldar, 10 × 10 mm na placa). Conferir I²t ≥ 0,9 A²s do inrush a 264 V com NTC frio."),
+ ("F1h", 1, "Soquete para fusível TR5, PTH", "Littelfuse No. 560 (passo 5,08 mm)", "Littelfuse", "série 560 [conferir PN]", "Mouser série 560", "Entrada e protecoes", 0.40, 0.25, "Rev. B1: footprint Fuseholder_TR5_Littelfuse_No560_No460"),
  ("RV1", 1, "Varistor 275 VAC disco 14 mm", "S14K275", "TDK/EPCOS", "B72214S0271K101", "Mouser 871-B72214S0271K101", "Entrada e protecoes", 0.45, 0.28, ""),
- ("RT1", 1, "Termistor NTC de inrush 10 ohm, 2 A", "10 ohm @25 C, diam. 11 mm", "Ametherm", "SL10 10002", "Digi-Key 570-1024-ND", "Entrada e protecoes", 0.65, 0.40, "alternativa: Thermometrics CL-110"),
+ ("RT1", 1, "Termistor NTC de inrush 10 ohm, 2 A", "10 ohm @25 C, Ø ≤ 10 mm, passo 5,1 mm", "Ametherm", "SL10 10002", "Digi-Key 570-1024-ND", "Entrada e protecoes", 0.65, 0.40, "Footprint Ø 10,5 mm passo 5 mm. ATENÇÃO energia: o SL10 10002 admite 10 J (Vishay doc. 24503) e a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %); em 220 V~ são 7,3 J. Protótipo: partir a frio só até 240 V~ ou trocar por NTC 10 Ω com E ≥ 15 J, Ø ≤ 10,5 mm, passo 5 mm. Candidato: Vishay/Ametherm SL10 10003 (10 Ω ±20 %, 3 A, 17 J, 265 V~; https://www.vishay.com/docs/24503/sl10.pdf), corpo Ø 10,0 ± 1,0 mm e fio 0,8 mm [conferir Ø máx. 11 mm e a cota S = 7,8 mm contra o footprint]. Segundo candidato não verificado em datasheet [conferir]"),
  ("CX1", 1, "Capacitor X2 220 nF 305 VAC", "220 nF X2, passo 15 mm", "TDK/EPCOS", "B32922C3224K", "Mouser 871-B32922C3224K", "Filtro EMI", 0.55, 0.32, ""),
- ("CX2", 1, "Capacitor X2 100 nF 305 VAC", "100 nF X2, passo 15 mm", "TDK/EPCOS", "B32922C3104K", "Mouser 871-B32922C3104K", "Filtro EMI", 0.45, 0.26, ""),
+ ("CX2", 1, "Capacitor X2 100 nF 305 VAC", "100 nF X2, passo 10 mm", "TDK/EPCOS", "B32921C3104M", "Mouser 871-B32921C3104M", "Filtro EMI", 0.40, 0.24, "Rev. B1: passo 10 mm (B32921)"),
  ("L1", 1, "Choke de modo comum", "2 x 10 mH, 1,2 A a 40 °C, 300 VCA", "TE / Schaffner", "RN214-1.2-02-10M", "Schaffner série RN", "Filtro EMI", 4.5, 3.0, "Orçamento B. Rdc 195 mΩ por enrolamento. Pinos 1-2 e 3-4; pontos em 1 e 3."),
- ("CY1", 1, "Capacitor Y1 2,2 nF 500 VAC", "2,2 nF Y1, passo 10 mm", "Vishay", "VY1222M63Y5UQ63V0", "Mouser 594-VY1222M63Y5UQ63V0", "Filtro EMI", 0.45, 0.26, ""),
+ ("CY1", 1, "Capacitor Y1 cerâmico 2,2 nF, tolerância ±10 % (K)", "2,2 nF Y1 K (Y5U, Ø ≤ 12 mm), passo 10 mm", "Vishay", "VY1222K47Y5UQ63V0 [conferir PN]", "Mouser série VY1", "Filtro EMI", 0.45, 0.26, "Rev. B1: um único PN com tolerância K: fuga ≤ 2π·60·2,42 nF·264 V = 0,24 mA < 0,25 mA. Ligado de BULK ao retorno do secundário, junto ao T1."),
  ("R1,R2", 2, "Resistor de descarga do X2 470 kohm 1/4 W", "470 kohm 1 %", "Yageo", "MFR-25FBF52-470K", "Mouser 603-MFR-25FBF52-470K", "Filtro EMI", 0.03, 0.015, ""),
  ("BR1", 1, "Ponte retificadora 600 V / 4 A", "GBU4J", "Vishay", "GBU4J-E3/51", "Mouser 625-GBU4J-E3", "Retificador e bulk", 0.70, 0.45, ""),
  ("C1", 1, "Capacitor eletrolítico de barramento", "150 µF / 400 V, 105 °C, 18 x 40 mm", "Nichicon", "UCY2G151MHD", "Nichicon UCY", "Retificador e bulk", 3.2, 2.1, "Orçamento B. Avaliar ondulação por frequência e temperatura."),
  ("R3,R4", 2, "Resistor de partida 82 kohm 1 W", "82 kohm 5 % 1 W", "Vishay", "PR01000108209JR500", "Mouser 594-PR01000108209JR5", "Comando UC3845", 0.12, 0.07, ""),
  ("D2", 1, "Diodo ultrarrapido do snubber 1000 V / 1 A", "UF4007", "Vishay", "UF4007-E3/54", "Mouser 625-UF4007-E3", "Snubber RCD", 0.20, 0.09, ""),
- ("C2", 1, "Capacitor de filme 22 nF / 630 V do snubber", "22 nF 630 V, passo 10 mm", "TDK/EPCOS", "B32652A6223J", "Mouser 871-B32652A6223J", "Snubber RCD", 0.45, 0.25, ""),
- ("R5,R6", 2, "Resistor do snubber 18 kohm 2 W", "18 kohm 5 % 2 W", "Vishay", "PR02000201802JR500", "Mouser 594-PR02000201802JR5", "Snubber RCD", 0.18, 0.10, "Paralelo: 9 kΩ, 4 W nominais no conjunto."),
- ("Q1", 1, "MOSFET 650 V / 11 A TO-220FP (encapsulamento isolado) MDmesh M2", "STF13N65M2", "STMicroelectronics", "STF13N65M2", "Mouser 511-STF13N65M2", "Potencia primaria", 2.20, 1.50, "Rev. B: versao isolada (dissipador clip sem potencial do dreno). Mesmo die do STP13N65M2 usado no modelo LTspice. Substitutos: IPA65R400CE (TO-220FP), FCPF190N65S3"),
- ("HS1", 1, "Dissipador clip TO-220 24 C/W", "574502B00000G", "Aavid/Boyd", "574502B00000G", "Mouser 532-574502B00000", "Potencia primaria", 0.60, 0.40, ""),
+ ("C2", 1, "Capacitor de filme 22 nF / 630 V do snubber", "22 nF 630 V, passo 15 mm (18 × 5 mm)", "TDK/EPCOS", "B32642B6223J [conferir]", "Mouser série B32642", "Snubber RCD", 0.45, 0.25, ""),
+ ("R5,R6", 2, "Resistor do snubber 18 kohm 3 W (em pé)", "18 kohm 5 % 3 W, corpo 0617", "Vishay", "PR03 18 kohm [conferir PN]", "Mouser série PR03", "Snubber RCD", 0.30, 0.18, "Rev. B1: no limite de corrente o grampo dissipa 6,0 W (3,0 W por resistor); nominal 2,0 W. Montar a 2 mm da placa."),
+ ("Q1", 1, "MOSFET 650 V / 11 A TO-220FP (encapsulamento isolado) MDmesh M2", "STF13N65M2", "STMicroelectronics", "STF13N65M2", "Mouser 511-STF13N65M2", "Potencia primaria", 2.20, 1.50, "Encapsulamento isolado: o dissipador fica sem o potencial do dreno, sem mica. P = 1,14 W, Tj ≈ 67 °C com o FK 224 (RθJC = 5 °C/W do datasheet TO-220FP + RθCS 1 + RθSA 18 °C/W). Substitutos: IPA65R400CE, FCPF190N65S3"),
+ ("HS1", 1, "Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda", "FK 224 SA 220 1 (25 × 8,3 × 25,4 mm)", "Fischer Elektronik", "FK 224 SA 220 1", "Farnell 4621116 / RS 504-0621", "Potencia primaria", 1.60, 1.10, "Rev. B1: os dissipadores de clip de mola (574502B, 5768) não prendem o TO-220FP; parafuso M3 + arruela + pasta térmica"),
  ("ISO1", 0, "Kit isolador TO-220 (mica + bucha) - nao necessario com Q1 em TO-220FP", "mica TO-220", "Aavid/Boyd", "4880G", "Mouser 532-4880G", "Potencia primaria", 0.30, 0.18, "Rev. B: quantidade 0; manter so se Q1 voltar a TO-220 metalico"),
  ("R9,R10", 2, "Resistor de sensoriamento 0,68 ohm 1 W (2 em paralelo)", "0,68 ohm 5 % 1 W", "TE Connectivity", "ROX1SJR68", "TE ROX", "Potencia primaria", 0.15, 0.09, "2 x 0,68 ohm em paralelo = 0,34 ohm"),
  ("R7", 1, "Resistor de gate 10 ohm 1/4 W", "10 ohm 5 %", "Yageo", "CFR-25JB-52-10R", "Mouser 603-CFR-25JB-52-10R", "Comando UC3845", 0.02, 0.01, ""),
  ("D3", 1, "Diodo de descarga do gate", "1N4148", "onsemi", "1N4148", "Mouser 512-1N4148", "Comando UC3845", 0.05, 0.02, ""),
  ("R8", 1, "Resistor gate-source 10 kohm", "10 kohm 5 %", "Yageo", "CFR-25JB-52-10K", "Mouser 603-CFR-25JB-52-10K", "Comando UC3845", 0.02, 0.01, ""),
- ("T1", 1, "Transformador flyback EE30/15/7, Lp = 294 uH, Np 42 / Ns 7 / Naux 9", "nucleo NEE-30/15/7 IP12R (2 pc) + carretel 10 pinos + 2 presilhas", "Thornton (BR)", "NEE-30/15/7-IP12R + CNEE-30/15/7-10P", "Thornton / lojas BR (Soldafria, Bau da Eletronica)", "Transformador", 3.50, 2.40, "alt. importada: TDK B66317G0500X187 (N87, 2 pc) + carretel B66318B1010T001; fio 23 AWG esmaltado ~15 m"),
- ("T1w", 1, "Fio esmaltado 23 AWG (0,573 mm) + fita Mylar/Kapton 10 mm", "~15 m", "diversos", "-", "lojas BR", "Transformador", 1.00, 0.60, ""),
- ("D1", 1, "Diodo Schottky duplo 100 V / 2x10 A TO-220", "STPS20H100CT", "STMicroelectronics", "STPS20H100CT", "Mouser 511-STPS20H100CT", "Secundario", 0.95, 0.60, "RS UK GBP 0,42"),
- ("HS2", 1, "Dissipador clip TO-220 24 C/W", "574502B00000G", "Aavid/Boyd", "574502B00000G", "Mouser 532-574502B00000", "Secundario", 0.60, 0.40, ""),
- ("R15", 1, "Resistor RC do diodo 15 ohm 1/2 W", "15 ohm 5 % 0,5 W", "Vishay", "SFR25H0001509JR500", "Mouser 594-SFR25H0001509JR5", "Secundario", 0.05, 0.03, ""),
- ("C9", 1, "Capacitor de filme RC do diodo 2,2 nF / 100 V", "2,2 nF 100 V", "WIMA", "FKP2D012201D00JSSD", "Mouser 505-FKP2D012201D00JSSD", "Secundario", 0.25, 0.14, "2,2 nF instalado e simulado"),
- ("C10,C11,C12", 3, "Capacitor eletrolitico baixo ESR 1000 uF / 25 V", "Rubycon ZLH 1000 uF 25 V, 10x20", "Rubycon", "25ZLH1000MEFC10X20", "Mouser 232-25ZLH1000MEFC10X", "Secundario", 0.55, 0.32, ""),
- ("L2", 1, "Indutor do pos-filtro 3,3 uH / 3,6 A típ.", "3,3 uH radial, Isat típ. 11,3 A", "Bourns", "RLB0914-3R3ML", "Mouser 652-RLB0914-3R3ML", "Secundario", 0.35, 0.22, ""),
+ ("T1", 1, "Transformador flyback E-30/15/14 (ferrite IP12R), Lp = 299 uH, Np 30 / Ns 5 / Naux 7, entreferro total 0,46 mm (espaçador de 0,23 mm, ou ≈ 0,56 mm só na perna central com espraiamento; ajustar por Lp)", "núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas", "Thornton (BR)", "NEE-30/15/14-IP12R + CNEE-30/15/14-12P [conferir carretel/pinos]", "Thornton / lojas BR (Eletrodex, Soldafria) [carretel de distribuidor não verificado]", "Transformador", 4.50, 3.10, "Rev. B1 (núcleo disponível): 30/5/7 espiras, B = 0,17 T nominal; no limite de corrente 0,31 T (Ae 122 mm²) / 0,38 T (A_mín ≈ 98 mm²) < 0,39 T. A_L alvo 333 nH (ou NEE-30/15/14-325-IP12R já com gap, Lp ≈ 292 µH). Conferir o carretel comprado contra o footprint do T1 (nº de pinos, passo, distância entre fileiras)."),
+ ("T1w", 1, "Fio esmaltado 23 AWG (primário e secundário) + 28 AWG (auxiliar)", "~8 m de 23 AWG + 1 m de 28 AWG", "diversos", "-", "lojas BR", "Transformador", 0.80, 0.45, "Cálculo: lt = 6,7 cm/espira → primário 30 × 1 fio = 2,0 m, secundário 5 esp. × 5 fios = 1,7 m, auxiliar 7 esp. = 0,5 m, + terminais ≈ 5,5 m de 23 AWG; sobra para errar uma camada"),
+ ("T1i", 1, "Isolação do transformador: fita de poliéster 3 camadas entre primário e secundário + fita de margem 3 mm nas bordas do carretel (ou fio TIW no secundário)", "fita poliéster 10 mm + fita de margem 3 mm", "3M / diversos", "3M 1350F-1 (ou equivalente)", "lojas BR", "Transformador", 1.00, 0.50, "Rev. B1: isolação reforçada primário/secundário (IEC 62368-1) dentro do T1"),
+ ("D1", 1, "Diodo Schottky duplo 150 V / 2x10 A TO-220", "STPS20150CT", "STMicroelectronics", "STPS20150CT", "Mouser 511-STPS20150CT", "Secundario", 1.10, 0.70, "Classe 150 V: simulado ≤ 91 V de pico reverso com a oscilação (60 % de 150 V). P = 2,03 W; Tj ≈ 82 °C com o FK 224 e mica + pasta (RθCS = 1,5 °C/W)"),
+ ("HS2", 1, "Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda", "FK 224 SA 220 1 (25 × 8,3 × 25,4 mm)", "Fischer Elektronik", "FK 224 SA 220 1", "Farnell 4621116 / RS 504-0621", "Secundario", 1.60, 1.10, "Rev. B1: a aba do D1 é o catodo (+12 V): mica + bucha entre D1 e o dissipador"),
+ ("ISO2", 1, "Kit isolador TO-220 (mica + bucha) para D1", "mica TO-220", "Aavid/Boyd", "4880G", "Mouser 532-4880G", "Secundario", 0.30, 0.18, "isola a aba (catodo) do D1 do dissipador"),
+ ("R15", 1, "Resistor RC do diodo 15 ohm 2 W (em pé)", "15 ohm 5 % 2 W", "Vishay", "PR02000201509JR500", "Mouser série PR02", "Secundario", 0.18, 0.10, "P = C·V²·fs ≤ 0,9 W (264 V~; snubber.py 0,87 W) < 2 W"),
+ ("C9", 1, "Capacitor de filme RC do diodo 2,2 nF / 250 V", "2,2 nF 250 V PP, passo 5 mm", "WIMA", "FKP2 2,2 nF 250 V [conferir PN]", "Mouser série FKP2", "Secundario", 0.30, 0.16, "Rev. B1: 250 V (simulado 86-89 V)"),
+ ("C10,C11,C12", 3, "Capacitor eletrolitico baixo ESR 1000 uF / 25 V", "Rubycon ZLH 1000 uF 25 V, 10x23", "Rubycon", "25ZLH1000MEFC10X23", "Mouser série ZLH", "Secundario", 0.55, 0.32, ""),
+ ("L2", 1, "Indutor do pos-filtro 3,3 uH / 3,6 A", "3,3 uH radial Ø 9 mm, passo 5 mm, Isat 11,3 A, DCR 27 mohm máx.", "Bourns", "RLB0914-3R3ML", "Mouser 652-RLB0914-3R3ML", "Secundario", 0.35, 0.22, "Rev. B1: footprint Ø 9,5 mm passo 5 mm; perda 0,24 W a 3 A (DCR 27 mΩ)"),
  ("C13", 1, "Capacitor eletrolitico 470 uF / 25 V", "Rubycon ZLH 470 uF 25 V, 10x12,5", "Rubycon", "25ZLH470MEFC10X12.5", "Mouser 232-25ZLH470MEFC10X1", "Secundario", 0.40, 0.24, ""),
- ("J2", 1, "Borne a parafuso 2 vias 5,08 mm (saida 12 V)", "MKDS 1,5/2-5,08", "Phoenix Contact", "1715022", "Mouser 651-1715022", "Secundario", 0.80, 0.55, ""),
- ("U1", 1, "Controlador PWM modo corrente", "UC3845BN DIP-8", "STMicroelectronics (ou onsemi UC3845BNG)", "UC3845BN", "Mouser 511-UC3845BN", "Comando UC3845", 0.85, 0.50, "LCSC C5175 US$ 0,47"),
+ ("J2", 1, "Borne a parafuso 2 vias 5,08 mm (saida 12 V)", "MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0)", "Phoenix Contact", "1715721", "Mouser 651-1715721", "Secundario", 0.80, 0.55, ""),
+ ("U1", 1, "Controlador PWM modo corrente", "UC3845BN DIP-8 (versão B: corrente de partida ≤ 0,5 mA)", "STMicroelectronics (ou onsemi UC3845BNG)", "UC3845BN", "Mouser 511-UC3845BN", "Comando UC3845", 0.85, 0.50, "Obrigatória a versão B: com R3+R4 = 164 kΩ o UC3845 sem B (1 mA) não parte a 90 V~"),
  ("U1s", 1, "Soquete DIP-8", "DIP-8", "diversos", "-", "LCSC / lojas BR", "Comando UC3845", 0.15, 0.08, ""),
  ("R12", 1, "Resistor RT 6,04 kohm 1 %", "6,04 kohm 1 %", "Yageo", "MFR-25FBF52-6K04", "Mouser 603-MFR-25FBF52-6K04", "Comando UC3845", 0.03, 0.015, ""),
- ("C4", 1, "Capacitor CT 2,2 nF C0G/NP0", "2,2 nF 50 V C0G", "TDK", "FG18C0G1H222JNT06", "Mouser 810-FG18C0G1H222JNT6", "Comando UC3845", 0.20, 0.10, ""),
- ("R11", 1, "Resistor do filtro de CS 330 ohm", "330 ohm 5 %", "Yageo", "CFR-25JB-52-330R", "Mouser 603-CFR-25JB-52-330R", "Comando UC3845", 0.02, 0.01, ""),
- ("C3", 1, "Capacitor do filtro de CS 100 pF", "100 pF 50 V C0G", "TDK", "FG18C0G1H101JNT06", "Mouser 810-FG18C0G1H101JNT6", "Comando UC3845", 0.15, 0.08, ""),
- ("C6", 1, "Capacitor de desacoplamento 100 nF", "100 nF 50 V X7R", "KEMET", "C320C104K5R5TA", "Mouser 80-C320C104K5R", "Comando UC3845", 0.12, 0.06, ""),
- ("C7", 1, "Capacitor do VREF 1 uF", "1 uF 50 V X7R", "KEMET", "C330C105K5R5TA", "Mouser 80-C330C105K5R", "Comando UC3845", 0.20, 0.10, ""),
+ ("C4", 1, "Capacitor CT 2,2 nF C0G/NP0, passo 5 mm", "2,2 nF 50 V C0G", "TDK", "FG28C0G1H222JNT06 [conferir]", "Mouser série FG28", "Comando UC3845", 0.20, 0.10, "Rev. B1: série de passo 5 mm"),
+ ("R11", 1, "Resistor do filtro de CS 1 kohm", "1 kohm 5 %", "Yageo", "CFR-25JB-52-1K", "Mouser 603-CFR-25JB-52-1K", "Comando UC3845", 0.02, 0.01, "Rev. B1: 330 → 1 kΩ (τ = 100 ns contra o pico de corrente no ligamento)"),
+ ("C3", 1, "Capacitor do filtro de CS 100 pF C0G, passo 5 mm", "100 pF 50 V C0G", "TDK", "FG28C0G1H101JNT06 [conferir]", "Mouser série FG28", "Comando UC3845", 0.15, 0.08, ""),
+ ("C6", 1, "Capacitor de desacoplamento 100 nF X7R, passo 5 mm", "100 nF 50 V X7R", "KEMET", "C322C104K5R5TA [conferir]", "Mouser série C322", "Comando UC3845", 0.12, 0.06, "junto aos pinos 7 e 5 do UC3845"),
+ ("C7", 1, "Capacitor do VREF 1 uF X7R, passo 5 mm", "1 uF 50 V X7R", "KEMET", "C322C105K5R5TA [conferir]", "Mouser série C322", "Comando UC3845", 0.20, 0.10, ""),
  ("C5", 1, "Capacitor do VCC 220 uF / 35 V", "220 uF 35 V 105 C", "Panasonic", "EEU-FR1V221", "Mouser 667-EEU-FR1V221", "Comando UC3845", 0.30, 0.16, ""),
  ("D4", 1, "Diodo do auxiliar 400 V / 1 A ultrarrapido", "UF4004", "Vishay", "UF4004-E3/54", "Mouser 625-UF4004-E3", "Comando UC3845", 0.18, 0.08, ""),
- ("R13", 1, "Resistor serie do auxiliar 100 ohm (hiccup no curto)", "100 ohm 5 % 1/4 W", "Yageo", "CFR-25JB-52-100R", "Mouser 603-CFR-25JB-52-100R", "Comando UC3845", 0.02, 0.01, "Rev. B: 10 -> 100 ohm para o VCC cair no curto-circuito e o UC3845 desligar por UVLO"),
+ ("R13", 1, "Resistor serie do auxiliar 47 ohm", "47 ohm 5 % 1/4 W", "Yageo", "CFR-25JB-52-47R", "Mouser 603-CFR-25JB-52-47R", "Comando UC3845", 0.02, 0.01, "Rev. B1: 100 → 47 Ω (VCC ≥ 10,7 V simulado com 5 % de carga)"),
  ("R14", 1, "Resistor de pull-up do COMP 4,7 kohm", "4,7 kohm 5 %", "Yageo", "CFR-25JB-52-4K7", "Mouser 603-CFR-25JB-52-4K7", "Realimentacao", 0.02, 0.01, ""),
- ("C8", 1, "Capacitor do COMP 1 nF", "1 nF 50 V C0G", "TDK", "FG18C0G1H102JNT06", "Mouser 810-FG18C0G1H102JNT6", "Realimentacao", 0.15, 0.08, ""),
- ("U3", 1, "Optoacoplador CTR 100-200 %", "PC817X2NSZ9F", "Sharp", "PC817X2NSZ9F", "Mouser 852-PC817X2NSZ9F", "Realimentacao", 0.45, 0.25, ""),
- ("U2", 1, "Referencia ajustavel 2,5 V", "TL431ACLP TO-92", "Texas Instruments", "TL431ACLPR", "Mouser 595-TL431ACLP", "Realimentacao", 0.30, 0.12, ""),
+ ("C8", 1, "Capacitor do COMP 1 nF C0G, passo 5 mm", "1 nF 50 V C0G", "TDK", "FG28C0G1H102JNT06 [conferir]", "Mouser série FG28", "Realimentacao", 0.15, 0.08, ""),
+ ("U3", 1, "Optoacoplador, terminais de 400 mil (8,6 mm entre ilhas), rank de CTR A", "LTV-817M rank A (CTR 80-160 %)", "Lite-On", "LTV-817M rank A [conferir sufixo do PN]", "Mouser / LCSC", "Realimentacao", 0.40, 0.22, "Rank A (CTR 0,8-1,6, Lite-On DS-70-96-0016): a malha foi projetada e simulada com CTR 0,5-1,6 (MF ≥ 86°, MG ≥ 9 dB). Com o rank B (CTR até 2,6) a MG cai para 5,0 dB (< 6 dB, compensador.py). Não comprar rank B/C/D. Opção M (400 mil): 6,4 mm entre primário e secundário"),
+ ("U2", 1, "Referencia ajustavel 2,5 V", "TL431ACLPR TO-92 (terminais dobrados, passo 2,54)", "Texas Instruments", "TL431ACLPR", "Mouser 595-TL431ACLP", "Realimentacao", 0.30, 0.12, ""),
  ("R16", 1, "Resistor divisor Ra 9,53 kohm 1 %", "9,53 kohm 1 %", "Yageo", "MFR-25FBF52-9K53", "Mouser 603-MFR-25FBF52-9K53", "Realimentacao", 0.03, 0.015, ""),
  ("R17", 1, "Resistor divisor Rb 2,49 kohm 1 %", "2,49 kohm 1 %", "Yageo", "MFR-25FBF52-2K49", "Mouser 603-MFR-25FBF52-2K49", "Realimentacao", 0.03, 0.015, ""),
  ("R18", 1, "Resistor do compensador Rz 21,5 kohm 1 %", "21,5 kohm 1 %", "Yageo", "MFR-25FBF52-21K5", "Mouser 603-MFR-25FBF52-21K5", "Realimentacao", 0.03, 0.015, ""),
- ("C14", 1, "Capacitor do compensador Cz 270 nF", "270 nF 50 V X7R", "KEMET", "C322C274K5R5TA", "Mouser 80-C322C274K5R", "Realimentacao", 0.15, 0.08, ""),
+ ("C14", 1, "Capacitor do compensador Cz 270 nF filme poliéster, passo 5 mm", "0,27 uF 63 V filme MKT, passo 5 mm", "TDK/EPCOS", "série B32529 0,27 uF [conferir PN]", "Mouser série B32529", "Realimentacao", 0.25, 0.14, "Rev. B1: filme no lugar de X7R (capacitância estável). WIMA MKS2 só tem série E6: se usar 0,33 uF (MKS2C033301C00), fz cai 18 %"),
  ("R19", 1, "Resistor do LED do opto 2,74 kohm 1 %", "2,74 kohm 1 %", "Yageo", "MFR-25FBF52-2K74", "Mouser 603-MFR-25FBF52-2K74", "Realimentacao", 0.03, 0.015, ""),
  ("R20", 1, "Resistor de polarizacao do TL431 1 kohm", "1 kohm 5 %", "Yageo", "CFR-25JB-52-1K", "Mouser 603-CFR-25JB-52-1K", "Realimentacao", 0.02, 0.01, ""),
  ("TP1-TP11", 11, "Ponto de teste (terminal PTH)", "Keystone 5000 ou pino de header", "Keystone", "5000", "Mouser 534-5000", "Mecanica", 0.20, 0.10, "opcional: pino de header"),
  ("H1-H4", 4, "Espacador M3 x 10 mm + parafuso e porca", "M3", "diversos", "-", "lojas BR", "Mecanica", 0.15, 0.08, ""),
 ]
 
-PCB_BLOCO = "PCI (2 camadas, 140x90 mm, FR-4 1,6 mm)"
+PCB_BLOCO = "PCI (face simples, 110x100 mm, fenolite FR-2 1,6 mm)"
 
 
 def main():
@@ -91,7 +92,7 @@ def main():
         rows.append([refs, q, desc, val, fab, pn, dist, bl, f"{p1:.2f}", f"{p100:.3f}", f"{c1:.2f}", f"{c100:.2f}", obs])
     pcb1, pcb100 = PCB_5 / 5, PCB_100 / 100
     bloco[PCB_BLOCO] = [pcb1, pcb100, 1]
-    rows.append(["PCB", 1, "Placa de circuito impresso 2 camadas FR-4 1,6 mm, 140 x 90 mm, HASL sem chumbo", "fonte_flyback_12V3A (gerbers/)", "JLCPCB / PCBWay", "-",
+    rows.append(["PCB", 1, "Placa de circuito impresso face simples, fenolite FR-2 1,6 mm, cobre 35 um, 110 x 100 mm, sem máscara (estanhada ou envernizada)", "fonte_flyback_12V3A (gerbers/ B.Cu + furação)", "fornecedor nacional ou corrosão no laboratório", "-",
                  "cotacao on-line com os Gerbers", PCB_BLOCO, f"{pcb1:.2f}", f"{pcb100:.3f}", f"{pcb1:.2f}", f"{pcb100:.2f}", f"5 pc = US$ {PCB_5:.0f} com frete; 100 pc = US$ {PCB_100:.0f}"])
     t1 += pcb1
     t100 += pcb100

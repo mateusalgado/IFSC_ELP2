@@ -1,82 +1,101 @@
-# Projeto Semestral EPO II 2026-2 – Fonte flyback 12 V / 3 A, entrada universal, UC3845 (Tema II) — **Revisão B**
+# Projeto Semestral EPO II 2026-2 – Fonte flyback 12 V / 3 A, entrada universal, UC3845 (Tema II) — **Revisão B1**
 
 Aluno: Mateus Salgado Barboza Costa · Prof. Joabel Moia · IFSC · Entrega/apresentação: **21/12/2026**
 
-Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.pdf` sobre a revisão A (19/10/2026; pasta completa da A em `revisoes/RevA_2026-10-19/`, sem os `.raw`). Enunciados em `../00_Disciplina/`. Cada número publicado nesta pasta tem origem marcada: **[C]** cálculo (`02_Calculos`), **[S]** simulação LTspice B (`03_Simulacao/runs`), **[CAD]** verificação ERC/DRC (`04_KiCad`), **[M]** medição física — **não há medições físicas: o protótipo não foi montado.**
+Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.pdf` sobre a revisão A (19/10/2026; pasta completa da A em `revisoes/RevA_2026-10-19/`, sem os `.raw`). **Revisão B1 (23/11/2026)**: revisão independente do dimensionamento (`02_Calculos/REVISAO_DIMENSIONAMENTO.md`) incorporada — transformador refeito para B = 0,20 T, diodo de 150 V, dissipadores parafusados, componentes alinhados com os footprints e placa de face simples. Enunciados em `../00_Disciplina/`. Cada número publicado nesta pasta tem origem marcada: **[C]** cálculo (`02_Calculos`), **[S]** simulação LTspice B1 (`03_Simulacao/runs`), **[CAD]** KiCad (`04_KiCad`), **[M]** medição física — **ainda não há medições físicas: o protótipo está em montagem.**
+
+> **Atenção (B → B1):** o T1 passou para o núcleo disponível **E-30/15/14** (Thornton NEE-30/15/14) com **30/5/7 espiras** e entreferro total de 0,46 mm; um T1 enrolado num E-30/15/7 (42/7/9 da revisão B) **precisa ser refeito** (`08_Montagem/GUIA_MONTAGEM.md` §3). Os Gerbers de 2 camadas (FR-4, 140 × 90 mm, `04_KiCad/gerbers/fonte_flyback_12V3A_B_gerbers.zip`) estão **superados** pela placa B1 de face simples; não pedir nem corroer a placa antiga. O pedido de compra B (09/11) foi substituído pelo `08_Montagem/PEDIDO_COMPRA.md` B1.
 
 ## Entregáveis principais
 
 | O quê | Onde | Origem |
 |---|---|---|
-| **Relatório B** (6 seções do plano de ensino; 28 p., didático: 12 memórias de cálculo, 21 tabelas, 20 figuras, etiquetas de origem) | `06_Relatorio/RELATORIO_MATEUS_SALGADO_PROJETO.pdf` e `RELATORIO_VISUAL.html` (autossuficiente, abre em qualquer lugar); fonte `RELATORIO.template.md` → `preenche_relatorio.py` → `RELATORIO.md` + `tabelas/` → `build.py`; diagrama `diagrama_blocos.py` | C/S/CAD |
-| **Apresentação B** (16 slides) | `07_Apresentacao/APRESENTACAO_MATEUS_SALGADO_PROJETO.pdf` (`slides.html`) | C/S/CAD |
-| Especificação e aplicações | `01_Especificacao/requisitos.md` (nota da revisão B) | — |
-| Cálculos teóricos (scripts + resultados + figuras) | `02_Calculos/*.py`, `resultados/RESULTADOS_TEORIA.md`, `resultados/*.json`, `assets/*.png` | C |
-| Simulação LTspice B (23 casos, modelos conferidos contra os datasheets em 09/11, janelas, figuras) | `03_Simulacao/` (`gera_netlist.py`, `executa_b.py`, `runs_dir.py`, `analisa_curto.py`, `analisa_transitorios.py`, `hiccup_tempos.py`, `plota.py`, `plota_curto.py`, `runs/medidas.json`, `runs/*.log/.net`, `analise/*.png`) | S |
-| Esquemático KiCad 10 (ERC 0 erros / 0 avisos) | `04_KiCad/fonte_flyback_12V3A.kicad_sch`, `fonte_flyback_12V3A_esquematico.pdf` | CAD |
-| Layout B (DRC 0 erros, 0 não conectados, paridade OK, cobertura das regras) | `04_KiCad/fonte_flyback_12V3A.kicad_pcb`, `drc_B.json`, `teste_regras/`, `gerbers/`, `imagens/`, `3d/`, `VERIFICACAO_LAYOUT.md`, `ANALISE_PLACEMENT.md` (placement como produto; melhorias para a revisão C); utilitários em `04_KiCad/utils/` | CAD |
-| BOM B com part numbers e custo (1 e 100 un., PCI incluída) | `05_BOM_Custo/BOM.xlsx`, `custo.xlsx`, `custo.md` (`bom.py`) | — |
-| Guia de montagem e ensaio B (ficha de T1, instrumentação, critérios de aceite) | `08_Montagem/GUIA_MONTAGEM.md` (`preenche_guia.py`) | C/S |
+| **Relatório** (6 seções do plano de ensino; didático: memórias de cálculo, tabelas, figuras, etiquetas de origem) | `06_Relatorio/RELATORIO_MATEUS_SALGADO_PROJETO.pdf` e `RELATORIO_VISUAL.html` (autossuficiente, abre em qualquer lugar); fonte `RELATORIO.template.md` → `preenche_relatorio.py` → `RELATORIO.md` + `tabelas/` → `build.py`; diagrama `diagrama_blocos.py` | C/S/CAD |
+| **Apresentação B1** (16 slides) | `07_Apresentacao/APRESENTACAO_MATEUS_SALGADO_PROJETO.pdf` (`slides.html`; as figuras de PCI serão regeneradas com o layout B1) | C/S/CAD |
+| Especificação e aplicações | `01_Especificacao/requisitos.md` (nota da revisão B1) | — |
+| Cálculos teóricos (scripts + resultados + figuras) e revisão do dimensionamento | `02_Calculos/*.py`, `resultados/RESULTADOS_TEORIA.md`, `resultados/*.json`, `assets/*.png`, `REVISAO_DIMENSIONAMENTO.md` | C |
+| Simulação LTspice B1 (25 casos, incluindo 5 % de carga; janelas, figuras) | `03_Simulacao/` (`gera_netlist.py`, `executa_b.py`, `runs_dir.py`, `analisa_curto.py`, `analisa_transitorios.py`, `hiccup_tempos.py`, `plota.py`, `plota_curto.py`, `runs/medidas.json`, `runs/*.log/.net`, `analise/*.png`) | S |
+| Esquemático KiCad 10 (revisão B1) | `04_KiCad/fonte_flyback_12V3A.kicad_sch`, `fonte_flyback_12V3A_esquematico.pdf` | CAD |
+| Layout B1 de **face simples** (fenolite FR-2 1,6 mm, cobre só embaixo, 110 × 100 mm, sem máscara, jumpers de fio, fendas de isolação) | `04_KiCad/fonte_flyback_12V3A.kicad_pcb`, `rotas.json` (trilhas e lista de jumpers), `gerbers/` (Gerbers B1 a regenerar), `imagens/`, `3d/`; utilitários em `04_KiCad/utils/` | CAD |
+| BOM B1 com part numbers e custo (1 e 100 un., PCI incluída) | `05_BOM_Custo/BOM.xlsx`, `custo.xlsx`, `custo.md` (`bom.py`) | — |
+| Guia de montagem e ensaio B1 (ficha de T1 E-30/15/14 30/5/7, montagem da placa de face simples, instrumentação, critérios de aceite) | `08_Montagem/GUIA_MONTAGEM.md` (`GUIA_MONTAGEM.template.md` → `preenche_guia.py`) | C/S |
+| Pedido de compra, registro de medições e cronograma B1 | `08_Montagem/PEDIDO_COMPRA.md`/`.csv` (`pedido_compra.py`), `REGISTRO_MEDICOES.md`, `medicoes.template.json`, `CRONOGRAMA.md` | C/S |
 | Tarefa Extra (modelo com os 13 itens; depende de fotos) | `09_Tarefa_Extra/RELATORIO_TAREFA_EXTRA.md` | — |
 | Parecer da revisão A | `REVISAO_TECNICA_V1.pdf` | — |
 
 ## Resultados em uma linha
 
-12 V / 3 A, 90–264 VAC, 65 kHz, MCD; **STF13N65M2 (TO-220FP isolado)** + STPS20H100CT; trafo E-30/7 42:7:9, L<sub>p</sub> 294 µH; C1 150 µF; V<sub>o</sub> [S] 12,06 V em toda a faixa, ondulação ≤ 4,8 mV (excursão total ≤ 8,5 mV), V<sub>ds</sub> máx 482 V (74 % de 650 V), η 82,6–85,2 % (85,2 % em 220 V), MF 88° [C]; partida a frio e degraus nos dois sentidos estáveis; **curto-circuito com desligamento por UVLO e hiccup** (163 ms até o UVLO, 13,5 % de ciclo de falha em 220 V) [S]; placa 140 × 90 mm 2 camadas com classes atribuídas, isolação 6,4 mm e DRC verificável, placement revisto em 05/11 antes do pedido (entrada em linha, porta-fusível, laços JP1/JP2 para sonda de corrente, Q1 afastado de C1) [CAD]; custo US$ 42,73 (1 un.) / 22,37 (100 un.).
+12 V / 3 A, 90–264 VAC, 65 kHz, MCD; **STF13N65M2 (TO-220FP isolado)** + **STPS20150CT**, ambos em dissipador Fischer FK 224 (T<sub>j</sub> 66 / 80 °C [C]); trafo E-30/15/14 IP12R **30:5:7**, L<sub>p</sub> 299 µH, entreferro 0,46 mm, B = 0,17 T (0,27–0,31 T na A<sub>e</sub> e 0,38 T na seção mínima no limite de corrente de 2,65–3,73 A) [C]; C1 150 µF; V<sub>o</sub> [S] 12,06 V em toda a faixa, ondulação ≤ 5,2 mV (excursão total ≤ 11,4 mV), V<sub>ds</sub> máx 483 V em 264 V (74 % de 650 V; 519 V na partida), η 82,1–84,6 % [S] (81,7–82,8 % [C]), VCC ≥ 11,3 V com 5 % de carga, MF 88° [C]; partida a frio e degraus (−114 / +114 mV) estáveis; **curto-circuito com desligamento por UVLO e hiccup** (≈ 231 ms até o UVLO, 127 ms desligado em 220 V) [S]; placa de face simples 110 × 100 mm, isolação 6,4 mm + fendas [CAD]; custo US$ 43,00 (1 un.) / 24,86 (100 un.), 59 itens.
 
-## O que mudou da A para a B (parecer técnico)
+## O que mudou da B para a B1 (23/11/2026, revisão do dimensionamento)
+
+| Item | B | B1 |
+|---|---|---|
+| Transformador | 42/7/9 espiras, 0,45 mm, L<sub>p</sub> 294 µH, B = 0,25 T (0,34–0,43 T no limite de corrente: satura) | **E-30/15/14, 30/5/7**, entreferro total 0,46 mm (espaçador de 0,23 mm), L<sub>p</sub> 299 µH, B = 0,17 T (0,31 T na A<sub>e</sub> / 0,38 T na seção mínima no limite); 3 camadas de fita + margem de 3 mm (ou TIW) |
+| Diodo de saída | STPS20H100CT (100 V; 86–89 V simulados) | **STPS20150CT** (150 V) |
+| Dissipadores | clip de mola Aavid 574502B (24 °C/W), que não prende o TO-220FP | **Fischer FK 224 SA 220 1** (18 °C/W), parafusado M3 + pasta; D1 com mica + bucha (aba = catodo) |
+| Grampo e RC do diodo | R5/R6 2 W; R15 1/2 W; C9 100 V | R5/R6 **3 W** em pé (2 mm acima da placa); R15 **2 W**; C9 **250 V** |
+| UC3845 | R11 330 Ω (τ = 33 ns); R13 100 Ω; UC3845 genérico | R11 **1 kΩ** (τ = 100 ns); R13 **47 Ω** (VCC ≥ 11,3 V a 5 %, N<sub>aux</sub>/N<sub>s</sub> = 7/5); **UC3845BN obrigatório** |
+| Opto, fusível, capacitores | PC817X2NSZ9F; 5 × 20 em clipes Keystone; CX2 passo 15 mm; C14 X7R | **LTV-817M** (400 mil); **TR5 T2A em soquete Littelfuse 560**; CX2 B32921 (10 mm); C14 filme MKS2; CY1 Y1 2,2 nF (K) de BULK ao retorno do secundário; MLCC de passo 5 mm |
+| Placa | 2 camadas FR-4 140 × 90 mm, máscara, malhas PGND/SGND, vias, laços JP1/JP2 | **face simples**, fenolite FR-2 1,6 mm, 110 × 100 mm, sem máscara (estanhar ou envernizar), ilhas ≥ 2 mm, sem malha de terra na potência, jumpers de fio W, fendas de 1,2 mm sob Y1 + T1 e sob o opto |
+| Custo | US$ 42,73 / 22,37 | US$ 43,00 / 24,86 |
+
+## O que mudou da A para a B (parecer técnico; histórico)
 
 | Item | B |
 |---|---|
-| Curto-circuito (9 A / 596 V, sem desligamento) | R13 = 100 Ω no auxiliar → VCC cai, UVLO desliga, hiccup; janelas aplicação / sustentado / recuperação; transitório de aplicação documentado (8,0 A, 560 V no modelo linear; núcleo real satura ≈ 3 A) |
+| Curto-circuito (9 A / 596 V, sem desligamento) | R13 no auxiliar → VCC cai, UVLO desliga, hiccup; janelas aplicação / sustentado / recuperação; transitório de aplicação documentado (8,0 A, 560 V no modelo linear) |
 | Grampo RCD em série na placa | R5 ∥ R6 = 9 kΩ no esquemático, na placa e no modelo |
-| Filtro do ISENSE | 330 Ω / 100 pF no pino 3 (τ = 33 ns) |
+| Filtro do ISENSE | RC no pino 3 (B: 330 Ω / 100 pF; B1: 1 kΩ / 100 pF) |
 | Choke 0,7 A | Schaffner RN214 2 × 10 mH / 1,2 A, pinagem 1-2 / 3-4 |
-| Barramento | C1 = 150 µF (vale 104 V; 99,8 V com −20 %) |
+| Barramento | C1 = 150 µF (vale 104 V; 99,5 V com −20 %) |
 | Classes de rede / DRC | HV, SEC, SEC_PWR atribuídas; `utils/testa_regras.py` prova que cada regra dispara |
 | T1 / TL431 / guia | pinagem única (1-BULK, 3-DRAIN, 4-PGND, 5-AUX, 6/7-SGND, 9/10-ânodos de D1), TL431 K-A-REF, instrumentação com isolador + sonda diferencial e terra de proteção mantido, curto físico bloqueado até os limites |
 | Estabilidade | planta com pós-filtro L2–C13 e polo do opto; R<sub>z</sub> 21,5 kΩ / C<sub>z</sub> 270 nF |
-| Placa para teste e produto | MOSFET isolado (clip sem potencial), furos M3 ≥ 6 mm da rede, conectores em bordas opostas, D1 longe dos eletrolíticos, dissipadores necessários em Q1 e D1 (térmico em `VERIFICACAO_LAYOUT.md`); **05/11:** J1 abrindo para a borda esquerda, filtro de entrada em coluna, porta-fusível 5 × 20, JP1/JP2 para sonda de corrente, Q1 a 15,7 mm de T1 e 6 mm de C1, eletrolíticos de saída com passo 12 mm, serigrafia de segurança (F1, L/N, +12 V/0 V, C1 400 V), regra de 6,4 mm (`ANALISE_PLACEMENT.md`) |
+| Placa para teste e produto | MOSFET isolado, conectores em bordas opostas, D1 longe dos eletrolíticos, dissipadores necessários em Q1 e D1 (a placa B de 2 camadas foi substituída pela de face simples na B1) |
 
 ## Checklist do enunciado
 
 | Item | Estado | Onde |
 |---|---|---|
-| Requisitos do projeto | ✔ | relatório §4.1 (tabela de requisitos e verificação), `01_Especificacao` |
+| Requisitos do projeto | ✔ | relatório (tabela de requisitos e verificação), `01_Especificacao` |
 | Aplicações | ✔ | relatório §1 |
-| Levantamento das características elétricas | ✔ | §4.2–4.3 (memórias de cálculo 1–3), `02_Calculos` |
-| Simulação do conversor | ✔ (B, 23 casos) | §4.11, `03_Simulacao` |
-| Esquemático | ✔ | §4.12, `04_KiCad` |
-| Projeto físico do transformador | ✔ | §4.4 (memória de cálculo 4), `transformador.py`, guia §3 |
-| Escolha dos capacitores | ✔ | §4.2 e §4.5, `saida.py`, `entrada.py` |
-| Escolha dos diodos | ✔ | §4.7 (memória de cálculo 8) |
-| Componentes associados ao CI | ✔ | §4.8–4.9, `uc3845.py`, `compensador.py` |
-| Escolha do driver | ✔ | §4.8 (saída totem-pole do UC3845) |
-| Transistor: perdas e dissipador | ✔ | §4.7 (memória de cálculo 7), `semicondutores.py` |
-| Lista de materiais com part number e custo (com PCI) | ✔ | §4.13, `05_BOM_Custo` |
-| Layout da PCI (potência + comando) | ✔ | §4.14 (tabela de regras e verificação), `04_KiCad` |
-| Relatório nas 6 seções | ✔ | `06_Relatorio` |
-| Apresentação | ✔ | `07_Apresentacao` |
+| Levantamento das características elétricas | ✔ | memórias de cálculo, `02_Calculos` |
+| Simulação do conversor | ✔ (B1, 25 casos) | relatório, `03_Simulacao` |
+| Esquemático | ✔ (B1) | relatório, `04_KiCad` |
+| Projeto físico do transformador | ✔ (B1: E-30/15/14, 30/5/7, B = 0,17 T) | `transformador.py`, guia §3 |
+| Escolha dos capacitores | ✔ | `saida.py`, `entrada.py` |
+| Escolha dos diodos | ✔ (B1: STPS20150CT) | `semicondutores.py` |
+| Componentes associados ao CI | ✔ (B1: R11 1 kΩ, R13 47 Ω, UC3845BN) | `uc3845.py`, `compensador.py` |
+| Escolha do driver | ✔ | saída totem-pole do UC3845 |
+| Transistor: perdas e dissipador | ✔ (B1: Fischer FK 224) | `semicondutores.py` |
+| Lista de materiais com part number e custo (com PCI) | ✔ (B1: 59 itens, US$ 43,00 / 24,86) | `05_BOM_Custo` |
+| Layout da PCI (potência + comando) | **em finalização (B1, face simples)** — jumpers e Gerbers B1 a regenerar | `04_KiCad` |
+| Relatório nas 6 seções | ✔ (atualização para B1 em andamento) | `06_Relatorio` |
+| Apresentação | ✔ (B1) | `07_Apresentacao` |
 | Tarefa Extra | ☐ opcional (Possibilidade II escolhida); modelo pronto em `09_Tarefa_Extra` |
-| **Protótipo (Possibilidade II)** | **em andamento** — decisão de 04/11/2026; pedido `08_Montagem/PEDIDO_COMPRA.md`, cronograma `CRONOGRAMA.md`, registro `REGISTRO_MEDICOES.md`, Gerbers `04_KiCad/gerbers/fonte_flyback_12V3A_B_gerbers.zip` (placement de 05/11/2026) |
+| **Protótipo (Possibilidade II)** | **em andamento** — decisão de 04/11/2026, replanejado em 23/11 (B1); pedido `08_Montagem/PEDIDO_COMPRA.md` (B1), cronograma `CRONOGRAMA.md`, registro `REGISTRO_MEDICOES.md`; placa B1 de face simples (Gerbers de 2 camadas superados); T1 no E-30/15/14 com 30/5/7 (um T1 enrolado num E-30/15/7 deve ser refeito) |
 
-## Limitações conhecidas (B)
+## Limitações conhecidas (B1)
 
-- Partida a frio em 90 VAC leva 7,3 s até o UVLO com I<sub>start</sub> máximo (1,1 s em 264 V) [S]; para produto, 2 × 68 kΩ ou partida ativa.
-- O modelo do transformador é linear: o transitório de aplicação do curto (8,0 A) é um limite superior; o núcleo real satura em ≈ 3 A. Medir L<sub>lk</sub> e saturação no trafo real.
-- Em carga leve a simulação fica 11–22 % abaixo da teoria em V<sub>ds</sub> e I<sub>s,pk</sub> (hipóteses conservadoras do cálculo); listado na tabela 10 do relatório.
-- A BOM é orçamento de engenharia (preços da A + provisões), não cotação de compra.
+- Partida a frio em 90 VAC leva 7,3 s até o UVLO com I<sub>start</sub> máximo (1,05 s em 264 V) [S]; para produto, partida ativa.
+- O modelo do transformador é linear: o transitório de aplicação do curto (8,2 A) é um limite superior do modelo; no núcleo real, acima de ≈ 3,8 A (0,39 T a 100 °C na seção mínima) a indutância cai e a corrente sobe mais rápido até o corte. Medir L<sub>lk</sub> e a saturação do trafo real antes do ensaio de curto.
+- Rendimento simulado 81,9–84,5 % (calculado 81,9–83,0 %): na hipótese de cálculo de 82 %, abaixo da meta de 85 % do requisito.
+- Fusível TR5 de 250 V e baixa capacidade de ruptura: serve ao protótipo; para produto, fusível cerâmico de alta capacidade de ruptura.
+- Em carga leve a simulação fica ≈ 10–25 % abaixo da teoria em V<sub>ds</sub> e I<sub>s,pk</sub> (hipóteses conservadoras do cálculo).
+- A BOM é orçamento de engenharia (preços de referência + provisões), não cotação de compra.
 - Nenhum ensaio de emissões conduzidas; filtro de EMI dimensionado por curva ideal.
-- Trilhas longas de controle permanecem (/COMP 109 mm, /CS 56 mm, gate 80 mm): mover o bloco do UC3845 para junto de Q1 e deitar D1 ficam para a revisão C, decididos pelas medições em TP7/TP8 e pelas temperaturas (`04_KiCad/ANALISE_PLACEMENT.md` §6–7).
+- Layout B1 de face simples em finalização: a quantidade de jumpers de fio e os Gerbers B1 saem do roteamento final (`04_KiCad/rotas.json`).
 
-## Decisão tomada: montar o protótipo (Possibilidade II, 04/11/2026)
+## Decisão tomada: montar o protótipo (Possibilidade II, 04/11/2026; replanejado em 23/11/2026 com a B1)
 
-1. **Semana 1 (até 10/11):** pedir a PCI (zip dos Gerbers, 5 placas) e os importados conforme `08_Montagem/PEDIDO_COMPRA.md` (≈ US$ 109 com sobressalentes e lote de 5 placas, sem frete); confirmar a bancada isolada com o professor.
-2. Seguir `08_Montagem/CRONOGRAMA.md` (7 semanas até 21/12) e anotar tudo em `08_Montagem/REGISTRO_MEDICOES.md` → `medicoes.json` (modelo `medicoes.template.json`).
-3. A **revisão C** (semana 7) acrescenta a coluna [M] ao relatório e as fotos/formas de onda aos slides; até lá nenhum número publicado é medição.
-4. Tarefa Extra passa a ser opcional.
+1. **Semana 3 (23–29/11):** comprar os itens B1 conforme `08_Montagem/PEDIDO_COMPRA.md` (≈ US$ 88 com sobressalentes e lote de 5 placas, sem frete; STPS20150CT, LTV-817M, FK 224, TR5 + soquete 560, resistores de 3 W/2 W); enrolar T1 no E-30/15/14 com 30/5/7 (conferir o carretel de 12 pinos contra o footprint).
+2. **Semana 4:** corroer a placa B1 de face simples no laboratório (ou pedir a fornecedor nacional) a partir dos Gerbers B1; montar por blocos seguindo `08_Montagem/GUIA_MONTAGEM.md`.
+3. Seguir `08_Montagem/CRONOGRAMA.md` até 21/12 e anotar tudo em `08_Montagem/REGISTRO_MEDICOES.md` → `medicoes.json` (modelo `medicoes.template.json`, com os valores esperados B1).
+4. A **revisão C** (semana 7) acrescenta a coluna [M] ao relatório e as fotos/formas de onda aos slides; até lá nenhum número publicado é medição.
+5. Tarefa Extra passa a ser opcional.
 
-## Como regenerar tudo (revisão B)
+## Como regenerar tudo
 
 ```bash
 # teoria (WSL)
@@ -91,13 +110,17 @@ wsl -d Ubuntu -- bash -c 'cd /mnt/c/.../Projeto_Flyback/04_KiCad && python3 gera
 "C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" pcb drc --severity-all --schematic-parity --refill-zones --format json -o 04_KiCad\drc_B.json 04_KiCad\fonte_flyback_12V3A.kicad_pcb
 "C:\Program Files\KiCad\10.0\bin\python.exe" 04_KiCad\utils\testa_regras.py
 "C:\Program Files\KiCad\10.0\bin\python.exe" 04_KiCad\utils\comprimento_redes.py > 04_KiCad\comprimento_redes.txt
-# BOM, tabelas, relatório, guia e slides
+# BOM, tabelas, relatório
 wsl -d Ubuntu -- bash -c 'cd /mnt/c/.../Projeto_Flyback/05_BOM_Custo && python3 bom.py'
 "C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\diagrama_blocos.py
 "C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\gera_tabelas.py
 "C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\preenche_relatorio.py
 "C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\build.py
+# montagem: guia (template → valores da simulação/cálculo) e pedido de compra (da BOM)
 "C:\Program Files\KiCad\10.0\bin\python.exe" 08_Montagem\preenche_guia.py
+"C:\Program Files\KiCad\10.0\bin\python.exe" 08_Montagem\pedido_compra.py
+# slides (Chrome headless, página 297 × 167 mm definida no @page do slides.html)
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --run-all-compositor-stages-before-draw --virtual-time-budget=20000 --print-to-pdf=07_Apresentacao\APRESENTACAO_MATEUS_SALGADO_PROJETO.pdf 07_Apresentacao\slides.html
 ```
 
-Ferramentas: Python 3 (numpy, matplotlib) no WSL Ubuntu e python do KiCad (numpy) no Windows; LTspice 26; KiCad 10 (kicad-cli, pcbnew); pandoc; Chrome headless (PDF); LibreOffice (xlsx). Os `.raw` de 0,1–1,8 GB (44 casos, 11 GB) ficam **só** em `C:\Users\mateu\ELP2_sim_runs\REV_B`, fora do OneDrive e do git; `03_Simulacao/runs/` guarda `.log`, `.net`, `medidas.json` e as janelas; `runs_dir.copia_raws()` copia um caso para `runs/` quando for preciso reler.
+Ferramentas: Python 3 (numpy, matplotlib) no WSL Ubuntu e python do KiCad (numpy) no Windows; LTspice 26; KiCad 10 (kicad-cli, pcbnew); pandoc; Chrome headless (PDF); LibreOffice (xlsx). Os `.raw` de 0,1–1,8 GB ficam **só** em `C:\Users\mateu\ELP2_sim_runs\REV_B`, fora do OneDrive e do git; `03_Simulacao/runs/` guarda `.log`, `.net`, `medidas.json` e as janelas; `runs_dir.copia_raws()` copia um caso para `runs/` quando for preciso reler.

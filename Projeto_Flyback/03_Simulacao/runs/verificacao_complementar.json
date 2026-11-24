@@ -1,0 +1,172 @@
+{
+ "_descricao": "Simulacao complementar da verificacao B1 (23/11/2026): curto em 264 V (sem/com R21 = 1 ohm em paralelo com L2, curto de 50 mohm, Schottky reverso no banco), regime/degrau com R21 e casos com I_CC = 17 mA. Criterio: Vds <= 585 V (90 % de 650 V) na aplicacao do curto.",
+ "curto": {
+  "curto_220V": {
+   "vds_aplic": 561.880216682,
+   "iq_aplic": 7.99475622177,
+   "ip_aplic": 7.99475097656,
+   "id1_aplic": 55.4557228088,
+   "vds_sust": 433.274676372,
+   "iq_sust": 3.48868751526,
+   "vccmin_sust": 7.59935379028
+  },
+  "curto_264V": {
+   "vds_aplic": 634.270404539,
+   "iq_aplic": 8.40611839294,
+   "ip_aplic": 8.4061164856,
+   "id1_aplic": 57.7256355286,
+   "vbanco_min_aplic": -2.49088728426,
+   "il2max_aplic": 225.120986938,
+   "psnub_aplic": 2.44746181119,
+   "vds_sust": 500.047264505,
+   "iq_sust": 3.76138949394,
+   "vccmin_sust": 7.59976053238
+  },
+  "curto_264V_amort": {
+   "vds_aplic": 625.154176692,
+   "iq_aplic": 8.09977817535,
+   "ip_aplic": 8.09977149963,
+   "id1_aplic": 55.4562606812,
+   "vbanco_min_aplic": -2.34272444104,
+   "il2max_aplic": 219.099533081,
+   "psnub_aplic": 2.38664638354,
+   "vds_sust": 499.899122446,
+   "iq_sust": 3.76252508163,
+   "vccmin_sust": 7.59907674789,
+   "irl2max_aplic": 9.89410018921,
+   "erl2_aplic": 0.00838733916907,
+   "prl2_sust": 0.0243327530312
+  },
+  "curto_264V_50m": {
+   "vds_aplic": 507.888325215,
+   "iq_aplic": 3.3367960453,
+   "ip_aplic": 3.3367960453,
+   "id1_aplic": 24.3617916107,
+   "vbanco_min_aplic": 0.878736582454,
+   "il2max_aplic": 139.266860962,
+   "psnub_aplic": 1.56454861241,
+   "vds_sust": 491.449609557,
+   "iq_sust": 3.35358834267,
+   "vccmin_sust": 13.9700536728
+  },
+  "curto_264V_drev": {
+   "vds_aplic": 570.203754944,
+   "iq_aplic": 6.30158233643,
+   "ip_aplic": 6.30157756805,
+   "id1_aplic": 43.2658538818,
+   "vbanco_min_aplic": -1.4306940869,
+   "il2max_aplic": 225.038070679,
+   "psnub_aplic": 2.0641765516,
+   "vds_sust": 500.193236806,
+   "iq_sust": 3.76054525375,
+   "vccmin_sust": 13.9759378433
+  }
+ },
+ "amortecimento_regime": {
+  "regime_264V_100pct": {
+   "vo_avg": 12.0599763041,
+   "vo_pp": 0.00328507898666,
+   "ripple_total": 0.00748507000753,
+   "vo_min": 12.0562947553,
+   "vo_max": 12.0637798253,
+   "vds_max": 481.485826876,
+   "po": 36.3607573475,
+   "pin": 43.3298063858
+  },
+  "regime_264V_100pct_amort": {
+   "vo_avg": 12.0600771754,
+   "vo_pp": 0.00531344276897,
+   "ripple_total": 0.00821104138595,
+   "vo_min": 12.0558475703,
+   "vo_max": 12.0640586117,
+   "vds_max": 481.46794122,
+   "po": 36.3613658013,
+   "pin": 43.3303495184
+  },
+  "degrau_264V": {
+   "vo_avg": 12.0584738066,
+   "vo_pp": 0.00266290652144,
+   "ripple_total": 0.215665269516,
+   "vo_min": 11.9465326112,
+   "vo_max": 12.1621978807,
+   "vds_max": 481.307188945,
+   "po": 18.1762162669,
+   "pin": 29.0486475848
+  },
+  "degrau_264V_amort": {
+   "vo_avg": 12.0584445077,
+   "vo_pp": 0.00409018988285,
+   "ripple_total": 0.213158061826,
+   "vo_min": 11.9467591793,
+   "vo_max": 12.1599172411,
+   "vds_max": 481.212973771,
+   "po": 18.1761203564,
+   "pin": 29.0484454809
+  }
+ },
+ "icc17": {
+  "regime_90V_5pct": {
+   "vo_avg": 12.0626629642,
+   "vcc_min": 10.6775941849,
+   "vcc_avg": 11.2649804031,
+   "vcc_fim": 11.7047815323,
+   "vcomp_avg": 1.82723708485,
+   "vds_max": 202.854052382,
+   "ip_pk": 0.548177719116
+  },
+  "regime_90V_5pct_icc17": {
+   "vo_avg": 12.0628763761,
+   "vcc_min": 10.5700178146,
+   "vcc_avg": 10.5952894554,
+   "vcc_fim": 10.5723361969,
+   "vcomp_avg": 1.8302267232,
+   "vds_max": 202.88006681,
+   "ip_pk": 0.549918472767
+  },
+  "regime_264V_5pct": {
+   "vo_avg": 12.0577097189,
+   "vcc_min": 11.4074964523,
+   "vcc_avg": 11.8507839679,
+   "vcc_fim": 12.191078186,
+   "vcomp_avg": 1.64698598483,
+   "vds_max": 447.735226382,
+   "ip_pk": 0.54401832819
+  },
+  "regime_264V_5pct_icc17": {
+   "vo_avg": 12.0633012191,
+   "vcc_min": 11.0697164536,
+   "vcc_avg": 11.1071444096,
+   "vcc_fim": 11.0719099045,
+   "vcomp_avg": 1.64780212402,
+   "vds_max": 447.712458,
+   "ip_pk": 0.52628993988
+  },
+  "partida_264V": {
+   "vo_avg": 11.8068661846,
+   "vcc_min": 8.31816387177,
+   "vcc_avg": 13.9008389798,
+   "vcc_fim": 15.4572696686,
+   "vcomp_avg": 3.24078111876,
+   "vds_max": 517.357128329,
+   "ip_pk": 3.68780207634,
+   "t_uv": 1.05407499942
+  },
+  "partida_264V_icc17": {
+   "vo_avg": 11.8061740662,
+   "vcc_min": 8.27373886108,
+   "vcc_avg": 13.4584935796,
+   "vcc_fim": 14.895201683,
+   "vcomp_avg": 3.24295812811,
+   "vds_max": 517.132196544,
+   "ip_pk": 3.68900680542,
+   "t_uv": 1.05407499942
+  }
+ },
+ "decisao": {
+  "R21_1ohm_paralelo_L2": "nao adotado: 625 V contra 634 V sem ele (banco ainda a -2,3 V); Z0 = sqrt(L2/C10-12) ~ 33 mohm << 1 ohm",
+  "curto_50mohm": "sem escada: 508 V / 3,3 A -> a escada de 8 A depende do curto ideal de 10 mohm",
+  "schottky_reverso_banco": "570 V (88 %): atende 585 V; alternativa nao montada",
+  "ensaio_264V": "so se Vds na aplicacao do curto em 220 V medido <= 520 V",
+  "icc17": "VCC 10,6 V (90 V) / 11,1 V (264 V) a 5 %; partida 264 V: 8,27 V. A 1a rodada (I_CC 17 mA desde t = 0) desligou por UVLO porque o sobressinal inicial deixou o CI ~40 ms sem pulsos: artefato de condicao inicial, mas indica que um degrau 100 -> 5 % em 90 V deve ser ensaiado"
+ }
+}

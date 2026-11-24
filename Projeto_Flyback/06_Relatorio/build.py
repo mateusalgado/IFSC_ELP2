@@ -46,8 +46,12 @@ CSS = """
   .b-C { background: var(--c); } .b-S { background: var(--s); } .b-CAD { background: var(--cad); } .b-M { background: var(--m); }
   .ok { color: var(--ok); font-weight: 650; } .bad { color: var(--bad); font-weight: 650; } .warn { color: var(--warn); font-weight: 650; }
   .legend { font-size: 0.86em; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 6px 10px; margin: 6px 0 10px 0; }
-  /* --- memoria de calculo --- */
-  .calc { border: 1px solid var(--line); border-radius: 6px; background: #fbfcfd; padding: 8px 12px 6px 12px; margin: 8px 0 12px 0; break-inside: avoid; }
+  /* --- memoria de calculo: frase com o criterio + equacao (formula = substituicao = resultado), MathML do pandoc --- */
+  .calc { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 8px 0 12px 0; }
+  .calc > p:first-child { font-weight: 650; margin-bottom: 4px; }
+  math { font-family: 'Cambria Math', 'STIX Two Math', serif; font-size: 1.08em; }
+  math[display="block"] { margin: 5px 0 9px 0; overflow: visible; }
+  p:has(> math[display="block"]) { text-align: center; break-inside: avoid; }
   .calc .t { font-weight: 650; color: var(--accent); font-size: 0.95em; margin-bottom: 4px; }
   .calc .t span { font-weight: 400; color: var(--muted); font-size: 0.9em; margin-left: 6px; }
   .eq { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.02em; margin: 3px 0 3px 10px; line-height: 1.5; }
@@ -76,6 +80,9 @@ CSS = """
   .fig2 figure { margin: 4px 0 8px 0; }
   .fig2 figure img { max-width: 100%; max-height: 300px; }
   .wide figure img { max-width: 100%; max-height: 520px; }
+  .rot { break-before: page; break-after: page; }
+  .rot figure { margin: 0; }
+  .rot figure img { max-width: 100%; max-height: 915px; border: 0; }
   code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.9em; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
   pre { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.85em; border: 1px solid var(--line); background: #fcfcfc; padding: 8px 12px; }
   sub, sup { font-size: 0.74em; line-height: 0; }
@@ -118,6 +125,9 @@ def pos_processa(h):
     for i in range(0, len(partes), 2):
         partes[i] = re.sub(r"\[(C|S|CAD|M)\](?!\()", lambda m: f'<span class="badge b-{m.group(1)}">{m.group(1)}</span>', partes[i])
     h = "".join(partes)
+    # MathML: virgula decimal 0{,}43 -> um so <mn> (sem o espaco de pontuacao do <mo>,</mo>)
+    for _ in range(3):
+        h = re.sub(r"<mn>(\d+)</mn><mo>,</mo><mn>(\d+)</mn>", lambda m: "<mn>" + m.group(1) + "," + m.group(2) + "</mn>", h)  #
     # estados nas tabelas de criterios/aceite
     h = re.sub(r"<td>(NÃO atende[^<]*)</td>", r'<td><span class="bad">\1</span></td>', h)
     h = re.sub(r"<td>(atende com ressalva[^<]*|atende o cálculo[^<]*)</td>", r'<td><span class="warn">\1</span></td>', h)
@@ -142,14 +152,20 @@ def main():
     hdr = src.parent / "_css.html"
     hdr.write_text(CSS, encoding="utf-8")
     html = src.parent / (base + ".html")
-    subprocess.run([str(PANDOC), str(tmp), "-f", "markdown+pipe_tables+implicit_figures+raw_html+table_captions", "-t", "html5", "--standalone", "--embed-resources",
-                    "--resource-path", str(src.parent), "--metadata", "title=Projeto Semestral EPO II 2026-2 – Fonte flyback 12 V / 3 A (UC3845) – Revisão B",
+    subprocess.run([str(PANDOC), str(tmp), "-f", "markdown+pipe_tables+implicit_figures+raw_html+table_captions", "-t", "html5", "--standalone", "--embed-resources", "--math-method=mathml",
+                    "--resource-path", str(src.parent), "--metadata", "title=Projeto Semestral EPO II 2026-2 – Fonte flyback 12 V / 3 A (UC3845)",
                     "--metadata", "lang=pt-BR", "-H", str(hdr), "-o", str(html)], check=True, cwd=str(src.parent))
     h = html.read_text(encoding="utf-8")
     h = h.replace("<body>", "<body><div class=\"container\">").replace("</body>", "</div></body>")
     h = re.sub(r"<header id=\"title-block-header\">.*?</header>", "", h, flags=re.S)
     h = pos_processa(h)
-    html.write_text(h, encoding="utf-8")
+    for tentativa in range(10):   # o Windows as vezes segura o arquivo recem-gravado pelo pandoc (antivirus/indexador): tenta de novo
+        try:
+            html.write_text(h, encoding="utf-8"); break
+        except OSError:
+            if tentativa == 9:
+                raise
+            import time; time.sleep(1.5)
     pdf = src.parent / "RELATORIO_MATEUS_SALGADO_PROJETO.pdf"   # convencao das tarefas (o HTML intermediario continua RELATORIO_VISUAL.html)
     subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + str(pdf), "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=20000", html.resolve().as_uri()], check=True, capture_output=True)

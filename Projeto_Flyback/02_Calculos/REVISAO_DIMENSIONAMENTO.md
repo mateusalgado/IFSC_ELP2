@@ -1,5 +1,7 @@
 # Revisão independente do dimensionamento — flyback 12 V / 3 A (UC3845), revisão B
 
+> **Nota posterior (23/11/2026, T1 no núcleo disponível).** Este documento registra a revisão como foi feita. A recomendação do item 2.3 foi aplicada primeiro no E-30/15/7 (B = 0,20 T) e depois substituída: o T1 passou ao **E-30/15/14 (Thornton NEE-30/15/14) com 30/5/7 espiras**, L<sub>p</sub> = 299 µH, entreferro total 0,46 mm, B = 0,17 T; no limite de corrente B = 0,31 T na A<sub>e</sub> e 0,38 T na seção mínima (ver `transformador.py` e `resultados/RESULTADOS_TEORIA.md`). Os números de T1 citados abaixo são os da revisão analisada.
+
 Data: 23/11/2026. Escopo: `02_Calculos/*.py` e `resultados/*.json`, `05_BOM_Custo/bom.py`, dicionário `FP` e linhas `s.place(...)` de `04_KiCad/gera_sch.py` (só leitura), logs da simulação B em `03_Simulacao/runs/` e os `.raw` em `ELP2_sim_runs/REV_B` (só leitura). Método de referência: Aulas 02, 03, 04C, 05, 07 e 08 (`00_Disciplina`).
 
 Nenhum arquivo do projeto foi alterado. O recálculo independente está em um script próprio, na pasta temporária da sessão (`verifica.py` e `verifica_saida.txt`). Ele importa só `transformador.projeto()`, com `python3 -B`, sem gravar nada.

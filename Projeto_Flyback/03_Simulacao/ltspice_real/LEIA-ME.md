@@ -123,7 +123,7 @@ Na linha `.param`:
 | U3 LTV-817M | `PC817` com Igain = 1,5 m (CTR ≈ 1,8 a 5 mA; ≈ 1,25 a 1 mA) | biblioteca do LTspice; a Lite-On não publica modelo |
 | **Q1 STF13N65M2** | **`STF13N65M2_AJ`** (VDMOS da simulação ajustada) | nosso. O oficial ST `STF13N65M2_V2` diverge no circuito completo |
 | **U1 UC3845BN** | **`UC3845_AJ`** (comportamental da simulação ajustada, 8 pinos) | nosso. O oficial TI `UC3845BN` (UCC28C45 + adaptador) trava no circuito completo |
-| T1, L1, RV1 | `T1_EE30_53_9_12`, `CHOKE_CM_RN214`, `VAR_S14K275` | nossos |
+| T1, L1, RV1 | `T1_EE30_15_14_30_5_7`, `CHOKE_CM_RN214`, `VAR_S14K275` | nossos |
 | L2 RLB0914 | indutor do LTspice 3,3 µH, Rser 27 mΩ | sem modelo da Bourns |
 | capacitores | Rser = ESR do datasheet (C1 0,8 Ω; C5 80 mΩ; C10-C12 19 mΩ; C13 40 mΩ) | |
 

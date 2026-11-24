@@ -13,7 +13,7 @@ from params import *
 # dados do UC3845 (TI, SLUS223)
 VCC_ON, VCC_OFF = 8.4, 7.6          # V (7,8-9,0 / 7,0-8,2)
 I_START_MAX = 0.5e-3                # A (startup current max)
-I_CC_TYP, I_CC_MAX = 11e-3, 17e-3   # A (operating)
+I_CC_TYP, I_CC_MAX = 12e-3, 17e-3   # A (operating): onsemi UC3844B/UC3845B, 12 mA tip. / 17 mA max.
 V_REF = 5.0
 V_CS_TH_MIN, V_CS_TH_TYP, V_CS_TH_MAX = 0.9, 1.0, 1.1   # V limiar do comparador de corrente (SLUS223)
 T_CS_DELAY_TYP, T_CS_DELAY_MAX = 150e-9, 300e-9         # s atraso do comparador ate a saida (SLUS223)
@@ -73,11 +73,14 @@ def main():
     i_lim_max = V_CS_TH_MAX / RS + sl * (T_CS_DELAY_MAX + tau)
     i_lim_typ_d = V_CS_TH_TYP / RS + sl * (T_CS_DELAY_TYP + tau)
     b_lim_typ = tr["B_real"] * i_lim_typ_d / tr["Ip_real"]; b_lim_max = tr["B_real"] * i_lim_max / tr["Ip_real"]
+    amin_ae = tr["Ae"] / tr.get("Amin", tr["Ae"])          # rev. B1: B na secao minima do nucleo (perna central)
+    b_lim_max_amin = b_lim_max * amin_ae
     print(f"- Faixa real do limite (Vth 0,9–1,1 V + atraso {T_CS_DELAY_TYP*1e9:.0f}–{T_CS_DELAY_MAX*1e9:.0f} ns + τ, di/dt = {sl/1e6:.2f} A/µs em 264 V~): "
-          f"{i_lim_min:.2f}–{i_lim_max:.2f} A → B no limite = {b_lim_typ:.2f} T (típ.) a **{b_lim_max:.2f} T** (pior caso) "
-          f"{'< ' if b_lim_max < B_SAT_100C else '≥ '}{B_SAT_100C} T (B_sat do IP12R a 100 °C) {'✓' if b_lim_max < B_SAT_100C else '✗ SATURA'}")
+          f"{i_lim_min:.2f}–{i_lim_max:.2f} A → B no limite = {b_lim_typ:.2f} T (típ.) a **{b_lim_max:.2f} T** (pior caso) na Ae ; "
+          f"**{b_lim_max_amin:.2f} T** na A_mín ({100*tr.get('Amin', tr['Ae']):.0f} mm²) "
+          f"{'< ' if b_lim_max_amin < B_SAT_100C else '≥ '}{B_SAT_100C} T (B_sat do IP12R a 100 °C) {'✓' if b_lim_max_amin < B_SAT_100C else '✗ SATURA'}")
     out["sense"] = dict(RS=RS, i_lim_min=i_lim_min, i_lim_typ=i_lim_typ, i_lim_typ_atraso=i_lim_typ_d, i_lim_max=i_lim_max, B_lim_typ=b_lim_typ, B_lim_max=b_lim_max,
-                        B_sat_100C=B_SAT_100C, P_RS=p_rs, R_filt=R_CS_FILT, C_filt=C_CS_FILT, tau_ns=tau * 1e9)
+                        B_lim_max_Amin=b_lim_max_amin, B_sat_100C=B_SAT_100C, P_RS=p_rs, R_filt=R_CS_FILT, C_filt=C_CS_FILT, tau_ns=tau * 1e9)
 
     # ---- partida e alimentacao ----
     i_cc = I_CC_MAX + 34e-9 * fsw
@@ -125,7 +128,7 @@ def main():
         v_max = v_plato - 0.9 - (I_CC_MAX + 34e-9 * fsw) * R_AUX / d2
         rows3.append([f"{100*carga:.0f}", fmt(ip, 2), fmt(d2, 3), fmt(v_typ, 1), fmt(v_max, 1), "✓" if v_max > VCC_OFF + 1.0 else "✗"])
     print(f"\n### VCC em carga leve (rev. B1: R_aux = {R_AUX:.0f} Ω, N_aux/N_s = {tr['Naux']}/{tr['Ns']}, platô do auxiliar {v_plato:.1f} V)\n")
-    print("- VCC ≈ V_aux − V_D4 − I_CC·R_aux/D2 (sem contar o pico de dispersão, que só ajuda); critério: VCC > UVLO + 1 V com I_CC máximo")
+    print(f"- VCC ≈ V_aux − V_D4 − I_CC·R_aux/D2 (sem contar o pico de dispersão, que só ajuda); I_CC = {I_CC_TYP*1e3:.0f} mA típ. / {I_CC_MAX*1e3:.0f} mA máx. (datasheet) + gate ; critério: VCC > UVLO + 1 V com I_CC máximo")
     print(md_table(["carga (%)", "Ip (A)", "D2", "VCC com I_CC típ. (V)", "VCC com I_CC máx. (V)", "> 8,6 V"], rows3))
     out["partida"] = dict(R_start=R_START, C_vcc=C_VCC, R_aux=R_AUX, i_start_min=i_min, t_hold_ms=t_hold * 1e3, V_aux=v_aux, V_aux_plato=v_plato,
                           tabela=rows, hiccup=rows2, vcc_carga=rows3)

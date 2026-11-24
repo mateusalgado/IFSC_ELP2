@@ -80,7 +80,7 @@ for x0, y0, y1 in ((-40, -80, -16), (-40, 32, 96), (40, -80, -16)):      # enrol
     _d.append(f"LINE Normal {-64 if x0 < 0 else 64} {y1} {x0} {y1}")
 _d += ["CIRCLE Normal -60 -76 -52 -68", "CIRCLE Normal 52 -12 60 -4", "CIRCLE Normal -60 84 -52 92",
        _t(-20, -56, "53", "Right", 0), _t(20, -56, "9", "Left", 0), _t(-20, 56, "12", "Right", 0)]
-SIMBOLOS["T1_EE30"] = (_t1, _d, "T1_EE30_53_9_12", "Transformador flyback E-30/15/7 53/9/12 (modelo próprio)", (-64, -128), (-64, 120))
+SIMBOLOS["T1_EE30"] = (_t1, _d, "T1_EE30_15_14_30_5_7", "Transformador flyback E-30/15/14 30/5/7 (modelo próprio)", (-64, -128), (-64, 120))
 
 # L1 - choke de modo comum: pinos 1 2 3 4 (pontos em 1 e 3)
 _l1 = [("1", -64, -32, "LEFT", "1"), ("2", 64, -32, "RIGHT", "2"), ("3", -64, 32, "LEFT", "3"), ("4", 64, 32, "RIGHT", "4")]
@@ -177,7 +177,7 @@ P("R5", ["BULK", "D2_K"], "18k", "res")
 P("R6", ["BULK", "D2_K"], "18k", "res")
 P("D2", ["DRAIN", "D2_K"], "UF4007", "diode")
 # --- transformador, chave, gate, sensor
-P("T1", ["BULK", "DRAIN", "0", "AUX", "SGND", "T1_S2"], "T1_EE30_53_9_12", "T1_EE30")
+P("T1", ["BULK", "DRAIN", "0", "AUX", "SGND", "T1_S2"], "T1_EE30_15_14_30_5_7", "T1_EE30")
 P("Q1", ["DRAIN", "GATE", "SW", "SW"], MODELO_Q1, "nmos")
 P("R7", ["DRV", "GATE"], "10", "res")
 P("D3", ["GATE", "DRV"], "1N4148", "diode")

@@ -1,0 +1,20 @@
+{
+ "t_on_ms": 60.0,
+ "t_off_ms": 380.0,
+ "eventos": [
+  [
+   306.8,
+   "off"
+  ],
+  [
+   405.3,
+   "on"
+  ]
+ ],
+ "vcc_fim": 12.004192352294922,
+ "t_fim_ms": 420.0,
+ "vcc_no_curto": 16.39570808410645,
+ "t_ate_uvlo_ms": 246.8186715703382,
+ "t_recarga_ms": 98.44198179716524,
+ "religou_apos_remocao": true
+}

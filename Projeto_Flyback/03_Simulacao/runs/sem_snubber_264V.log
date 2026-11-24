@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
 Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\sem_snubber_264V.net
-Start Time: Mon Nov 23 17:55:22 2026
+Start Time: Mon Nov 23 22:10:21 2026
 Options:reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
 solver = Normal
 Maximum thread count: 20
@@ -12,39 +12,39 @@ abstol = 1e-08
 reltol = 0.005
 volttol = 1e-05
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 10.684 seconds.
-Total iterations: 2659293
+Total elapsed time: 15.113 seconds.
+Total iterations: 2591102
 
 Files loaded:
 C:\Users\mateu\ELP2_sim_runs\REV_B1\sem_snubber_264V.net
 
-vo_avg: AVG(V(vo,sgnd))=12.1904775955 FROM 0.02 TO 0.025
-vo_pp: PP(V(vo,sgnd))=0.00807835083469 FROM 0.024381953 TO 0.025
-vo_min: MIN(V(vo,sgnd))=12.1548002693 FROM 0.02 TO 0.025
-vo_max: MAX(V(vo,sgnd))=12.2342254628 FROM 0.02 TO 0.025
-vbulk_min: MIN(V(bulk))=361.72555542 FROM 0.02 TO 0.025
-vbulk_max: MAX(V(bulk))=369.791992188 FROM 0.02 TO 0.025
-ip_pk: MAX(I(L_p))=2.04156303406 FROM 0.02 TO 0.025
-ip_rms: RMS(I(L_p))=0.392525008848 FROM 0.02 TO 0.025
-is_pk: MAX(I(D_out))=14.8581762314 FROM 0.02 TO 0.025
-is_rms: RMS(I(D_out))=4.84884261977 FROM 0.02 TO 0.025
-is_avg: AVG(I(D_out))=2.99975454193 FROM 0.02 TO 0.025
-ic1_rms: RMS(I(C_o1))=3.82999112281 FROM 0.02 TO 0.025
-vds_max: MAX(V(drain,sw))=851.025533409 FROM 0.02 TO 0.025
-vd_min: MIN(V(secn,vout))=-87.5196456909 FROM 0.02 TO 0.025
-vcc_avg: AVG(V(vcc))=15.7509733421 FROM 0.02 TO 0.025
-vcc_min: MIN(V(vcc))=15.6983919144 FROM 0.02 TO 0.025
-vcc_ini: V(vcc)=15.729835391 at 0.02
-vcc_fim: V(vcc)=15.7439374924 at 0.025
-vcomp_avg: AVG(V(comp))=3.1423564605 FROM 0.02 TO 0.025
-iin_rms: RMS(I(V_ac))=0.510468425065 FROM 0.02 TO 0.025
-iin_pk: MAX(-I(V_ac))=1.66881108284 FROM 0.02 TO 0.025
-pin: AVG(-V(L,N)*I(V_ac))=69.678940469 FROM 0.02 TO 0.025
-po: AVG(V(vo,sgnd)*I(Rload))=37.1520663538 FROM 0.02 TO 0.025
-pmos: AVG(V(drain,sw)*Id(M1))=1.82936801296 FROM 0.02 TO 0.025
-pdiode: AVG(V(secn,vout)*I(D_out))=1.95791623269 FROM 0.02 TO 0.025
+vo_avg: AVG(V(vo,sgnd))=12.1946209906 FROM 0.02 TO 0.025
+vo_pp: PP(V(vo,sgnd))=0.0102601857616 FROM 0.024381953 TO 0.025
+vo_min: MIN(V(vo,sgnd))=12.1572394208 FROM 0.02 TO 0.025
+vo_max: MAX(V(vo,sgnd))=12.2365184044 FROM 0.02 TO 0.025
+vbulk_min: MIN(V(bulk))=361.733673096 FROM 0.02 TO 0.025
+vbulk_max: MAX(V(bulk))=369.820220947 FROM 0.02 TO 0.025
+ip_pk: MAX(I(L_p))=2.03827214241 FROM 0.02 TO 0.025
+ip_rms: RMS(I(L_p))=0.392375006763 FROM 0.02 TO 0.025
+is_pk: MAX(I(D_out))=15.2643623352 FROM 0.02 TO 0.025
+is_rms: RMS(I(D_out))=4.89460714234 FROM 0.02 TO 0.025
+is_avg: AVG(I(D_out))=3.00080213272 FROM 0.02 TO 0.025
+ic1_rms: RMS(I(C_o1))=3.88678197694 FROM 0.02 TO 0.025
+vds_max: MAX(V(drain,sw))=857.521160049 FROM 0.02 TO 0.025
+vd_min: MIN(V(secn,vout))=-85.6771240234 FROM 0.02 TO 0.025
+vcc_avg: AVG(V(vcc))=16.5387105648 FROM 0.02 TO 0.025
+vcc_min: MIN(V(vcc))=16.4874095917 FROM 0.02 TO 0.025
+vcc_ini: V(vcc)=16.5573800868 at 0.02
+vcc_fim: V(vcc)=16.5359859467 at 0.025
+vcomp_avg: AVG(V(comp))=3.13487845168 FROM 0.02 TO 0.025
+iin_rms: RMS(I(V_ac))=0.510038287984 FROM 0.02 TO 0.025
+iin_pk: MAX(-I(V_ac))=1.66746628284 FROM 0.02 TO 0.025
+pin: AVG(-V(L,N)*I(V_ac))=69.6079051387 FROM 0.02 TO 0.025
+po: AVG(V(vo,sgnd)*I(Rload))=37.1773191078 FROM 0.02 TO 0.025
+pmos: AVG(V(drain,sw)*Id(M1))=1.8356209894 FROM 0.02 TO 0.025
+pdiode: AVG(V(secn,vout)*I(D_out))=1.96275459638 FROM 0.02 TO 0.025
 psnub: AVG(0*V(bulk))=0 FROM 0.02 TO 0.025
-pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.337339333049 FROM 0.02 TO 0.025
-ic_bulk_rms: RMS(I(C_bulk))=0.604310829665 FROM 0.02 TO 0.025
-vdrv_avg: AVG(V(drv))=1.50725475945 FROM 0.02 TO 0.025
-ripple_total: PP(V(vo,sgnd))=0.0794251934494 FROM 0.02 TO 0.025
+pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.336991326791 FROM 0.02 TO 0.025
+ic_bulk_rms: RMS(I(C_bulk))=0.603860064313 FROM 0.02 TO 0.025
+vdrv_avg: AVG(V(drv))=1.58905522305 FROM 0.02 TO 0.025
+ripple_total: PP(V(vo,sgnd))=0.0792789836014 FROM 0.02 TO 0.025

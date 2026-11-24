@@ -7,9 +7,9 @@
 * =====================================================================================
 
 * -------------------------------------------------------------------------------------
-* T1 - transformador flyback E-30/15/7 IP12R, Np/Ns/Naux = 53/9/12, Lp = 299,4 uH
+* T1 - transformador flyback E-30/15/14 IP12R, Np/Ns/Naux = 30/5/7, Lp = 299,4 uH
 * (trafo.json). Não existe modelo de fabricante (peça enrolada no laboratório).
-* Pinos (carretel 10 pinos, KiCad): 1 P1 (BULK, início do primário = ponto)
+* Pinos (carretel 12 pinos 6+6, KiCad; 2, 8, 11 e 12 sem ligação): 1 P1 (BULK, início do primário = ponto)
 *   3 P2 (DRAIN)   4 A1 (PGND, ponto do auxiliar)   5 A2 (AUX)
 *   6/7 S1 (SGND, ponto do secundário)   9/10 S2 (anodos do D1)
 * Os pinos duplos 6/7 e 9/10 estão em paralelo na placa: aqui são um nó só.
@@ -21,14 +21,14 @@
 * deriva dezenas de volts, embora V(vo,sgnd) fique em 12 V). 10 MOhm = o mesmo valor da simulação ajustada (R_sg);
 * a isolação real é maior (GOhm), mas o valor não muda nada no circuito além de fixar o nível CC.
 * -------------------------------------------------------------------------------------
-.subckt T1_EE30_53_9_12 P1 P2 A1 A2 S1 S2 params: LP=299.4394u NP=53 NS=9 NA=12 KLLK=0.02 RP=0.2649 RS=0.0090 RA=0.1911 CW=0 RISO=10Meg
+.subckt T1_EE30_15_14_30_5_7 P1 P2 A1 A2 S1 S2 params: LP=299.4394u NP=30 NS=5 NA=7 KLLK=0.02 RP=0.1794 RS=0.0060 RA=0.1334 CW=0 RISO=10Meg
 LP P1 P2 {LP} Rser={RP} Rpar=1Meg
 LS S1 S2 {LP*(NS/NP)**2} Rser={RS}
 LA A1 A2 {LP*(NA/NP)**2} Rser={RA}
 K1 LP LS LA {sqrt(1-KLLK)}
 CW P1 P2 {CW+1e-15}
 RISO A1 S1 {RISO}
-.ends T1_EE30_53_9_12
+.ends T1_EE30_15_14_30_5_7
 
 * -------------------------------------------------------------------------------------
 * L1 - choke de modo comum Schaffner RN214-1.2-02-10M: 2 x 10 mH, Rdc 195 mOhm por
