@@ -1,4 +1,74 @@
-trilhas: 319  vias: 5  falhas: 2
-ilha de terra de sinal continua: sim
-  FALHA ('/DRV', 'U1.6', [('pad R9.2[PGND]', 228), ('pad BR1.3[Net-(BR1-Pad3)]', 176), ('pad R8.1[/GATE]', 56), ('pad D3.2[/GATE]', 36)])
-  FALHA ('/CS', 'R11.1', [('pad C6.1[/VCC]', 96), ('pad U1.4[Net-(U1-RC)]', 92), ('pad R14.1[/VREF]', 66), ('pad U1.1[/COMP]', 52)])
+  /DRAIN                 ok (0.0 s)
+  /SW                    ok (0.0 s)
+  /BULK                  ok (0.2 s)
+  PGND_P                 ok (0.0 s)
+  /GATE                  ok (0.0 s)
+  /DRV                   ok (0.0 s)
+  /CS                    ok (0.0 s)
+  /VREF                  ok (0.1 s)
+  PGND_S                 ok (0.7 s)
+  Net-(D1-K)             ok (0.2 s)
+  Net-(T1-S2)            ok (0.1 s)
+  SGND_P                 ok (0.2 s)
+  /VO                    ok (0.5 s)
+  SGND_S                 ok (0.5 s)
+  Net-(J1-Pin_2)         ok (0.0 s)
+  Net-(J1-Pin_1)         ok (0.0 s)
+  Net-(CX1-Pad1)         ok (0.1 s)
+  Net-(CX1-Pad2)         ok (0.1 s)
+  Net-(BR1-Pad2)         ok (0.1 s)
+  Net-(BR1-Pad3)         ok (0.1 s)
+  Net-(D2-K)             ok (0.1 s)
+  Net-(R1-Pad2)          ok (0.0 s)
+  Net-(R3-Pad2)          ok (0.0 s)
+  /AUX                   ok (0.1 s)
+  Net-(D4-K)             ok (0.1 s)
+  /VCC                   ok (0.9 s)
+  Net-(U1-RC)            ok (0.1 s)
+  /COMP                  FALHA (81.0 s)
+  Net-(C9-Pad1)          ok (0.2 s)
+  /LEDA                  ok (0.4 s)
+  /KA                    ok (0.5 s)
+  Net-(U2-REF)           FALHA (0.8 s)
+  Net-(C14-Pad2)         ok (0.2 s)
+rodada 1 de remocao/re-roteamento: ['/COMP', 'Net-(U2-REF)']
+  re-roteada /COMP                  ok
+  re-roteada PGND_S                 FALHA
+  re-roteada /CS                    FALHA
+  re-roteada /AUX                   FALHA
+  re-roteada /VCC                   ok
+  re-roteada Net-(U2-REF)           ok
+  re-roteada SGND_S                 ok
+rodada 2 de remocao/re-roteamento: ['/AUX', '/CS', 'PGND_S']
+  re-roteada /AUX                   ok
+  re-roteada PGND_S                 FALHA
+  re-roteada /COMP                  FALHA
+  re-roteada /CS                    ok
+  re-roteada PGND_S                 FALHA
+  re-roteada PGND_S                 ok
+  re-roteada /VREF                  ok
+  re-roteada /VCC                   FALHA
+rodada 3 de remocao/re-roteamento: ['/COMP', '/VCC']
+  re-roteada /COMP                  FALHA
+  re-roteada /VREF                  FALHA
+  re-roteada /VCC                   FALHA
+rodada 4 de remocao/re-roteamento: ['/COMP', '/VCC', '/VREF']
+  re-roteada /COMP                  FALHA
+  re-roteada /VCC                   FALHA
+  re-roteada /VREF                  FALHA
+com jumpers para: ['/COMP', '/VCC', '/VREF']
+  com jumper /COMP                  FALHA
+  com jumper /VCC                   FALHA
+  com jumper /VREF                  FALHA
+trilhas: 326  jumpers: 2  falhas: 9  tempo: 440 s
+  JUMPER {'net': 'SGND', 'x1': 85.25, 'y1': 84.75, 'x2': 92.75, 'y2': 84.75}
+  JUMPER {'net': 'PGND', 'x1': 57.0, 'y1': 47.0, 'x2': 57.0, 'y2': 59.5}
+  FALHA ('/COMP', 'C8.1')
+  FALHA ('/VCC', 'C6.1')
+  FALHA ('/VCC', 'C5.1')
+  FALHA ('/VCC', 'U1.7')
+  FALHA ('/VCC', 'R13.1')
+  FALHA ('/VREF', 'C7.1')
+  FALHA ('/VREF', 'R14.1')
+  FALHA ('/VREF', 'R12.1')
+  FALHA ('/VREF', 'U1.8')

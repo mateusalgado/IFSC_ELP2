@@ -1,0 +1,133 @@
+* =====================================================================================
+* Modelos PRÓPRIOS (escritos por nós) para as peças da fonte flyback rev. B1 que NÃO
+* têm modelo SPICE oficial do fabricante, ou que precisam de um adaptador.
+* Cada modelo é desenhado como UM símbolo no esquemático (.asy nesta pasta), com a
+* mesma referência e os mesmos números de pino do KiCad (04_KiCad/netlist.net).
+* Valores: 02_Calculos/resultados/*.json e datasheets da BOM (05_BOM_Custo/BOM.csv).
+* =====================================================================================
+
+* -------------------------------------------------------------------------------------
+* T1 - transformador flyback E-30/15/7 IP12R, Np/Ns/Naux = 53/9/12, Lp = 299,4 uH
+* (trafo.json). Não existe modelo de fabricante (peça enrolada no laboratório).
+* Pinos (carretel 10 pinos, KiCad): 1 P1 (BULK, início do primário = ponto)
+*   3 P2 (DRAIN)   4 A1 (PGND, ponto do auxiliar)   5 A2 (AUX)
+*   6/7 S1 (SGND, ponto do secundário)   9/10 S2 (anodos do D1)
+* Os pinos duplos 6/7 e 9/10 estão em paralelo na placa: aqui são um nó só.
+* Dispersão: K -> Llk = KLLK * Lp (2 % de Lp, mesmo valor do modelo ajustado; Llk_est
+* do trafo.json = 3 %). Resistências CC do trafo.json (Rp, Rs, Ra).
+* CW: capacitância própria do primário (0 = desligada, igual ao modelo ajustado).
+* RISO: resistência de isolação primário-secundário (entre A1 = PGND e S1 = SGND). É ela que dá a referência CC do
+* secundário (SGND) no simulador; sem ela o SGND só se liga ao primário pelo CY1 e "flutua" (V(vo) contra o terra 0
+* deriva dezenas de volts, embora V(vo,sgnd) fique em 12 V). 10 MOhm = o mesmo valor da simulação ajustada (R_sg);
+* a isolação real é maior (GOhm), mas o valor não muda nada no circuito além de fixar o nível CC.
+* -------------------------------------------------------------------------------------
+.subckt T1_EE30_53_9_12 P1 P2 A1 A2 S1 S2 params: LP=299.4394u NP=53 NS=9 NA=12 KLLK=0.02 RP=0.2649 RS=0.0090 RA=0.1911 CW=0 RISO=10Meg
+LP P1 P2 {LP} Rser={RP} Rpar=1Meg
+LS S1 S2 {LP*(NS/NP)**2} Rser={RS}
+LA A1 A2 {LP*(NA/NP)**2} Rser={RA}
+K1 LP LS LA {sqrt(1-KLLK)}
+CW P1 P2 {CW+1e-15}
+RISO A1 S1 {RISO}
+.ends T1_EE30_53_9_12
+
+* -------------------------------------------------------------------------------------
+* L1 - choke de modo comum Schaffner RN214-1.2-02-10M: 2 x 10 mH, Rdc 195 mOhm por
+* enrolamento (BOM). Pinos 1-2 e 3-4, pontos em 1 e 3. Sem modelo do fabricante.
+* K = 0,99 -> dispersão de modo diferencial 2*L*(1-K) = 200 uH (emi.json, L_LK).
+* -------------------------------------------------------------------------------------
+.subckt CHOKE_CM_RN214 1 2 3 4 params: L=10m K=0.99 RDC=0.195
+LA 1 2 {L} Rser={RDC} Rpar=20k
+LB 3 4 {L} Rser={RDC} Rpar=20k
+K1 LA LB {K}
+.ends CHOKE_CM_RN214
+
+* -------------------------------------------------------------------------------------
+* RV1 - varistor TDK/EPCOS S14K275 (B72214S0271K101): V(1 mA) = 430 V, C ~ 440 pF.
+* Modelo simplificado (dois diodos opostos em ruptura) - só para não deixar a peça de fora;
+* a 264 V~ (373 V de pico) ele praticamente não conduz.
+* -------------------------------------------------------------------------------------
+.subckt VAR_S14K275 1 2
+D1 1 3 DVAR
+D2 2 3 DVAR
+C1 1 2 440p
+.model DVAR D(Is=1e-12 n=1 Rs=0.5 bv=429 ibv=1m Cjo=0)
+.ends VAR_S14K275
+
+* -------------------------------------------------------------------------------------
+* U3 - optoacoplador Lite-On LTV-817M rank B (CTR 130-260 % a IF = 5 mA, VCE = 5 V).
+* A Lite-On não publica modelo SPICE. Usamos o modelo PC817 que vem com o LTspice
+* (lib/sub/PC817.sub, Linear Technology), equivalente pino a pino (1 A, 2 K, 3 E, 4 C
+* no LTV-817; atenção: PC817.sub usa a ordem A K C E). IGAIN ajusta o CTR:
+* IGAIN = 1.5m -> CTR ~ 1,8 a 5 mA (meio da faixa do rank B) - ver LEIA-ME.
+* -------------------------------------------------------------------------------------
+.subckt LTV817M_B A K E C params: IGAIN=1.5m
+XPC A K C E PC817 Igain={IGAIN}
+.ends LTV817M_B
+
+* -------------------------------------------------------------------------------------
+* U1 - UC3845BN (ST/onsemi, bipolar). Não há modelo oficial do UC3845B.
+* A TI publica (página do UC3845, SLUM533) o modelo do UCC28C45/UCC38C45, que é o
+* equivalente BiCMOS pino a pino com o mesmo UVLO (8,4/7,6 V) e Dmax < 50 %.
+* Este adaptador usa o modelo TI SEM ALTERAÇÃO e acrescenta só a diferença de consumo
+* do UC3845B (datasheet onsemi/ST): corrente de partida 0,3 mA típ. (modelo TI ~26 uA)
+* e corrente de operação 12 mA típ. (modelo TI ~2 mA + porta). ADAPT=0 -> TI puro.
+* Pinos DIP-8: 1 COMP 2 FB 3 CS 4 RT/CT 5 GND 6 OUT 7 VCC 8 VREF.
+* UC3845BN    : modelo "STEADY" da TI (regime).
+* UC3845BN_ST : modelo "START" da TI (partida).
+* -------------------------------------------------------------------------------------
+.subckt UC3845BN COMP FB CS RC GND OUT VCC VREF params: ADAPT=1
+XTI COMP FB CS RC GND OUT VCC VREF UCC28C45_STEADY
+BADJ VCC GND I={ADAPT}*if(V(VREF,GND)>2.5, 10m, 0.27m*limit(V(VCC,GND)/8.4,0,1))
+.ends UC3845BN
+
+.subckt UC3845BN_ST COMP FB CS RC GND OUT VCC VREF params: ADAPT=1
+XTI COMP FB CS RC GND OUT VCC VREF UCC28C45_START
+BADJ VCC GND I={ADAPT}*if(V(VREF,GND)>2.5, 10m, 0.27m*limit(V(VCC,GND)/8.4,0,1))
+.ends UC3845BN_ST
+
+* -------------------------------------------------------------------------------------
+* D4 - UF4004 (Vishay). A Vishay publica o modelo do UF4002 e do UF4007 desta família;
+* usamos o do UF4002 (mesma pastilha de 1 A ultrarrápida) com BV = 400 V.
+* -------------------------------------------------------------------------------------
+.model UF4004 D(Is=8.03314E-007 n=2.30554 Rs=0.0375715 Eg=1.11 Xti=3 Cjo=2.92237E-011 Vj=0.858244 M=0.338004 Fc=0.5 Tt=1.23315E-007 Bv=400 Ibv=0.01)
+
+* -------------------------------------------------------------------------------------
+* U1 - alternativa LEVE: UC3845 comportamental (o mesmo modelo ajustado de 03_Simulacao/gera_netlist.py,
+* agora como subcircuito com os 8 pinos do DIP-8). Usar quando o modelo TI deixar a simulação lenta.
+* UVLO 8,4/7,6 V; I_CC 0,3 mA / 12 mA (UC3845B típ.); VREF 5 V; oscilador fixo f_osc = 129,4 kHz
+* (RT = 6,04 k, CT = 2,2 nF; o pino RT/CT só carrega 1 Meg); flip-flop divide por 2 -> fsw = 64,7 kHz,
+* Dmax < 50 %; limiar (COMP - 1,4)/3 limitado a 1 V; atraso do comparador ~150 ns; saída VCC - 1,5 V / 10 ohm;
+* amplificador de erro com FB no terra: COMP fornece ~1 mA (limitado em ~6 V).
+* -------------------------------------------------------------------------------------
+.subckt UC3845_AJ COMP FB CS RC GND OUT VCC VREF params: TOSC=7.7256u TDEAD=424n
+A1 VCC GND 0 0 0 0 on 0 SCHMITT vt=8.0 vh=0.4 vhigh=1 vlow=0 trise=10n tfall=10n
+BICC VCC GND I=if(V(on,GND)>0.5, 12m, 0.3m*limit(V(VCC,GND)/8.4,0,1))
+DZ GND VCC DZ34
+BREF VREF GND V=if(V(on,GND)>0.5, 5, 0)
+RRC RC GND 1Meg
+RFB FB GND 1Meg
+BEA GND COMP I=if(V(on,GND)>0.5, 1m*limit(6.2-V(COMP,GND),0,1), 0)
+VCLK clk GND PULSE(0 1 {TOSC/2} 5n 5n {TDEAD} {TOSC})
+VHALF half GND PULSE(0 1 {TOSC/2+TDEAD+10n} 5n 5n {TOSC-20n} {2*TOSC})
+BTH th GND V=limit((V(COMP,GND)-1.4)/3, 0, 1)
+BCMP cmp GND V=0.5+0.5*tanh((V(CS,GND)-V(th,GND)-0.01)*2000)
+RCMP cmp rst 1k
+CCMP rst GND 150p
+A2 clk rst 0 0 0 0 ql 0 SRFLOP
+BDRV drv GND V=if(V(on,GND)>0.5 & V(ql,GND)>0.5 & V(half,GND)>0.5 & V(clk,GND)<0.5, 1, 0)
+BOUT outi GND V=if(V(drv,GND)>0.5, V(VCC,GND)-1.5, 0)
+ROUT outi OUT 10
+.model DZ34 D(Is=1e-12 bv=34 Ibv=1m)
+.ends UC3845_AJ
+
+* -------------------------------------------------------------------------------------
+* Q1 - alternativa ESTÁVEL: STF13N65M2 como VDMOS do LTspice (o mesmo modelo ajustado de gera_netlist.py, parâmetros
+* do datasheet ST: Rg 6,5 ohm, Vth ~3,5 V, Ciss/Crss/Coss pelas curvas, RDS(on) a Tj ~ 72 C).
+* Motivo: com o modelo oficial da ST (STF13N65M2_V2, capacitâncias calculadas por derivada com 1 pF / 1 uOhm) o
+* LTspice diverge ou trava em alguns milissegundos durante a oscilação do dreno em MCD (testes de 23/11/2026).
+* Mesmos pinos do modelo ST (drain gate source): trocar o Value do Q1 basta.
+* -------------------------------------------------------------------------------------
+.subckt STF13N65M2_AJ drain gate source
+M1 drain gate source source STP13N65M2_VD
+.model STP13N65M2_VD VDMOS(Rg=6.5 Vto=3.5 Kp=6 Lambda=0.001 Rd=0.51 Rs=0.01 Cgdmax=150p Cgdmin=15p a=0.5 Cgs=560p Cjo=400p m=0.6 Vj=0.8 Is=1e-12 n=1.2 Rds=2e7 mtriode=1.2 ksubthres=0.1)
+.ends STF13N65M2_AJ

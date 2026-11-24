@@ -1,34 +1,71 @@
 (version 1)
-# Regras de projeto da PCI - fonte flyback 12 V / 3 A (Aula 08 / IPC-2221)
-# Classe HV: redes do primario em alta tensao (ate ~520 V no dreno): isolamento minimo 1,0 mm (IPC-2221 B4, 301-500 V com mascara: 0,8 mm, com margem)
-(rule "HV_clearance"
-  (condition "A.NetClass == 'HV' || B.NetClass == 'HV'")
-  (constraint clearance (min 1.0mm)))
-# Excecao: pinos do mesmo componente (TO-220 passo 2,54 mm; ponte GBU passo 5,08 mm) - espacamento fixado pelo encapsulamento
-(rule "HV_pinos_mesmo_componente"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')")
-  (constraint clearance (min 0.3mm)))
-(rule "HV_pinos_mesmo_componente_BR1"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('BR1') && B.memberOfFootprint('BR1')")
-  (constraint clearance (min 0.3mm)))
-# Isolacao primario / secundario: >= 6,4 mm entre qualquer item do secundario e qualquer item do primario
-# (IEC 62368-1: isolacao reforcada, 250 V rms, grau de poluicao 2, material IIIb -> linha de fuga 6,4 mm)
+# Regras de projeto - fonte flyback 12 V / 3 A, revisao B1 (23/11/2026): PCI de FACE SIMPLES em fenolite FR-2, sem mascara.
+#
+# Distancias entre condutores: IPC-2221B, tabela 6-1, coluna B2 (condutores externos, SEM revestimento, ate 3050 m):
+#     0-15 V: 0,05 mm | 16-30 V: 0,1 mm | 31-50 V: 0,6 mm | 51-100 V: 0,6 mm | 101-150 V: 0,6 mm
+#   151-170 V: 1,25 mm | 171-250 V: 1,25 mm | 251-300 V: 1,25 mm | 301-500 V: 2,5 mm | > 500 V: 0,005 mm/V
+# Classes de rede (fonte_flyback_12V3A.kicad_pro), distancia = a maior das duas classes. No KiCad 10 a classe de
+# uma rede e composta ('HV,Default'): as condicoes usam hasNetclass(), nunca NetClass == '...'.
+#   Default (sinais 0-30 V)        0,4 mm  (B2 pede 0,1 mm; 0,4 mm pelo processo de corrosao do fenolite)
+#   MV  (/AUX, S2 do secundario)   0,6 mm  (ate 100 V)
+#   HV  (rede, barramento, grampo) 2,5 mm  (ate 375 V CC / 264 V CA de pico 373 V: faixa 301-500 V)
+#   DRAIN (dreno do MOSFET)        2,8 mm  (ate 560 V no curto simulado: 2,5 mm + 0,005 mm/V x 60 V)
+# Primario x secundario: 6,4 mm (IEC 62368-1, isolacao reforcada, 250 V rms, grau de poluicao 2, grupo IIIb).
+
+# ---------------- face simples: nada de cobre de trilha/zona/via na face superior ----------------
+(rule "face_simples"
+  (layer F.Cu)
+  (constraint disallow track via zone))
+
+# ---------------- isolacao primario / secundario ----------------
 (rule "isolacao_prim_sec"
-  (condition "((A.NetClass == 'SEC' || A.NetClass == 'SEC_PWR') && (B.NetClass != 'SEC' && B.NetClass != 'SEC_PWR')) || ((B.NetClass == 'SEC' || B.NetClass == 'SEC_PWR') && (A.NetClass != 'SEC' && A.NetClass != 'SEC_PWR'))")
+  (condition "A.NetName != '' && B.NetName != '' && (((A.hasNetclass('SEC') || A.hasNetclass('SEC_PWR') || A.hasNetclass('SEC_MV')) && !(B.hasNetclass('SEC') || B.hasNetclass('SEC_PWR') || B.hasNetclass('SEC_MV'))) || ((B.hasNetclass('SEC') || B.hasNetclass('SEC_PWR') || B.hasNetclass('SEC_MV')) && !(A.hasNetclass('SEC') || A.hasNetclass('SEC_PWR') || A.hasNetclass('SEC_MV'))))")
   (constraint clearance (min 6.4mm)))
-# Excecao: sob o opto U3 (DIP-4, 7,62 mm entre fileiras -> 6,0 mm entre pads) a fenda de 1,2 mm interrompe a linha de fuga
-# (IEC 60664-1: ranhura >= 1 mm; a distancia passa a ser medida pelo ar, 6,0 mm, e a linha de fuga contorna a fenda: 6,0 + 2 x 1,6 mm).
-# A area de regra "fenda_opto" (gera_pcb.py) cobre so o opto e o cobre vizinho; a regra fica DEPOIS da geral (a ultima regra valida prevalece).
-(rule "isolacao_fenda_opto"
-  (condition "A.intersectsArea('fenda_opto') && B.intersectsArea('fenda_opto') && (((A.NetClass == 'SEC' || A.NetClass == 'SEC_PWR') && (B.NetClass != 'SEC' && B.NetClass != 'SEC_PWR')) || ((B.NetClass == 'SEC' || B.NetClass == 'SEC_PWR') && (A.NetClass != 'SEC' && A.NetClass != 'SEC_PWR')))")
-  (constraint clearance (min 6.0mm)))
-# Trilhas de potencia: largura minima 1,0 mm para HV e 1,5 mm para o secundario de potencia
+
+# ---------------- excecoes: terminais do proprio componente (passo fixado pelo encapsulamento) ----------------
+# TO-220 do MOSFET: passo 2,54 mm (0,54 mm entre ilhas, fixado pelo encapsulamento). So ENTRE AS ILHAS do Q1 vale 0,5 mm;
+# as trilhas que saem dos pinos, dentro da area "pinos_Q1" (3,5 mm em volta dos pinos), ficam a >= 0,8 mm; fora dela, 2,5-2,8 mm.
+(rule "pinos_Q1_saida"
+  (condition "A.intersectsArea('pinos_Q1') && B.intersectsArea('pinos_Q1')")
+  (constraint clearance (min 0.8mm)))
+(rule "pinos_Q1_ilhas"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')")
+  (constraint clearance (min 0.5mm)))
+# TO-220 do diodo de saida D1: anodos (S2, ~91 V de pico) a 2,54 mm do catodo: vale a classe MV (0,6 mm), sem excecao
+# para as trilhas; so as ilhas do proprio D1 ficam a 0,54 mm (encapsulamento)
+(rule "pinos_D1_ilhas"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('D1') && B.memberOfFootprint('D1')")
+  (constraint clearance (min 0.5mm)))
+# borne de entrada (MKDS passo 5,08 mm) e ponte GBU (passo 5,08 mm): distancia entre ilhas do proprio componente
+(rule "pinos_J1"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint clearance (min 1.5mm)))
+(rule "pinos_BR1"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('BR1') && B.memberOfFootprint('BR1')")
+  (constraint clearance (min 1.5mm)))
+
+# ---------------- larguras (IPC-2221 externo, 35 um, elevacao <= 20 C) ----------------
+# (no KiCad vale a ULTIMA regra que casa: a geral vem antes das especificas)
+(rule "largura_sinal"
+  (constraint track_width (min 0.4mm)))
+# largura e questao de CORRENTE: barramento, dreno e rede saem com 1,0-1,5 mm do roteador; os nos de corrente
+# de microamperes (meio da cadeia de partida R3/R4 e da descarga R1/R2) tem 0,8 mm. A regra pega qualquer trilha < 0,8 mm.
 (rule "largura_HV"
-  (condition "A.NetClass == 'HV'")
-  (constraint track_width (min 1.0mm)))
+  (condition "A.hasNetclass('HV') || A.hasNetclass('DRAIN')")
+  (constraint track_width (min 0.8mm)))
+# secundario: os caminhos de potencia (S2, catodo, banco, +12 V, retorno) saem com 1,4-3,0 mm do roteador (medidos em
+# medidas_layout.json); as DERIVACOES de sinal das mesmas redes (terra e +12 V do divisor do TL431) tem 0,8 mm por projeto.
+# A regra pega qualquer trilha dessas redes mais fina que 0,8 mm.
 (rule "largura_SEC_potencia"
-  (condition "A.NetClass == 'SEC_PWR'")
-  (constraint track_width (min 1.5mm)))
-# Borda da placa: 0,5 mm
+  (condition "A.hasNetclass('SEC_PWR') || A.hasNetclass('SEC_MV')")
+  (constraint track_width (min 0.8mm)))
+
+# ---------------- bordas e furos ----------------
 (rule "borda"
-  (constraint edge_clearance (min 0.5mm)))
+  (constraint edge_clearance (min 1.0mm)))
+(rule "borda_HV"
+  (condition "A.hasNetclass('HV') || A.hasNetclass('DRAIN')")
+  (constraint edge_clearance (min 2.0mm)))
+# anel minimo 0,3 mm: TO-220 (ilha 2,0 / furo 1,3) e TL431 (ilha 1,5 / furo 0,9) limitados pelo passo do encapsulamento
+(rule "anel_fenolite"
+  (constraint annular_width (min 0.3mm)))

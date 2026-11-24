@@ -1,0 +1,3860 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-23T22:22:59",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "fonte_flyback_12V3A.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 6.0
+                    },
+                    "uuid": "94a7b56b-4b8c-4178-b64e-94436d076aab"
+                },
+                {
+                    "description": "Segmento de CY1 em F.Silkscreen",
+                    "pos": {
+                        "x": 67.63,
+                        "y": 9.38
+                    },
+                    "uuid": "9b6092d5-85f0-492d-a648-a381f66fbefb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 6.0
+                    },
+                    "uuid": "94a7b56b-4b8c-4178-b64e-94436d076aab"
+                },
+                {
+                    "description": "Segmento de CY1 em F.Silkscreen",
+                    "pos": {
+                        "x": 80.37,
+                        "y": 14.62
+                    },
+                    "uuid": "881713b9-284d-4eab-829f-db0b22618103"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 6.0
+                    },
+                    "uuid": "94a7b56b-4b8c-4178-b64e-94436d076aab"
+                },
+                {
+                    "description": "Retângulo de T1 em F.Silkscreen",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 21.5
+                    },
+                    "uuid": "6e98e5a9-05c1-4a90-9457-db4c397117de"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 64.0
+                    },
+                    "uuid": "728325ce-0cd1-4929-a608-5dc4ba30d762"
+                },
+                {
+                    "description": "Segmento de U3 em F.Silkscreen",
+                    "pos": {
+                        "x": 77.235,
+                        "y": 68.13
+                    },
+                    "uuid": "1d9d4f2b-aa30-40a8-b180-80dce15139cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 64.0
+                    },
+                    "uuid": "728325ce-0cd1-4929-a608-5dc4ba30d762"
+                },
+                {
+                    "description": "Arco de U3 em F.Silkscreen",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 73.33
+                    },
+                    "uuid": "be5b3837-b014-4edb-912e-0ae0560693ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W2",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 68.5
+                    },
+                    "uuid": "1c1f8cee-eaee-4dda-aa19-74fee130d232"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 90.5,
+                        "y": 63.5
+                    },
+                    "uuid": "38569c01-6b80-4f32-8aa6-b19a8737a22a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 95.5,
+                        "y": 52.5
+                    },
+                    "uuid": "4b08920f-4aa4-47f0-89f3-8e8e0c44b84c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.3
+                    },
+                    "uuid": "4b684dd3-80ed-4568-bafb-9cf78e81b4d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 36.25,
+                        "y": 63.6
+                    },
+                    "uuid": "50e0d65e-c80f-44d6-9e83-4b76a8f00b87"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 62.62
+                    },
+                    "uuid": "59604609-063d-40b6-af17-e42f01f7f12e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 90.5,
+                        "y": 75.0
+                    },
+                    "uuid": "6cc3974d-e4bd-4e44-9f6f-c429018fdc3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 75.5
+                    },
+                    "uuid": "6e29e83d-7dc0-4d27-990f-312e16513b1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'Heatsink_Fischer_FK224xx2201_25x8.3mm' não corresponde à cópia na biblioteca 'Heatsink'",
+            "items": [
+                {
+                    "description": "Footprint HS2",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 39.44
+                    },
+                    "uuid": "6f5adb1c-9175-44ea-aae5-c491c6f3c6f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 13.08,
+                        "y": 58.6
+                    },
+                    "uuid": "7027a1f5-06e5-4471-9eee-f54fe20e3e16"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Disc_D5.1mm_W3.2mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 64.0,
+                        "y": 85.05
+                    },
+                    "uuid": "720af7fb-3c61-4d4c-ad4f-ea5b8d920c4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Disc_D5.0mm_W2.5mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 58.25,
+                        "y": 60.02
+                    },
+                    "uuid": "75269768-4801-4950-99ff-d9c132db172f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W7",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 84.25
+                    },
+                    "uuid": "756e2a5a-90ce-4816-8782-a5f4107a918a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 91.55
+                    },
+                    "uuid": "80981ed7-c7d2-4a5b-9510-3e5f793d7e6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W6",
+                    "pos": {
+                        "x": 61.0,
+                        "y": 72.0
+                    },
+                    "uuid": "8b5030e1-a6e7-4c43-b845-f7e4e04b4aba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "O footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 96.0,
+                        "y": 9.0
+                    },
+                    "uuid": "8ec65690-6bd9-45be-9ac9-826dc86feadc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Disc_D5.0mm_W2.5mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 32.75,
+                        "y": 61.33
+                    },
+                    "uuid": "b109b7a9-57bb-48e1-802a-27e28e5dcce7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 54.5,
+                        "y": 63.92
+                    },
+                    "uuid": "baee2c20-22b4-47da-ac2b-8a14489cdbd9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Disc_D5.0mm_W2.5mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 46.5,
+                        "y": 82.45
+                    },
+                    "uuid": "c3990ce2-7d18-44ac-b512-42cd106621fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W3",
+                    "pos": {
+                        "x": 47.0,
+                        "y": 65.25
+                    },
+                    "uuid": "d126c0ac-cb2d-4b3f-8fca-640a7c026f3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 48.25
+                    },
+                    "uuid": "d5973ec4-19ff-4a8c-bfb3-9fba4f8d6e3e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'CP_Radial_D8.0mm_P3.50mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 88.95
+                    },
+                    "uuid": "d959ea2e-0949-4eed-bc98-4e7ba4d40529"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 8.0,
+                        "y": 55.5
+                    },
+                    "uuid": "db41a69e-63d2-4427-9a48-917a549af0c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'Heatsink_Fischer_FK224xx2201_25x8.3mm' não corresponde à cópia na biblioteca 'Heatsink'",
+            "items": [
+                {
+                    "description": "Footprint HS1",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 23.1
+                    },
+                    "uuid": "e1dd4745-763e-4131-be5b-d584e3745f85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 94.25,
+                        "y": 79.75
+                    },
+                    "uuid": "e7d7b2b9-4b00-49ce-8357-d9b71355e116"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Disc_D5.1mm_W3.2mm_P5.00mm' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 46.25,
+                        "y": 92.53
+                    },
+                    "uuid": "eacd9efa-0702-4343-a9c3-d8b1c0a0532b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W1",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 74.0
+                    },
+                    "uuid": "ee7ff860-e4fa-41fd-ab8d-a3a840e26485"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W4",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 78.75
+                    },
+                    "uuid": "efd854a8-9c25-4e83-ad7e-48a45b75a087"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "O footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' não corresponde à cópia na biblioteca 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 39.75,
+                        "y": 88.62
+                    },
+                    "uuid": "f2478984-e68a-4b33-8ab9-022c383442d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "O footprint 'C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' não corresponde à cópia na biblioteca 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 91.25,
+                        "y": 60.6
+                    },
+                    "uuid": "f26ce8c8-e3ec-40dc-9a66-8dfb7fc48339"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Jumper_Fio' não encontrado na biblioteca 'fonte'",
+            "items": [
+                {
+                    "description": "Footprint W5",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 95.25
+                    },
+                    "uuid": "fa584d34-3dca-4a99-a9e9-42382e02cfdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "A altura do texto está fora do alcance (configuração da restrição da altura da serigrafia do texto da placa altura mín 0,8000 mm; atual 0,6000 mm)",
+            "items": [
+                {
+                    "description": "Texto da PCI 'DESCARREGAR' em F.Silkscreen",
+                    "pos": {
+                        "x": 29.799999,
+                        "y": 15.9
+                    },
+                    "uuid": "65adfe00-6050-4819-a455-f538b1b49d09"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "A altura do texto está fora do alcance (configuração da restrição da altura da serigrafia do texto da placa altura mín 0,8000 mm; atual 0,7000 mm)",
+            "items": [
+                {
+                    "description": "Texto da PCI 'T2A 300V' em F.Silkscreen",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 81.46
+                    },
+                    "uuid": "a31fbf06-fa60-4c48-af0c-7d9db51d67ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "A altura do texto está fora do alcance (configuração da restrição da altura da serigrafia do texto da placa altura mín 0,8000 mm; atual 0,7000 mm)",
+            "items": [
+                {
+                    "description": "Texto da PCI 'FLYBACK 12V 3A UC3845 - IFSC EPO II - 23/11/2026' em F.Silkscreen",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 98.4
+                    },
+                    "uuid": "afc41954-0de7-46ba-b0df-2259fc93af1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 95.76,
+                        "y": 36.65
+                    },
+                    "uuid": "3431cfe7-4580-4dcf-b35a-898b3974e363"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 94.44,
+                        "y": 22.43
+                    },
+                    "uuid": "be48271c-6630-41fb-8136-a13f648021ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 95.76,
+                        "y": 36.65
+                    },
+                    "uuid": "3431cfe7-4580-4dcf-b35a-898b3974e363"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 99.06,
+                        "y": 32.65
+                    },
+                    "uuid": "d6fb6c1d-f014-4d96-9a9a-6417370b9bf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.84,
+                        "y": 16.35
+                    },
+                    "uuid": "5e645420-9ddb-4798-8d89-a70526461bea"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 94.44,
+                        "y": 22.43
+                    },
+                    "uuid": "be48271c-6630-41fb-8136-a13f648021ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.84,
+                        "y": 16.35
+                    },
+                    "uuid": "5e645420-9ddb-4798-8d89-a70526461bea"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 99.06,
+                        "y": 25.69
+                    },
+                    "uuid": "c6e954b5-f479-432d-8eea-259bb1ccfe17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.84,
+                        "y": 16.35
+                    },
+                    "uuid": "5e645420-9ddb-4798-8d89-a70526461bea"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 99.06,
+                        "y": 29.39
+                    },
+                    "uuid": "737453ef-c226-43bc-831e-a3b02ec4033f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.84,
+                        "y": 16.35
+                    },
+                    "uuid": "5e645420-9ddb-4798-8d89-a70526461bea"
+                },
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 99.06,
+                        "y": 32.65
+                    },
+                    "uuid": "d6fb6c1d-f014-4d96-9a9a-6417370b9bf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.65,
+                        "y": 40.25
+                    },
+                    "uuid": "07d7691f-8c08-4f97-b31f-45c452ee4b5a"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 50.363,
+                        "y": 29.76
+                    },
+                    "uuid": "bd652704-5354-47ec-b17b-c2e920542848"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.65,
+                        "y": 40.25
+                    },
+                    "uuid": "07d7691f-8c08-4f97-b31f-45c452ee4b5a"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 50.363,
+                        "y": 40.24
+                    },
+                    "uuid": "1605bb05-a9ce-4bbf-9334-a6565d26531b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 50.363,
+                        "y": 40.24
+                    },
+                    "uuid": "1605bb05-a9ce-4bbf-9334-a6565d26531b"
+                },
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.66,
+                        "y": 46.19
+                    },
+                    "uuid": "707e99a0-f78a-441a-a558-751468f2c0d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.66,
+                        "y": 46.19
+                    },
+                    "uuid": "707e99a0-f78a-441a-a558-751468f2c0d3"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 29.76
+                    },
+                    "uuid": "f50afd4e-49b3-4501-8625-84be60acba0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.66,
+                        "y": 46.19
+                    },
+                    "uuid": "707e99a0-f78a-441a-a558-751468f2c0d3"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 33.15
+                    },
+                    "uuid": "e9e8cbd7-ba45-4aa8-b737-0c10c103bafe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.66,
+                        "y": 46.19
+                    },
+                    "uuid": "707e99a0-f78a-441a-a558-751468f2c0d3"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 36.85
+                    },
+                    "uuid": "82385d91-3acd-4317-a740-8be5db637df7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 50.363,
+                        "y": 40.24
+                    },
+                    "uuid": "1605bb05-a9ce-4bbf-9334-a6565d26531b"
+                },
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 48.74,
+                        "y": 25.89
+                    },
+                    "uuid": "26cf0e34-4b1e-4228-8d22-b0e3c044b081"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 48.74,
+                        "y": 25.89
+                    },
+                    "uuid": "26cf0e34-4b1e-4228-8d22-b0e3c044b081"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 29.76
+                    },
+                    "uuid": "f50afd4e-49b3-4501-8625-84be60acba0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.65,
+                        "y": 29.75
+                    },
+                    "uuid": "9d5b395a-471b-4ae0-9246-799b38d16992"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 50.363,
+                        "y": 29.76
+                    },
+                    "uuid": "bd652704-5354-47ec-b17b-c2e920542848"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.65,
+                        "y": 29.75
+                    },
+                    "uuid": "9d5b395a-471b-4ae0-9246-799b38d16992"
+                },
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 29.76
+                    },
+                    "uuid": "f50afd4e-49b3-4501-8625-84be60acba0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.74,
+                        "y": 73.223
+                    },
+                    "uuid": "c011ccb2-3af7-4e6f-b7c9-d5c9e8d92c9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.78,
+                        "y": 73.229
+                    },
+                    "uuid": "8420f7d5-f743-4f0f-9b66-de9d6062cf1e"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.58,
+                        "y": 73.197
+                    },
+                    "uuid": "8d39e1a1-7c06-4c7c-8d5c-c119f7d63ff6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.62,
+                        "y": 73.204
+                    },
+                    "uuid": "20f204a2-86a3-43f6-9c4a-6e98cfc78bee"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.66,
+                        "y": 73.211
+                    },
+                    "uuid": "b74c1764-9e65-466e-862f-fda87d3d5390"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.7,
+                        "y": 73.217
+                    },
+                    "uuid": "8a6d2c0a-81f7-45e5-9125-380d8e07fe95"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.54,
+                        "y": 73.189
+                    },
+                    "uuid": "7ba3d8b7-7470-4327-b07e-ab8f2f3652ed"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.82,
+                        "y": 73.235
+                    },
+                    "uuid": "aaf8e07d-a868-4310-8161-38647e04bc9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.86,
+                        "y": 73.24
+                    },
+                    "uuid": "66f748d0-2598-467c-8916-91110366ebf3"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 73.245
+                    },
+                    "uuid": "2d47d76c-326f-4ec4-a944-28ea5ba2c00d"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.94,
+                        "y": 73.249
+                    },
+                    "uuid": "f9dc00d1-1699-4a09-b723-a6bb29e46586"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.98,
+                        "y": 73.254
+                    },
+                    "uuid": "3ad0ece6-7961-4077-bc1d-d27789c8d3a9"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.02,
+                        "y": 73.257
+                    },
+                    "uuid": "9ee0e387-3c90-4590-ad8a-a576378ae900"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.06,
+                        "y": 73.261
+                    },
+                    "uuid": "2018fa32-145e-48e8-b52f-d6b597aca6a3"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.1,
+                        "y": 73.264
+                    },
+                    "uuid": "a5e6c3f9-4e29-4177-acb4-25382ca95661"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.14,
+                        "y": 73.267
+                    },
+                    "uuid": "70a2f2e3-6385-45f1-bdd5-d1d08dc2b24d"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.18,
+                        "y": 73.27
+                    },
+                    "uuid": "b6063186-2500-4469-a2c7-87c9e2430199"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.22,
+                        "y": 73.272
+                    },
+                    "uuid": "a3654e57-62e4-4523-99e3-1eaa384ce2f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                },
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.34,
+                        "y": 73.277
+                    },
+                    "uuid": "aeb7773c-e699-4035-b2c8-a880eba560bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.38,
+                        "y": 73.279
+                    },
+                    "uuid": "482e6c1b-42db-434b-96c4-c61de4bbf320"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.42,
+                        "y": 73.279
+                    },
+                    "uuid": "5ce687a4-4d09-415d-b6f5-fa0811b62956"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.46,
+                        "y": 73.28
+                    },
+                    "uuid": "5798646d-b147-4636-9ac0-317d66deb507"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C12 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 73.28
+                    },
+                    "uuid": "2ea3f82b-c3f5-4345-88e3-8c83b3058ae6"
+                },
+                {
+                    "description": "Campo de referência do C12",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 68.199999
+                    },
+                    "uuid": "8b40edf2-ff6d-4c5e-8446-47b4322abc71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.68,
+                        "y": 95.66
+                    },
+                    "uuid": "2cf5ff66-3657-4c01-aa01-f98acd5d42e7"
+                },
+                {
+                    "description": "Texto da PCI '+12V' em F.Silkscreen",
+                    "pos": {
+                        "x": 97.5,
+                        "y": 93.0
+                    },
+                    "uuid": "f69bea6c-a388-4915-b27c-62e224eac9ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de J2 em F.Silkscreen",
+                    "pos": {
+                        "x": 98.68,
+                        "y": 95.66
+                    },
+                    "uuid": "2cf5ff66-3657-4c01-aa01-f98acd5d42e7"
+                },
+                {
+                    "description": "Texto da PCI '0V' em F.Silkscreen",
+                    "pos": {
+                        "x": 98.5,
+                        "y": 87.92
+                    },
+                    "uuid": "57f7ad1b-e94b-417c-a0a9-31c8237d23e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Círculo de C13 em F.Silkscreen",
+                    "pos": {
+                        "x": 92.9,
+                        "y": 90.5
+                    },
+                    "uuid": "9ef0eab4-226c-431c-ba2a-cfd7d97d35a0"
+                },
+                {
+                    "description": "Texto da PCI '+12V' em F.Silkscreen",
+                    "pos": {
+                        "x": 97.5,
+                        "y": 93.0
+                    },
+                    "uuid": "f69bea6c-a388-4915-b27c-62e224eac9ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.98,
+                        "y": 62.654
+                    },
+                    "uuid": "b9011fef-79d1-4bf5-a47d-e65eb750d25e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.02,
+                        "y": 62.657
+                    },
+                    "uuid": "5fbf4bfb-5b29-4e55-a18a-ecb7a184ac55"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.06,
+                        "y": 62.661
+                    },
+                    "uuid": "c3140620-b02f-483e-b46f-8a472d81112f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.1,
+                        "y": 62.664
+                    },
+                    "uuid": "45f4e5f0-7b49-4dab-bb60-99be9837f278"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.14,
+                        "y": 62.667
+                    },
+                    "uuid": "9055fab8-ddf0-4525-b239-1e9d873b7285"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.18,
+                        "y": 62.67
+                    },
+                    "uuid": "e6fa27a7-7cbd-41a2-8188-f8dfc5f4a845"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.22,
+                        "y": 62.672
+                    },
+                    "uuid": "96c52c33-798e-491a-8a1a-6e3bb12d3e04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.86,
+                        "y": 62.64
+                    },
+                    "uuid": "15e9ecdb-69bf-4daf-bf7e-22e17205f179"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 62.645
+                    },
+                    "uuid": "d850ef8c-9884-4c9f-9cf4-73b5e302c08f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.94,
+                        "y": 62.649
+                    },
+                    "uuid": "05006f00-28f5-45f5-a712-f1cf096ff5b1"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.78,
+                        "y": 62.629
+                    },
+                    "uuid": "72ce2b05-d256-40e4-9e9a-fa66350a8bdc"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.82,
+                        "y": 62.635
+                    },
+                    "uuid": "07840874-2047-44ab-b586-a1ee76661876"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.66,
+                        "y": 62.611
+                    },
+                    "uuid": "26970008-7358-4187-b9d8-8ac017d6fb52"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.7,
+                        "y": 62.617
+                    },
+                    "uuid": "aea35fe9-ecd3-4d21-bb84-12d0607fe9ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.74,
+                        "y": 62.623
+                    },
+                    "uuid": "0493e2c5-41ed-4c07-8fbd-cd625332ffb9"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.58,
+                        "y": 62.597
+                    },
+                    "uuid": "3eb7aca5-5ae7-460b-ba30-384b10cf7f09"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.62,
+                        "y": 62.604
+                    },
+                    "uuid": "99dd0c44-248b-4af3-b18d-de7a766e4364"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 102.54,
+                        "y": 62.589
+                    },
+                    "uuid": "8b9bd194-f0c2-479e-b420-2ffbd658224b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.34,
+                        "y": 62.677
+                    },
+                    "uuid": "9eb944f8-9204-402f-8762-167a05611a69"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.38,
+                        "y": 62.679
+                    },
+                    "uuid": "3a242bd5-3c84-4a04-a3e3-dfd7ecff4ef4"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.42,
+                        "y": 62.679
+                    },
+                    "uuid": "79374546-e0f0-4236-8053-9106de971564"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.46,
+                        "y": 62.68
+                    },
+                    "uuid": "47cf1e9d-01cd-47d2-8281-887690de6f60"
+                },
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Campo de referência do C11",
+                    "pos": {
+                        "x": 103.632323,
+                        "y": 57.6
+                    },
+                    "uuid": "7c1f99e1-bbfb-40a7-9bf7-77d4ad9af91a"
+                },
+                {
+                    "description": "Segmento de C11 em F.Silkscreen",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 62.68
+                    },
+                    "uuid": "c9a2afd5-a934-4afe-bebb-44704562605c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Texto do footprint de D3 (K)",
+                    "pos": {
+                        "x": 38.2,
+                        "y": 62.3
+                    },
+                    "uuid": "67c3b4ab-3b30-4a9d-93eb-cf2d99542914"
+                },
+                {
+                    "description": "Segmento de R11 em F.Silkscreen",
+                    "pos": {
+                        "x": 37.62,
+                        "y": 63.06
+                    },
+                    "uuid": "e21dc481-b28b-4bed-9861-1ea10c8d0ce8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 95.76,
+                        "y": 36.65
+                    },
+                    "uuid": "3431cfe7-4580-4dcf-b35a-898b3974e363"
+                },
+                {
+                    "description": "Ilha PTH 1 [Net-(T1-S2)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 25.0
+                    },
+                    "uuid": "6143c9db-998c-4f5b-9720-b66db0b0e442"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 95.76,
+                        "y": 36.65
+                    },
+                    "uuid": "3431cfe7-4580-4dcf-b35a-898b3974e363"
+                },
+                {
+                    "description": "Ilha PTH 2 [Net-(D1-K)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 27.54
+                    },
+                    "uuid": "fb6911fb-803d-433d-97c6-849cf3ef1294"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS2 em F.Silkscreen",
+                    "pos": {
+                        "x": 95.76,
+                        "y": 36.65
+                    },
+                    "uuid": "3431cfe7-4580-4dcf-b35a-898b3974e363"
+                },
+                {
+                    "description": "Ilha PTH 3 [Net-(T1-S2)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 30.08
+                    },
+                    "uuid": "06163b19-0fea-4202-8d16-bcf21499aa80"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referência do D1",
+                    "pos": {
+                        "x": 96.75,
+                        "y": 27.54
+                    },
+                    "uuid": "5d2aa4ca-5040-46f1-9563-71063f4fc3c9"
+                },
+                {
+                    "description": "Ilha PTH 2 [Net-(D1-K)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 27.54
+                    },
+                    "uuid": "fb6911fb-803d-433d-97c6-849cf3ef1294"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 94.44,
+                        "y": 32.65
+                    },
+                    "uuid": "a1b7f637-90f5-4c36-961e-2808955e98dc"
+                },
+                {
+                    "description": "Ilha PTH 1 [Net-(T1-S2)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 25.0
+                    },
+                    "uuid": "6143c9db-998c-4f5b-9720-b66db0b0e442"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 94.44,
+                        "y": 32.65
+                    },
+                    "uuid": "a1b7f637-90f5-4c36-961e-2808955e98dc"
+                },
+                {
+                    "description": "Ilha PTH 2 [Net-(D1-K)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 27.54
+                    },
+                    "uuid": "fb6911fb-803d-433d-97c6-849cf3ef1294"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D1 em F.Silkscreen",
+                    "pos": {
+                        "x": 94.44,
+                        "y": 32.65
+                    },
+                    "uuid": "a1b7f637-90f5-4c36-961e-2808955e98dc"
+                },
+                {
+                    "description": "Ilha PTH 3 [Net-(T1-S2)] de D1",
+                    "pos": {
+                        "x": 95.8,
+                        "y": 30.08
+                    },
+                    "uuid": "06163b19-0fea-4202-8d16-bcf21499aa80"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C3 em F.Silkscreen",
+                    "pos": {
+                        "x": 31.38,
+                        "y": 56.21
+                    },
+                    "uuid": "978aef1e-6d70-4bfb-a6e1-40071efda488"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C3",
+                    "pos": {
+                        "x": 32.75,
+                        "y": 56.33
+                    },
+                    "uuid": "734524c1-9a5a-4f30-a576-2f20dc383f04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C3 em F.Silkscreen",
+                    "pos": {
+                        "x": 33.783,
+                        "y": 56.21
+                    },
+                    "uuid": "a4e66522-b1b0-45a3-90ff-6692fce8905d"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C3",
+                    "pos": {
+                        "x": 32.75,
+                        "y": 56.33
+                    },
+                    "uuid": "734524c1-9a5a-4f30-a576-2f20dc383f04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referência do Q1",
+                    "pos": {
+                        "x": 47.905,
+                        "y": 35.0
+                    },
+                    "uuid": "27a5316c-7e50-4050-a0d0-5d8bb64e8539"
+                },
+                {
+                    "description": "Ilha PTH 2 [/DRAIN] de Q1",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 35.0
+                    },
+                    "uuid": "bdb233a3-c9f8-411e-8ae3-0149e3c288df"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 48.74,
+                        "y": 25.89
+                    },
+                    "uuid": "26cf0e34-4b1e-4228-8d22-b0e3c044b081"
+                },
+                {
+                    "description": "Ilha PTH 1 [/GATE] de Q1",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 37.54
+                    },
+                    "uuid": "69f15bbf-bc59-4964-83a9-4715d2b44158"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 48.74,
+                        "y": 25.89
+                    },
+                    "uuid": "26cf0e34-4b1e-4228-8d22-b0e3c044b081"
+                },
+                {
+                    "description": "Ilha PTH 2 [/DRAIN] de Q1",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 35.0
+                    },
+                    "uuid": "bdb233a3-c9f8-411e-8ae3-0149e3c288df"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de HS1 em F.Silkscreen",
+                    "pos": {
+                        "x": 48.74,
+                        "y": 25.89
+                    },
+                    "uuid": "26cf0e34-4b1e-4228-8d22-b0e3c044b081"
+                },
+                {
+                    "description": "Ilha PTH 3 [/SW] de Q1",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 32.46
+                    },
+                    "uuid": "8bdbe6f7-91fe-4455-84dc-d370effebb60"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de Q1 em F.Silkscreen",
+                    "pos": {
+                        "x": 45.443,
+                        "y": 36.85
+                    },
+                    "uuid": "82385d91-3acd-4317-a740-8be5db637df7"
+                },
+                {
+                    "description": "Ilha PTH 1 [/GATE] de Q1",
+                    "pos": {
+                        "x": 48.6,
+                        "y": 37.54
+                    },
+                    "uuid": "69f15bbf-bc59-4964-83a9-4715d2b44158"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C6 em F.Silkscreen",
+                    "pos": {
+                        "x": 65.026,
+                        "y": 84.88
+                    },
+                    "uuid": "d587b3a3-83a2-42d6-bc6d-2541260248a0"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VCC] de C6",
+                    "pos": {
+                        "x": 64.0,
+                        "y": 85.05
+                    },
+                    "uuid": "659842b6-67f5-4595-8ca3-5e6b277be406"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C6 em F.Silkscreen",
+                    "pos": {
+                        "x": 62.28,
+                        "y": 84.88
+                    },
+                    "uuid": "b593c20f-3ea9-463b-8e41-993bc717095c"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VCC] de C6",
+                    "pos": {
+                        "x": 64.0,
+                        "y": 85.05
+                    },
+                    "uuid": "659842b6-67f5-4595-8ca3-5e6b277be406"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C6 em F.Silkscreen",
+                    "pos": {
+                        "x": 62.974,
+                        "y": 90.22
+                    },
+                    "uuid": "67edf86d-98a9-447d-885c-0521faea8619"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C6",
+                    "pos": {
+                        "x": 64.0,
+                        "y": 90.05
+                    },
+                    "uuid": "91de7001-7c2d-4df2-a2d8-2360d3bf5589"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C6 em F.Silkscreen",
+                    "pos": {
+                        "x": 65.72,
+                        "y": 90.22
+                    },
+                    "uuid": "24e35be1-813c-4c5e-964f-8d9ba9160fa5"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C6",
+                    "pos": {
+                        "x": 64.0,
+                        "y": 90.05
+                    },
+                    "uuid": "91de7001-7c2d-4df2-a2d8-2360d3bf5589"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referência do U2",
+                    "pos": {
+                        "x": 95.14,
+                        "y": 65.959999
+                    },
+                    "uuid": "67335af3-88ce-4147-926a-595445892627"
+                },
+                {
+                    "description": "Ilha PTH 2 [SGND] de U2",
+                    "pos": {
+                        "x": 95.5,
+                        "y": 65.96
+                    },
+                    "uuid": "dd896137-e44d-41db-9baa-0cadcd4cf605"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W7 em F.Silkscreen",
+                    "pos": {
+                        "x": 86.25,
+                        "y": 84.25
+                    },
+                    "uuid": "ac0c409d-dc65-4998-989f-0b47c41cbbd9"
+                },
+                {
+                    "description": "Ilha PTH 1 [SGND] de W7",
+                    "pos": {
+                        "x": 86.25,
+                        "y": 84.25
+                    },
+                    "uuid": "b151dd94-13e6-45f7-828a-60146d0e6a9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W7 em F.Silkscreen",
+                    "pos": {
+                        "x": 86.25,
+                        "y": 84.25
+                    },
+                    "uuid": "ac0c409d-dc65-4998-989f-0b47c41cbbd9"
+                },
+                {
+                    "description": "Ilha PTH 1 [SGND] de W7",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 84.25
+                    },
+                    "uuid": "a39ce8f7-93ac-46d7-8063-4575a8feab01"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 60.482,
+                        "y": 93.5
+                    },
+                    "uuid": "f1ac1f39-50bf-48f9-8be5-387b7b767a4a"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.105,
+                        "y": 92.62
+                    },
+                    "uuid": "9953c4a6-d706-4f9f-a1b8-96bc96cc4b5a"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.126,
+                        "y": 92.58
+                    },
+                    "uuid": "97b90e18-b6fc-43bd-b56c-2b2b7afff8e6"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.146,
+                        "y": 92.54
+                    },
+                    "uuid": "7eec6ad7-a742-4a58-8251-bb9d1a658999"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.166,
+                        "y": 92.5
+                    },
+                    "uuid": "34ad6f89-2bf0-482a-b05e-162dea67639e"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.185,
+                        "y": 92.46
+                    },
+                    "uuid": "617135e8-0d1b-4458-ad6f-cf1e51bb9c58"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.204,
+                        "y": 92.42
+                    },
+                    "uuid": "3b8494e8-a701-4270-ba9d-e0e43718b58b"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.222,
+                        "y": 92.38
+                    },
+                    "uuid": "6b57c810-63bc-44fa-8888-0e8e56d90a3c"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.24,
+                        "y": 92.34
+                    },
+                    "uuid": "92145b5f-7c86-43f0-8f0d-1c1dbec912f3"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.257,
+                        "y": 92.3
+                    },
+                    "uuid": "3d66a52e-6450-4604-8c48-fdae033b4103"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 61.273,
+                        "y": 92.26
+                    },
+                    "uuid": "327b4e3e-0440-4700-a1a2-6ac15582f782"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W4 em F.Silkscreen",
+                    "pos": {
+                        "x": 38.25,
+                        "y": 78.75
+                    },
+                    "uuid": "7dd8a11a-9f72-4aa6-be53-7618c04dc1f1"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VREF] de W4",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 78.75
+                    },
+                    "uuid": "812dbeaf-d1ab-4a55-8766-6fdeaa6a6a83"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W4 em F.Silkscreen",
+                    "pos": {
+                        "x": 38.25,
+                        "y": 78.75
+                    },
+                    "uuid": "7dd8a11a-9f72-4aa6-be53-7618c04dc1f1"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VREF] de W4",
+                    "pos": {
+                        "x": 38.25,
+                        "y": 78.75
+                    },
+                    "uuid": "f63caaf1-5269-4ed7-b5f6-f203d76d916f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W2 em F.Silkscreen",
+                    "pos": {
+                        "x": 28.25,
+                        "y": 68.5
+                    },
+                    "uuid": "63be9f1f-6155-49be-a7ee-15c68cae955a"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de W2",
+                    "pos": {
+                        "x": 28.25,
+                        "y": 68.5
+                    },
+                    "uuid": "3f1ef915-ee64-471b-b2e6-0c7b909dff93"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W2 em F.Silkscreen",
+                    "pos": {
+                        "x": 28.25,
+                        "y": 68.5
+                    },
+                    "uuid": "63be9f1f-6155-49be-a7ee-15c68cae955a"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de W2",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 68.5
+                    },
+                    "uuid": "19b69244-7b71-4f41-ad75-3f42395d26aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Campo de referência do TP6",
+                    "pos": {
+                        "x": 48.75,
+                        "y": 87.0
+                    },
+                    "uuid": "ffcd89a4-04b6-4d0d-8937-0a5970446821"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VREF] de TP6",
+                    "pos": {
+                        "x": 48.75,
+                        "y": 87.0
+                    },
+                    "uuid": "f6cea0f2-945d-4e27-b3f9-7521704d4a71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C4 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.38,
+                        "y": 83.82
+                    },
+                    "uuid": "7a4efe2d-1ce2-4bd6-83d6-8cc7e57220ed"
+                },
+                {
+                    "description": "Ilha PTH 1 [Net-(U1-RC)] de C4",
+                    "pos": {
+                        "x": 46.5,
+                        "y": 82.45
+                    },
+                    "uuid": "e32d13c6-a54d-4f2c-a1a5-848c4116607c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C4 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.38,
+                        "y": 81.417
+                    },
+                    "uuid": "cd8a0842-1b0f-4f60-a0e0-928c1e002239"
+                },
+                {
+                    "description": "Ilha PTH 1 [Net-(U1-RC)] de C4",
+                    "pos": {
+                        "x": 46.5,
+                        "y": 82.45
+                    },
+                    "uuid": "e32d13c6-a54d-4f2c-a1a5-848c4116607c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C4 em F.Silkscreen",
+                    "pos": {
+                        "x": 51.62,
+                        "y": 81.08
+                    },
+                    "uuid": "c119b944-6107-4e9c-a0ea-cf4bce4ab8fe"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C4",
+                    "pos": {
+                        "x": 51.5,
+                        "y": 82.45
+                    },
+                    "uuid": "6699084a-1f9e-4b2c-a0cd-dcf0153c4261"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W1 em F.Silkscreen",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 70.25
+                    },
+                    "uuid": "b2300bb8-735b-4a5d-9ee1-b4aa238c546b"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VCC] de W1",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 70.25
+                    },
+                    "uuid": "3de778a2-9f26-4fd6-a5ee-40e70b54254b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W1 em F.Silkscreen",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 70.25
+                    },
+                    "uuid": "b2300bb8-735b-4a5d-9ee1-b4aa238c546b"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VCC] de W1",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 77.75
+                    },
+                    "uuid": "6209a866-3934-4487-bdb3-d08128792c3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W6 em F.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 72.0
+                    },
+                    "uuid": "afed6a9c-6a0f-4686-a619-f19b2c08d474"
+                },
+                {
+                    "description": "Ilha PTH 1 [PGND] de W6",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 72.0
+                    },
+                    "uuid": "e2bbea81-430d-4f0c-acbf-912ee31477f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W6 em F.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 72.0
+                    },
+                    "uuid": "afed6a9c-6a0f-4686-a619-f19b2c08d474"
+                },
+                {
+                    "description": "Ilha PTH 1 [PGND] de W6",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 72.0
+                    },
+                    "uuid": "b327f273-8f32-40eb-bbdb-f86af8c08506"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C4 em F.Silkscreen",
+                    "pos": {
+                        "x": 51.62,
+                        "y": 83.483
+                    },
+                    "uuid": "7ef83a3c-6f9c-4bb2-bcf8-a25c76ce18ed"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C4",
+                    "pos": {
+                        "x": 51.5,
+                        "y": 82.45
+                    },
+                    "uuid": "6699084a-1f9e-4b2c-a0cd-dcf0153c4261"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.26
+                    },
+                    "uuid": "105616af-ae44-448d-a018-cd7e2a5e81ed"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.3
+                    },
+                    "uuid": "ddda0f8d-016e-431f-ac53-61d45c5f3179"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.34
+                    },
+                    "uuid": "85c0c4a7-6880-48c5-b05f-2a2b358c1c11"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.38
+                    },
+                    "uuid": "0f570961-a2fe-4d89-a065-de906e8d5e89"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.42
+                    },
+                    "uuid": "f06234fb-8724-4d60-896c-17b94d13fbaf"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.46
+                    },
+                    "uuid": "ca3f4b63-ea01-4080-993e-49810bbcebf7"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.5
+                    },
+                    "uuid": "2403bd89-02b8-4d2c-a6e3-5199ecde8e30"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.54
+                    },
+                    "uuid": "a9dc9cc5-03cc-433d-af6c-015c43fe896d"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.58
+                    },
+                    "uuid": "a3e0447b-ffff-4b20-949f-b6a7acaa3bdd"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C5 em F.Silkscreen",
+                    "pos": {
+                        "x": 56.46,
+                        "y": 92.62
+                    },
+                    "uuid": "5136c84f-0200-4475-b167-81551a5b1080"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C5",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 92.45
+                    },
+                    "uuid": "4314ce0f-6d74-432c-ac1e-d3ed04b290c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C7 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.08,
+                        "y": 91.504
+                    },
+                    "uuid": "523aa5d0-65d3-4a92-a877-62a38d05ecf3"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VREF] de C7",
+                    "pos": {
+                        "x": 46.25,
+                        "y": 92.53
+                    },
+                    "uuid": "a98c94dc-f581-43dc-9437-9a2560bab22b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C7 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.08,
+                        "y": 94.25
+                    },
+                    "uuid": "709f634d-0c8a-4732-b07c-982834afa8fd"
+                },
+                {
+                    "description": "Ilha PTH 1 [/VREF] de C7",
+                    "pos": {
+                        "x": 46.25,
+                        "y": 92.53
+                    },
+                    "uuid": "a98c94dc-f581-43dc-9437-9a2560bab22b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C7 em F.Silkscreen",
+                    "pos": {
+                        "x": 51.42,
+                        "y": 93.556
+                    },
+                    "uuid": "48e10018-3692-4d5e-bca4-7627403ae2e6"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C7",
+                    "pos": {
+                        "x": 51.25,
+                        "y": 92.53
+                    },
+                    "uuid": "5672cb7c-bae7-43d2-9b0a-b495f618f427"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C7 em F.Silkscreen",
+                    "pos": {
+                        "x": 51.42,
+                        "y": 94.25
+                    },
+                    "uuid": "53841950-6fde-4296-bcf1-c81a3cb8366f"
+                },
+                {
+                    "description": "Ilha PTH 1 [PGND] de W5",
+                    "pos": {
+                        "x": 46.75,
+                        "y": 95.25
+                    },
+                    "uuid": "90e2ced2-b8d5-462c-b6e1-cb4767794487"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C7 em F.Silkscreen",
+                    "pos": {
+                        "x": 51.42,
+                        "y": 90.81
+                    },
+                    "uuid": "ae5d0dcc-36d3-4a31-95d7-117dc7323a32"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C7",
+                    "pos": {
+                        "x": 51.25,
+                        "y": 92.53
+                    },
+                    "uuid": "5672cb7c-bae7-43d2-9b0a-b495f618f427"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W5 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.75,
+                        "y": 95.25
+                    },
+                    "uuid": "039bca58-5edc-4c80-bdae-6e81f5f469aa"
+                },
+                {
+                    "description": "Ilha PTH 1 [PGND] de W5",
+                    "pos": {
+                        "x": 46.75,
+                        "y": 95.25
+                    },
+                    "uuid": "90e2ced2-b8d5-462c-b6e1-cb4767794487"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W5 em F.Silkscreen",
+                    "pos": {
+                        "x": 46.75,
+                        "y": 95.25
+                    },
+                    "uuid": "039bca58-5edc-4c80-bdae-6e81f5f469aa"
+                },
+                {
+                    "description": "Ilha PTH 1 [PGND] de W5",
+                    "pos": {
+                        "x": 39.25,
+                        "y": 95.25
+                    },
+                    "uuid": "b8f157e7-ee3b-4f91-ad7c-ec69caaf0dd9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C8 em F.Silkscreen",
+                    "pos": {
+                        "x": 58.13,
+                        "y": 58.987
+                    },
+                    "uuid": "ed6033c9-a330-4f65-ba48-5ace5cf0380b"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de C8",
+                    "pos": {
+                        "x": 58.25,
+                        "y": 60.02
+                    },
+                    "uuid": "a2a98779-5f93-4b61-9060-8ca3007b2df0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C8 em F.Silkscreen",
+                    "pos": {
+                        "x": 58.13,
+                        "y": 61.39
+                    },
+                    "uuid": "c4895ac4-238d-4124-ae40-48771281838d"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de C8",
+                    "pos": {
+                        "x": 58.25,
+                        "y": 60.02
+                    },
+                    "uuid": "a2a98779-5f93-4b61-9060-8ca3007b2df0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C8 em F.Silkscreen",
+                    "pos": {
+                        "x": 63.37,
+                        "y": 61.053
+                    },
+                    "uuid": "338b21a8-8dfa-4b43-9eb2-ec5c9581ee1b"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C8",
+                    "pos": {
+                        "x": 63.25,
+                        "y": 60.02
+                    },
+                    "uuid": "fee75214-1838-448a-b999-3a8846290dd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C8 em F.Silkscreen",
+                    "pos": {
+                        "x": 63.37,
+                        "y": 58.65
+                    },
+                    "uuid": "768e17c0-994e-44d9-8884-64e8931c6215"
+                },
+                {
+                    "description": "Ilha PTH 2 [PGND] de C8",
+                    "pos": {
+                        "x": 63.25,
+                        "y": 60.02
+                    },
+                    "uuid": "fee75214-1838-448a-b999-3a8846290dd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto da PCI 'PRIMARIO - ALTA TENSAO' em F.Silkscreen",
+                    "pos": {
+                        "x": 13.0,
+                        "y": 2.2
+                    },
+                    "uuid": "4a73f052-d4e6-42dc-81cc-9e6885a7ad25"
+                },
+                {
+                    "description": "ilha NPTH de H1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 4.0
+                    },
+                    "uuid": "6abcdc7c-0be1-44bf-bfee-655cccafaa7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D3 em F.Silkscreen",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 55.72
+                    },
+                    "uuid": "ddaff804-b9d0-4f73-bf92-e1c2c44c7eeb"
+                },
+                {
+                    "description": "Ilha PTH 2 [/GATE] de D3",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 54.68
+                    },
+                    "uuid": "17e068d9-2bbd-443a-a832-b6d98e36db99"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de D3 em F.Silkscreen",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 61.26
+                    },
+                    "uuid": "f6329517-9399-4d64-a441-c23d9b923bb9"
+                },
+                {
+                    "description": "Ilha PTH 1 [/DRV] de D3",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.3
+                    },
+                    "uuid": "3964b268-a4cb-4e28-9ec4-91bdb442662f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C3 em F.Silkscreen",
+                    "pos": {
+                        "x": 31.717,
+                        "y": 61.45
+                    },
+                    "uuid": "bd59604d-c3b2-461d-a15f-f590b2de6605"
+                },
+                {
+                    "description": "Ilha PTH 1 [/CS] de C3",
+                    "pos": {
+                        "x": 32.75,
+                        "y": 61.33
+                    },
+                    "uuid": "d5c5db52-d4e7-42f1-adc1-692b1628086a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de C3 em F.Silkscreen",
+                    "pos": {
+                        "x": 34.12,
+                        "y": 61.45
+                    },
+                    "uuid": "7aa16ec7-8cfc-4de5-ba6e-8eea4d49515f"
+                },
+                {
+                    "description": "Ilha PTH 1 [/CS] de C3",
+                    "pos": {
+                        "x": 32.75,
+                        "y": 61.33
+                    },
+                    "uuid": "d5c5db52-d4e7-42f1-adc1-692b1628086a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W3 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 65.25
+                    },
+                    "uuid": "e37af392-1f59-4dac-818b-600e257d78fa"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de W3",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 65.25
+                    },
+                    "uuid": "289c1288-f2b8-46c6-9711-9786a11e0055"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de W3 em F.Silkscreen",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 65.25
+                    },
+                    "uuid": "e37af392-1f59-4dac-818b-600e257d78fa"
+                },
+                {
+                    "description": "Ilha PTH 1 [/COMP] de W3",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 65.25
+                    },
+                    "uuid": "3d3a9717-11ba-475a-b6f7-a095f0c5c651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

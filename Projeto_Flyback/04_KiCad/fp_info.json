@@ -15,7 +15,8 @@
     "y": 0.0,
     "sx": 2.0,
     "sy": 2.0,
-    "drill": 1.0
+    "drill": 1.0,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -23,7 +24,8 @@
     "y": 0.0,
     "sx": 2.0,
     "sy": 2.0,
-    "drill": 1.0
+    "drill": 1.0,
+    "quadrada": false
    }
   ]
  },
@@ -43,7 +45,8 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -51,7 +54,8 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
@@ -71,7 +75,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -79,7 +84,68 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
+   }
+  ]
+ },
+ "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm": {
+  "w": 11.05,
+  "h": 5.55,
+  "x0": -3.025,
+  "y0": -2.775,
+  "cw": 11.09,
+  "ch": 5.59,
+  "cx0": -3.045,
+  "cy0": -2.795,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 5.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   }
+  ]
+ },
+ "Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm": {
+  "w": 13.05,
+  "h": 5.55,
+  "x0": -1.525,
+  "y0": -2.775,
+  "cw": 13.09,
+  "ch": 5.59,
+  "cx0": -1.545,
+  "cy0": -2.795,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 10.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
    }
   ]
  },
@@ -99,7 +165,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "2",
@@ -107,19 +174,50 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
- "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm": {
-  "w": 12.55,
-  "h": 5.55,
-  "x0": -1.275,
-  "y0": -2.775,
-  "cw": 12.59,
-  "ch": 5.59,
-  "cx0": -1.295,
-  "cy0": -2.795,
+ "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm": {
+  "w": 7.15,
+  "h": 3.75,
+  "x0": -1.075,
+  "y0": -1.875,
+  "cw": 7.19,
+  "ch": 3.79,
+  "cx0": -1.095,
+  "cy0": -1.895,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 5.0,
+    "y": 0.0,
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
+   }
+  ]
+ },
+ "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4": {
+  "w": 13.55,
+  "h": 6.55,
+  "x0": -1.775,
+  "y0": -3.275,
+  "cw": 13.59,
+  "ch": 6.59,
+  "cx0": -1.795,
+  "cy0": -3.295,
   "pads": [
    {
     "num": "1",
@@ -127,7 +225,8 @@
     "y": 0.0,
     "sx": 2.0,
     "sy": 2.0,
-    "drill": 1.0
+    "drill": 1.0,
+    "quadrada": false
    },
    {
     "num": "2",
@@ -135,63 +234,38 @@
     "y": 0.0,
     "sx": 2.0,
     "sy": 2.0,
-    "drill": 1.0
+    "drill": 1.0,
+    "quadrada": false
    }
   ]
  },
- "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P10.00mm": {
-  "w": 12.55,
+ "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3": {
+  "w": 18.55,
   "h": 5.55,
-  "x0": -1.275,
+  "x0": -1.775,
   "y0": -2.775,
-  "cw": 12.59,
+  "cw": 18.59,
   "ch": 5.59,
-  "cx0": -1.295,
+  "cx0": -1.795,
   "cy0": -2.795,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 10.0,
+    "x": 15.0,
     "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0
-   }
-  ]
- },
- "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P7.50mm": {
-  "w": 10.05,
-  "h": 5.55,
-  "x0": -1.275,
-  "y0": -2.775,
-  "cw": 10.09,
-  "ch": 5.59,
-  "cx0": -1.295,
-  "cy0": -2.795,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0
-   },
-   {
-    "num": "2",
-    "x": 7.5,
-    "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
@@ -211,7 +285,8 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "2",
@@ -219,19 +294,20 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
- "Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm": {
-  "w": 7.55,
-  "h": 3.05,
-  "x0": -1.275,
-  "y0": -1.525,
-  "cw": 7.59,
-  "ch": 3.09,
-  "cx0": -1.295,
-  "cy0": -1.545,
+ "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2": {
+  "w": 7.75,
+  "h": 4.05,
+  "x0": -1.375,
+  "y0": -2.025,
+  "cw": 7.79,
+  "ch": 4.09,
+  "cx0": -1.395,
+  "cy0": -2.045,
   "pads": [
    {
     "num": "1",
@@ -239,7 +315,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "2",
@@ -247,7 +324,38 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
+   }
+  ]
+ },
+ "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2": {
+  "w": 7.75,
+  "h": 5.05,
+  "x0": -1.375,
+  "y0": -2.525,
+  "cw": 7.79,
+  "ch": 5.09,
+  "cx0": -1.395,
+  "cy0": -2.545,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 5.0,
+    "y": 0.0,
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
@@ -267,7 +375,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -275,7 +384,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
@@ -295,7 +405,8 @@
     "y": 0.0,
     "sx": 2.2,
     "sy": 2.2,
-    "drill": 1.1
+    "drill": 1.1,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -303,7 +414,38 @@
     "y": 0.0,
     "sx": 2.2,
     "sy": 2.2,
-    "drill": 1.1
+    "drill": 1.1,
+    "quadrada": false
+   }
+  ]
+ },
+ "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal": {
+  "w": 10.37,
+  "h": 3.25,
+  "x0": -1.375,
+  "y0": -1.625,
+  "cw": 10.41,
+  "ch": 3.29,
+  "cx0": -1.395,
+  "cy0": -1.645,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.2,
+    "sy": 2.2,
+    "drill": 1.1,
+    "quadrada": true
+   },
+   {
+    "num": "2",
+    "x": 7.62,
+    "y": 0.0,
+    "sx": 2.2,
+    "sy": 2.2,
+    "drill": 1.1,
+    "quadrada": false
    }
   ]
  },
@@ -323,7 +465,8 @@
     "y": 0.0,
     "sx": 3.2,
     "sy": 3.2,
-    "drill": 1.6
+    "drill": 1.6,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -331,7 +474,8 @@
     "y": 0.0,
     "sx": 3.2,
     "sy": 3.2,
-    "drill": 1.6
+    "drill": 1.6,
+    "quadrada": false
    },
    {
     "num": "3",
@@ -339,7 +483,8 @@
     "y": 0.0,
     "sx": 3.2,
     "sy": 3.2,
-    "drill": 1.6
+    "drill": 1.6,
+    "quadrada": false
    },
    {
     "num": "4",
@@ -347,107 +492,80 @@
     "y": 0.0,
     "sx": 3.2,
     "sy": 3.2,
-    "drill": 1.6
+    "drill": 1.6,
+    "quadrada": false
    }
   ]
  },
- "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal": {
-  "w": 26.36,
-  "h": 6.91,
-  "x0": -1.625,
-  "y0": -3.455,
-  "cw": 26.4,
-  "ch": 6.95,
-  "cx0": -1.645,
-  "cy0": -3.475,
+ "Fuse:Fuseholder_TR5_Littelfuse_No560_No460": {
+  "w": 10.05,
+  "h": 10.05,
+  "x0": -2.485,
+  "y0": -5.015,
+  "cw": 10.09,
+  "ch": 10.09,
+  "cx0": -2.505,
+  "cy0": -5.035,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 2.7,
-    "sy": 2.7,
-    "drill": 1.7
-   },
-   {
-    "num": "1",
-    "x": 6.76,
-    "y": 0.0,
-    "sx": 2.7,
-    "sy": 2.7,
-    "drill": 1.7
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 16.35,
-    "y": 0.0,
-    "sx": 2.7,
-    "sy": 2.7,
-    "drill": 1.7
-   },
-   {
-    "num": "2",
-    "x": 23.11,
-    "y": 0.0,
-    "sx": 2.7,
-    "sy": 2.7,
-    "drill": 1.7
+    "x": 5.08,
+    "y": 0.01,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
    }
   ]
  },
- "Inductor_THT:Choke_Schaffner_RN214-04-15.5x23.0mm": {
-  "w": 16.335,
-  "h": 23.835,
-  "x0": -2.06,
-  "y0": -7.06,
-  "cw": 16.09,
-  "ch": 23.59,
+ "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm": {
+  "w": 27.35,
+  "h": 9.7,
+  "x0": -1.775,
+  "y0": -1.775,
+  "cw": 27.39,
+  "ch": 9.74,
   "cx0": -1.795,
-  "cy0": -6.795,
+  "cy0": -1.795,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 0.9
+    "sx": 3.0,
+    "sy": 3.0,
+    "drill": 2.0,
+    "quadrada": false
    },
    {
-    "num": "2",
-    "x": 12.5,
+    "num": "1",
+    "x": 23.8,
     "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 0.9
-   },
-   {
-    "num": "3",
-    "x": 0.0,
-    "y": 10.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 0.9
-   },
-   {
-    "num": "4",
-    "x": 12.5,
-    "y": 10.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 0.9
+    "sx": 3.0,
+    "sy": 3.0,
+    "drill": 2.0,
+    "quadrada": false
    }
   ]
  },
- "Inductor_THT:L_Radial_D7.0mm_P3.00mm": {
-  "w": 7.55,
-  "h": 7.55,
-  "x0": -2.275,
-  "y0": -3.775,
-  "cw": 7.592482,
-  "ch": 7.59248,
-  "cx0": -2.297483,
-  "cy0": -3.79624,
+ "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP": {
+  "w": 10.05,
+  "h": 10.05,
+  "x0": -2.525,
+  "y0": -5.025,
+  "cw": 10.087482,
+  "ch": 10.095028,
+  "cx0": -2.542483,
+  "cy0": -5.047514,
   "pads": [
    {
     "num": "1",
@@ -455,15 +573,17 @@
     "y": 0.0,
     "sx": 2.6,
     "sy": 2.6,
-    "drill": 1.3
+    "drill": 1.3,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 3.0,
+    "x": 5.0,
     "y": 0.0,
     "sx": 2.6,
     "sy": 2.6,
-    "drill": 1.3
+    "drill": 1.3,
+    "quadrada": false
    }
   ]
  },
@@ -483,18 +603,19 @@
     "y": 0.0,
     "sx": 3.2,
     "sy": 3.2,
-    "drill": 3.2
+    "drill": 3.2,
+    "quadrada": false
    }
   ]
  },
- "Package_DIP:DIP-4_W7.62mm": {
-  "w": 9.78,
+ "Package_DIP:DIP-4_W10.16mm": {
+  "w": 12.31,
   "h": 5.64,
-  "x0": -1.085,
+  "x0": -1.075,
   "y0": -1.545,
-  "cw": 9.82,
+  "cw": 12.35,
   "ch": 5.68,
-  "cx0": -1.105,
+  "cx0": -1.095,
   "cy0": -1.565,
   "pads": [
    {
@@ -503,7 +624,8 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -511,144 +633,149 @@
     "y": 2.54,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "3",
-    "x": 7.62,
+    "x": 10.16,
     "y": 2.54,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "4",
-    "x": 7.62,
+    "x": 10.16,
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
- "Package_DIP:DIP-8_W7.62mm": {
-  "w": 9.78,
+ "Package_DIP:DIP-8_W7.62mm_LongPads": {
+  "w": 10.57,
   "h": 10.71,
-  "x0": -1.085,
+  "x0": -1.475,
   "y0": -1.545,
-  "cw": 9.82,
+  "cw": 10.61,
   "ch": 10.75,
-  "cx0": -1.105,
+  "cx0": -1.495,
   "cy0": -1.565,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": true
    },
    {
     "num": "2",
     "x": 0.0,
     "y": 2.54,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "3",
     "x": 0.0,
     "y": 5.08,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "4",
     "x": 0.0,
     "y": 7.62,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "5",
     "x": 7.62,
     "y": 7.62,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "6",
     "x": 7.62,
     "y": 5.08,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "7",
     "x": 7.62,
     "y": 2.54,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "8",
     "x": 7.62,
     "y": 0.0,
-    "sx": 1.6,
+    "sx": 2.4,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
- "Package_TO_SOT_THT:TO-220-3_Vertical": {
-  "w": 10.55,
-  "h": 4.95,
-  "x0": -2.735,
-  "y0": -3.425,
-  "cw": 10.59,
-  "ch": 4.99,
-  "cx0": -2.755,
-  "cy0": -3.445,
+ "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical": {
+  "w": 7.68,
+  "h": 3.05,
+  "x0": -1.525,
+  "y0": -1.525,
+  "cw": 7.72,
+  "ch": 3.09,
+  "cx0": -1.545,
+  "cy0": -1.545,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 1.905,
-    "sy": 2.0,
-    "drill": 1.1
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 2.54,
-    "y": 0.0,
-    "sx": 1.905,
-    "sy": 2.0,
-    "drill": 1.1
-   },
-   {
-    "num": "3",
     "x": 5.08,
     "y": 0.0,
-    "sx": 1.905,
-    "sy": 2.0,
-    "drill": 1.1
+    "sx": 1.6,
+    "sy": 1.6,
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
- "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal": {
-  "w": 12.31,
+ "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal": {
+  "w": 9.77,
   "h": 3.05,
   "x0": -1.075,
   "y0": -1.525,
-  "cw": 12.35,
+  "cw": 9.81,
   "ch": 3.09,
   "cx0": -1.095,
   "cy0": -1.545,
@@ -659,26 +786,28 @@
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 10.16,
+    "x": 7.62,
     "y": 0.0,
     "sx": 1.6,
     "sy": 1.6,
-    "drill": 0.8
+    "drill": 0.8,
+    "quadrada": false
    }
   ]
  },
- "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal": {
-  "w": 15.65,
+ "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical": {
+  "w": 8.63,
   "h": 4.15,
-  "x0": -1.475,
+  "x0": -2.075,
   "y0": -2.075,
-  "cw": 15.69,
+  "cw": 8.67,
   "ch": 4.19,
-  "cx0": -1.495,
+  "cx0": -2.095,
   "cy0": -2.095,
   "pads": [
    {
@@ -687,26 +816,28 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 12.7,
+    "x": 5.08,
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
- "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal": {
-  "w": 18.19,
+ "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical": {
+  "w": 9.08,
   "h": 5.05,
-  "x0": -1.475,
+  "x0": -2.525,
   "y0": -2.525,
-  "cw": 18.23,
+  "cw": 9.12,
   "ch": 5.09,
-  "cx0": -1.495,
+  "cx0": -2.545,
   "cy0": -2.545,
   "pads": [
    {
@@ -715,15 +846,47 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "2",
-    "x": 15.24,
+    "x": 5.08,
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
+   }
+  ]
+ },
+ "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical": {
+  "w": 9.83,
+  "h": 6.55,
+  "x0": -3.275,
+  "y0": -3.275,
+  "cw": 9.87,
+  "ch": 6.59,
+  "cx0": -3.295,
+  "cy0": -3.295,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 5.08,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
@@ -743,7 +906,8 @@
     "y": 0.0,
     "sx": 2.6,
     "sy": 2.6,
-    "drill": 1.3
+    "drill": 1.3,
+    "quadrada": true
    },
    {
     "num": "2",
@@ -751,7 +915,8 @@
     "y": 0.0,
     "sx": 2.6,
     "sy": 2.6,
-    "drill": 1.3
+    "drill": 1.3,
+    "quadrada": false
    }
   ]
  },
@@ -771,35 +936,86 @@
     "y": 0.0,
     "sx": 2.0,
     "sy": 2.0,
-    "drill": 1.0
+    "drill": 1.0,
+    "quadrada": false
    }
   ]
  },
- "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm": {
-  "w": 12.55,
-  "h": 4.75,
-  "x0": -2.525,
-  "y0": -1.555,
-  "cw": 12.59,
-  "ch": 4.79,
-  "cx0": -2.545,
-  "cy0": -1.575,
+ "fonte:Choke_Schaffner_RN214_Furo1.3": {
+  "w": 16.335,
+  "h": 23.835,
+  "x0": -2.06,
+  "y0": -7.06,
+  "cw": 16.09,
+  "ch": 23.59,
+  "cx0": -1.795,
+  "cy0": -6.795,
   "pads": [
    {
     "num": "1",
     "x": 0.0,
     "y": 0.0,
-    "sx": 1.8,
-    "sy": 1.8,
-    "drill": 0.8
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.3,
+    "quadrada": true
+   },
+   {
+    "num": "2",
+    "x": 12.5,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.3,
+    "quadrada": false
+   },
+   {
+    "num": "3",
+    "x": 0.0,
+    "y": 10.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.3,
+    "quadrada": false
+   },
+   {
+    "num": "4",
+    "x": 12.5,
+    "y": 10.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.3,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2": {
+  "w": 16.05,
+  "h": 5.55,
+  "x0": -4.275,
+  "y0": -1.675,
+  "cw": 16.09,
+  "ch": 5.59,
+  "cx0": -4.295,
+  "cy0": -1.695,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.2,
+    "sy": 2.2,
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "2",
     "x": 7.5,
-    "y": 1.63333,
-    "sx": 1.8,
-    "sy": 1.8,
-    "drill": 0.8
+    "y": 2.2,
+    "sx": 2.2,
+    "sy": 2.2,
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  },
@@ -819,7 +1035,8 @@
     "y": 0.0,
     "sx": 1.5,
     "sy": 1.5,
-    "drill": 0.8
+    "drill": 0.9,
+    "quadrada": false
    },
    {
     "num": "2",
@@ -827,7 +1044,8 @@
     "y": 0.0,
     "sx": 1.5,
     "sy": 1.5,
-    "drill": 0.8
+    "drill": 0.9,
+    "quadrada": false
    },
    {
     "num": "1",
@@ -835,11 +1053,90 @@
     "y": 0.0,
     "sx": 1.5,
     "sy": 1.5,
-    "drill": 0.8
+    "drill": 0.9,
+    "quadrada": true
    }
   ]
  },
- "fonte:Trafo_EE30_10pin": {
+ "fonte:TO-220-3_Vertical_Furo1.3": {
+  "w": 10.55,
+  "h": 4.95,
+  "x0": -2.735,
+  "y0": -3.425,
+  "cw": 10.59,
+  "ch": 4.99,
+  "cx0": -2.755,
+  "cy0": -3.445,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 1.8,
+    "sy": 3.0,
+    "drill": 1.2,
+    "quadrada": true
+   },
+   {
+    "num": "2",
+    "x": 2.54,
+    "y": 0.0,
+    "sx": 1.8,
+    "sy": 3.0,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "3",
+    "x": 5.08,
+    "y": 0.0,
+    "sx": 1.8,
+    "sy": 3.0,
+    "drill": 1.2,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:TO-220F-3_Vertical_Furo1.3": {
+  "w": 10.81,
+  "h": 5.26,
+  "x0": -2.865,
+  "y0": -3.325,
+  "cw": 10.85,
+  "ch": 5.3,
+  "cx0": -2.885,
+  "cy0": -3.345,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.6,
+    "drill": 1.3,
+    "quadrada": true
+   },
+   {
+    "num": "2",
+    "x": 2.54,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.6,
+    "drill": 1.3,
+    "quadrada": false
+   },
+   {
+    "num": "3",
+    "x": 5.08,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.6,
+    "drill": 1.3,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:Trafo_EE30_15_14_12pin": {
   "w": 33.05,
   "h": 33.05,
   "x0": -16.525,
@@ -851,83 +1148,111 @@
   "pads": [
    {
     "num": "1",
-    "x": -11.25,
-    "y": -10.0,
-    "sx": 2.0,
+    "x": -11.5,
+    "y": -12.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": true
    },
    {
     "num": "2",
-    "x": -11.25,
-    "y": -5.0,
-    "sx": 2.0,
+    "x": -11.5,
+    "y": -7.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "3",
-    "x": -11.25,
-    "y": 0.0,
-    "sx": 2.0,
+    "x": -11.5,
+    "y": -2.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "4",
-    "x": -11.25,
-    "y": 5.0,
-    "sx": 2.0,
+    "x": -11.5,
+    "y": 2.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "5",
-    "x": -11.25,
-    "y": 10.0,
-    "sx": 2.0,
+    "x": -11.5,
+    "y": 7.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "11",
+    "x": -11.5,
+    "y": 12.5,
+    "sx": 3.0,
+    "sy": 2.0,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "12",
+    "x": 11.5,
+    "y": 12.5,
+    "sx": 3.0,
+    "sy": 2.0,
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "6",
-    "x": 11.25,
-    "y": 10.0,
-    "sx": 2.0,
+    "x": 11.5,
+    "y": 7.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "7",
-    "x": 11.25,
-    "y": 5.0,
-    "sx": 2.0,
+    "x": 11.5,
+    "y": 2.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "8",
-    "x": 11.25,
-    "y": 0.0,
-    "sx": 2.0,
+    "x": 11.5,
+    "y": -2.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "9",
-    "x": 11.25,
-    "y": -5.0,
-    "sx": 2.0,
+    "x": 11.5,
+    "y": -7.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    },
    {
     "num": "10",
-    "x": 11.25,
-    "y": -10.0,
-    "sx": 2.0,
+    "x": 11.5,
+    "y": -12.5,
+    "sx": 3.0,
     "sy": 2.0,
-    "drill": 1.2
+    "drill": 1.2,
+    "quadrada": false
    }
   ]
  }

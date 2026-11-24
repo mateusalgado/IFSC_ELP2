@@ -1,22 +1,22 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\mateu\\OneDrive\\Documentos\\ELP2\\PROJETO_REV_B\\04_KiCad\\fonte_flyback_12V3A.kicad_sch")
-		(date "2026-11-05T09:23:13")
+		(source "C:\\Users\\mateu\\ELP2\\Projeto_Flyback\\04_KiCad\\fonte_flyback_12V3A.kicad_sch")
+		(date "2026-11-23T21:13:32")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Fonte chaveada flyback 12 V / 3 A - UC3845")
-				(company "IFSC - Eletronica de Potencia II - Mateus Salgado Barboza Costa")
-				(rev "B")
-				(date "2026-11-05")
+				(title "Fonte flyback 12 V / 3 A – UC3845 – rev. B1 – 23/11/2026")
+				(company "IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")
+				(rev "B1")
+				(date "2026-11-23")
 				(source "fonte_flyback_12V3A.kicad_sch")
 				(comment
 					(number "1")
-					(value "")
+					(value "Gerado por 04_KiCad/gera_sch.py (valores B1)")
 				)
 				(comment
 					(number "2")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4c3cb041-a4c5-41a0-9bee-e55779dbd1e9")
+			(tstamps "c40110f1-b466-48ad-be90-a10bf5dc2c3f")
 			(units
 				(unit
 					(name "A")
@@ -153,7 +153,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3be99f0a-315d-4947-b88d-3851b265e2dd")
+			(tstamps "781dad4b-2892-4136-ab67-b3ef3c615fca")
 			(units
 				(unit
 					(name "A")
@@ -171,10 +171,10 @@
 		(comp
 			(ref "C2")
 			(value "22nF 630V")
-			(footprint "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm")
+			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm")
+					(name "Footprint") "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
 				(field
 					(name "Datasheet")
 				)
@@ -207,7 +207,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "45e440e8-0e14-4154-8b09-be192911d33e")
+			(tstamps "38943191-a7af-447c-9127-f3b6a9e13c87")
 			(units
 				(unit
 					(name "A")
@@ -224,7 +224,7 @@
 		)
 		(comp
 			(ref "C3")
-			(value "100p")
+			(value "100pF")
 			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
 			(fields
 				(field
@@ -261,7 +261,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6dc9729f-c9b0-414f-82e9-be1fed8a1f97")
+			(tstamps "afdfc9fa-fb6f-489e-9a8f-c5deec2850c2")
 			(units
 				(unit
 					(name "A")
@@ -315,7 +315,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c59a5ffb-5a0b-4681-98ca-a43d549b097d")
+			(tstamps "a55003ed-00c6-4131-b22c-19fd70122e3d")
 			(units
 				(unit
 					(name "A")
@@ -369,7 +369,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "27ceef49-8055-450a-9fe0-3f4fd76450ed")
+			(tstamps "b6287d5a-342e-44d9-beac-e03e6a8c22de")
 			(units
 				(unit
 					(name "A")
@@ -387,10 +387,10 @@
 		(comp
 			(ref "C6")
 			(value "100n")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
@@ -423,7 +423,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8f61f378-2266-4a7c-88e7-533a11489d8f")
+			(tstamps "40b5acbf-8550-4d0b-a95f-ef535eddae26")
 			(units
 				(unit
 					(name "A")
@@ -441,10 +441,10 @@
 		(comp
 			(ref "C7")
 			(value "1u")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
@@ -477,7 +477,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6f04e88a-8dca-4a89-8286-5833526064d3")
+			(tstamps "1976228b-8041-4cc2-9f5a-a37a3e53ff10")
 			(units
 				(unit
 					(name "A")
@@ -531,7 +531,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "415340f3-91fd-44c0-adbd-d85271108f88")
+			(tstamps "3223ce3b-4b54-491e-8e67-71e08d7c0bee")
 			(units
 				(unit
 					(name "A")
@@ -548,11 +548,11 @@
 		)
 		(comp
 			(ref "C9")
-			(value "2.2nF 100V")
-			(footprint "Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm")
+			(value "2.2nF 250V")
+			(footprint "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm")
+					(name "Footprint") "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
 				(field
 					(name "Datasheet")
 				)
@@ -585,7 +585,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c0f298b1-ff8a-4637-a97c-ecc267de5f03")
+			(tstamps "702fbe03-5a4d-472a-bd78-e42876e10af5")
 			(units
 				(unit
 					(name "A")
@@ -639,7 +639,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab2c3d7a-bbf8-44e9-9fc8-0ecca37d3013")
+			(tstamps "8343802c-8340-4ce0-9fb1-baacac14a2ff")
 			(units
 				(unit
 					(name "A")
@@ -693,7 +693,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "01e5d31f-f290-47a1-98da-e318819c57d5")
+			(tstamps "dbfab843-f6f2-491f-b0d9-9a8bf86f41e1")
 			(units
 				(unit
 					(name "A")
@@ -747,7 +747,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9fe5b58b-bd4a-4562-9da6-23d64ab8f5c7")
+			(tstamps "352e7449-2186-4f3b-82fe-e8764e061809")
 			(units
 				(unit
 					(name "A")
@@ -801,7 +801,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c13e5bb2-8a13-49c7-b058-6537d97edcda")
+			(tstamps "ff59188c-8004-4d0a-9873-57d624978be3")
 			(units
 				(unit
 					(name "A")
@@ -819,10 +819,10 @@
 		(comp
 			(ref "C14")
 			(value "270nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+			(footprint "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+					(name "Footprint") "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
 				(field
 					(name "Datasheet")
 				)
@@ -855,7 +855,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e8b97414-c685-412f-8d65-33ffcae77ca2")
+			(tstamps "6716c9fa-67ca-40fe-908e-cfc81ad34a9b")
 			(units
 				(unit
 					(name "A")
@@ -909,7 +909,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ed2c7bc2-6b3e-4316-8f6b-37ddfddc008c")
+			(tstamps "c8032579-d897-4338-9c82-47083da3fb64")
 			(units
 				(unit
 					(name "A")
@@ -927,10 +927,10 @@
 		(comp
 			(ref "CX2")
 			(value "100nF X2")
-			(footprint "Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3")
+			(footprint "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3")
+					(name "Footprint") "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4")
 				(field
 					(name "Datasheet")
 				)
@@ -963,7 +963,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9f0884fa-3ce8-4433-a713-79eea9f0c218")
+			(tstamps "5711b791-6049-4044-b07e-a2ffb631d3fb")
 			(units
 				(unit
 					(name "A")
@@ -981,10 +981,10 @@
 		(comp
 			(ref "CY1")
 			(value "2.2nF Y1")
-			(footprint "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P10.00mm")
+			(footprint "Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P10.00mm")
+					(name "Footprint") "Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1017,7 +1017,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0fca72e5-9f79-42fa-a74e-292036e24e0a")
+			(tstamps "6d7e5f9b-a3ab-4a66-aa89-45bb54d481db")
 			(units
 				(unit
 					(name "A")
@@ -1034,11 +1034,11 @@
 		)
 		(comp
 			(ref "D1")
-			(value "STPS20H100CT")
-			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(value "STPS20150CT")
+			(footprint "fonte:TO-220-3_Vertical_Furo1.3")
 			(fields
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+					(name "Footprint") "fonte:TO-220-3_Vertical_Furo1.3")
 				(field
 					(name "Datasheet")
 				)
@@ -1067,7 +1067,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a96f0166-d26c-4d99-b702-2ccbcdb6826e")
+			(tstamps "a96b242a-349a-4573-8e8f-9bab43c139d4")
 			(units
 				(unit
 					(name "A")
@@ -1124,7 +1124,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "99afc611-cf44-4da0-8826-4f344f03811d")
+			(tstamps "d6e1ded3-118a-44d4-94f3-97c788beb664")
 			(units
 				(unit
 					(name "A")
@@ -1178,7 +1178,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c543cdf8-50e5-4000-ae91-b53844bf6368")
+			(tstamps "7ca3028e-86a0-4cc8-91da-0bb0a70380e2")
 			(units
 				(unit
 					(name "A")
@@ -1196,10 +1196,10 @@
 		(comp
 			(ref "D4")
 			(value "UF4004")
-			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(footprint "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1232,7 +1232,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4bdccbbe-1d1e-49bc-9f55-01032f8751d7")
+			(tstamps "22ac55d0-cc5d-45e8-a42c-92d3b0708bfb")
 			(units
 				(unit
 					(name "A")
@@ -1249,11 +1249,11 @@
 		)
 		(comp
 			(ref "F1")
-			(value "T 2A 250V 5x20")
-			(footprint "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal")
+			(value "T 2A 300V TR5")
+			(footprint "Fuse:Fuseholder_TR5_Littelfuse_No560_No460")
 			(fields
 				(field
-					(name "Footprint") "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal")
+					(name "Footprint") "Fuse:Fuseholder_TR5_Littelfuse_No560_No460")
 				(field
 					(name "Datasheet")
 				)
@@ -1286,7 +1286,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "69ba97b5-27d7-485d-9ef1-2602a81a3beb")
+			(tstamps "306d302f-3334-4b69-897a-700a69920170")
 			(units
 				(unit
 					(name "A")
@@ -1343,7 +1343,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "80dc58b0-1552-4aed-b69f-5c80766c0bc9")
+			(tstamps "56bb0b59-4f66-483c-8e37-9c043f6ef263")
 			(units
 				(unit
 					(name "A")
@@ -1393,7 +1393,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6a746974-f5e8-4947-b2fd-ab876b3ec306")
+			(tstamps "be0fc5b4-d78f-4880-9361-ed76289ef2a8")
 			(units
 				(unit
 					(name "A")
@@ -1443,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fd83db00-2648-45a7-a54e-61fe58159aa8")
+			(tstamps "9b519eaf-4b98-414e-b8a7-2634e9d31732")
 			(units
 				(unit
 					(name "A")
@@ -1493,7 +1493,101 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ce812165-3f4a-4a0c-9c7d-ee6495ae9492")
+			(tstamps "6ac1318b-d3bb-4ac1-bad6-6eb2ac1b640d")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "HS1")
+			(value "FK224 18C/W (Q1)")
+			(footprint "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
+			(fields
+				(field
+					(name "Footprint") "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "Heatsink")
+				(description "Heatsink")
+			)
+			(property
+				(name "Sheetname")
+				(value "fonte_flyback_12V3A")
+			)
+			(property
+				(name "Sheetfile")
+				(value "fonte_flyback_12V3A.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "thermal heat temperature")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Heatsink_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c534916e-0f43-4aa2-a359-217e5a0321aa")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "HS2")
+			(value "FK224 18C/W (D1)")
+			(footprint "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
+			(fields
+				(field
+					(name "Footprint") "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "Heatsink")
+				(description "Heatsink")
+			)
+			(property
+				(name "Sheetname")
+				(value "fonte_flyback_12V3A")
+			)
+			(property
+				(name "Sheetfile")
+				(value "fonte_flyback_12V3A.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "thermal heat temperature")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Heatsink_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba490845-da44-446e-b941-9f40312845c5")
 			(units
 				(unit
 					(name "A")
@@ -1540,7 +1634,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "490eabad-d8d0-4764-95dd-301057091006")
+			(tstamps "a8e73ddd-c700-45d6-9e6e-141b0a623550")
 			(units
 				(unit
 					(name "A")
@@ -1594,115 +1688,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6d57e017-24a0-46ff-8bd1-e381b8df328f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "JP1")
-			(value "fio (I ca)")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Jumper")
-				(part "Jumper_2_Bridged")
-				(description "Jumper, 2-pole, closed/bridged")
-			)
-			(property
-				(name "Sheetname")
-				(value "fonte_flyback_12V3A")
-			)
-			(property
-				(name "Sheetfile")
-				(value "fonte_flyback_12V3A.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Jumper SPST")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "d7aef5dd-37a7-44ee-ba82-5fd6ee668cae")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "JP2")
-			(value "fio (I sec)")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Jumper")
-				(part "Jumper_2_Bridged")
-				(description "Jumper, 2-pole, closed/bridged")
-			)
-			(property
-				(name "Sheetname")
-				(value "fonte_flyback_12V3A")
-			)
-			(property
-				(name "Sheetfile")
-				(value "fonte_flyback_12V3A.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Jumper SPST")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Jumper* TestPoint*2Pads* TestPoint*Bridge*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "fa52de97-de62-4149-81bd-8c9a9a130b01")
+			(tstamps "1b770f06-9253-4238-9c5f-ea9b7962bda2")
 			(units
 				(unit
 					(name "A")
@@ -1720,10 +1706,10 @@
 		(comp
 			(ref "L1")
 			(value "10mH CM")
-			(footprint "Inductor_THT:Choke_Schaffner_RN214-04-15.5x23.0mm")
+			(footprint "fonte:Choke_Schaffner_RN214_Furo1.3")
 			(fields
 				(field
-					(name "Footprint") "Inductor_THT:Choke_Schaffner_RN214-04-15.5x23.0mm")
+					(name "Footprint") "fonte:Choke_Schaffner_RN214_Furo1.3")
 				(field
 					(name "Datasheet")
 				)
@@ -1756,7 +1742,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1356556c-37f3-4ea0-ba1a-7b753d6dc991")
+			(tstamps "563c74db-2565-4f7f-a8f7-0cdf83b163d2")
 			(units
 				(unit
 					(name "A")
@@ -1780,10 +1766,10 @@
 		(comp
 			(ref "L2")
 			(value "3.3uH")
-			(footprint "Inductor_THT:L_Radial_D7.0mm_P3.00mm")
+			(footprint "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP")
 			(fields
 				(field
-					(name "Footprint") "Inductor_THT:L_Radial_D7.0mm_P3.00mm")
+					(name "Footprint") "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP")
 				(field
 					(name "Datasheet")
 				)
@@ -1816,7 +1802,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eeab5fe8-65fc-446f-9b17-1e2b3f712e48")
+			(tstamps "ec738a68-4e39-4248-b871-1a922844ce31")
 			(units
 				(unit
 					(name "A")
@@ -1834,10 +1820,10 @@
 		(comp
 			(ref "Q1")
 			(value "STF13N65M2")
-			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(footprint "fonte:TO-220F-3_Vertical_Furo1.3")
 			(fields
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+					(name "Footprint") "fonte:TO-220F-3_Vertical_Furo1.3")
 				(field
 					(name "Datasheet")
 				)
@@ -1866,7 +1852,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2fb85550-bad9-40a0-bf37-c75529fc014a")
+			(tstamps "8d68aa71-b272-4600-ac04-e9dbcd8db5a3")
 			(units
 				(unit
 					(name "A")
@@ -1887,10 +1873,10 @@
 		(comp
 			(ref "R1")
 			(value "470k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -1923,7 +1909,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4512d7fa-261f-4cf9-ad69-94a6402f20bb")
+			(tstamps "5cbee6c9-c168-4560-99a9-6ad1bd1c675d")
 			(units
 				(unit
 					(name "A")
@@ -1941,10 +1927,10 @@
 		(comp
 			(ref "R2")
 			(value "470k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -1977,7 +1963,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "73bbc8c7-390d-491d-8e1c-79734ab00430")
+			(tstamps "3043d311-b728-4980-9a06-8d5c30e58aa2")
 			(units
 				(unit
 					(name "A")
@@ -1995,10 +1981,10 @@
 		(comp
 			(ref "R3")
 			(value "82k 1W")
-			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2031,7 +2017,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "38d945f3-7e5f-4918-a012-b9aee85ad10b")
+			(tstamps "23c74490-4080-4f85-9c97-7fd258b9ea10")
 			(units
 				(unit
 					(name "A")
@@ -2049,10 +2035,10 @@
 		(comp
 			(ref "R4")
 			(value "82k 1W")
-			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2085,7 +2071,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dacbb269-11e0-4a73-a23d-4d95fef999c6")
+			(tstamps "647be95f-021e-42fe-b944-3c21fe3ffb65")
 			(units
 				(unit
 					(name "A")
@@ -2102,11 +2088,11 @@
 		)
 		(comp
 			(ref "R5")
-			(value "18k 2W")
-			(footprint "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal")
+			(value "18k 3W")
+			(footprint "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2139,7 +2125,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c1061a5a-685d-48ed-b31f-738821cd40c2")
+			(tstamps "8acd6b67-85eb-4fa6-9599-f5e5ee287378")
 			(units
 				(unit
 					(name "A")
@@ -2156,11 +2142,11 @@
 		)
 		(comp
 			(ref "R6")
-			(value "18k 2W")
-			(footprint "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal")
+			(value "18k 3W")
+			(footprint "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2193,7 +2179,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "24e98c27-176a-478b-9f89-094b8029feb1")
+			(tstamps "bf21f5dc-c6a3-42c8-9969-6a6c83a2c78a")
 			(units
 				(unit
 					(name "A")
@@ -2211,10 +2197,10 @@
 		(comp
 			(ref "R7")
 			(value "10")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2247,7 +2233,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b351ee9-c232-4dca-8bad-1dfe13f0b273")
+			(tstamps "45b684dc-3402-4bc9-b722-9944214f5630")
 			(units
 				(unit
 					(name "A")
@@ -2265,10 +2251,10 @@
 		(comp
 			(ref "R8")
 			(value "10k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2301,7 +2287,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "770daeac-6f10-4792-89f0-54080b050bc3")
+			(tstamps "74da21fa-3c56-4106-8871-dc47c66a23d1")
 			(units
 				(unit
 					(name "A")
@@ -2319,10 +2305,10 @@
 		(comp
 			(ref "R9")
 			(value "680m 1W")
-			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2355,7 +2341,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4ec71b28-36ba-411e-bc2b-bcb5f213480e")
+			(tstamps "7b6f0e5f-ed6d-4ca7-b992-e4f827a044f5")
 			(units
 				(unit
 					(name "A")
@@ -2373,10 +2359,10 @@
 		(comp
 			(ref "R10")
 			(value "680m 1W")
-			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2409,7 +2395,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8a0e78db-8e3b-4574-8dac-4242289ed83d")
+			(tstamps "85fc7dd3-ffd3-4dea-be3f-756b744cadae")
 			(units
 				(unit
 					(name "A")
@@ -2426,11 +2412,11 @@
 		)
 		(comp
 			(ref "R11")
-			(value "330R")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(value "1k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2463,7 +2449,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "017cc694-9d15-4c33-8379-010c9790778f")
+			(tstamps "82dda28d-193f-4aa1-a637-a7ff9e723599")
 			(units
 				(unit
 					(name "A")
@@ -2481,10 +2467,10 @@
 		(comp
 			(ref "R12")
 			(value "6.04k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2517,7 +2503,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a0c52f1e-7421-4808-8c0d-66b2fe88b625")
+			(tstamps "c0d14b40-efaf-437c-8f54-e98226fcef2c")
 			(units
 				(unit
 					(name "A")
@@ -2534,11 +2520,11 @@
 		)
 		(comp
 			(ref "R13")
-			(value "100R")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(value "47R")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2571,7 +2557,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c945ba26-24ea-4cf7-805b-f55d942754bb")
+			(tstamps "6b450d10-71ce-40da-ab27-0017b228e9e7")
 			(units
 				(unit
 					(name "A")
@@ -2589,10 +2575,10 @@
 		(comp
 			(ref "R14")
 			(value "4.7k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2625,7 +2611,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "51b8e878-295c-4ec0-9592-b52f7094da1b")
+			(tstamps "93a3ec69-44e3-48dd-b0ac-4fdac762b22e")
 			(units
 				(unit
 					(name "A")
@@ -2642,11 +2628,11 @@
 		)
 		(comp
 			(ref "R15")
-			(value "15")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(value "15 2W")
+			(footprint "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2679,7 +2665,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "59b50ddf-15c8-433a-844a-10d2b122fe0e")
+			(tstamps "5517e4da-45fb-491c-852c-dfb8ab483aa4")
 			(units
 				(unit
 					(name "A")
@@ -2697,10 +2683,10 @@
 		(comp
 			(ref "R16")
 			(value "9.53k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2733,7 +2719,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c80a660e-81c5-4ecf-9f47-aa7515183001")
+			(tstamps "8fc4458f-5517-431a-9a5d-6a92b226d14f")
 			(units
 				(unit
 					(name "A")
@@ -2751,10 +2737,10 @@
 		(comp
 			(ref "R17")
 			(value "2.49k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2787,7 +2773,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d8a7442c-ab69-4480-aa00-58df17506eef")
+			(tstamps "2938442a-a5d1-4bb7-b439-c61b2c05d514")
 			(units
 				(unit
 					(name "A")
@@ -2805,10 +2791,10 @@
 		(comp
 			(ref "R18")
 			(value "21.5k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2841,7 +2827,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ed658523-2f29-4c1c-88f4-76996ae8e02c")
+			(tstamps "9cdf9fe0-779f-4098-a2f6-999dd3824ef0")
 			(units
 				(unit
 					(name "A")
@@ -2859,10 +2845,10 @@
 		(comp
 			(ref "R19")
 			(value "2.74k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2895,7 +2881,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a114e183-b059-49d2-8c6f-48133cb18d23")
+			(tstamps "e97a009c-d25f-45c9-87bc-04fc20024e65")
 			(units
 				(unit
 					(name "A")
@@ -2913,10 +2899,10 @@
 		(comp
 			(ref "R20")
 			(value "1k")
-			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -2949,7 +2935,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aeb7789d-c6f4-4328-b763-5e44984d8985")
+			(tstamps "c6cbe836-5bbc-4a6d-a2b9-414bc556b8a7")
 			(units
 				(unit
 					(name "A")
@@ -2967,10 +2953,10 @@
 		(comp
 			(ref "RT1")
 			(value "NTC 10R")
-			(footprint "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P7.50mm")
+			(footprint "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P7.50mm")
+					(name "Footprint") "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3003,7 +2989,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4844744d-075c-4e24-b835-685cd5be8943")
+			(tstamps "ad05f6d7-5e8c-4a2a-a577-58767c1c07b1")
 			(units
 				(unit
 					(name "A")
@@ -3021,10 +3007,10 @@
 		(comp
 			(ref "RV1")
 			(value "S14K275")
-			(footprint "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm")
+			(footprint "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2")
 			(fields
 				(field
-					(name "Footprint") "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm")
+					(name "Footprint") "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2")
 				(field
 					(name "Datasheet")
 				)
@@ -3057,7 +3043,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "32b7bcbb-a214-4ce2-a3a5-f05873555cb8")
+			(tstamps "f534c87d-09df-44d0-9ab1-e47d7050b071")
 			(units
 				(unit
 					(name "A")
@@ -3074,11 +3060,11 @@
 		)
 		(comp
 			(ref "T1")
-			(value "EE30/15/7 Np42 Ns7 Na9")
-			(footprint "fonte:Trafo_EE30_10pin")
+			(value "E-30/7 Np53 Ns9 Na12")
+			(footprint "fonte:Trafo_EE30_15_14_12pin")
 			(fields
 				(field
-					(name "Footprint") "fonte:Trafo_EE30_10pin")
+					(name "Footprint") "fonte:Trafo_EE30_15_14_12pin")
 				(field
 					(name "Datasheet")
 				)
@@ -3103,7 +3089,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "642f3c9c-ba74-4149-b03c-ccafa1472cd4")
+			(tstamps "18f90d62-7506-4707-a91a-9fcf8d9a21ed")
 			(units
 				(unit
 					(name "A")
@@ -3118,7 +3104,10 @@
 							(num "3")
 						)
 						(pin
-							(num "8")
+							(num "5")
+						)
+						(pin
+							(num "4")
 						)
 						(pin
 							(num "9")
@@ -3133,10 +3122,7 @@
 							(num "7")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
-							(num "4")
+							(num "8")
 						)
 					)
 				)
@@ -3184,7 +3170,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e2616432-4e34-4d81-b750-b7fde1fb5f5c")
+			(tstamps "985fa87b-caaa-446c-a18e-3cedbe9030cb")
 			(units
 				(unit
 					(name "A")
@@ -3238,7 +3224,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "86de2c1d-75d5-44c7-a4af-d2902aa4a3e6")
+			(tstamps "c84c7856-03fd-49e6-8382-ec4e1efb6c12")
 			(units
 				(unit
 					(name "A")
@@ -3292,7 +3278,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3ae321f4-4031-43cc-87d3-0597ab04160a")
+			(tstamps "f9d97e10-faa8-4f67-b5e5-d77bdfc07cfa")
 			(units
 				(unit
 					(name "A")
@@ -3346,7 +3332,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "182b8c60-1dcc-482b-a725-58def5f863f6")
+			(tstamps "ff3d167b-9cf8-426d-9a0d-d838273abde4")
 			(units
 				(unit
 					(name "A")
@@ -3400,7 +3386,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2f8d42eb-254a-4818-ac87-38a4895ae8a7")
+			(tstamps "2ff92993-2a57-4194-84f0-9388904289ea")
 			(units
 				(unit
 					(name "A")
@@ -3454,7 +3440,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e1535085-d1b6-46df-8cf7-d606a9274e5f")
+			(tstamps "e3df3674-10fa-47b4-babd-d86ce23ddb20")
 			(units
 				(unit
 					(name "A")
@@ -3508,7 +3494,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6931aa3b-feb0-487e-9475-7d9986bdab85")
+			(tstamps "3d1c0461-68c8-4f8e-8db6-03f102eeefb9")
 			(units
 				(unit
 					(name "A")
@@ -3562,7 +3548,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "da1b4fdf-e860-409e-9911-1f3874363533")
+			(tstamps "5562f224-0877-4599-86a7-62da68edb37a")
 			(units
 				(unit
 					(name "A")
@@ -3616,7 +3602,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2d0fb9ed-a8e7-44ee-ac82-2b1d5d5b1ecc")
+			(tstamps "d6c88780-b858-4ed8-8a0f-9d20f2f7d160")
 			(units
 				(unit
 					(name "A")
@@ -3670,7 +3656,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fc79f747-9864-4149-9c88-c00735a883ef")
+			(tstamps "a8e37e11-ce0a-44a9-ac52-9e050a7d2f64")
 			(units
 				(unit
 					(name "A")
@@ -3724,7 +3710,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a9791415-a736-440b-993d-66d6296b98c2")
+			(tstamps "0a83bd35-82c6-48d8-988d-e3cc8fb51bf9")
 			(units
 				(unit
 					(name "A")
@@ -3738,11 +3724,11 @@
 		)
 		(comp
 			(ref "U1")
-			(value "UC3845")
-			(footprint "Package_DIP:DIP-8_W7.62mm")
+			(value "UC3845BN")
+			(footprint "Package_DIP:DIP-8_W7.62mm_LongPads")
 			(fields
 				(field
-					(name "Footprint") "Package_DIP:DIP-8_W7.62mm")
+					(name "Footprint") "Package_DIP:DIP-8_W7.62mm_LongPads")
 				(field
 					(name "Datasheet")
 				)
@@ -3775,7 +3761,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "96941924-f996-4f9f-bcea-44f90152b54a")
+			(tstamps "b98ed355-72ce-4e58-97af-7548a137bc57")
 			(units
 				(unit
 					(name "A")
@@ -3810,7 +3796,7 @@
 		)
 		(comp
 			(ref "U2")
-			(value "TL431")
+			(value "TL431ACLPR")
 			(footprint "fonte:TL431_TI_LP")
 			(fields
 				(field
@@ -3847,7 +3833,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "874af659-63a5-4364-82ad-5d29c4a27af6")
+			(tstamps "fcfebbf4-30b8-47e9-b63d-7f9c491a849e")
 			(units
 				(unit
 					(name "A")
@@ -3867,11 +3853,11 @@
 		)
 		(comp
 			(ref "U3")
-			(value "PC817")
-			(footprint "Package_DIP:DIP-4_W7.62mm")
+			(value "LTV-817M")
+			(footprint "Package_DIP:DIP-4_W10.16mm")
 			(fields
 				(field
-					(name "Footprint") "Package_DIP:DIP-4_W7.62mm")
+					(name "Footprint") "Package_DIP:DIP-4_W10.16mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3904,7 +3890,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d78a1000-bfa3-4d72-874c-617fd8c1214e")
+			(tstamps "48c87b9e-85fa-48d3-87f9-6e63fa108cf9")
 			(units
 				(unit
 					(name "A")
@@ -4459,19 +4445,17 @@
 			)
 		)
 		(libpart
-			(lib "Jumper")
-			(part "Jumper_2_Bridged")
-			(description "Jumper, 2-pole, closed/bridged")
+			(lib "Mechanical")
+			(part "Heatsink")
+			(description "Heatsink")
 			(footprints
-				(fp "Jumper*")
-				(fp "TestPoint*2Pads*")
-				(fp "TestPoint*Bridge*")
+				(fp "Heatsink_*")
 			)
 			(fields
 				(field
-					(name "Reference") "JP")
+					(name "Reference") "HS")
 				(field
-					(name "Value") "Jumper_2_Bridged")
+					(name "Value") "Heatsink")
 				(field
 					(name "Footprint")
 				)
@@ -4479,19 +4463,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Jumper, 2-pole, closed/bridged")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "B")
-					(type "passive")
-				)
+					(name "Description") "Heatsink")
 			)
 		)
 		(libpart
@@ -4662,7 +4634,7 @@
 				(field
 					(name "Value") "T_Flyback")
 				(field
-					(name "Footprint") "fonte:Trafo_EE30_10pin")
+					(name "Footprint") "fonte:Trafo_EE30_15_14_12pin")
 				(field
 					(name "Datasheet")
 				)
@@ -4738,10 +4710,6 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Isolator.kicad_sym")
 		)
 		(library
-			(logical "Jumper")
-			(uri "${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym")
-		)
-		(library
 			(logical "Mechanical")
 			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
 		)
@@ -4762,7 +4730,7 @@
 		(net
 			(code "1")
 			(name "/AUX")
-			(class "Default")
+			(class "MV,Default")
 			(node
 				(ref "D4")
 				(pin "2")
@@ -4779,7 +4747,7 @@
 		(net
 			(code "2")
 			(name "/BULK")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "BR1")
 				(pin "1")
@@ -4793,6 +4761,11 @@
 			)
 			(node
 				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "CY1")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -4886,7 +4859,7 @@
 		(net
 			(code "5")
 			(name "/DRAIN")
-			(class "Default")
+			(class "DRAIN,Default")
 			(node
 				(ref "D2")
 				(pin "2")
@@ -4970,7 +4943,7 @@
 		(net
 			(code "8")
 			(name "/KA")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "C14")
 				(pin "1")
@@ -4996,7 +4969,7 @@
 		(net
 			(code "9")
 			(name "/LEDA")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "R19")
 				(pin "2")
@@ -5090,7 +5063,7 @@
 		(net
 			(code "12")
 			(name "/VO")
-			(class "Default")
+			(class "SEC_PWR,Default")
 			(node
 				(ref "C13")
 				(pin "1")
@@ -5160,7 +5133,7 @@
 		(net
 			(code "14")
 			(name "Net-(BR1-Pad2)")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "BR1")
 				(pin "2")
@@ -5181,7 +5154,7 @@
 		(net
 			(code "15")
 			(name "Net-(BR1-Pad3)")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "BR1")
 				(pin "3")
@@ -5202,7 +5175,7 @@
 		(net
 			(code "16")
 			(name "Net-(C9-Pad1)")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "C9")
 				(pin "1")
@@ -5217,7 +5190,7 @@
 		(net
 			(code "17")
 			(name "Net-(C14-Pad2)")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "C14")
 				(pin "2")
@@ -5231,8 +5204,39 @@
 		)
 		(net
 			(code "18")
+			(name "Net-(CX1-Pad1)")
+			(class "HV,Default")
+			(node
+				(ref "CX1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
 			(name "Net-(CX1-Pad2)")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "CX1")
 				(pin "2")
@@ -5261,9 +5265,9 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "Net-(D1-K)")
-			(class "Default")
+			(class "SEC_PWR,Default")
 			(node
 				(ref "C10")
 				(pin "1")
@@ -5298,9 +5302,9 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "Net-(D2-K)")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "C2")
 				(pin "2")
@@ -5324,7 +5328,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "Net-(D4-K)")
 			(class "Default")
 			(node
@@ -5340,13 +5344,29 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "Net-(J1-Pin_1)")
-			(class "Default")
+			(class "HV,Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "1")
 				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "Net-(J1-Pin_2)")
+			(class "HV,Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -5356,77 +5376,54 @@
 			)
 		)
 		(net
-			(code "23")
-			(name "Net-(J1-Pin_2)")
-			(class "Default")
-			(node
-				(ref "F1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "24")
-			(name "Net-(JP1-A)")
-			(class "Default")
-			(node
-				(ref "CX1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP1")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
+			(code "25")
+			(name "Net-(R1-Pad2)")
+			(class "HV,Default")
 			(node
 				(ref "R1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "RV1")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "25")
-			(name "Net-(JP1-B)")
-			(class "Default")
-			(node
-				(ref "F1")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "JP1")
-				(pin "2")
-				(pinfunction "B_2")
+				(ref "R2")
+				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "26")
-			(name "Net-(JP2-A)")
-			(class "Default")
+			(name "Net-(R3-Pad2)")
+			(class "HV,Default")
 			(node
-				(ref "JP2")
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "Net-(T1-S2)")
+			(class "SEC_MV,Default")
+			(node
+				(ref "D1")
 				(pin "1")
 				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "3")
+				(pinfunction "A_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -5443,65 +5440,7 @@
 			)
 		)
 		(net
-			(code "27")
-			(name "Net-(JP2-B)")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D1")
-				(pin "3")
-				(pinfunction "A_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP2")
-				(pin "2")
-				(pinfunction "B_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R15")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
 			(code "28")
-			(name "Net-(R1-Pad2)")
-			(class "Default")
-			(node
-				(ref "R1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "29")
-			(name "Net-(R3-Pad2)")
-			(class "Default")
-			(node
-				(ref "R3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R4")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "30")
 			(name "Net-(U1-RC)")
 			(class "Default")
 			(node
@@ -5522,9 +5461,9 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "29")
 			(name "Net-(U2-REF)")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "R16")
 				(pin "2")
@@ -5548,7 +5487,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "30")
 			(name "PGND")
 			(class "Default")
 			(node
@@ -5593,11 +5532,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "CY1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "R10")
 				(pin "2")
 				(pintype "passive")
@@ -5638,9 +5572,9 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "31")
 			(name "SGND")
-			(class "Default")
+			(class "SEC_PWR,Default")
 			(node
 				(ref "C10")
 				(pin "2")
@@ -5703,9 +5637,9 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "32")
 			(name "unconnected-(T1-PT-Pad2)")
-			(class "Default")
+			(class "HV,Default")
 			(node
 				(ref "T1")
 				(pin "2")
@@ -5714,9 +5648,9 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "33")
 			(name "unconnected-(T1-SH-Pad8)")
-			(class "Default")
+			(class "SEC,Default")
 			(node
 				(ref "T1")
 				(pin "8")

@@ -1,0 +1,64 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -64 -96 64 112
+LINE Normal -4 -96 -4 112
+LINE Normal 4 -96 4 112
+LINE Normal -96 -80 -64 -80
+TEXT -88 -88 Left 0 1
+LINE Normal -96 -16 -64 -16
+TEXT -88 -24 Left 0 3
+LINE Normal -96 96 -64 96
+TEXT -88 88 Left 0 4
+LINE Normal -96 32 -64 32
+TEXT -88 24 Left 0 5
+LINE Normal 96 -16 64 -16
+TEXT 88 -24 Right 0 6/7
+LINE Normal 96 -80 64 -80
+TEXT 88 -88 Right 0 9/10
+ARC Normal -52 -80 -28 -64 -40 -64 -40 -80
+ARC Normal -52 -64 -28 -48 -40 -48 -40 -64
+ARC Normal -52 -48 -28 -32 -40 -32 -40 -48
+ARC Normal -52 -32 -28 -16 -40 -16 -40 -32
+LINE Normal -64 -80 -40 -80
+LINE Normal -64 -16 -40 -16
+ARC Normal -52 32 -28 48 -40 48 -40 32
+ARC Normal -52 48 -28 64 -40 64 -40 48
+ARC Normal -52 64 -28 80 -40 80 -40 64
+ARC Normal -52 80 -28 96 -40 96 -40 80
+LINE Normal -64 32 -40 32
+LINE Normal -64 96 -40 96
+ARC Normal 28 -80 52 -64 40 -80 40 -64
+ARC Normal 28 -64 52 -48 40 -64 40 -48
+ARC Normal 28 -48 52 -32 40 -48 40 -32
+ARC Normal 28 -32 52 -16 40 -32 40 -16
+LINE Normal 64 -80 40 -80
+LINE Normal 64 -16 40 -16
+CIRCLE Normal -60 -76 -52 -68
+CIRCLE Normal 52 -12 60 -4
+CIRCLE Normal -60 84 -52 92
+TEXT -20 -56 Right 0 53
+TEXT 20 -56 Left 0 9
+TEXT -20 56 Right 0 12
+WINDOW 0 -64 -128 Left 2
+WINDOW 3 -64 120 Left 2
+SYMATTR Value T1_EE30_53_9_12
+SYMATTR Prefix X
+SYMATTR Description Transformador flyback E-30/15/7 53/9/12 (modelo próprio)
+PIN -96 -80 LEFT 8
+PINATTR PinName P1
+PINATTR SpiceOrder 1
+PIN -96 -16 LEFT 8
+PINATTR PinName P2
+PINATTR SpiceOrder 2
+PIN -96 96 LEFT 8
+PINATTR PinName A1
+PINATTR SpiceOrder 3
+PIN -96 32 LEFT 8
+PINATTR PinName A2
+PINATTR SpiceOrder 4
+PIN 96 -16 RIGHT 8
+PINATTR PinName S1
+PINATTR SpiceOrder 5
+PIN 96 -80 RIGHT 8
+PINATTR PinName S2
+PINATTR SpiceOrder 6

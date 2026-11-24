@@ -1,0 +1,28 @@
+Version 4
+SymbolType BLOCK
+LINE Normal 0 -64 0 -16
+LINE Normal 0 16 0 64
+LINE Normal -16 16 16 16
+LINE Normal -16 16 0 -16
+LINE Normal 16 16 0 -16
+LINE Normal -16 -16 16 -16
+LINE Normal -16 -16 -16 -8
+LINE Normal 16 -16 16 -24
+LINE Normal -64 0 -8 0
+TEXT 4 -48 Left 0 K
+TEXT 4 48 Left 0 A
+TEXT -56 -12 Left 0 REF
+WINDOW 0 24 -16 Left 2
+WINDOW 3 24 16 Left 2
+SYMATTR Value TL431
+SYMATTR Prefix X
+SYMATTR Description TL431 (modelo TI)
+PIN 0 -64 NONE 8
+PINATTR PinName K
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 8
+PINATTR PinName A
+PINATTR SpiceOrder 2
+PIN -64 0 LEFT 8
+PINATTR PinName REF
+PINATTR SpiceOrder 3

@@ -1,0 +1,199 @@
+{
+ "comprimento_mm": {
+  "/AUX": 19.9,
+  "/BULK": 109.7,
+  "/COMP": 103.0,
+  "/CS": 14.6,
+  "/DRAIN": 29.8,
+  "/DRV": 14.5,
+  "/GATE": 20.7,
+  "/KA": 19.7,
+  "/LEDA": 12.7,
+  "/SW": 32.8,
+  "/VCC": 29.7,
+  "/VO": 54.5,
+  "/VREF": 65.6,
+  "Net-(BR1-Pad2)": 30.2,
+  "Net-(BR1-Pad3)": 21.5,
+  "Net-(C14-Pad2)": 4.6,
+  "Net-(C9-Pad1)": 1.4,
+  "Net-(CX1-Pad1)": 25.2,
+  "Net-(CX1-Pad2)": 33.0,
+  "Net-(D1-K)": 70.7,
+  "Net-(D2-K)": 13.6,
+  "Net-(D4-K)": 5.1,
+  "Net-(J1-Pin_1)": 6.4,
+  "Net-(J1-Pin_2)": 12.3,
+  "Net-(R1-Pad2)": 2.3,
+  "Net-(R3-Pad2)": 10.4,
+  "Net-(T1-S2)": 38.1,
+  "Net-(U1-RC)": 13.0,
+  "Net-(U2-REF)": 16.9,
+  "PGND_P": 25.2,
+  "PGND_S": 183.3,
+  "SGND_P": 97.6,
+  "SGND_S": 26.3
+ },
+ "largura_min_mm": {
+  "/AUX": 0.8,
+  "/BULK": 1.5,
+  "/COMP": 0.5,
+  "/CS": 0.5,
+  "/DRAIN": 1.2,
+  "/DRV": 0.8,
+  "/GATE": 0.8,
+  "/KA": 0.5,
+  "/LEDA": 0.5,
+  "/SW": 1.2,
+  "/VCC": 0.8,
+  "/VO": 2.0,
+  "/VREF": 0.5,
+  "Net-(BR1-Pad2)": 1.2,
+  "Net-(BR1-Pad3)": 1.2,
+  "Net-(C14-Pad2)": 0.5,
+  "Net-(C9-Pad1)": 0.8,
+  "Net-(CX1-Pad1)": 1.2,
+  "Net-(CX1-Pad2)": 1.2,
+  "Net-(D1-K)": 1.4,
+  "Net-(D2-K)": 1.0,
+  "Net-(D4-K)": 0.8,
+  "Net-(J1-Pin_1)": 1.2,
+  "Net-(J1-Pin_2)": 1.2,
+  "Net-(R1-Pad2)": 0.8,
+  "Net-(R3-Pad2)": 0.8,
+  "Net-(T1-S2)": 1.4,
+  "Net-(U1-RC)": 0.5,
+  "Net-(U2-REF)": 0.5,
+  "PGND_P": 1.5,
+  "PGND_S": 1.0,
+  "SGND_P": 3.0,
+  "SGND_S": 0.8
+ },
+ "distancias_mm": {
+  "Q1.G (gate) -> U1.6 (OUT), linha reta": 35.4,
+  "Q1.S (fonte) -> U1.3 (CS), linha reta": 40.8,
+  "Q1.D (dreno) -> U1 (pino mais proximo)": 32.9,
+  "T1.3 (dreno) -> U1 (pino mais proximo)": 34.8,
+  "Q1.D (dreno) -> T1.3, linha reta": 13.9,
+  "R10.2 (estrela) -> U1.5 (GND)": 42.8,
+  "C6 (desacoplamento) -> U1.7 (VCC)": 19.7
+ },
+ "menor_distancia": {
+  "DRAIN x HV": {
+   "medida_mm": 2.96,
+   "exigido_mm": 2.8,
+   "redes": "/BULK / /DRAIN"
+  },
+  "DRAIN x LV": {
+   "medida_mm": 3.02,
+   "exigido_mm": 2.8,
+   "redes": "/SW / /DRAIN"
+  },
+  "DRAIN x LV (area dos pinos TO-220)": {
+   "medida_mm": 0.8,
+   "exigido_mm": 2.8,
+   "redes": "/GATE / /DRAIN"
+  },
+  "DRAIN x MV": {
+   "medida_mm": 8.38,
+   "exigido_mm": 2.8,
+   "redes": "/AUX / /DRAIN"
+  },
+  "HV x HV": {
+   "medida_mm": 2.59,
+   "exigido_mm": 2.5,
+   "redes": "/BULK / Net-(BR1-Pad2)"
+  },
+  "HV x LV": {
+   "medida_mm": 2.47,
+   "exigido_mm": 2.5,
+   "redes": "/BULK / PGND_S"
+  },
+  "HV x MV": {
+   "medida_mm": 3.48,
+   "exigido_mm": 2.5,
+   "redes": "/AUX / /BULK"
+  },
+  "LV x LV": {
+   "medida_mm": 0.5,
+   "exigido_mm": 0.4,
+   "redes": "SGND_P / /VO"
+  },
+  "LV x LV (area dos pinos TO-220)": {
+   "medida_mm": 3.47,
+   "exigido_mm": 0.4,
+   "redes": "/GATE / /SW"
+  },
+  "MV x LV": {
+   "medida_mm": 0.78,
+   "exigido_mm": 0.6,
+   "redes": "Net-(D4-K) / /AUX"
+  },
+  "MV x LV (area dos pinos TO-220)": {
+   "medida_mm": 0.77,
+   "exigido_mm": 0.6,
+   "redes": "Net-(T1-S2) / Net-(D1-K)"
+  },
+  "primario x secundario": {
+   "medida_mm": 7.5,
+   "exigido_mm": 6.4,
+   "redes": "/BULK / SGND_P"
+  }
+ },
+ "jumpers": [
+  {
+   "net": "/VCC",
+   "x1": 53.75,
+   "y1": 70.25,
+   "x2": 53.75,
+   "y2": 77.75
+  },
+  {
+   "net": "/COMP",
+   "x1": 28.25,
+   "y1": 68.5,
+   "x2": 40.75,
+   "y2": 68.5
+  },
+  {
+   "net": "/COMP",
+   "x1": 52.0,
+   "y1": 65.25,
+   "x2": 42.0,
+   "y2": 65.25
+  },
+  {
+   "net": "/VREF",
+   "x1": 38.25,
+   "y1": 78.75,
+   "x2": 45.75,
+   "y2": 78.75
+  },
+  {
+   "net": "PGND",
+   "x1": 46.75,
+   "y1": 95.25,
+   "x2": 39.25,
+   "y2": 95.25
+  },
+  {
+   "net": "PGND",
+   "x1": 66.0,
+   "y1": 72.0,
+   "x2": 56.0,
+   "y2": 72.0
+  },
+  {
+   "net": "SGND",
+   "x1": 86.25,
+   "y1": 84.25,
+   "x2": 93.75,
+   "y2": 84.25
+  }
+ ],
+ "falhas": [],
+ "placa_mm": [
+  110.0,
+  100.0
+ ]
+}

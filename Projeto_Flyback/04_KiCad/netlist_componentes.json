@@ -7,26 +7,20 @@
  },
  {
   "ref": "F1",
-  "value": "T 2A 250V 5x20",
-  "footprint": "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",
+  "value": "T 2A 300V TR5",
+  "footprint": "Fuse:Fuseholder_TR5_Littelfuse_No560_No460",
   "lib_id": "Device:Fuse"
- },
- {
-  "ref": "JP1",
-  "value": "fio (I ca)",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-  "lib_id": "Jumper:Jumper_2_Bridged"
  },
  {
   "ref": "RT1",
   "value": "NTC 10R",
-  "footprint": "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P7.50mm",
+  "footprint": "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm",
   "lib_id": "Device:Thermistor_NTC"
  },
  {
   "ref": "RV1",
   "value": "S14K275",
-  "footprint": "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm",
+  "footprint": "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",
   "lib_id": "Device:Varistor"
  },
  {
@@ -38,25 +32,25 @@
  {
   "ref": "R1",
   "value": "470k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "R2",
   "value": "470k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "L1",
   "value": "10mH CM",
-  "footprint": "Inductor_THT:Choke_Schaffner_RN214-04-15.5x23.0mm",
+  "footprint": "fonte:Choke_Schaffner_RN214_Furo1.3",
   "lib_id": "Device:L_Coupled"
  },
  {
   "ref": "CX2",
   "value": "100nF X2",
-  "footprint": "Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
+  "footprint": "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4",
   "lib_id": "Device:C"
  },
  {
@@ -74,31 +68,31 @@
  {
   "ref": "R3",
   "value": "82k 1W",
-  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "R4",
   "value": "82k 1W",
-  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "R5",
-  "value": "18k 2W",
-  "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
+  "value": "18k 3W",
+  "footprint": "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "R6",
-  "value": "18k 2W",
-  "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
+  "value": "18k 3W",
+  "footprint": "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "C2",
   "value": "22nF 630V",
-  "footprint": "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm",
+  "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
   "lib_id": "Device:C"
  },
  {
@@ -109,20 +103,20 @@
  },
  {
   "ref": "T1",
-  "value": "EE30/15/7 Np42 Ns7 Na9",
-  "footprint": "fonte:Trafo_EE30_10pin",
+  "value": "E-30/7 Np53 Ns9 Na12",
+  "footprint": "fonte:Trafo_EE30_15_14_12pin",
   "lib_id": "fonte:T_Flyback"
  },
  {
   "ref": "Q1",
   "value": "STF13N65M2",
-  "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "footprint": "fonte:TO-220F-3_Vertical_Furo1.3",
   "lib_id": "Transistor_FET:Q_NMOS_GDS"
  },
  {
   "ref": "R7",
   "value": "10",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
@@ -134,43 +128,37 @@
  {
   "ref": "R8",
   "value": "10k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "R9",
   "value": "680m 1W",
-  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "R10",
   "value": "680m 1W",
-  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "D1",
-  "value": "STPS20H100CT",
-  "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "value": "STPS20150CT",
+  "footprint": "fonte:TO-220-3_Vertical_Furo1.3",
   "lib_id": "Device:D_Schottky_Dual_CommonCathode_AKA"
  },
  {
-  "ref": "JP2",
-  "value": "fio (I sec)",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-  "lib_id": "Jumper:Jumper_2_Bridged"
- },
- {
   "ref": "R15",
-  "value": "15",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "value": "15 2W",
+  "footprint": "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical",
   "lib_id": "Device:R"
  },
  {
   "ref": "C9",
-  "value": "2.2nF 100V",
-  "footprint": "Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm",
+  "value": "2.2nF 250V",
+  "footprint": "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
   "lib_id": "Device:C"
  },
  {
@@ -194,7 +182,7 @@
  {
   "ref": "L2",
   "value": "3.3uH",
-  "footprint": "Inductor_THT:L_Radial_D7.0mm_P3.00mm",
+  "footprint": "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",
   "lib_id": "Device:L"
  },
  {
@@ -211,14 +199,14 @@
  },
  {
   "ref": "U1",
-  "value": "UC3845",
-  "footprint": "Package_DIP:DIP-8_W7.62mm",
+  "value": "UC3845BN",
+  "footprint": "Package_DIP:DIP-8_W7.62mm_LongPads",
   "lib_id": "Regulator_Controller:UC3845_DIP8"
  },
  {
   "ref": "R12",
   "value": "6.04k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
@@ -230,13 +218,13 @@
  {
   "ref": "C7",
   "value": "1u",
-  "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "lib_id": "Device:C"
  },
  {
   "ref": "R14",
   "value": "4.7k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
@@ -247,19 +235,19 @@
  },
  {
   "ref": "U3",
-  "value": "PC817",
-  "footprint": "Package_DIP:DIP-4_W7.62mm",
+  "value": "LTV-817M",
+  "footprint": "Package_DIP:DIP-4_W10.16mm",
   "lib_id": "Isolator:PC817"
  },
  {
   "ref": "R11",
-  "value": "330R",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "value": "1k",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "C3",
-  "value": "100p",
+  "value": "100pF",
   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
   "lib_id": "Device:C"
  },
@@ -272,67 +260,79 @@
  {
   "ref": "C6",
   "value": "100n",
-  "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "lib_id": "Device:C"
  },
  {
   "ref": "R13",
-  "value": "100R",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "value": "47R",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "D4",
   "value": "UF4004",
-  "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+  "footprint": "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal",
   "lib_id": "Device:D"
  },
  {
   "ref": "R16",
   "value": "9.53k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "R17",
   "value": "2.49k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "U2",
-  "value": "TL431",
+  "value": "TL431ACLPR",
   "footprint": "fonte:TL431_TI_LP",
   "lib_id": "fonte:TL431_TI_LP"
  },
  {
   "ref": "R18",
   "value": "21.5k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "C14",
   "value": "270nF",
-  "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "footprint": "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
   "lib_id": "Device:C"
  },
  {
   "ref": "R19",
   "value": "2.74k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "R20",
   "value": "1k",
-  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "CY1",
   "value": "2.2nF Y1",
-  "footprint": "Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P10.00mm",
+  "footprint": "Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm",
   "lib_id": "Device:C"
+ },
+ {
+  "ref": "HS1",
+  "value": "FK224 18C/W (Q1)",
+  "footprint": "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",
+  "lib_id": "Mechanical:Heatsink"
+ },
+ {
+  "ref": "HS2",
+  "value": "FK224 18C/W (D1)",
+  "footprint": "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",
+  "lib_id": "Mechanical:Heatsink"
  }
 ]

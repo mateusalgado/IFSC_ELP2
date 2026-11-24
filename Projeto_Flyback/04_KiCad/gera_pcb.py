@@ -1,36 +1,39 @@
-"""Gera a PCI (fonte_flyback_12V3A.kicad_pcb) com o Python do KiCad (pcbnew):
-  - contorno 130 x 85 mm, 4 furos M3, fenda de isolacao primario/secundario sob o trafo e o opto;
-  - footprints das bibliotecas oficiais + fonte.pretty, redes da netlist exportada pelo kicad-cli;
-  - posicionamento manual (regras da Aula 08: fluxo entrada -> saida, laco de alta di/dt curto,
-    controle agrupado junto ao CI, isolacao >= 8 mm, dissipadores com espaco);
-  - zonas de terra PGND (primario) e SGND (secundario) na camada inferior;
-  - trilhas definidas em rotas.py (lista de conexoes com pontos de passagem).
+"""Gera a PCI de FACE SIMPLES (fonte_flyback_12V3A.kicad_pcb) com o Python do KiCad (pcbnew) - revisao B1, 23/11/2026.
+
+  - fenolite FR-2 1,6 mm, cobre (35 um) so na face inferior (B.Cu); componentes PTH na face superior;
+  - contorno W x H de placement.py, 4 furos M3, fendas de isolacao (placement.SLOTS) sob Y1+T1 e sob o opto;
+  - footprints das bibliotecas oficiais + fonte.pretty; redes da netlist exportada pelo kicad-cli;
+  - ilhas de no minimo 2,0 mm (placement.tamanho_ilha): aderencia do cobre do fenolite e solda manual;
+  - SEM malha de terra na potencia: retornos por trilhas largas em estrela (router_1f.py); so ha ilha de terra de
+    sinal sob o controle (UC3845 e desacoplamentos) e sob a realimentacao (TL431), presas ao terra local;
+  - trilhas e jumpers de fio de rotas.json (router_1f.py); jumpers viram componentes W1, W2... (fio nu 0,6 mm);
+  - area de regra "pinos_Q1" (passo 2,54 mm do TO-220, regra no .kicad_dru).
 Uso: "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" gera_pcb.py
 """
 import json
-import os
-import re
 import sys
-STAGE = int(os.environ.get('STAGE', '99'))
-KEEP = []
 from pathlib import Path
+
 import pcbnew
 from pcbnew import VECTOR2I, FromMM
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import placement as PL
+from placement import POS, W, H
+
 LIBROOT = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
 PROJ = "fonte_flyback_12V3A"
-BARRIER_X = 84.0              # fenda de isolacao primario (esq) / secundario (dir)
+KEEP = []
+# ilhas de terra de sinal (Aula 08): (rede, referencias cuja caixa define a ilha)
+ILHAS = [("PGND", PL.ILHA_REFS_P), ("SGND", PL.ILHA_REFS_S)]   # mesmas caixas que o roteador proibe ao terra de potencia
 
 
 def mm(x, y):
     return VECTOR2I(FromMM(x), FromMM(y))
 
 
-# ------------------------------------------------------------------ netlist (kicad-cli sch export netlist)
 def parse_netlist(path):
-    """retorna {(ref, pin): netname}, {ref: (value, footprint)} a partir da netlist kicadsexpr"""
-    sys.path.insert(0, str(HERE))
     from sexp import parse, find, find_all
     doc = parse(Path(path).read_text(encoding="utf-8"))[0]
     comps = {}
@@ -45,51 +48,34 @@ def parse_netlist(path):
     return nets, comps
 
 
-# ------------------------------------------------------------------ posicionamento (x, y, rot) em mm
-# origem no canto superior esquerdo da placa; y cresce para baixo. rot em graus (CCW no KiCad).
-sys.path.insert(0, str(HERE))
-from placement import POS, SLOT_X, W, H
-
-
 def build():
     nets, comps = parse_netlist(HERE / "netlist.net")
     out = HERE / f"{PROJ}.kicad_pcb"
     board = pcbnew.NewBoard(str(out))
-    # --- regras de projeto ---
     ds = board.GetDesignSettings()
-    if STAGE < 1: ds = None
-    if ds is not None: pass
+    ds.m_MinClearance = FromMM(0.4)
+    ds.m_TrackMinWidth = FromMM(0.4)
+    ds.m_MinThroughDrill = FromMM(0.6)
+    ds.SetCopperLayerCount(2)                 # minimo do KiCad; F.Cu so recebe as ilhas dos PTH (regra "face_simples")
+    tb = board.GetTitleBlock(); tb.SetRevision("B1"); tb.SetDate("2026-11-23")
+    tb.SetTitle("Fonte flyback 12 V / 3 A - UC3845 - face simples"); tb.SetCompany("IFSC - EPO II 2026-2")
+    board.SetTitleBlock(tb)
 
-    if STAGE >= 1:
-        ds.m_MinClearance = FromMM(0.2)
-        ds.m_TrackMinWidth = FromMM(0.3)
-        ds.m_ViasMinSize = FromMM(0.8)
-        ds.m_MinThroughDrill = FromMM(0.4)
-        ds.SetCopperLayerCount(2)
-    tb=board.GetTitleBlock(); tb.SetRevision("B"); tb.SetDate("2026-11-05"); board.SetTitleBlock(tb)
-    # --- contorno ---
-    def line(x0, y0, x1, y1, layer=pcbnew.Edge_Cuts, w=0.1):
-        s = pcbnew.PCB_SHAPE(board)
+    def line(x0, y0, x1, y1, layer=pcbnew.Edge_Cuts, w=0.1, parent=None):
+        s = pcbnew.PCB_SHAPE(parent or board)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(mm(x0, y0)); s.SetEnd(mm(x1, y1)); s.SetLayer(layer); s.SetWidth(FromMM(w))
-        board.Add(s)
+        (parent or board).Add(s)
     line(0, 0, W, 0); line(W, 0, W, H); line(W, H, 0, H); line(0, H, 0, 0)
-    # fenda de isolacao sob o trafo (entre as fileiras de pinos) e sob o opto / cap Y
-    def slot(x, y0, y1, wslot=1.2):
-        line(x - wslot / 2, y0, x - wslot / 2, y1); line(x + wslot / 2, y0, x + wslot / 2, y1)
-        line(x - wslot / 2, y0, x + wslot / 2, y0); line(x - wslot / 2, y1, x + wslot / 2, y1)
-    slot(SLOT_X, 29.0, 59.0)
-    slot(SLOT_X, 68.0, 82.0)
-    # --- redes ---
+    for (x, y0, y1) in PL.SLOTS:            # fendas de 1,2 mm (IEC 60664-1: ranhura >= 1 mm interrompe a linha de fuga)
+        line(x - 0.6, y0, x - 0.6, y1); line(x + 0.6, y0, x + 0.6, y1); line(x - 0.6, y0, x + 0.6, y0); line(x - 0.6, y1, x + 0.6, y1)
     netinfo = {}
     for name in sorted(set(nets.values())):
-        ni = pcbnew.NETINFO_ITEM(board, name)
-        board.Add(ni)
-        netinfo[name] = ni
+        ni = pcbnew.NETINFO_ITEM(board, name); board.Add(ni); netinfo[name] = ni
     # --- footprints ---
     fps = {}
     for ref, (value, fp) in comps.items():
-        if not fp or STAGE < 2:
+        if not fp:
             continue
         lib, name = fp.split(":")
         libpath = str(HERE / "fonte.pretty") if lib == "fonte" else str(LIBROOT / f"{lib}.pretty")
@@ -98,34 +84,65 @@ def build():
             print("footprint nao encontrado:", fp); continue
         m.SetFPID(pcbnew.LIB_ID(lib, name)); m.SetReference(ref); m.SetValue(value)
         x, y, rot = POS.get(ref, (W / 2, H / 2, 0))
-        m.SetPosition(mm(x, y))
-        m.SetOrientationDegrees(rot)
+        m.SetPosition(mm(x, y)); m.SetOrientationDegrees(rot)
         for pad in m.Pads():
             key = (ref, pad.GetNumber())
             if key in nets:
                 pad.SetNet(netinfo[nets[key]])
-        # referencia: texto 0,8 mm acima da caixa envolvente (evita sobreposicao de silk); furos sem referencia
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                sz = pad.GetSize()
+                sx, sy = sz.x / 1e6, sz.y / 1e6
+                nx, ny = PL.tamanho_ilha(fp, sx, sy)
+                if (nx, ny) != (sx, sy):
+                    pad.SetSize(VECTOR2I(FromMM(nx), FromMM(ny)))
         r = m.Reference()
         r.SetTextSize(VECTOR2I(FromMM(0.8), FromMM(0.8))); r.SetTextThickness(FromMM(0.12))
         if ref.startswith("H"):
             r.SetVisible(False)
+        m.Value().SetVisible(False)
+        if ref.startswith("HS"):
+            # o TO-220 e parafusado DENTRO do perfil U: o patio do dissipador envolve o transistor de proposito
+            for g in list(m.GraphicalItems()):
+                if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+                    m.Remove(g)
+        board.Add(m); fps[ref] = m
+    # --- jumpers de fio (rotas.json): componentes W1, W2... com duas ilhas de 2,0 mm (furo 0,8 mm) ---
+    rot = json.loads((HERE / "rotas.json").read_text(encoding="utf-8"))
+    for k, j in enumerate(rot.get("jumpers", []), start=1):
+        m = pcbnew.FOOTPRINT(board)
+        m.SetFPID(pcbnew.LIB_ID("fonte", "Jumper_Fio")); m.SetReference(f"W{k}")
+        L = ((j["x2"] - j["x1"]) ** 2 + (j["y2"] - j["y1"]) ** 2) ** 0.5
+        m.SetValue(f"fio {L:.1f} mm")
+        m.SetDuplicatePadNumbersAreJumpers(True)            # KiCad 10: as duas ilhas sao ligadas pelo fio
+        m.SetPosition(mm((j["x1"] + j["x2"]) / 2, (j["y1"] + j["y2"]) / 2))
         board.Add(m)
-        fps[ref] = m
-    # --- posiciona as referencias onde nao colidem com outros footprints (silk limpo) ---
+        for n, (x, y) in enumerate(((j["x1"], j["y1"]), (j["x2"], j["y2"])), start=1):
+            p = pcbnew.PAD(m)
+            p.SetNumber("1"); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE)   # mesmo numero: jumper
+            p.SetSize(VECTOR2I(FromMM(2.0), FromMM(2.0))); p.SetDrillSize(VECTOR2I(FromMM(0.8), FromMM(0.8)))
+            p.SetLayerSet(pcbnew.PAD.PTHMask())
+            m.Add(p); p.SetPosition(mm(x, y))
+            if j["net"] in netinfo:
+                p.SetNet(netinfo[j["net"]])
+        line(j["x1"], j["y1"], j["x2"], j["y2"], pcbnew.F_SilkS, 0.6, parent=m)
+        m.Reference().SetTextSize(VECTOR2I(FromMM(0.8), FromMM(0.8))); m.Reference().SetTextThickness(FromMM(0.12))
+        m.Value().SetVisible(False)
+        fps[f"W{k}"] = m
+    # --- referencias onde nao colidem (silk limpo) ---
     boxes = {}
     for ref, m in fps.items():
         bb = m.GetBoundingBox(False, False)
         boxes[ref] = (bb.GetX() / 1e6, bb.GetY() / 1e6, bb.GetRight() / 1e6, bb.GetBottom() / 1e6)
+
     def livre(ref, rect):
         x0, y0, x1, y1 = rect
         if x0 < 1.5 or y0 < 1.5 or x1 > W - 1.5 or y1 > H - 1.5:
             return False
-        if abs(SLOT_X - (x0 + x1) / 2) < (x1 - x0) / 2 + 1.0 and (29 <= y1 and y0 <= 59 or 68 <= y1 and y0 <= 82):
-            return False
+        for (sx, sy0, sy1) in PL.SLOTS:
+            if x0 < sx + 1.0 and x1 > sx - 1.0 and y0 < sy1 and y1 > sy0:
+                return False
         for o, (a0, b0, a1, b1) in boxes.items():
-            if o == ref:
-                continue
-            if x0 < a1 + 0.25 and x1 > a0 - 0.25 and y0 < b1 + 0.25 and y1 > b0 - 0.25:
+            if o != ref and x0 < a1 + 0.25 and x1 > a0 - 0.25 and y0 < b1 + 0.25 and y1 > b0 - 0.25:
                 return False
         return True
     for ref, m in fps.items():
@@ -136,86 +153,80 @@ def build():
         cx, cy = (a0 + a1) / 2, (b0 + b1) / 2
         cands = [(cx, b0 - 0.8), (cx, b1 + 0.8), (a0 - tw / 2 - 0.5, cy), (a1 + tw / 2 + 0.5, cy),
                  (a0 + tw / 2, b0 - 0.8), (a1 - tw / 2, b0 - 0.8), (a0 + tw / 2, b1 + 0.8), (a1 - tw / 2, b1 + 0.8),
-                 (a0 - tw / 2 - 0.5, b0 + th / 2), (a1 + tw / 2 + 0.5, b0 + th / 2), (a0 - tw / 2 - 0.5, b1 - th / 2), (a1 + tw / 2 + 0.5, b1 - th / 2),
-                 (cx, b0 - 1.9), (cx, b1 + 1.9)]
-        pos = None
-        for (x, y) in cands:
-            if livre(ref, (x - tw / 2, y - th / 2, x + tw / 2, y + th / 2)):
-                pos = (x, y); break
+                 (a0 - tw / 2 - 0.5, b0 + th / 2), (a1 + tw / 2 + 0.5, b0 + th / 2), (a0 - tw / 2 - 0.5, b1 - th / 2),
+                 (a1 + tw / 2 + 0.5, b1 - th / 2), (cx, b0 - 1.9), (cx, b1 + 1.9), (cx, cy)]
+        pos = next(((x, y) for (x, y) in cands if livre(ref, (x - tw / 2, y - th / 2, x + tw / 2, y + th / 2))), None)
         if pos is None:
-            pos = (cx, b0 - 0.8)
-            print("referencia sem lugar livre:", ref)
+            pos = (cx, cy); print("referencia sem lugar livre (fica sobre o corpo):", ref)
         r = m.Reference(); r.SetTextAngleDegrees(0); r.SetPosition(mm(*pos))
         boxes[ref + "#"] = (pos[0] - tw / 2, pos[1] - th / 2, pos[0] + tw / 2, pos[1] + th / 2)
-    # --- zonas de terra (camada inferior) ---
-    def zone(net, pts, layer=pcbnew.B_Cu, clearance=0.5):
-        z = pcbnew.ZONE(board)
-        z.SetLayer(layer); z.SetNet(netinfo[net])
 
-
-
-        poly = pcbnew.SHAPE_POLY_SET()
-        poly.NewOutline()
+    def poligono(pts):
+        poly = pcbnew.SHAPE_POLY_SET(); poly.NewOutline()
         for (x, y) in pts:
             poly.Append(FromMM(x), FromMM(y))
-        z.SetOutline(poly)
-        KEEP.append(poly); KEEP.append(z)
-        board.Add(z)
-        return z
-    # area de regra (sem restricoes) que delimita a excecao de isolacao sob a fenda do opto (ver .kicad_dru "isolacao_fenda_opto")
-    if STAGE >= 3:
-        ra = pcbnew.ZONE(board); ra.SetIsRuleArea(True); ra.SetZoneName("fenda_opto")
-        try:
-            ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); ra.SetLayerSet(ls)
-        except Exception as e:
-            print("layerset da area de regra:", e); ra.SetLayer(pcbnew.F_Cu)
+        KEEP.append(poly)
+        return poly
+    # --- area de regra dos pinos do TO-220 (passo 2,54 mm fixado pelo encapsulamento) ---
+    for (x0, y0, x1, y1, _c, refs) in PL.RELAX:
+        ra = pcbnew.ZONE(board); ra.SetIsRuleArea(True); ra.SetZoneName("pinos_" + sorted(refs)[0])
+        ls = pcbnew.LSET(); ls.AddLayer(pcbnew.B_Cu); ra.SetLayerSet(ls)
         for setter in ("SetDoNotAllowCopperPour", "SetDoNotAllowTracks", "SetDoNotAllowVias", "SetDoNotAllowPads", "SetDoNotAllowFootprints"):
-            if hasattr(ra, setter): getattr(ra, setter)(False)
-        rp = pcbnew.SHAPE_POLY_SET(); rp.NewOutline()
-        for (x, y) in ((77.0, 65.0), (92.0, 65.0), (92.0, 79.0), (77.0, 79.0)):
-            rp.Append(FromMM(x), FromMM(y))
-        ra.SetOutline(rp); KEEP.append(rp); KEEP.append(ra); board.Add(ra)
-    # Aula 08: terra de potencia e terra de sinal (ilha do controle, y >= 61) separados, unidos num unico ponto (trilha-estrela no Rsense)
-    if STAGE >= 3: zone("PGND", [(1, 1), (78, 1), (78, 60), (81, 60), (81, 66.5), (75, 66.5), (75, 60), (1, 60)])
-    if STAGE >= 3: zone("PGND", [(1, 61), (74, 61), (74, 67.5), (81, 67.5), (81, H - 1), (1, H - 1)])
-    if STAGE >= 3: zone("SGND", [(102, 1), (W - 1, 1), (W - 1, H - 1), (88.5, H - 1), (88.5, 60), (90, 60), (90, 26), (102, 26)])
+            if hasattr(ra, setter):
+                getattr(ra, setter)(False)
+        ra.SetOutline(poligono([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])); KEEP.append(ra); board.Add(ra)
+    # --- ilhas de terra de sinal (so no controle e na realimentacao; nenhuma malha na potencia) ---
+    fpinfo = json.loads((HERE / "fp_info.json").read_text(encoding="utf-8"))
+    caixas = PL.ilhas(fpinfo, {r: v[1] for r, v in comps.items()})     # as mesmas caixas usadas pelo roteador
+    for (net, refs), (x0, y0, x1, y1) in zip(ILHAS, caixas):
+        z = pcbnew.ZONE(board); z.SetLayer(pcbnew.B_Cu); z.SetNet(netinfo[net])
+        z.SetZoneName(f"ilha_{net}")
+        z.SetMinThickness(FromMM(0.5))
+        z.SetThermalReliefGap(FromMM(0.5)); z.SetThermalReliefSpokeWidth(FromMM(0.6))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        try:
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        except Exception:
+            pass
+        z.SetOutline(poligono([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])); KEEP.append(z); board.Add(z)
     # --- trilhas ---
-    try:
-        import rotas
-        rotas.aplica(board, fps, netinfo, nets, mm, FromMM)
-    except ImportError:
-        print("rotas.py ausente: placa sem trilhas")
-    # --- textos ---
-    if STAGE < 4:
-        pcbnew.SaveBoard(str(out), board); print('salvo antes dos textos'); return
-    t = pcbnew.PCB_TEXT(board)
-    t.SetText("REV B (05/11/2026) - FLYBACK 12V/3A UC3845 - IFSC EPO II 2026-2 - M. S. B. Costa"); t.SetPosition(mm(70, 88)); t.SetLayer(pcbnew.F_SilkS)
-    t.SetTextSize(VECTOR2I(FromMM(1.2), FromMM(1.2))); board.Add(t)
-    # marcacoes de seguranca e de uso (IEC 62368-1: valor do fusivel junto a F1; polaridade e tensao na saida; L/N na entrada; aviso do bulk)
-    def silk(s, x, y, size=0.8):
+    n = 0
+    for t in rot["tracks"]:
+        tr = pcbnew.PCB_TRACK(board)
+        tr.SetStart(mm(t["x1"], t["y1"])); tr.SetEnd(mm(t["x2"], t["y2"]))
+        tr.SetWidth(FromMM(t["w"])); tr.SetLayer(pcbnew.B_Cu)
+        if t["net"] in netinfo:
+            tr.SetNet(netinfo[t["net"]])
+        board.Add(tr); n += 1
+    print(f"rotas: {n} trilhas, {len(rot.get('jumpers', []))} jumpers, falhas: {len(rot.get('falhas', []))}")
+
+    # --- textos de seguranca e identificacao (F.SilkS) ---
+    def silk(s, x, y, size=0.9, bold=False):
         tt = pcbnew.PCB_TEXT(board); tt.SetText(s); tt.SetPosition(mm(x, y)); tt.SetLayer(pcbnew.F_SilkS)
-        tt.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))); tt.SetTextThickness(FromMM(0.12)); board.Add(tt)
-    silk("F1 T2A 250V", 43.0, 7.0); silk("N", 10.75, 16.0); silk("L", 10.75, 21.08)
-    silk("0V", 131.0, 60.3); silk("+12V 3A", 133.0, 75.0)
-    silk("C1 400V DESCARREGAR", 46.5, 17.6)
-    t2 = pcbnew.PCB_TEXT(board)
-    t2.SetText("PRIMARIO - ALTA TENSAO"); t2.SetPosition(mm(60, 85)); t2.SetLayer(pcbnew.F_SilkS)
-    t2.SetTextSize(VECTOR2I(FromMM(1.0), FromMM(1.0))); board.Add(t2)
-    t3 = pcbnew.PCB_TEXT(board)
-    t3.SetText("SECUNDARIO 12V"); t3.SetPosition(mm(122, 4)); t3.SetLayer(pcbnew.F_SilkS)
-    t3.SetTextSize(VECTOR2I(FromMM(1.0), FromMM(1.0))); board.Add(t3)
-    out = HERE / f"{PROJ}.kicad_pcb"
+        tt.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))); tt.SetTextThickness(FromMM(0.15 if bold else 0.12)); board.Add(tt)
+
+    def pad_xy(ref, num):
+        x, y, r = POS[ref]
+        info = json.loads((HERE / "fp_info.json").read_text(encoding="utf-8"))
+        return PL.pad_abs(comps[ref][1], x, y, r, info)[num]
+    jx, jy = pad_xy("J1", "1"); silk("L", jx + 3.8, jy, 1.2, True)
+    jx, jy = pad_xy("J1", "2"); silk("N", jx + 3.8, jy, 1.2, True)
+    jx, jy = pad_xy("J2", "1"); silk("+12V", jx - 6.5, jy, 1.2, True)
+    jx, jy = pad_xy("J2", "2"); silk("0V", jx - 5.5, jy, 1.2, True)
+    x, y, _ = POS["F1"]; silk("T2A 300V", x, y - 2.54, 0.7)          # dentro do contorno do porta-fusivel
+    x, y, _ = POS["C1"]; silk("400V", x - 3.5, y + 1.0, 0.8, True); silk("DESCARREGAR", x - 3.5, y + 2.4, 0.6)   # dentro do contorno do C1
+    silk("PRIMARIO - ALTA TENSAO", 13.0, 2.2, 0.9, True)
+    silk("SECUNDARIO 12V", 92.0, 2.2, 1.0, True)
+    silk("FLYBACK 12V 3A UC3845 - IFSC EPO II - 23/11/2026", 74.0, H - 1.6, 0.7)
     pcbnew.SaveBoard(str(out), board)
     print("ok:", out.name, len(fps), "footprints", len(netinfo), "redes")
-    # preenchimento das zonas: recarrega a placa do arquivo (o Fill em BOARD() recem-criado falha no Python standalone)
     try:
         b2 = pcbnew.LoadBoard(str(out))
-        filler = pcbnew.ZONE_FILLER(b2)
-        filler.Fill(b2.Zones())
+        pcbnew.ZONE_FILLER(b2).Fill(b2.Zones())
         pcbnew.SaveBoard(str(out), b2)
-        print("zonas preenchidas")
+        print("ilhas preenchidas")
     except Exception as e:
-        print("zonas nao preenchidas:", e)
+        print("ilhas nao preenchidas:", e)
 
 
 if __name__ == "__main__":

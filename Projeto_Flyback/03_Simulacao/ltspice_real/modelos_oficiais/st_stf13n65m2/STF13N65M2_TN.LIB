@@ -1,0 +1,45 @@
+*****************************************************************
+******STMicroelectronics MOSFET, IGBT and Bipolar Library *******
+*****************************************************************
+*																*
+* Models provided by STMicroelectronics are not guaranteed to	*
+* fully represent all the specifications and operating			*
+* characteristics of the product behavior that they reproduce.	*
+* The model describes the characteristics of a typical device.	*
+* In all cases, the current product data sheet contains all		*
+* information to be used like final design guidelines and the	*
+* only actual performance specification.						*
+* Altough models can be a useful tool in evaluating device		*
+* performance, they cannot model exact device performance under	*
+* all conditions.												*
+* STMicroelectronics therefore does not assume any				*
+* responsibility arising from their use.						*
+* STMicroelectronics reserves the right to change models		*
+* without prior notice.											*
+*																*
+*****************************************************************
+
+.SUBCKT STF13N65M2_TN  Tj Tcase
+*******************************************
+******    Thermal Net Junction Case  ******
+*******************************************
+R_Gpower 0 TJ 1E6
+Rx Tj Tj1 0.1u
+
+
+.PARAM Kth=0.795
+
+Rth1 Tj1 Th1	{35E-02*Kth}
+Rth2 Th1 Th2	{9E-01*Kth}
+Rth3 Th2 Th3	{17E-01*Kth}
+Rth4 Th3 Th4	{3.25E-01*Kth}
+Rth5 Th4 Tcase	{3.06*Kth}
+
+Cth1 Tj1 0		{0.27E-03/Kth}
+Cth2 Th1 0		{0.157E-02/Kth}
+Cth3 Th2 0		{0.174E-01/Kth}
+Cth4 Th3 0		{0.437E-01/Kth}
+Cth5 Th4 0		{0.665/Kth}
+Cth6 Tcase 0	0.665 
+*******************************************
+.ENDS STF13N65M2_TN

@@ -24,7 +24,8 @@ for fp in fps:
     for p in m.Pads():
         pos = p.GetPosition()
         pads.append(dict(num=p.GetNumber(), x=pos.x / 1e6, y=pos.y / 1e6, sx=p.GetSizeX() / 1e6 if hasattr(p, "GetSizeX") else p.GetSize().x / 1e6,
-                         sy=p.GetSizeY() / 1e6 if hasattr(p, "GetSizeY") else p.GetSize().y / 1e6, drill=p.GetDrillSizeX() / 1e6 if p.GetDrillSizeX() else 0))
+                         sy=p.GetSizeY() / 1e6 if hasattr(p, "GetSizeY") else p.GetSize().y / 1e6, drill=p.GetDrillSizeX() / 1e6 if p.GetDrillSizeX() else 0,
+                         quadrada=p.GetShape(pcbnew.F_Cu) in (pcbnew.PAD_SHAPE_RECT, pcbnew.PAD_SHAPE_ROUNDRECT, pcbnew.PAD_SHAPE_CHAMFERED_RECT)))
     out[fp] = dict(w=bb.GetWidth() / 1e6, h=bb.GetHeight() / 1e6, x0=bb.GetX() / 1e6, y0=bb.GetY() / 1e6,
                    cw=cy.GetWidth() / 1e6, ch=cy.GetHeight() / 1e6, cx0=cy.GetX() / 1e6, cy0=cy.GetY() / 1e6, pads=pads)
     print(f"{fp:75} crt {cy.GetWidth()/1e6:6.1f} x {cy.GetHeight()/1e6:6.1f} mm  pads: " + " ".join(f"{p['num']}({p['x']:.2f},{p['y']:.2f})" for p in pads[:6]))

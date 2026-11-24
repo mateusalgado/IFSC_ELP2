@@ -15,3 +15,10 @@ fp-info-cache
 00_Disciplina/Instalacao_PSIM.pdf
 # Configuração local do Claude Code (permissões desta máquina)
 .claude/
+# LTspice: banco de medidas temporario
+*.db
+# KiCad: experimentos de ordem de roteamento e copia do ensaio de regras (regeneraveis por router_1f.py / utils/testa_regras.py)
+Projeto_Flyback/04_KiCad/variantes/
+Projeto_Flyback/04_KiCad/teste_regras/
+# KiCad: historico local do editor
+.history/

@@ -1,0 +1,95 @@
+# Análise do layout da PCI — face simples (23/11/2026)
+
+Placa de **face simples** em fenolite FR-2 1,6 mm, cobre de 35 µm só na face inferior (B.Cu), componentes PTH na face superior, **110 × 100 mm**, sem máscara de solda (estanhar ou envernizar depois da corrosão).
+
+| Verificação | Resultado |
+|---|---|
+| DRC do KiCad (`drc_B1.json`, regras IPC-2221B B2) | **0 erros, 0 ligações não conectadas** (178 avisos de serigrafia/biblioteca, sem efeito elétrico) |
+| Paridade com o esquemático (`drc_B1_paridade.json`) | só os 7 jumpers W1–W7 aparecem como "a mais" — são fio, não componente elétrico |
+| Ensaio de cobertura das regras (`utils/testa_regras.py`) | as 8 regras disparam com violações deliberadas (HV, DRAIN, MV, primário×secundário, face simples, larguras, borda) |
+| Medidas do layout (`mede_layout.py` → `medidas_layout.json`) | todas as distâncias ≥ o mínimo da classe |
+
+Fluxo reprodutível: `gera_sch.py` → `kicad-cli sch erc / export netlist` → `utils/fp_info.py` → `placement.py` (+ `otimiza_placement.py`) → `router_1f.py` → `exporta_fab.py` (PCI, DRC, Gerbers, imagens, medidas) → `utils/testa_regras.py`.
+
+## 1. Pedidos de revisão e como foram atendidos
+
+| Pedido | Solução adotada |
+|---|---|
+| **Sem malha de terra na potência; transistor perto do sinal** | Potência (entrada, barramento, chave, saída) só com trilhas largas em estrela. Malha de cobre **apenas** sob o bloco de controle (UC3845 e desacoplamentos) e sob a realimentação (TL431 e divisor). O terra de potência é proibido dentro dessas malhas pelo roteador. Q1 fica entre o barramento e o controle, com gate e sensor de corrente descendo direto para o UC3845. |
+| **Excesso de jumpers** | O roteador de face simples só usa jumper como último recurso: em sinal de baixa tensão e baixa corrente, quando o desvio economizado passa de 30 mm ou não há caminho. Resultado: **7 jumpers de fio** (lista na seção 5). Nenhum em alta tensão, dreno, gate, sensor de corrente ou potência do secundário. |
+| **Placa de face simples, ~10 × 10 cm** | 110 × 100 mm. Reduzir para 100 × 100 mm não cabe sem violar as distâncias de alta tensão: a coluna de entrada precisa de duas fileiras (~25 mm) e ainda há a barreira de 6,4 mm, os dois dissipadores FK 224 (25 mm cada) e C1 Ø18 mm. |
+| **Capacitores: todos cerâmicos?** | Não. Cada tecnologia segue a função (tabela no relatório, seção 4.12): eletrolíticos no barramento, na saída e no VCC; filme X2 entre linhas; cerâmico Y1 entre primário e secundário; filme PP no grampo e no RC do diodo; filme poliéster no compensador; cerâmico C0G no oscilador, no filtro do CS e no COMP; X7R nos desacoplamentos. |
+| **Distâncias IPC-2221 entre trilhas e entre trilha e terra** | IPC-2221B, tabela 6-1, coluna B2 (condutor externo sem revestimento): 0,4 mm para sinais (a norma pede 0,1 mm; 0,4 pelo processo), 0,6 mm até 100 V, 2,5 mm de 301 a 500 V, 2,8 mm no dreno (560 V) e 6,4 mm entre primário e secundário (IEC 62368-1, isolação reforçada). O roteador usa 0,1 mm de folga sobre esses valores e o DRC confere. |
+
+## 2. Localização dos circuitos (fluxo da esquerda para a direita)
+
+| Bloco | Posição na placa | Critério |
+|---|---|---|
+| Entrada (J1, F1, RT1, RV1, CX1, R1/R2, L1, CX2) | coluna esquerda, de baixo para cima | linha de fase (L) e neutro (N) paralelas, sem cruzar; o borne fica na borda |
+| Ponte BR1 e capacitor C1 | canto superior esquerdo | + da ponte e de C1 no tronco BULK; − na estrela de potência |
+| Grampo RCD (D2, R5, R6, C2) | acima do tronco BULK, junto ao T1 | laço do grampo curto: T1.1 → R/C → D2 → T1.3 |
+| Q1 + dissipador HS1 | entre C1 e T1 | dreno até T1.3 em linha reta (13,9 mm) |
+| Sensor R9/R10 e estrela (R10.2) | à esquerda de Q1 | fonte → Rsense → estrela, sob o dissipador |
+| Controle (UC3845 e passivos) | abaixo de Q1/T1, com malha de terra de sinal | gate, driver e CS curtos, longe do dreno e do T1 |
+| T1 sobre a barreira | centro (x = 74 mm), fenda de 1,2 mm entre as fileiras | primário à esquerda, secundário à direita |
+| Y1 (CY1) | acima do T1, sobre a fenda | corrente de modo comum volta pelo caminho mais curto |
+| Opto U3 | sobre a fenda inferior (x = 74 mm) | 8,6 mm entre as ilhas do LED e do transistor (LTV-817M de 400 mil) |
+| D1 + HS2, RC R15/C9 | direita do T1, no alto | anodos alinhados com T1.10/T1.9; catodo sai por baixo do dissipador |
+| Capacitores de saída, L2, C13, J2 | coluna direita | escada catodo × retorno; borne na borda |
+| Realimentação (TL431, R16–R20, C14) | abaixo do secundário de potência, com malha de terra de sinal | retorno Kelvin no C13− |
+
+## 3. Larguras e comprimentos medidos
+
+| Rede | Comprimento total (mm) | Largura mín. (mm) | Observação |
+|---|---|---|---|
+| Dreno (T1.3–Q1–D2) | 29,8 | 1,2 | inclui o ramo do grampo; distância Q1–T1.3 de 13,9 mm |
+| Fonte/SW (Q1–Rsense) | 32,8 | 1,2 | |
+| Gate (Q1–R7/D3/R8) | 20,7 | 0,8 | |
+| Driver (UC3845 OUT–R7/D3) | 14,5 | 0,8 | |
+| CS (Rsense–R11–UC3845) | 14,6 | 0,5 | filtro de 1 kΩ / 100 pF junto ao CI |
+| Terra de potência (BR1−, C1−, Rsense) | 25,2 | 1,5 | 1,5 mm só no pescoço junto à BR1 (2,0 mm no resto) |
+| Barramento BULK | 109,7 | 1,5 | inclui a cadeia de partida e o Y1 |
+| S2 do secundário | 38,1 | 1,4 | 1,4 mm só junto aos pinos do D1 (3,0 mm no resto) |
+| Catodo do D1 (banco de saída) | 70,7 | 1,4 | idem |
+
+Larguras pela IPC-2221 (condutor externo de 35 µm, elevação ≤ 20 °C). Os pescoços de 1,4–1,5 mm têm poucos milímetros, junto aos pinos de passo fixo.
+
+## 4. Distâncias medidas por par de classes
+
+| Par | Medido (mm) | Mínimo (mm) | Situação |
+|---|---|---|---|
+| Dreno × alta tensão | 2,96 | 2,80 | OK |
+| Dreno × sinal | 3,02 | 2,80 | OK |
+| Dreno × gate, saída dos pinos do TO-220 | 0,80 | 0,80 (área `pinos_Q1`) | OK: entre os próprios pinos o encapsulamento tem 0,54 mm; as trilhas saem a ≥ 0,8 mm e passam a 2,8 mm fora da área |
+| Alta tensão × alta tensão | 2,59 | 2,50 | OK |
+| Alta tensão × MV | 3,48 | 2,50 | OK |
+| MV × sinal | 0,77–0,78 | 0,60 | OK |
+| Sinal × sinal | 0,50 | 0,40 | OK |
+| **Primário × secundário** | **7,50** | **6,40** | OK (com fendas de 1,2 mm sob Y1/T1 e sob o opto) |
+
+## 5. Jumpers de fio (face de componentes, fio nu 0,6 mm rente à placa)
+
+| Jumper | Rede | Comprimento | Por quê |
+|---|---|---|---|
+| W1 | VCC | 7,5 mm | o VCC cruza o retorno do auxiliar entre T1 e o UC3845 |
+| W2 | COMP | 12,5 mm | o sinal do opto atravessa o terra de sinal até o pino 1 |
+| W3 | COMP | 10,0 mm | idem, lado do pull-up R14 |
+| W4 | VREF | 7,5 mm | VREF até R12/R14/C7 sobre o driver |
+| W5 | PGND (sinal) | 7,5 mm | fecha a malha de terra do controle |
+| W6 | PGND (sinal) | 10,0 mm | idem, lado do retorno do auxiliar |
+| W7 | SGND (sinal) | 7,5 mm | terra da realimentação até o divisor |
+
+São todos de baixa tensão e baixa corrente. É a topologia clássica do UC384x em face simples: o terra de sinal precisa alcançar o CI pelos dois lados, enquanto VCC, gate, CS e COMP entram por cima.
+
+## 6. Pendências antes de fabricar
+
+1. **Carretel do T1 (E-30/15/14):** o footprint usa um carretel horizontal de 12 pinos (6 + 6), fileiras a 23 mm e passo de 5 mm, conforme dados de distribuidor, sem desenho do fabricante. **Medir o carretel comprado** (número de pinos, passo, distância entre fileiras e diâmetro do pino) e ajustar `fonte.pretty/Trafo_EE30_15_14_12pin.kicad_mod` se for diferente.
+2. **FK 224:** conferir a altura do furo M3 e se o TO-220 encosta na base. Q1 e D1 foram posicionados para encostar.
+3. **D1:** a aba é o catodo (+12 V). Montar com mica e bucha no dissipador.
+
+## Referências
+
+- IPC-2221B, *Generic Standard on Printed Board Design*, tabela 6-1 (distâncias entre condutores, coluna B2) e seção 6.2 (largura × corrente).
+- IEC 62368-1 (isolação reforçada, distância de escoamento e fendas) e IEC 60664-1 (ranhura ≥ 1 mm interrompe a linha de fuga).
+- Aula 08 — Layout de PCI e DFM (laços de alta di/dt, terra em estrela, separação entre potência e sinal).
+- Texas Instruments, UC3845 (SLUS223), seção "Layout"; Power Integrations AN-18 (layout de flyback).

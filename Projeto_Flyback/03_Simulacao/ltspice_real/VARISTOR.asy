@@ -1,0 +1,18 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -10 -28 10 28
+LINE Normal 0 -48 0 -28
+LINE Normal 0 28 0 48
+LINE Normal -20 24 20 -24
+LINE Normal 20 -24 26 -24
+WINDOW 0 24 -16 Left 2
+WINDOW 3 24 16 Left 2
+SYMATTR Value VAR_S14K275
+SYMATTR Prefix X
+SYMATTR Description Varistor S14K275 (modelo próprio)
+PIN 0 -48 NONE 8
+PINATTR PinName 1
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 8
+PINATTR PinName 2
+PINATTR SpiceOrder 2

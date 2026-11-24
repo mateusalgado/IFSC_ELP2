@@ -36,69 +36,82 @@ def U():
 
 
 def eng(x, unit):
+    """notacao de engenharia com 3 algarismos significativos (serie E96: 6.04k, 21.5k, 9.53k...)"""
     if x >= 1e6:
-        s = f"{x/1e6:g}M"
+        s = f"{x/1e6:.3g}M"
     elif x >= 1e3:
-        s = f"{x/1e3:g}k"
+        s = f"{x/1e3:.3g}k"
     elif x >= 1:
-        s = f"{x:g}"
+        s = f"{x:.3g}"
     elif x >= 1e-3:
-        s = f"{x*1e3:g}m"
+        s = f"{x*1e3:.3g}m"
     elif x >= 1e-6:
-        s = f"{x*1e6:g}u"
+        s = f"{x*1e6:.3g}u"
     elif x >= 1e-9:
-        s = f"{x*1e9:g}n"
+        s = f"{x*1e9:.3g}n"
     else:
-        s = f"{x*1e12:g}p"
+        s = f"{x*1e12:.3g}p"
     return s + unit
 
 
 # ------------------------------------------------------------------ footprints
 FP = dict(
-    R="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    R="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",        # passo 7,62 mm: menor area, ainda cabe uma trilha sob o corpo
+    R_V="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",        # 1/4 W em pe (descarga do X2)
+    R1W_V="Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",      # 1 W em pe (partida, sensor): dissipa melhor e ocupa 1/2 da area
+    R2W_V="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical",     # 2 W em pe (RC do diodo de saida)
+    R3W_V="Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical",     # 3 W em pe (grampo RCD: 3 W cada no limite de corrente)
     R1W="Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
     R2W="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
     C_cer="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    C_cer_51="Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",                      # KEMET C322 (esp. 3,18 mm): C6, C7
     C_cer_hv="Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm",
-    C_Y="Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P10.00mm",
+    C_film_hv="Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",        # filme 630 V (grampo; EPCOS B32652/B32642, passo 15 mm)
+    C_X2_10="Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4",     # X2 100 nF passo 10 mm (EPCOS B32921)
+    C_film_lv="Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",  # filme poliester (compensador)
+    C_Y="Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm",                        # Vishay VY1 (D <= 12)
     C_X2="Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
     C_film="Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm",
+    C_fkp2="Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",   # WIMA FKP2 2,2 nF 250 V (C9)
     CP_bulk="Capacitor_THT:CP_Radial_D18.0mm_P7.50mm",
     CP_out="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
     CP_vcc="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
     D41="Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+    D41_762="Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal",
     D35="Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
-    TO220="Package_TO_SOT_THT:TO-220-3_Vertical",
+    TO220="fonte:TO-220-3_Vertical_Furo1.3",                                    # D1
+    TO220F="fonte:TO-220F-3_Vertical_Furo1.3",                             # Q1 em TO-220FP (isolado)
+    HS="Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",                       # Fischer FK 224 SA 220 1: 18 C/W, parafusado M3 (serve no TO-220FP)
     TO92="fonte:TL431_TI_LP",
-    DIP8="Package_DIP:DIP-8_W7.62mm",
-    DIP4="Package_DIP:DIP-4_W7.62mm",
+    DIP8="Package_DIP:DIP-8_W7.62mm_LongPads",                                 # ilhas alongadas: melhor aderencia no fenolite
+    DIP4="Package_DIP:DIP-4_W10.16mm",                                         # opto com terminais de 400 mil: 8,6 mm entre ilhas
     GBU="Diode_THT:Diode_Bridge_Vishay_GBU",
-    FUSE="Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",   # porta-fusivel (clipes) no prototipo
-    JP="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",   # laco de fio para sonda de corrente
-    MOV="Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm",
-    NTC="Capacitor_THT:C_Disc_D9.0mm_W5.0mm_P7.50mm",
-    CM="Inductor_THT:Choke_Schaffner_RN214-04-15.5x23.0mm",
-    L_pos="Inductor_THT:L_Radial_D7.0mm_P3.00mm",
+    FUSE="Fuse:Fuseholder_TR5_Littelfuse_No560_No460",                          # fusivel TR5 em soquete: troca sem solda, 10 x 10 mm
+    MOV="fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",                              # S14K275: disco 14 mm (D 15,5 max)
+    NTC="Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm",                         # NTC 10R (SL10, passo 5,1 mm)
+    CM="fonte:Choke_Schaffner_RN214_Furo1.3",
+    L_pos="Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",               # 3,3 uH / >= 4 A (DCR 27 mOhm)
     TERM="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
     TP="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
     HOLE="MountingHole:MountingHole_3.2mm_M3",
-    TRAFO="fonte:Trafo_EE30_10pin",
+    TRAFO="fonte:Trafo_EE30_15_14_12pin",                  # E-30/15/14 em carretel horizontal 6+6, fileiras a 23 mm (conferir)
 )
 
 # ------------------------------------------------------------------ valores finais
 R_SN2 = 2 * sn["R"]
 VAL = dict(
-    F1="T 2A 250V 5x20", JP1="fio (I ca)", JP2="fio (I sec)", RV1="S14K275", RT1="NTC 10R", CX1=eng(em["C_X"], "F") + " X2", CX2=eng(em["C_X2"], "F") + " X2",
+    F1="T 2A 300V TR5", RV1="S14K275", RT1="NTC 10R", CX1=eng(em["C_X"], "F") + " X2", CX2=eng(em["C_X2"], "F") + " X2",
     L1="10mH CM", BR1="GBU4J", C1=eng(ent["C"], "F") + " 400V", R1="470k", R2="470k",
-    R3="82k 1W", R4="82k 1W", T1="EE30/15/7 Np42 Ns7 Na9",
-    D2="UF4007", C2=eng(sn["C"], "F") + " 630V", R5=eng(R_SN2, "") + " 2W", R6=eng(R_SN2, "") + " 2W",
+    R3="82k 1W", R4="82k 1W", T1=f"{tr['nucleo']} Np{tr['Np']} Ns{tr['Ns']} Na{tr['Naux']}",
+    D2="UF4007", C2=eng(sn["C"], "F") + " 630V", R5=eng(R_SN2, "") + " 3W", R6=eng(R_SN2, "") + " 3W",
     Q1="STF13N65M2", R7=eng(uc["driver"]["R_G"], ""), D3="1N4148", R8="10k", R9=eng(2 * uc["sense"]["RS"], "") + " 1W", R10=eng(2 * uc["sense"]["RS"], "") + " 1W",
-    R11="330R", C3="100p", U1="UC3845", R12=eng(uc["oscilador"]["RT"], ""), C4=eng(uc["oscilador"]["CT"], "F"),
+    R11=eng(uc["sense"]["R_filt"], ""), C3=eng(uc["sense"]["C_filt"], "F"), U1="UC3845BN", R12=eng(uc["oscilador"]["RT"], ""), C4=eng(uc["oscilador"]["CT"], "F"),
     C5=eng(uc["partida"]["C_vcc"], "F") + " 35V", C6="100n", C7="1u", D4="UF4004", R13=eng(uc["partida"]["R_aux"], "R"), R14=eng(cp["Rpu"], ""), C8=eng(cp["Cp"], "F"),
-    D1="STPS20H100CT", R15=eng(sn["rc_diodo"]["R"], ""), C9=eng(sn["rc_diodo"]["C"], "F") + " 100V",
+    D1="STPS20150CT", R15=eng(sn["rc_diodo"]["R"], "") + " 2W", C9=eng(sn["rc_diodo"]["C"], "F") + " 250V",
     C10="1000u 25V", C11="1000u 25V", C12="1000u 25V", L2=eng(sd["L_pos"], "H"), C13=eng(sd["C_pos"], "F") + " 25V",
-    R16=eng(cp["Ra"], ""), R17=eng(cp["Rb"], ""), U2="TL431", R18=eng(cp["Rz"], ""), C14=eng(cp["Cz"], "F"),
-    R19=eng(cp["Rled"], ""), R20=eng(cp["R_bias"], ""), U3="PC817", CY1=eng(em["C_Y"], "F") + " Y1",
+    R16=eng(cp["Ra"], ""), R17=eng(cp["Rb"], ""), U2="TL431ACLPR", C14=eng(cp["Cz"], "F"),
+    R18="21.5k",   # Rz E96 da BOM (MFR-25FBF52-21K5); compensador.json ainda guarda Rz = 21000 (arredondado)
+    R19=eng(cp["Rled"], ""), R20=eng(cp["R_bias"], ""), U3="LTV-817M", CY1=eng(em["C_Y"], "F") + " Y1",
     J1="ENTRADA CA", J2="SAIDA 12V",
 )
 
@@ -141,18 +154,20 @@ def tl431_symbol():
     return part
 
 def trafo_symbol():
-    """simbolo proprio: primario (esq.), secundario (dir., cima; 2 pinos por terminal) e auxiliar (dir., baixo).
-    Pontos: P1 (primario, lado do bulk), S1 (secundario, lado do SGND), A1 (auxiliar, lado do PGND)."""
+    """simbolo proprio: primario (esq.) e auxiliar (esq., embaixo, pinos para baixo) do lado do primario;
+    secundario (dir., 2 pinos por terminal) do lado do secundario - o nucleo desenha a barreira de isolacao.
+    Pontos: P1 (primario, lado do bulk), S1 (secundario, lado do SGND), A1 (auxiliar, lado do PGND).
+    Pino 2 (PT) e pino 8 (SH) sem ligacao."""
     pins = [  # numero, nome, x, y (Y para cima), rot
         ("1", "P1", -10.16, 7.62, 0), ("2", "PT", -10.16, 0, 0), ("3", "P2", -10.16, -7.62, 0),
         ("9", "S2", 10.16, 10.16, 180), ("10", "S2b", 10.16, 7.62, 180), ("6", "S1", 10.16, 2.54, 180), ("7", "S1b", 10.16, 0, 180),
-        ("5", "A2", 10.16, -7.62, 180), ("4", "A1", 10.16, -12.7, 180), ("8", "SH", 0, -15.24, 90),
+        ("5", "A2", -7.62, -20.32, 90), ("4", "A1", -2.54, -20.32, 90), ("8", "SH", 10.16, -7.62, 180),
     ]
     body = [
         "symbol", QStr("fonte:T_Flyback"),
-        ["pin_names", ["offset", 1.016]], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
+        ["pin_names", ["offset", 1.016], ["hide", "yes"]], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
         ["property", QStr("Reference"), QStr("T"), ["at", 0, 17.78, 0], ["effects", ["font", ["size", 1.27, 1.27]]]],
-        ["property", QStr("Value"), QStr("T_Flyback"), ["at", 0, -17.78, 0], ["effects", ["font", ["size", 1.27, 1.27]]]],
+        ["property", QStr("Value"), QStr("T_Flyback"), ["at", 0, 15.24, 0], ["effects", ["font", ["size", 1.27, 1.27]]]],
         ["property", QStr("Footprint"), QStr(FP["TRAFO"]), ["at", 0, 0, 0], ["hide", "yes"], ["effects", ["font", ["size", 1.27, 1.27]]]],
         ["property", QStr("Datasheet"), QStr(""), ["at", 0, 0, 0], ["hide", "yes"], ["effects", ["font", ["size", 1.27, 1.27]]]],
     ]
@@ -168,14 +183,15 @@ def trafo_symbol():
             g.append(["arc", ["start", x, ya], ["mid", x + dirn * abs(step) / 2, (ya + yb) / 2], ["end", x, yb], stroke(), ["fill", ["type", "none"]]])
     coil(-2.54, 7.62, -7.62, 6, -1)        # primario
     coil(2.54, 10.16, 2.54, 3, 1)          # secundario
-    coil(2.54, -7.62, -12.7, 2, 1)         # auxiliar
+    coil(-2.54, -10.16, -15.24, 2, -1)     # auxiliar (lado do primario)
     for x in (-0.508, 0.508):
-        g.append(["polyline", ["pts", ["xy", x, 12.7], ["xy", x, -13.97]], stroke(), ["fill", ["type", "none"]]])
-    for (x0, y0, x1, y1) in [(-7.62, 7.62, -2.54, 7.62), (-7.62, -7.62, -2.54, -7.62), (-7.62, 0, -5.08, 0),
-                             (7.62, 10.16, 2.54, 10.16), (7.62, 7.62, 7.62, 10.16), (7.62, 2.54, 2.54, 2.54), (7.62, 0, 7.62, 2.54),
-                             (7.62, -7.62, 2.54, -7.62), (7.62, -12.7, 2.54, -12.7)]:
-        g.append(["polyline", ["pts", ["xy", x0, y0], ["xy", x1, y1]], stroke(), ["fill", ["type", "none"]]])
-    for (x, y) in [(-3.81, 8.89), (3.81, 1.27), (3.81, -13.97)]:
+        g.append(["polyline", ["pts", ["xy", x, 12.7], ["xy", x, -16.51]], stroke(), ["fill", ["type", "none"]]])
+    for pts in [[(-7.62, 7.62), (-2.54, 7.62)], [(-7.62, -7.62), (-2.54, -7.62)], [(-7.62, 0), (-5.08, 0)],
+                [(7.62, 10.16), (2.54, 10.16)], [(7.62, 7.62), (7.62, 10.16)], [(7.62, 2.54), (2.54, 2.54)], [(7.62, 0), (7.62, 2.54)],
+                [(7.62, -7.62), (5.08, -7.62)],
+                [(-2.54, -10.16), (-7.62, -10.16), (-7.62, -17.78)], [(-2.54, -15.24), (-2.54, -17.78)]]:
+        g.append(["polyline", ["pts"] + [["xy", a, b] for a, b in pts], stroke(), ["fill", ["type", "none"]]])
+    for (x, y) in [(-3.81, 8.89), (3.81, 1.27), (-3.81, -16.51)]:
         g.append(["circle", ["center", x, y], ["radius", 0.381], stroke(), ["fill", ["type", "outline"]]])
     body.append(g)
     p = ["symbol", QStr("T_Flyback_1_1")]
@@ -187,6 +203,14 @@ def trafo_symbol():
 
 
 # ------------------------------------------------------------------ esquematico
+TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B1 – 23/11/2026 – IFSC EPO II"
+GREY = [110, 110, 110, 1]
+
+
+def _k(p):
+    return (round(p[0], 2), round(p[1], 2))
+
+
 class Sch:
     def __init__(self):
         self.items = []
@@ -194,8 +218,11 @@ class Sch:
         self.inst = {}
         self.comps = []
         self.nflag = 0
+        self.segs = []          # fios (para juncoes automaticas)
 
-    def place(self, ref, lib_id, value, footprint, x, y, rot=0, lib_node=None, in_bom=True):
+    def place(self, ref, lib_id, value, footprint, x, y, rot=0, lib_node=None, in_bom=True, mirror=None, fr=None, fv=None, hide_val=False):
+        """fr/fv: (x, y, justificacao) absolutos do Reference/Value ('L', 'R' ou 'C'); texto sempre na horizontal.
+        mirror 'y' (espelho horizontal) aplicado depois da rotacao."""
         if lib_node is None:
             lib, name = lib_id.split(":")
             lib_node = lib_sym(lib, name)
@@ -207,17 +234,34 @@ class Sch:
             qx, qy = p["x"], -p["y"]
             sx = x + qx * math.cos(th) + qy * math.sin(th)
             sy = y - qx * math.sin(th) + qy * math.cos(th)
+            if mirror == "y":
+                sx = 2 * x - sx
+            elif mirror == "x":
+                sy = 2 * y - sy
             pos[p["number"]] = (round(sx, 2), round(sy, 2))
-        self.inst[ref] = dict(lib_id=lib_id, at=(x, y), rot=rot, pins=pos)
-        if rot in (0, 180):
-            pr, pv, prot, just = (x + 2.54, y - 1.27), (x + 2.54, y + 1.27), 0, [["justify", "left"]]
-        else:
-            pr, pv, prot, just = (x, y - 3.3), (x, y + 3.3), (360 - rot) % 360, []
+        self.inst[ref] = dict(lib_id=lib_id, at=(x, y), rot=rot, mirror=mirror, pins=pos)
+        prot = (360 - rot) % 360 if rot in (90, 270) else 0     # texto dos campos sempre na horizontal e de pe
+        if mirror and rot in (90, 270):
+            prot = rot                       # espelho inverte o sentido da rotacao do texto
+        if fr is None:
+            fr = (x + 2.54, y - 1.27, "L") if rot in (0, 180) else (x, y - 3.3, "C")
+        if fv is None:
+            fv = (x + 2.54, y + 1.27, "L") if rot in (0, 180) else (x, y + 3.3, "C")
+
+        def just(j):
+            if j == "C":
+                return []
+            jj = {"L": "left", "R": "right"}[j]
+            if (mirror == "y") != (rot == 180):       # espelho ou 180 graus invertem a justificacao horizontal
+                jj = {"left": "right", "right": "left"}[jj]
+            return [["justify", jj]]
         hide_ref = [["hide", "yes"]] if ref.startswith("#") else []
-        sym = ["symbol", ["lib_id", QStr(lib_id)], ["at", x, y, rot], ["unit", 1], ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"],
+        hv = [["hide", "yes"]] if hide_val else []
+        sym = ["symbol", ["lib_id", QStr(lib_id)], ["at", x, y, rot]] + ([["mirror", mirror]] if mirror else []) + [
+               ["unit", 1], ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"],
                ["on_board", "yes"], ["dnp", "no"], ["uuid", U()],
-               ["property", QStr("Reference"), QStr(ref), ["at", pr[0], pr[1], prot]] + hide_ref + [["effects", ["font", ["size", 1.27, 1.27]]] + just],
-               ["property", QStr("Value"), QStr(value), ["at", pv[0], pv[1], prot], ["effects", ["font", ["size", 1.0, 1.0]]] + just],
+               ["property", QStr("Reference"), QStr(ref), ["at", fr[0], fr[1], prot]] + hide_ref + [["effects", ["font", ["size", 1.27, 1.27]]] + just(fr[2])],
+               ["property", QStr("Value"), QStr(value), ["at", fv[0], fv[1], prot]] + hv + [["effects", ["font", ["size", 1.0, 1.0]]] + just(fv[2])],
                ["property", QStr("Footprint"), QStr(footprint), ["at", x, y, 0], ["hide", "yes"], ["effects", ["font", ["size", 1.27, 1.27]]]],
                ["property", QStr("Datasheet"), QStr(""), ["at", x, y, 0], ["hide", "yes"], ["effects", ["font", ["size", 1.27, 1.27]]]]]
         for p in pins:
@@ -233,334 +277,397 @@ class Sch:
 
     def wire(self, *pts):
         for a, b in zip(pts[:-1], pts[1:]):
+            a, b = _k(a), _k(b)
             if a == b:
                 continue
             assert a[0] == b[0] or a[1] == b[1], f"fio diagonal {a} -> {b}"
+            self.segs.append((a, b))
             self.items.append(["wire", ["pts", ["xy", a[0], a[1]], ["xy", b[0], b[1]]], ["stroke", ["width", 0.1524], ["type", "default"]], ["uuid", U()]])
         return self
 
     def junction(self, p):
         self.items.append(["junction", ["at", p[0], p[1]], ["diameter", 0], ["color", 0, 0, 0, 0], ["uuid", U()]])
 
+    def auto_junctions(self):
+        """ponto de juncao onde se encontram 3 ou mais pontas (fios + pinos) ou onde um fio termina no meio de outro"""
+        from collections import Counter
+        ends = Counter()
+        for a, b in self.segs:
+            ends[a] += 1; ends[b] += 1
+        pins = Counter(_k(p) for ins in self.inst.values() for p in ins["pins"].values())
+        cand = set(ends) | set(p for p in pins if ends[p])
+        for p in sorted(cand):
+            n = ends[p] + pins[p]
+            for a, b in self.segs:
+                if a[0] == b[0] == p[0] and min(a[1], b[1]) < p[1] < max(a[1], b[1]):
+                    n += 2
+                elif a[1] == b[1] == p[1] and min(a[0], b[0]) < p[0] < max(a[0], b[0]):
+                    n += 2
+            if n >= 3:
+                self.junction(p)
+
     def label(self, name, p, rot=0):
         just = {0: ["justify", "left", "bottom"], 180: ["justify", "right", "bottom"], 90: ["justify", "left", "bottom"], 270: ["justify", "right", "bottom"]}[rot]
         self.items.append(["label", QStr(name), ["at", p[0], p[1], rot], ["effects", ["font", ["size", 1.27, 1.27]], just], ["uuid", U()]])
 
-    def text(self, s, x, y, size=2.0, bold=False):
-        eff = ["effects", ["font", ["size", size, size]] + ([["bold", "yes"]] if bold else []), ["justify", "left", "bottom"]]
+    def text(self, s, x, y, size=1.27, bold=False, just="left"):
+        eff = ["effects", ["font", ["size", size, size]] + ([["bold", "yes"]] if bold else []), ["justify", just, "bottom"]]
         self.items.append(["text", QStr(s), ["exclude_from_sim", "no"], ["at", x, y, 0], eff, ["uuid", U()]])
+
+    def frame(self, x0, y0, x1, y1, title):
+        """moldura tracejada (cinza) de um bloco funcional com o titulo no canto superior esquerdo"""
+        self.items.append(["rectangle", ["start", x0, y0], ["end", x1, y1], ["stroke", ["width", 0.254], ["type", "dash"], ["color"] + GREY],
+                           ["fill", ["type", "none"]], ["uuid", U()]])
+        self.text(title, x0 + 1.905, y0 + 3.81, 1.778, True)
+
+    def dashed(self, *pts):
+        self.items.append(["polyline", ["pts"] + [["xy", a, b] for a, b in pts], ["stroke", ["width", 0.254], ["type", "dash_dot"], ["color"] + GREY],
+                           ["fill", ["type", "none"]], ["uuid", U()]])
 
     def nc(self, p):
         self.items.append(["no_connect", ["at", p[0], p[1]], ["uuid", U()]])
 
-    def power(self, net, x, y, rot=0):
+    def power(self, net, x, y, rot=0, fv=None):
+        """simbolo de terra (PGND/SGND); o nome fica centrado abaixo do simbolo (rot 0) ou onde fv indicar"""
         self.nflag += 1
-        self.place(f"#PWR{self.nflag:02d}", "power:GND", net, "", x, y, rot, in_bom=False)
+        if fv is None:
+            fv = (x, y + 3.81, "C") if rot == 0 else (x, y, "C")
+        self.place(f"#PWR{self.nflag:02d}", "power:GND", net, "", x, y, rot, in_bom=False, fr=(x, y, "C"), fv=fv)
 
     def flag(self, x, y):
         self.nflag += 1
-        self.place(f"#FLG{self.nflag:02d}", "power:PWR_FLAG", "PWR_FLAG", "", x, y, 0, in_bom=False)
+        self.place(f"#FLG{self.nflag:02d}", "power:PWR_FLAG", "PWR_FLAG", "", x, y, 0, in_bom=False, fr=(x, y, "C"), fv=(x, y - 4.445, "C"))
 
     def dump(self):
         libs = ["lib_symbols"] + list(self.libs.values())
         doc = ["kicad_sch", ["version", 20260101], ["generator", QStr("eeschema")], ["generator_version", QStr("10.0")], ["uuid", QStr(ROOT_UUID)],
                ["paper", QStr("A3")],
-               ["title_block", ["title", QStr("Fonte chaveada flyback 12 V / 3 A - UC3845")], ["date", QStr("2026-11-05")], ["rev", QStr("B")],
-                ["company", QStr("IFSC - Eletronica de Potencia II - Mateus Salgado Barboza Costa")]],
+               ["title_block", ["title", QStr(TITULO.rsplit(" – ", 1)[0])],     # o campo Title do A3 comporta ~60 caracteres
+                ["date", QStr("2026-11-23")], ["rev", QStr("B1")],
+                ["company", QStr("IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")],
+                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (valores B1)")]],
                libs] + self.items + [["sheet_instances", ["path", QStr("/"), ["page", QStr("1")]]]]
         return dumps(doc)
 
 
 def build():
+    """Organizacao da folha (A3): linha de cima = caminho de potencia, da esquerda para a direita
+    (entrada e protecoes | filtro EMI | retificador e barramento | grampo RCD + T1 | secundario e filtro);
+    linha do meio = controle UC3845 | chave e sensor (logo abaixo do T1) | realimentacao (abaixo do secundario);
+    faixa de baixo = pontos de teste, sinalizadores de ERC e itens mecanicos.
+    A netlist e a mesma da versao anterior (mesmos pinos por rede e os mesmos nomes de label)."""
     s = Sch()
     tsym = trafo_symbol()
     P = s.pin
-    # ============================ ENTRADA ============================
-    s.place("J1", "Connector:Screw_Terminal_01x02", VAL["J1"], FP["TERM"], 25.4, 60.96, 180)   # pinos a direita: 1 (30.48,60.96) 2 (30.48,58.42)
-    s.place("F1", "Device:Fuse", VAL["F1"], FP["FUSE"], 45.72, 53.34, 90)
-    s.place("JP1", "Jumper:Jumper_2_Bridged", VAL["JP1"], FP["JP"], 55.88, 53.34, 180)   # laco de fio em serie com a fase (sonda de corrente)
-    s.place("RT1", "Device:Thermistor_NTC", VAL["RT1"], FP["NTC"], 45.72, 71.12, 90)
-    s.place("RV1", "Device:Varistor", VAL["RV1"], FP["MOV"], 60.96, 62.23, 0)
-    s.place("CX1", "Device:C", VAL["CX1"], FP["C_X2"], 71.12, 62.23, 0)
-    s.place("R1", "Device:R", VAL["R1"], FP["R"], 81.28, 58.42, 0)
-    s.place("R2", "Device:R", VAL["R2"], FP["R"], 81.28, 66.04, 0)
-    s.place("L1", "Device:L_Coupled", VAL["L1"], FP["CM"], 96.52, 62.23, 0)
-    s.place("CX2", "Device:C", VAL["CX2"], FP["C_X2"], 111.76, 62.23, 0)
-    s.place("BR1", "Device:D_Bridge_+AA-", VAL["BR1"], FP["GBU"], 127.0, 62.23, 90)            # rot 90: + cima, - baixo, CA esq/dir
-    s.place("C1", "Device:C_Polarized", VAL["C1"], FP["CP_bulk"], 144.78, 71.12, 0)
-    s.place("R3", "Device:R", VAL["R3"], FP["R1W"], 152.4, 86.36, 0)
-    s.place("R4", "Device:R", VAL["R4"], FP["R1W"], 152.4, 99.06, 0)
-    # snubber, trafo, MOSFET
-    s.place("R5", "Device:R", VAL["R5"], FP["R2W"], 157.48, 60.96, 0)
-    s.place("R6", "Device:R", VAL["R6"], FP["R2W"], 165.1, 60.96, 0)
-    s.place("C2", "Device:C", VAL["C2"], FP["C_cer_hv"], 170.18, 60.96, 0)
-    s.place("D2", "Device:D", VAL["D2"], FP["D41"], 177.8, 78.74, 270)                           # K em cima, A embaixo
-    s.place("T1", "fonte:T_Flyback", VAL["T1"], FP["TRAFO"], 198.12, 71.12, 0, lib_node=tsym)
-    s.place("Q1", "Transistor_FET:Q_NMOS_GDS", VAL["Q1"], FP["TO220"], 185.42, 104.14, 0)
-    s.place("R7", "Device:R", VAL["R7"], FP["R"], 170.18, 104.14, 90)
-    s.place("D3", "Device:D", VAL["D3"], FP["D35"], 170.18, 96.52, 0)                            # horizontal: K esq, A dir
-    s.place("R8", "Device:R", VAL["R8"], FP["R"], 177.8, 114.3, 0)
-    s.place("R9", "Device:R", VAL["R9"], FP["R1W"], 187.96, 127.0, 0)
-    s.place("R10", "Device:R", VAL["R10"], FP["R1W"], 195.58, 127.0, 0)
-    # secundario
-    s.place("D1", "Device:D_Schottky_Dual_CommonCathode_AKA", VAL["D1"], FP["TO220"], 231.14, 55.88, 0)
-    s.inst["D1"]["at"] = (231.14, 55.88)
-    s.place("JP2", "Jumper:Jumper_2_Bridged", VAL["JP2"], FP["JP"], 215.9, 55.88, 90)     # laco de fio em serie com o secundario (sonda de corrente)
-    s.place("R15", "Device:R", VAL["R15"], FP["R"], 226.06, 43.18, 90)
-    s.place("C9", "Device:C", VAL["C9"], FP["C_film"], 236.22, 43.18, 90)
-    s.place("C10", "Device:C_Polarized", VAL["C10"], FP["CP_out"], 251.46, 73.66, 0)
-    s.place("C11", "Device:C_Polarized", VAL["C11"], FP["CP_out"], 261.62, 73.66, 0)
-    s.place("C12", "Device:C_Polarized", VAL["C12"], FP["CP_out"], 271.78, 73.66, 0)
-    s.place("L2", "Device:L", VAL["L2"], FP["L_pos"], 284.48, 60.96, 90)
-    s.place("C13", "Device:C_Polarized", VAL["C13"], FP["CP_out"], 297.18, 73.66, 0)
-    s.place("J2", "Connector:Screw_Terminal_01x02", VAL["J2"], FP["TERM"], 320.04, 58.42, 0)     # pinos a esquerda: 1 (314.96,58.42) 2 (314.96,60.96)
-    # ============================ CONTROLE ============================
-    s.place("U1", "Regulator_Controller:UC3845_DIP8", VAL["U1"], FP["DIP8"], 111.76, 165.1, 0)
-    s.place("R12", "Device:R", VAL["R12"], FP["R"], 81.28, 157.48, 0)
-    s.place("C4", "Device:C", VAL["C4"], FP["C_cer"], 81.28, 180.34, 0)
-    s.place("C7", "Device:C", VAL["C7"], FP["C_cer"], 73.66, 157.48, 0)
-    s.place("R14", "Device:R", VAL["R14"], FP["R"], 76.2, 140.97, 0)
-    s.place("C8", "Device:C", VAL["C8"], FP["C_cer"], 63.5, 152.4, 0)
-    s.place("U3", "Isolator:PC817", VAL["U3"], FP["DIP4"], 40.64, 170.18, 0)
-    s.place("R11", "Device:R", VAL["R11"], FP["R"], 137.16, 170.18, 90)
-    s.place("C3", "Device:C", VAL["C3"], FP["C_cer"], 147.32, 180.34, 0)
-    s.place("C5", "Device:C_Polarized", VAL["C5"], FP["CP_vcc"], 134.62, 139.7, 0)
-    s.place("C6", "Device:C", VAL["C6"], FP["C_cer"], 142.24, 139.7, 0)
-    s.place("R13", "Device:R", VAL["R13"], FP["R"], 152.4, 132.08, 90)
-    s.place("D4", "Device:D", VAL["D4"], FP["D41"], 162.56, 132.08, 0)                           # K esq, A dir
-    # ============================ REALIMENTACAO ============================
-    s.place("R16", "Device:R", VAL["R16"], FP["R"], 292.1, 215.9, 0)
-    s.place("R17", "Device:R", VAL["R17"], FP["R"], 292.1, 243.84, 0)
-    s.place("U2", "fonte:TL431_TI_LP", VAL["U2"], FP["TO92"], 271.78, 236.22, 0,lib_node=tl431_symbol())
-    s.place("R18", "Device:R", VAL["R18"], FP["R"], 281.94, 228.6, 90)
-    s.place("C14", "Device:C", VAL["C14"], FP["C_cer"], 271.78, 220.98, 90)
-    s.place("R19", "Device:R", VAL["R19"], FP["R"], 248.92, 210.82, 0)
-    s.place("R20", "Device:R", VAL["R20"], FP["R"], 238.76, 228.6, 0)
-    s.place("CY1", "Device:C", VAL["CY1"], FP["C_Y"], 215.9, 182.88, 0)
-    # pontos de teste e furos
-    TPS = [("BULK", 139.7, 40.64), ("DRAIN", 198.12, 96.52), ("SW", 198.12, 116.84), ("GATE", 177.8, 93.98),
-           ("VCC", 119.38, 139.7), ("VREF", 73.66, 180.34), ("COMP", 55.88, 152.4), ("CS", 139.7, 180.34),
-           ("PGND", 127.0, 190.5), ("VO", 307.34, 48.26), ("SGND", 307.34, 83.82)]
-    for i, (nm, x, y) in enumerate(TPS, start=1):
-        s.place(f"TP{i}", "Connector:TestPoint", nm, FP["TP"], x, y, 0, in_bom=False)
-    for i, (x, y) in enumerate([(360.68, 220.98), (370.84, 220.98), (360.68, 231.14), (370.84, 231.14)], start=1):
-        s.place(f"H{i}", "Mechanical:MountingHole", "M3", FP["HOLE"], x, y, 0, in_bom=False)
+    W = s.wire
+    yL, yN, yB = 50.8, 81.28, 35.56          # fase (L), neutro (N) e barramento CC (BULK)
 
-    # ---------------------------------------------------------------- ENTRADA (fios)
-    j1a, j1b = P("J1", 1), P("J1", 2)          # pino 2 (cima) = L, pino 1 (baixo) = N
-    f1a, f1b = P("F1", 1), P("F1", 2)
-    rt1a, rt1b = P("RT1", 1), P("RT1", 2)
-    s.wire(j1b, (j1b[0], f1a[1]), f1a)
-    s.wire(j1a, (j1a[0], rt1a[1]), rt1a)
-    topy, boty = f1b[1], rt1b[1]
+    # ============================ POSICOES (ordem de place() = ordem do netlist_componentes.json) ============================
+    # entrada e protecoes
+    s.place("J1", "Connector:Screw_Terminal_01x02", VAL["J1"], FP["TERM"], 22.86, 64.77, 0, mirror="y",
+            fr=(22.86, 60.96, "C"), fv=(22.86, 72.39, "C"))                     # pinos a direita: 1 = L (cima), 2 = N (baixo)
+    s.place("F1", "Device:Fuse", VAL["F1"], FP["FUSE"], 43.18, yL, 90, fr=(43.18, 47.63, "C"), fv=(43.18, 54.61, "C"))
+    s.place("RT1", "Device:Thermistor_NTC", VAL["RT1"], FP["NTC"], 43.18, yN, 90, fr=(43.18, 76.2, "C"), fv=(43.18, 86.36, "C"))
+    s.place("RV1", "Device:Varistor", VAL["RV1"], FP["MOV"], 58.42, 66.04, 0)
+    # filtro EMI
+    s.place("CX1", "Device:C", VAL["CX1"], FP["C_X2"], 76.2, 66.04, 0)
+    s.place("R1", "Device:R", VAL["R1"], FP["R_V"], 91.44, 58.42, 0)
+    s.place("R2", "Device:R", VAL["R2"], FP["R_V"], 91.44, 73.66, 0)
+    s.place("L1", "Device:L_Coupled", VAL["L1"], FP["CM"], 111.76, 66.04, 0, fr=(111.76, 59.69, "C"), fv=(111.76, 73.66, "C"))
+    s.place("CX2", "Device:C", VAL["CX2"], FP["C_X2_10"], 121.92, 66.04, 0)
+    # retificador e barramento
+    s.place("BR1", "Device:D_Bridge_+AA-", VAL["BR1"], FP["GBU"], 147.32, 63.5, 90, fr=(141.6, 55.88, "C"), fv=(141.6, 58.17, "C"))  # + cima, - baixo, CA esq/dir
+    s.place("C1", "Device:C_Polarized", VAL["C1"], FP["CP_bulk"], 167.64, 45.72, 0)
+    # partida (desenhados no bloco de controle)
+    s.place("R3", "Device:R", VAL["R3"], FP["R1W_V"], 33.02, 111.76, 90, fr=(33.02, 108.71, "C"), fv=(33.02, 114.55, "C"))
+    s.place("R4", "Device:R", VAL["R4"], FP["R1W_V"], 45.72, 111.76, 90, fr=(45.72, 108.71, "C"), fv=(45.72, 114.55, "C"))
+    # grampo RCD + transformador
+    s.place("R5", "Device:R", VAL["R5"], FP["R3W_V"], 190.5, 45.72, 0)
+    s.place("R6", "Device:R", VAL["R6"], FP["R3W_V"], 203.2, 45.72, 0)
+    s.place("C2", "Device:C", VAL["C2"], FP["C_film_hv"], 215.9, 45.72, 0)
+    s.place("D2", "Device:D", VAL["D2"], FP["D41"], 226.06, 57.15, 270, fr=(231.78, 55.88, "C"), fv=(231.78, 58.42, "C"))  # K em cima, A embaixo
+    s.place("T1", "fonte:T_Flyback", VAL["T1"], FP["TRAFO"], 251.46, 50.8, 0, lib_node=tsym, fr=(251.46, 30.48, "C"), fv=(251.46, 33.02, "C"))
+    # chave e sensor de corrente
+    s.place("Q1", "Transistor_FET:Q_NMOS_GDS", VAL["Q1"], FP["TO220F"], 236.22, 116.84, 0, fr=(241.3, 115.57, "L"), fv=(241.3, 118.11, "L"))
+    s.place("R7", "Device:R", VAL["R7"], FP["R"], 215.9, 116.84, 90, fr=(215.9, 120.02, "C"), fv=(215.9, 121.92, "C"))
+    s.place("D3", "Device:D", VAL["D3"], FP["D35"], 215.9, 110.49, 0, fr=(215.9, 106.68, "C"), fv=(215.9, 108.33, "C"))   # K esq, A dir
+    s.place("R8", "Device:R", VAL["R8"], FP["R"], 226.06, 124.46, 0)
+    s.place("R9", "Device:R", VAL["R9"], FP["R1W_V"], 238.76, 142.24, 0)
+    s.place("R10", "Device:R", VAL["R10"], FP["R1W_V"], 251.46, 142.24, 0)
+    # secundario e filtro de saida
+    s.place("D1", "Device:D_Schottky_Dual_CommonCathode_AKA", VAL["D1"], FP["TO220"], 281.94, 40.64, 0, fr=(294.64, 38.1, "L"), fv=(294.64, 40.64, "L"))
+    s.place("R15", "Device:R", VAL["R15"], FP["R2W_V"], 279.4, 30.48, 90, fr=(279.4, 27.43, "C"), fv=(279.4, 33.27, "C"))
+    s.place("C9", "Device:C", VAL["C9"], FP["C_fkp2"], 290.83, 30.48, 90, fr=(290.83, 26.67, "C"), fv=(290.83, 34.04, "C"))
+    s.place("C10", "Device:C_Polarized", VAL["C10"], FP["CP_out"], 322.58, 53.34, 0)
+    s.place("C11", "Device:C_Polarized", VAL["C11"], FP["CP_out"], 337.82, 53.34, 0)
+    s.place("C12", "Device:C_Polarized", VAL["C12"], FP["CP_out"], 353.06, 53.34, 0)
+    s.place("L2", "Device:L", VAL["L2"], FP["L_pos"], 365.76, 45.72, 90, fr=(365.76, 42.67, "C"), fv=(365.76, 48.77, "C"))
+    s.place("C13", "Device:C_Polarized", VAL["C13"], FP["CP_out"], 378.46, 53.34, 0)
+    s.place("J2", "Connector:Screw_Terminal_01x02", VAL["J2"], FP["TERM"], 398.78, 45.72, 0, fr=(398.78, 41.91, "C"), fv=(398.78, 52.07, "C"))  # pinos a esquerda
+    # ============================ CONTROLE ============================
+    ux, uy = 106.68, 139.7
+    s.place("U1", "Regulator_Controller:UC3845_DIP8", VAL["U1"], FP["DIP8"], ux, uy, 0, fr=(ux + 2.54, uy - 8.89, "L"), fv=(ux + 2.54, uy + 11.43, "L"))
+    s.place("R12", "Device:R", VAL["R12"], FP["R"], 81.28, 146.05, 0)
+    s.place("C4", "Device:C", VAL["C4"], FP["C_cer"], 81.28, 160.02, 0)
+    s.place("C7", "Device:C", VAL["C7"], FP["C_cer_51"], 71.12, 146.05, 0)
+    s.place("R14", "Device:R", VAL["R14"], FP["R"], 68.58, 128.27, 0)
+    s.place("C8", "Device:C", VAL["C8"], FP["C_cer"], 50.8, 138.43, 0)
+    s.place("U3", "Isolator:PC817", VAL["U3"], FP["DIP4"], 287.02, 127.0, 0, mirror="y", fr=(287.02, 119.38, "C"), fv=(287.02, 121.29, "C"))  # LED a direita (secundario)
+    s.place("R11", "Device:R", VAL["R11"], FP["R"], 132.08, 144.78, 90, fr=(132.08, 141.73, "C"), fv=(132.08, 147.57, "C"))
+    s.place("C3", "Device:C", VAL["C3"], FP["C_cer"], 124.46, 148.59, 0, fr=(121.92, 147.32, "R"), fv=(121.92, 149.86, "R"))
+    s.place("C5", "Device:C_Polarized", VAL["C5"], FP["CP_vcc"], 81.28, 116.84, 0)
+    s.place("C6", "Device:C", VAL["C6"], FP["C_cer_51"], 96.52, 116.84, 0)
+    s.place("R13", "Device:R", VAL["R13"], FP["R"], 121.92, 111.76, 90, fr=(121.92, 108.71, "C"), fv=(121.92, 114.55, "C"))
+    s.place("D4", "Device:D", VAL["D4"], FP["D41_762"], 134.62, 111.76, 0, fr=(134.62, 108.2, "C"), fv=(134.62, 114.81, "C"))  # K esq, A dir
+    # ============================ REALIMENTACAO ============================
+    s.place("R16", "Device:R", VAL["R16"], FP["R"], 342.9, 132.08, 0)
+    s.place("R17", "Device:R", VAL["R17"], FP["R"], 342.9, 147.32, 0)
+    s.place("U2", "fonte:TL431_TI_LP", VAL["U2"], FP["TO92"], 325.12, 139.7, 90, lib_node=tl431_symbol(), mirror="y",
+            fr=(318.77, 140.97, "C"), fv=(318.77, 143.51, "C"))                  # K cima, A baixo, REF a direita
+    s.place("R18", "Device:R", VAL["R18"], FP["R"], 331.47, 129.54, 90, fr=(331.47, 126.49, "C"), fv=(331.47, 132.33, "C"))
+    s.place("C14", "Device:C", VAL["C14"], FP["C_film_lv"], 323.85, 129.54, 90, fr=(323.85, 125.73, "C"), fv=(323.85, 133.1, "C"))
+    s.place("R19", "Device:R", VAL["R19"], FP["R"], 302.26, 116.84, 0)
+    s.place("R20", "Device:R", VAL["R20"], FP["R"], 309.88, 128.27, 0)
+    s.place("CY1", "Device:C", VAL["CY1"], FP["C_Y"], 274.32, 66.04, 180, fr=(279.4, 64.77, "C"), fv=(280.67, 67.31, "C"))  # pino 2 (SGND) em cima
+    # pontos de teste e furos
+    TPS = ["BULK", "DRAIN", "SW", "GATE", "VCC", "VREF", "COMP", "CS", "PGND", "VO", "SGND"]
+    ytp = 220.98
+    for i, nm in enumerate(TPS, start=1):
+        x = 22.86 + (i - 1) * 17.78
+        s.place(f"TP{i}", "Connector:TestPoint", nm, FP["TP"], x, ytp, 0, in_bom=False, fr=(x + 1.905, ytp - 3.81, "L"), fv=(x + 1.905, ytp - 1.524, "L"))
+    s.place("HS1", "Mechanical:Heatsink", "FK224 18C/W (Q1)", FP["HS"], 241.3, 222.25, 0)
+    s.place("HS2", "Mechanical:Heatsink", "FK224 18C/W (D1)", FP["HS"], 276.86, 222.25, 0)
+    for i in range(1, 5):
+        s.place(f"H{i}", "Mechanical:MountingHole", "M3", FP["HOLE"], 312.42 + (i - 1) * 20.32, 222.25, 0, in_bom=False)
+
+    # ============================ FIOS ============================
+    # ---- entrada: J1 -> F1 (L) / RT1 (N) -> varistor
+    j1a, j1b = P("J1", 1), P("J1", 2)          # rev. B1 (face simples): pino 1 = L (fusivel), pino 2 = N (NTC)
+    W(j1a, (33.02, j1a[1]), (33.02, yL), P("F1", 1))
+    W(j1b, (35.56, j1b[1]), (35.56, yN), P("RT1", 1))
     rv1, rv2 = P("RV1", 1), P("RV1", 2)
-    s.wire(f1b, (50.8, topy))                      # F1 -> JP1 (pinos em 50,8 e 60,96)
-    s.wire((rv1[0], topy), rv1); s.wire(rt1b, (rv2[0], boty), rv2)
     cx1a, cx1b = P("CX1", 1), P("CX1", 2)
-    s.wire((cx1a[0], topy), cx1a); s.wire((cx1b[0], boty), cx1b)
     r1a, r1b, r2a, r2b = P("R1", 1), P("R1", 2), P("R2", 1), P("R2", 2)
-    s.wire((r1a[0], topy), r1a); s.wire(r1b, r2a); s.wire(r2b, (r2b[0], boty))
     l1_1, l1_2, l1_3, l1_4 = P("L1", 1), P("L1", 2), P("L1", 3), P("L1", 4)
-    s.wire((rv1[0], topy), (l1_1[0], topy), l1_1)
-    s.wire((rv2[0], boty), (l1_3[0], boty), l1_3)
-    for p in ((rv1[0], topy), (rv2[0], boty), (cx1a[0], topy), (cx1b[0], boty), (r1a[0], topy), (r2b[0], boty)):
-        s.junction(p)
+    jl = l1_1[0] - 2.54                          # descida dos trilhos ate o choke
+    W(P("F1", 2), (rv1[0], yL), (cx1a[0], yL), (r1a[0], yL), (jl, yL))
+    W(P("RT1", 2), (rv2[0], yN), (cx1b[0], yN), (r2b[0], yN), (jl, yN))
+    W((rv1[0], yL), rv1); W((rv2[0], yN), rv2)
+    W((cx1a[0], yL), cx1a); W((cx1b[0], yN), cx1b)
+    W((r1a[0], yL), r1a); W(r1b, r2a); W(r2b, (r2b[0], yN))
+    W((jl, yL), (jl, l1_1[1]), l1_1)
+    W((jl, yN), (jl, l1_3[1]), l1_3)
+    # ---- depois do choke: CX2 e ponte
+    jo = l1_2[0] + 2.54
     cx2a, cx2b = P("CX2", 1), P("CX2", 2)
-    s.wire(l1_2, (cx2a[0], l1_2[1]), cx2a); s.wire(l1_4, (cx2b[0], l1_4[1]), cx2b)
-    s.junction((cx2a[0], l1_2[1])); s.junction((cx2b[0], l1_4[1]))
-    # ponte (rot 90): + cima, - baixo, CA esquerda (pino 2) e direita (pino 3)
     brp, brac_l, brac_r, brm = P("BR1", 1), P("BR1", 2), P("BR1", 3), P("BR1", 4)
-    s.wire((cx2a[0], l1_2[1]), (brac_l[0] - 2.54, l1_2[1]), (brac_l[0] - 2.54, brac_l[1]), brac_l)
-    s.wire(cx2b, (cx2b[0], 76.2), (brac_r[0] + 2.54, 76.2), (brac_r[0] + 2.54, brac_r[1]), brac_r)
-    bulky = 48.26
+    W(l1_2, (jo, l1_2[1]), (jo, yL), (cx2a[0], yL), (brac_l[0] - 2.54, yL), (brac_l[0] - 2.54, brac_l[1]), brac_l)
+    W(l1_4, (jo, l1_4[1]), (jo, yN), (cx2b[0], yN), (brac_r[0] + 2.54, yN), (brac_r[0] + 2.54, brac_r[1]), brac_r)
+    W((cx2a[0], yL), cx2a); W((cx2b[0], yN), cx2b)
+    W(brm, (brm[0], brm[1] + 2.54)); s.power("PGND", brm[0], brm[1] + 2.54)
+    # ---- barramento CC (BULK)
     c1a, c1b = P("C1", 1), P("C1", 2)
-    s.wire(brp, (brp[0], bulky), (c1a[0], bulky), c1a); s.junction((c1a[0], bulky))
-    s.wire(brm, (brm[0], 72.39), (c1b[0], 72.39), c1b)
-    s.wire(c1b, (c1b[0], 99.06)); s.power("PGND", c1b[0], 99.06)
-    s.wire((c1b[0], 93.98), (c1b[0] + 5.08, 93.98)); s.junction((c1b[0], 93.98)); s.flag(c1b[0] + 5.08, 93.98)
-    # startup
-    r3a, r3b, r4a, r4b = P("R3", 1), P("R3", 2), P("R4", 1), P("R4", 2)
-    s.wire((c1a[0], bulky), (r3a[0], bulky), r3a); s.junction((r3a[0], bulky))
-    s.wire(r3b, r4a); s.wire(r4b, (r4b[0], r4b[1] + 2.54)); s.label("VCC", (r4b[0], r4b[1] + 2.54), 270)
-    # snubber RCD
     r5a, r5b, r6a, r6b = P("R5", 1), P("R5", 2), P("R6", 1), P("R6", 2)
     c2a, c2b = P("C2", 1), P("C2", 2)
     d2k, d2a = P("D2", 1), P("D2", 2)
-    snuby = 71.12
-    s.wire((r3a[0], bulky), (r5a[0], bulky), r5a); s.junction((r5a[0], bulky))
-    s.wire((r6a[0], bulky), r6a); s.junction((r6a[0], bulky))
-    s.wire(r5b, (r5b[0], snuby), (r6b[0], snuby)); s.junction((r6b[0], snuby))
-    s.wire(r6b, (r6b[0], snuby), (d2k[0], snuby), d2k); s.junction((c2b[0], snuby))
-    s.wire((r5a[0], bulky), (c2a[0], bulky), c2a); s.junction((c2a[0], bulky))
-    s.wire(c2b, (c2b[0], snuby))
-    s.text("Snubber RCD", 158.75, 45.72, 1.5)
-    # trafo primario
     t1p1, t1pt, t1p2 = P("T1", 1), P("T1", 2), P("T1", 3)
+    xp = t1p1[0] - 2.54                          # coluna dos fios do primario (BULK em cima, DRAIN embaixo)
+    W((brp[0] - 5.08, yB), (brp[0], yB), (c1a[0], yB), (r5a[0], yB), (r6a[0], yB), (c2a[0], yB), (xp, yB), (xp, t1p1[1]), t1p1)
+    s.label("BULK", (brp[0] - 5.08, yB), 180)
+    W(brp, (brp[0], yB))
+    W((c1a[0], yB), c1a); W(c1b, (c1b[0], c1b[1] + 2.54)); s.power("PGND", c1b[0], c1b[1] + 2.54)
+    # ---- grampo RCD
+    yc = d2k[1]
+    W((r5a[0], yB), r5a); W((r6a[0], yB), r6a); W((c2a[0], yB), c2a)
+    W(r5b, (r5b[0], yc)); W(r6b, (r6b[0], yc)); W(c2b, (c2b[0], yc))
+    W((r5b[0], yc), (r6b[0], yc), (c2b[0], yc), d2k)
+    # ---- primario: P2 -> dreno (fio direto ate o Q1, abaixo)
     s.nc(t1pt)
-    s.wire((c2a[0], bulky), (t1p1[0] - 5.08, bulky), (t1p1[0] - 5.08, t1p1[1]), t1p1)
-    drain_x = t1p2[0] - 7.62
     qg, qd, qs = P("Q1", 1), P("Q1", 2), P("Q1", 3)
-    s.wire(t1p2, (drain_x, t1p2[1]), (drain_x, 96.52), (qd[0], 96.52), qd)
-    s.wire((drain_x, d2a[1] + 3.81), (d2a[0], d2a[1] + 3.81), d2a); s.junction((drain_x, d2a[1] + 3.81))
-    # gate: Rg + diodo antiparalelo + Rgs ; sensor
-    r7a, r7b = P("R7", 1), P("R7", 2)
-    d3k, d3a = P("D3", 1), P("D3", 2)
-    s.wire(r7b, qg); s.junction(qg)
-    s.wire(r7a, (r7a[0] - 2.54, r7a[1])); s.label("DRV", (r7a[0] - 2.54, r7a[1]), 180)
-    s.wire(d3k, (r7a[0], d3k[1]), r7a); s.wire(d3a, (r7b[0], d3a[1]), r7b); s.junction(r7a)
-    r8a, r8b = P("R8", 1), P("R8", 2)
-    s.wire(r8a, (r8a[0], qg[1])); s.junction((r8a[0], qg[1]))
-    s.wire(qs, (qs[0], 120.65)); s.junction((qs[0], 111.76)); s.junction((qs[0], 120.65))
-    s.wire(r8b, (r8b[0], 120.65), (qs[0], 120.65))
-    s.wire((qs[0], 111.76), (qs[0] + 5.08, 111.76)); s.label("SW", (qs[0] + 5.08, 111.76))
-    r9a, r9b, r10a, r10b = P("R9", 1), P("R9", 2), P("R10", 1), P("R10", 2)
-    s.wire((qs[0], 120.65), r9a); s.wire(r9a, (r10a[0], r9a[1]), r10a); s.junction(r9a)
-    s.wire(r9b, (r10b[0], r9b[1]), r10b); s.junction(r9b)
-    s.wire(r9b, (r9b[0], r9b[1] + 2.54)); s.power("PGND", r9b[0], r9b[1] + 2.54)
-    s.wire(qg, (qg[0], qg[1] - 5.08)); s.label("GATE", (qg[0], qg[1] - 5.08), 90)
-    s.text("Rsense 2 x 0,66 ohm (1 W)", 203.2, 135.89, 1.5)
-    s.text("JP1/JP2: lacos de fio para sonda de corrente (Aula 08)", 20.32, 45.72, 1.3)
-    # ---------------------------------------------------------------- SECUNDARIO
-    t1s2, t1s2b, t1s1, t1s1b, t1a2, t1a1, t1sh = P("T1", 9), P("T1", 10), P("T1", 6), P("T1", 7), P("T1", 5), P("T1", 4), P("T1", 8)
+    ydd = d2a[1] + 5.08
+    W(t1p2, (xp, t1p2[1]), (xp, ydd), (xp, 86.36), qd)
+    W(d2a, (d2a[0], ydd), (xp, ydd))
+    W((xp, 86.36), (xp - 5.08, 86.36)); s.label("DRAIN", (xp - 5.08, 86.36), 180)
+    # ---- auxiliar: A2 -> AUX (label), A1 (ponto) -> PGND
+    t1a2, t1a1 = P("T1", 5), P("T1", 4)
+    W(t1a2, (t1a2[0], t1a2[1] + 5.08)); s.label("AUX", (t1a2[0], t1a2[1] + 5.08), 270)
+    W(t1a1, (t1a1[0], t1a1[1] + 2.54)); s.power("PGND", t1a1[0], t1a1[1] + 2.54)
+    # ---- secundario: S2/S2b -> anodos do D1 ; S1/S1b (ponto) -> SGND
+    t1s2, t1s2b, t1s1, t1s1b, t1sh = P("T1", 9), P("T1", 10), P("T1", 6), P("T1", 7), P("T1", 8)
     s.nc(t1sh)
     d1a1, d1k, d1a2 = P("D1", 1), P("D1", 2), P("D1", 3)
-    secx = t1s2[0] + 7.62
-    sgx = t1s2[0] + 10.16
-    # S2/S2b -> SECN -> anodos do diodo
-    # S2/S2b -> JP2 (laco p/ sonda de corrente, pinos em y = 60,96 e 50,8) -> anodos do diodo
-    s.wire(t1s2, (secx, t1s2[1])); s.wire(t1s2b, (secx, t1s2b[1]), (secx, t1s2[1])); s.junction((secx, t1s2[1]))
-    s.wire((secx, 50.8), (secx, 48.26))
-    s.wire(d1a1, (d1a1[0] - 2.54, d1a1[1]), (d1a1[0] - 2.54, 48.26)); s.junction((d1a1[0] - 2.54, 48.26))
-    s.wire(d1a2, (d1a2[0] + 2.54, d1a2[1]), (d1a2[0] + 2.54, 48.26), (secx, 48.26)); s.junction((secx, 48.26))
-    # RC do diodo acima
+    xs1, xs2, xlp = t1s1[0] + 5.08, t1s2[0] + 7.62, t1s2[0] + 10.16
+    ylp = d1a1[1] - 5.08
+    W(t1s2, (xs2, t1s2[1]), (xlp, t1s2[1]), d1a1)
+    W(t1s2b, (xs2, t1s2b[1]), (xs2, t1s2[1]))
+    W(d1a2, (d1a2[0] + 2.54, d1a2[1]), (d1a2[0] + 2.54, ylp), (xlp, ylp), (xlp, t1s2[1]))
     r15a, r15b, c9a, c9b = P("R15", 1), P("R15", 2), P("C9", 1), P("C9", 2)
-    s.wire((secx, 48.26), (secx, r15a[1]), r15a); s.wire(r15b, c9a)
-    vouty = d1k[1]
-    s.wire(c9b, (c9b[0] + 3.81, c9b[1]), (c9b[0] + 3.81, vouty)); s.junction((c9b[0] + 3.81, vouty))
-    s.wire(d1k, (c9b[0] + 3.81, vouty))
-    # S1/S1b (ponto) -> SGND
-    s.wire(t1s1, (sgx, t1s1[1])); s.wire(t1s1b, (sgx, t1s1b[1])); s.junction((sgx, t1s1b[1]))
-    s.wire((sgx, t1s1[1]), (sgx, 91.44)); s.junction((sgx, 91.44))
-    s.wire((sgx, 91.44), (sgx, 93.98)); s.power("SGND", sgx, 93.98)
-    # auxiliar: A2 -> AUX (label), A1 (ponto) -> PGND
-    s.wire(t1a2, (t1a2[0] + 5.08, t1a2[1])); s.label("AUX", (t1a2[0] + 5.08, t1a2[1]))
-    s.wire(t1a1, (t1a1[0] + 5.08, t1a1[1]), (t1a1[0] + 5.08, 91.44)); s.power("PGND", t1a1[0] + 5.08, 91.44)
-    # banco de capacitores + LC + saida
+    xrc = 309.88                                  # retorno do RC do diodo ao catodo
+    W((xlp, ylp), (xlp, r15a[1]), r15a); W(r15b, c9a); W(c9b, (xrc, c9b[1]), (xrc, d1k[1]))
+    ygs = 60.96                                   # trilho do SGND
+    W(t1s1, (xs1, t1s1[1]), (xs1, ygs)); W(t1s1b, (xs1, t1s1b[1]))
+    W((xs1, ygs), (xs1, ygs + 2.54)); s.power("SGND", xs1, ygs + 2.54)
+    cy1, cy2 = P("CY1", 1), P("CY1", 2)          # rev. B1: Y1 do barramento CC ao retorno do secundario, junto ao T1
+    W(cy2, (cy2[0], ygs)); W(cy1, (cy1[0], cy1[1] + 2.54)); s.label("BULK", (cy1[0], cy1[1] + 2.54), 270)
+    # ---- banco de capacitores + LC + saida
+    l2a, l2b = P("L2", 1), P("L2", 2)
+    c13a, c13b = P("C13", 1), P("C13", 2)
+    j2a, j2b = P("J2", 1), P("J2", 2)
+    yo = d1k[1]
+    caps = [P(r, 1) for r in ("C10", "C11", "C12")]
+    W(d1k, (xrc, yo), *[(c[0], yo) for c in caps], l2a)
+    xj2 = j2b[0] - 2.54
+    W(l2b, (c13a[0], yo), (xj2 - 5.08, yo), j2a)
+    W((c13a[0], yo), c13a)
+    W((xj2 - 5.08, yo), (xj2 - 5.08, yo - 2.54)); s.label("VO", (xj2 - 5.08, yo - 2.54), 90)
+    gnd_x = [xs1, cy2[0]]
     for ref in ("C10", "C11", "C12"):
         a, b = P(ref, 1), P(ref, 2)
-        s.wire((a[0], vouty), a); s.wire(b, (b[0], 91.44)); s.junction((a[0], vouty)); s.junction((b[0], 91.44))
-    s.wire((c9b[0] + 3.81, vouty), (P("C12", 1)[0], vouty))
-    l2a, l2b = P("L2", 1), P("L2", 2)
-    s.wire((P("C12", 1)[0], vouty), l2a)
-    c13a, c13b = P("C13", 1), P("C13", 2)
-    s.wire(l2b, (c13a[0], vouty), c13a); s.junction((c13a[0], vouty))
-    s.wire(c13b, (c13b[0], 91.44)); s.junction((c13b[0], 91.44))
-    s.wire((sgx, 91.44), (c13b[0], 91.44))
-    j2a, j2b = P("J2", 1), P("J2", 2)
-    s.wire((c13a[0], vouty), (c13a[0] + 5.08, vouty), (c13a[0] + 5.08, 53.34), (j2a[0] - 2.54, 53.34), (j2a[0] - 2.54, j2a[1]), j2a)
-    s.wire(j2b, (j2b[0] - 5.08, j2b[1]), (j2b[0] - 5.08, 91.44), (c13b[0], 91.44))
-    s.label("VO", (c13a[0] + 5.08, 53.34), 0)
-    s.wire((c13b[0], 91.44), (c13b[0], 96.52)); s.power("SGND", c13b[0], 96.52)
-    s.wire((c13b[0], 93.98), (c13b[0] + 5.08, 93.98)); s.junction((c13b[0], 93.98)); s.flag(c13b[0] + 5.08, 93.98)
-    s.text("3 x 1000 uF ZLH + filtro LC", 251.46, 87.63, 1.5)
-    # ---------------------------------------------------------------- CONTROLE (fios)
+        W((a[0], yo), a); W(b, (b[0], ygs)); gnd_x.append(b[0])
+    W(c13b, (c13b[0], ygs)); gnd_x.append(c13b[0])
+    W(j2b, (xj2, j2b[1]), (xj2, ygs))
+    W(*[(x, ygs) for x in sorted(set(gnd_x + [xj2]))])
+    s.text("C10-C12: 3 x 1000 uF ZLH (baixa ESR) + filtro LC 3,3 uH / 470 uF", 318.77, 67.31, 1.27)
+    s.text("CY1 (Y1): BULK -> SGND junto ao T1", 281.94, 74.93, 1.27)
+
+    # ---- chave: gate (Rg || D de desligamento, Rgs) e sensor de corrente
+    r7a, r7b = P("R7", 1), P("R7", 2)
+    d3k, d3a = P("D3", 1), P("D3", 2)
+    xa, xb = r7a[0] - 2.54, r7b[0] + 2.54
+    r8a, r8b = P("R8", 1), P("R8", 2)
+    W((r7a[0] - 8.89, r7a[1]), (xa, r7a[1]), r7a); s.label("DRV", (r7a[0] - 8.89, r7a[1]), 180)
+    W(d3k, (xa, d3k[1]), (xa, r7a[1]))
+    W(d3a, (xb, d3a[1]), (xb, r7b[1]))
+    xgl = r8a[0] + 2.54
+    W(r7b, (xb, r7b[1]), (r8a[0], r7b[1]), (xgl, r7b[1]), qg)
+    W(r8a, (r8a[0], qg[1]))
+    W((xgl, qg[1]), (xgl, qg[1] - 3.81)); s.label("GATE", (xgl, qg[1] - 3.81), 90)
+    r9a, r9b, r10a, r10b = P("R9", 1), P("R9", 2), P("R10", 1), P("R10", 2)
+    ys8 = r8b[1] + 2.54
+    ysw = r9a[1] - 3.81
+    W(qs, (qs[0], ys8), (qs[0], ysw), r9a)
+    W(r8b, (r8b[0], ys8), (qs[0], ys8))
+    W((qs[0], ysw), (r10a[0], ysw), (r10a[0] + 5.08, ysw)); W((r10a[0], ysw), r10a)
+    s.label("SW", (r10a[0] + 5.08, ysw))
+    yrs = r9b[1] + 2.54
+    W(r9b, (r9b[0], yrs), (r10b[0], yrs), r10b)
+    W((r9b[0], yrs), (r9b[0], yrs + 2.54)); s.power("PGND", r9b[0], yrs + 2.54)
+    s.text("Rsense = R9 || R10 = 0,34 ohm (0,68 ohm 1 W cada)", 196.85, 161.29, 1.27)
+    s.text("Desligamento rapido: D3 em paralelo com R7", 196.85, 164.59, 1.27)
+
+    # ---- controle: VCC (partida + auxiliar)
     comp, fbp, cs, rc, gnd, out, vcc, vref = (P("U1", n) for n in ("1", "2", "3", "4", "5", "6", "7", "8"))
-    s.wire(gnd, (gnd[0], gnd[1] + 5.08)); s.power("PGND", gnd[0], gnd[1] + 5.08)
-    s.wire(fbp, (fbp[0] - 5.08, fbp[1])); s.power("PGND", fbp[0] - 5.08, fbp[1], 270)
-    s.wire(out, (out[0] + 5.08, out[1])); s.label("DRV", (out[0] + 5.08, out[1]))
-    # VREF: sobe pela esquerda ate y = 149.86 e vai para RT, C_ref e label
-    vrefy = 149.86
+    yv = P("R3", 1)[1]
+    r3a, r3b, r4a, r4b = P("R3", 1), P("R3", 2), P("R4", 1), P("R4", 2)
+    c5a, c5b, c6a, c6b = P("C5", 1), P("C5", 2), P("C6", 1), P("C6", 2)
+    r13a, r13b, d4k, d4a = P("R13", 1), P("R13", 2), P("D4", 1), P("D4", 2)
+    W((r3a[0] - 3.81, yv), r3a); s.label("BULK", (r3a[0] - 3.81, yv), 180)
+    W(r3b, r4a)
+    xvl = 60.96
+    W(r4b, (xvl, yv), (c5a[0], yv), (c6a[0], yv), (vcc[0], yv), r13a)
+    W((xvl, yv), (xvl, yv - 2.54)); s.label("VCC", (xvl, yv - 2.54), 90)
+    W((c5a[0], yv), c5a); W((c6a[0], yv), c6a); W((vcc[0], yv), vcc)
+    W(c5b, (c5b[0], c5b[1] + 2.54)); s.power("PGND", c5b[0], c5b[1] + 2.54)
+    W(c6b, (c6b[0], c6b[1] + 2.54)); s.power("PGND", c6b[0], c6b[1] + 2.54)
+    W(r13b, d4k)
+    W(d4a, (d4a[0] + 5.08, d4a[1])); s.label("AUX", (d4a[0] + 5.08, d4a[1]))
+    # ---- COMP (pull-up R14, polo C8) e FB aterrado
+    r14a, r14b, c8a, c8b = P("R14", 1), P("R14", 2), P("C8", 1), P("C8", 2)
+    xcl = c8a[0] - 10.16
+    W(comp, (r14b[0], comp[1]), (c8a[0], comp[1]), (xcl, comp[1])); s.label("COMP", (xcl, comp[1]), 180)
+    W(r14b, (r14b[0], comp[1]))
+    W(r14a, (r14a[0], r14a[1] - 2.54)); s.label("VREF", (r14a[0], r14a[1] - 2.54), 90)
+    W(c8b, (c8b[0], c8b[1] + 2.54)); s.power("PGND", c8b[0], c8b[1] + 2.54)
+    W(fbp, (fbp[0] - 2.54, fbp[1])); s.power("PGND", fbp[0] - 2.54, fbp[1], 270, fv=(fbp[0] - 8.26, fbp[1], "C"))
+    # ---- VREF (C7) e oscilador (RT R12 / CT C4)
     r12a, r12b, c4a, c4b = P("R12", 1), P("R12", 2), P("C4", 1), P("C4", 2)
     c7a, c7b = P("C7", 1), P("C7", 2)
-    s.wire(vref, (91.44, vref[1]), (91.44, vrefy), (c7a[0], vrefy))
-    s.wire(r12a, (r12a[0], vrefy)); s.junction((r12a[0], vrefy))
-    s.wire(c7a, (c7a[0], vrefy)); s.wire((c7a[0], vrefy), (c7a[0] - 5.08, vrefy)); s.label("VREF", (c7a[0] - 5.08, vrefy), 180); s.junction((c7a[0], vrefy))
-    s.wire(c7b, (c7b[0], c7b[1] + 2.54)); s.power("PGND", c7b[0], c7b[1] + 2.54)
-    # RC: RT (baixo) e CT
-    s.wire(rc, (r12b[0], rc[1])); s.wire(r12b, (r12b[0], rc[1])); s.junction((r12b[0], rc[1]))
-    s.wire((r12b[0], rc[1]), c4a)
-    s.wire(c4b, (c4b[0], c4b[1] + 2.54)); s.power("PGND", c4b[0], c4b[1] + 2.54)
-    # COMP: sobe em x = 96.52 ate y = 147.32, segue para a esquerda (pull-up, Cp, opto)
-    compy = 147.32
-    r14a, r14b, c8a, c8b = P("R14", 1), P("R14", 2), P("C8", 1), P("C8", 2)
-    o1, o2, o3, o4 = P("U3", 1), P("U3", 2), P("U3", 3), P("U3", 4)
-    s.wire(comp, (96.52, comp[1]), (96.52, compy), (50.8, compy))
-    s.wire(r14b, (r14b[0], compy)); s.junction((r14b[0], compy))
-    s.wire(r14a, (r14a[0], r14a[1] - 2.54)); s.label("VREF", (r14a[0], r14a[1] - 2.54), 90)
-    s.wire(c8a, (c8a[0], compy)); s.junction((c8a[0], compy))
-    s.wire(c8b, (c8b[0], c8b[1] + 2.54)); s.power("PGND", c8b[0], c8b[1] + 2.54)
-    s.wire(o4, (50.8, o4[1]), (50.8, compy))
-    s.wire(o3, (50.8, o3[1]), (50.8, o3[1] + 5.08)); s.power("PGND", 50.8, o3[1] + 5.08)
-    s.wire(o1, (o1[0] - 2.54, o1[1])); s.label("LEDA", (o1[0] - 2.54, o1[1]), 180)
-    s.wire(o2, (o2[0] - 2.54, o2[1])); s.label("KA", (o2[0] - 2.54, o2[1]), 180)
-    s.label("COMP", (88.9, compy), 0)
-    s.text("isolacao", 40.64, 160.02, 1.5)
-    # CS: filtro RC
+    xvr = c7a[0] - 5.08
+    W(vref, (r12a[0], vref[1]), (c7a[0], vref[1]), (xvr, vref[1])); s.label("VREF", (xvr, vref[1]), 180)
+    W(c7b, (c7b[0], c7b[1] + 2.54)); s.power("PGND", c7b[0], c7b[1] + 2.54)
+    xrc2 = rc[0] - 2.54
+    yrc = r12b[1] + 5.08
+    W(rc, (xrc2, rc[1]), (xrc2, yrc), (r12b[0], yrc), r12b)
+    W((r12b[0], yrc), c4a)
+    W(c4b, (c4b[0], c4b[1] + 2.54)); s.power("PGND", c4b[0], c4b[1] + 2.54)
+    # ---- saida, CS (filtro RC junto ao pino 3) e GND
+    W(out, (out[0] + 7.62, out[1])); s.label("DRV", (out[0] + 7.62, out[1]))
     r11a, r11b, c3a, c3b = P("R11", 1), P("R11", 2), P("C3", 1), P("C3", 2)
-    s.wire(cs, r11a)
-    s.wire(r11b, (r11b[0] + 5.08, r11b[1])); s.label("SW", (r11b[0] + 5.08, r11b[1]))
-    s.wire(c3a, (c3a[0], c3a[1] - 2.54)); s.label("CS", (c3a[0], c3a[1] - 2.54))
-    s.wire(c3b, (c3b[0], c3b[1] + 2.54)); s.power("PGND", c3b[0], c3b[1] + 2.54)
-    s.label("CS", (127.0, cs[1]), 0)
-    # VCC: C5, C6, auxiliar, flag
-    c5a, c5b, c6a, c6b = P("C5", 1), P("C5", 2), P("C6", 1), P("C6", 2)
-    vccy = c5a[1] - 2.54
-    s.wire(vcc, (vcc[0], vccy), (146.05, vccy))
-    s.label("VCC", (vcc[0], vcc[1] - 5.08), 90)
-    s.wire(c5a, (c5a[0], vccy)); s.wire(c6a, (c6a[0], vccy)); s.junction((c5a[0], vccy)); s.junction((c6a[0], vccy))
-    s.wire(c5b, (c5b[0], c5b[1] + 2.54)); s.power("PGND", c5b[0], c5b[1] + 2.54)
-    s.wire(c6b, (c6b[0], c5b[1] + 2.54), (c5b[0], c5b[1] + 2.54)); s.junction((c5b[0], c5b[1] + 2.54))
-    s.wire((124.46, vccy), (124.46, vccy - 5.08)); s.junction((124.46, vccy)); s.flag(124.46, vccy - 5.08)
-    r13a, r13b, d4k, d4a = P("R13", 1), P("R13", 2), P("D4", 1), P("D4", 2)
-    s.wire((146.05, vccy), (146.05, r13a[1]), r13a)
-    s.wire(r13b, d4k)
-    s.wire(d4a, (d4a[0] + 2.54, d4a[1])); s.label("AUX", (d4a[0] + 2.54, d4a[1]))
-    s.text("VCC pelo auxiliar (15 V) + partida por R3/R4", 128.27, 123.19, 1.3)
-    # ---------------------------------------------------------------- REALIMENTACAO (fios)
+    W(cs, c3a, r11a)
+    W(c3a, (c3a[0], c3a[1] - 2.54)); s.label("CS", (c3a[0], c3a[1] - 2.54), 90)
+    W(r11b, (r11b[0] + 6.35, r11b[1])); s.label("SW", (r11b[0] + 6.35, r11b[1]))
+    W(c3b, (c3b[0], c3b[1] + 2.54)); s.power("PGND", c3b[0], c3b[1] + 2.54)
+    W(gnd, (gnd[0], gnd[1] + 2.54)); s.power("PGND", gnd[0], gnd[1] + 2.54)
+    xt = 20.32
+    s.text("RT/CT = 6,04 k / 2,2 nF: f_osc = 129 kHz, f_sw = 65 kHz (UC3845: D <= 50 %)", xt, 175.26)
+    s.text("FB (pino 2) aterrado: o erro vem do TL431 pelo opto U3, que puxa o COMP", xt, 179.07)
+    s.text("Partida: R3 + R4 = 164 k do BULK ao VCC; regime: enrolamento auxiliar (Na = 12) por D4 e R13", xt, 182.88)
+    s.text("Filtro do ISENSE (R11 1 k / C3 100 pF) e C6 100 nF junto aos pinos 3 e 7 do U1", xt, 186.69)
+
+    # ---- realimentacao: opto + TL431 + divisor
+    o1, o2, o3, o4 = P("U3", 1), P("U3", 2), P("U3", 3), P("U3", 4)
+    W(o4, (o4[0] - 5.08, o4[1])); s.label("COMP", (o4[0] - 5.08, o4[1]), 180)
+    W(o3, (o3[0] - 2.54, o3[1]), (o3[0] - 2.54, o3[1] + 2.54)); s.power("PGND", o3[0] - 2.54, o3[1] + 2.54)
+    rl1, rl2, rbias1, rbias2 = P("R19", 1), P("R19", 2), P("R20", 1), P("R20", 2)
+    W(o1, (rl1[0], o1[1]), rbias1); W(rl2, (rl1[0], o1[1]))
+    s.label("LEDA", (rl1[0], o1[1]), 180)
+    W(rl1, (rl1[0], rl1[1] - 2.54)); s.label("VO", (rl1[0], rl1[1] - 2.54), 90)
     ra1, ra2, rb1, rb2 = P("R16", 1), P("R16", 2), P("R17", 1), P("R17", 2)
     tref, ta, tk = P("U2", 3), P("U2", 2), P("U2", 1)
     rz1, rz2, cz1, cz2 = P("R18", 1), P("R18", 2), P("C14", 1), P("C14", 2)
-    s.wire(ra1, (ra1[0], ra1[1] - 2.54)); s.label("VO", (ra1[0], ra1[1] - 2.54), 90)
-    s.wire(ra2, rb1)
-    refy = 229.87
-    s.wire((ra2[0], refy), (tref[0], refy), tref); s.junction((ra2[0], refy))
-    s.wire(rz2, (ra2[0], rz2[1])); s.junction((ra2[0], rz2[1]))
-    s.wire(rb2, (rb2[0], rb2[1] + 2.54)); s.power("SGND", rb2[0], rb2[1] + 2.54)
-    s.wire(ta, (ta[0] - 2.54, ta[1]), (ta[0] - 2.54, ta[1] + 5.08)); s.power("SGND", ta[0] - 2.54, ta[1] + 5.08)
-    s.wire(cz2, (rz1[0], cz2[1]), rz1)
-    kx = tk[0] + 2.54
-    kay = 248.92
-    s.wire(cz1, (262.89, cz1[1]), (262.89, kay), (kx, kay), (kx, tk[1]), tk)
-    s.label("KA", (kx, kay), 270)
-    rl1, rl2, rbias1, rbias2 = P("R19", 1), P("R19", 2), P("R20", 1), P("R20", 2)
-    s.wire(rl1, (rl1[0], rl1[1] - 2.54)); s.label("VO", (rl1[0], rl1[1] - 2.54), 90)
-    s.wire(rl2, (rl2[0], 222.25), (rbias1[0], 222.25), rbias1); s.junction((rbias1[0], 222.25))
-    s.wire((rbias1[0], 222.25), (rbias1[0] - 5.08, 222.25)); s.label("LEDA", (rbias1[0] - 5.08, 222.25), 180)
-    s.wire(rbias2, (rbias2[0], rbias2[1] + 2.54), (rbias2[0] - 5.08, rbias2[1] + 2.54)); s.label("KA", (rbias2[0] - 5.08, rbias2[1] + 2.54), 180)
-    s.text("Realimentacao: TL431 + PC817 (compensador tipo 2)", 238.76, 200.66, 1.5)
-    # Y cap
-    cy1, cy2 = P("CY1", 1), P("CY1", 2)
-    s.wire(cy1, (cy1[0], cy1[1] - 5.08)); s.power("PGND", cy1[0], cy1[1] - 5.08, 180)
-    s.wire(cy2, (cy2[0], cy2[1] + 5.08)); s.power("SGND", cy2[0], cy2[1] + 5.08)
-    s.text("Y1 primario-secundario", 205.74, 198.12, 1.3)
-    # pontos de teste
-    for i, (nm, x, y) in enumerate(TPS, start=1):
+    yka = tk[1]
+    xka = o2[0] + 2.54
+    W(o2, (xka, o2[1]), (xka, yka), (rbias2[0], yka), (cz1[0], yka), tk)
+    W(rbias2, (rbias2[0], yka))
+    s.label("KA", (xka, yka))
+    W((cz1[0], yka), cz1)
+    W(rz2, (rz2[0], tref[1]))
+    W(tref, (rz2[0], tref[1]), (ra2[0], tref[1]))
+    W(ra2, (ra2[0], tref[1]), rb1)
+    W(ta, (ta[0], ta[1] + 2.54)); s.power("SGND", ta[0], ta[1] + 2.54)
+    W(rb2, (rb2[0], rb2[1] + 2.54)); s.power("SGND", rb2[0], rb2[1] + 2.54)
+    W(ra1, (ra1[0], ra1[1] - 2.54)); s.label("VO", (ra1[0], ra1[1] - 2.54), 90)
+    xb8 = P("U3", 1)[0] - 7.62                   # eixo do opto = barreira de isolacao
+    s.dashed((xb8, 104.14), (xb8, 117.48))
+    s.dashed((xb8, 134.62), (xb8, 160.02))
+    s.text("primario", xb8 - 1.27, 106.68, 1.27, just="right")
+    s.text("secundario", xb8 + 1.27, 106.68, 1.27)
+    xt = 300.99
+    s.text("Vo = 2,495 V x (1 + R16/R17) = 12,04 V", xt, 165.1)
+    s.text("Compensador tipo 2: R18 + C14 entre K e REF do TL431; polo C8 no COMP", xt, 168.91)
+    s.text("R19: corrente do LED do opto; R20: polarizacao minima do TL431", xt, 172.72)
+    s.text("TL431 (TI, TO-92 LP): pinos 1-2-3 = K-A-REF", xt, 176.53)
+
+    # ---- pontos de teste (labels com o nome da rede) e sinalizadores de ERC
+    for i, nm in enumerate(TPS, start=1):
         p = P(f"TP{i}", 1)
-        s.wire(p, (p[0], p[1] + 2.54))
+        W(p, (p[0], p[1] + 3.81))
         if nm in ("PGND", "SGND"):
-            s.power(nm, p[0], p[1] + 2.54)
+            s.power(nm, p[0], p[1] + 3.81)
         else:
-            s.label(nm, (p[0], p[1] + 2.54), 270)
-    s.label("DRAIN", (drain_x, 96.52), 270)
-    s.label("BULK", (brp[0] - 2.54, bulky), 180)
-    s.wire((brp[0], bulky), (brp[0] - 2.54, bulky))
-    # textos
-    s.text("ENTRADA, PROTECOES E FILTRO DE EMI", 30.48, 38.1, 2.0, True)
-    s.text("RETIFICADOR + BULK", 116.84, 30.48, 2.0, True)
-    s.text("FLYBACK", 190.5, 22.86, 2.0, True)
-    s.text("SAIDA 12 V / 3 A", 266.7, 30.48, 2.0, True)
-    s.text("CONTROLE UC3845 (modo corrente de pico, 65 kHz)", 63.5, 121.92, 2.0, True)
-    s.text("Fonte chaveada flyback 12 V / 3 A  -  Vin 90-264 VAC  -  UC3845  -  IFSC EPO II 2026-2  -  Mateus S. B. Costa", 20.32, 270.0, 2.5, True)
+            s.label(nm, (p[0], p[1] + 3.81))
+    yfl = 238.76
+    W((25.4, yfl), (30.48, yfl)); s.label("VCC", (25.4, yfl), 180); s.flag(30.48, yfl)
+    for x, net in ((55.88, "PGND"), (81.28, "SGND")):
+        W((x, yfl), (x, yfl + 2.54)); s.flag(x, yfl); s.power(net, x, yfl + 2.54)
+    s.text("PWR_FLAG (ERC): VCC, PGND e SGND", 96.52, 240.03)
+
+    # ---- molduras dos blocos funcionais
+    r1y0, r1y1, r2y0, r2y1, r3y0, r3y1 = 17.78, 91.44, 96.52, 194.31, 200.66, 247.65
+    s.frame(14.605, r1y0, 68.58, r1y1, "ENTRADA E PROTECOES")
+    s.frame(70.485, r1y0, 134.62, r1y1, "FILTRO EMI")
+    s.frame(136.525, r1y0, 183.515, r1y1, "RETIFICADOR E BARRAMENTO CC")
+    s.frame(185.42, r1y0, 263.525, r1y1, "GRAMPO RCD + TRANSFORMADOR T1")
+    s.frame(265.43, r1y0, 405.13, r1y1, "SECUNDARIO E FILTRO DE SAIDA")
+    s.frame(14.605, r2y0, 188.595, r2y1, "CONTROLE UC3845 (modo corrente de pico, 65 kHz)")
+    s.frame(190.5, r2y0, 263.525, r2y1, "CHAVE E SENSOR DE CORRENTE")
+    s.frame(265.43, r2y0, 405.13, r2y1, "REALIMENTACAO (TL431 + optoacoplador)")
+    s.frame(14.605, r3y0, 228.6, r3y1, "PONTOS DE TESTE E SINALIZADORES DE ERC")
+    s.frame(230.505, r3y0, 405.13, r3y1, "MECANICOS (dissipadores e furos M3)")
+    s.text(TITULO, 15.24, 256.54, 2.54, True)
+    s.text("PGND = retorno do primario (- do barramento); SGND = retorno do secundario. Ligados apenas por CY1 (Y1).", 15.24, 262.89, 1.27)
+    s.text("Valores da rev. B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
+    s.auto_junctions()
     return s
 
 

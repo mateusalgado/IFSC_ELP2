@@ -1,0 +1,60 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\mateu\ELP2_sim_runs\REAL\flyback_real_partida_90V.net
+Start Time: Mon Nov 23 22:09:16 2026
+Options:reltol=0.003 method=gear
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.003
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 58.069 seconds.
+Total iterations: 5777190
+
+Files loaded:
+C:\Users\mateu\ELP2_sim_runs\REAL\flyback_real_partida_90V.net
+C:\Users\mateu\AppData\Local\LTspice\lib\cmp\standard.dio
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_oficiais\st_stf13n65m2\STF13N65M2_V2.LIB
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_oficiais\st_stps20150ct\ST_POWER_SCHOTTKY_V10.LIB
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_proprios\tl431_ltspice.lib
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_oficiais\vishay_gbu4m\gbu4m.txt
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_oficiais\vishay_uf4007\uf4007.txt
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_proprios\ucc28c45_ltspice.lib
+C:\Users\mateu\ELP2_sim_runs\REAL\modelos_proprios\proprios.lib
+C:\Users\mateu\AppData\Local\LTspice\lib\sub\PC817.sub
+
+vo_avg: AVG(V(vo,sgnd))=12.0341369113 FROM 0.02 TO 0.025
+vo_pp: PP(V(vo,sgnd))=0.00398379564285 FROM 0.0237635 TO 0.025
+ripple_total: PP(V(vo,sgnd))=0.00959593057632 FROM 0.02 TO 0.025
+vo_min: MIN(V(vo,sgnd))=12.0290548801 FROM 0.02 TO 0.025
+vo_max: MAX(V(vo,sgnd))=12.0386508107 FROM 0.02 TO 0.025
+vbulk_min: MIN(V(bulk))=94.5428390503 FROM 0.02 TO 0.025
+vbulk_max: MAX(V(bulk))=107.536018372 FROM 0.02 TO 0.025
+ip_pk: MAX(Ix(T1:P1))=2.35831809044 FROM 0.02 TO 0.025
+ip_rms: RMS(Ix(T1:P1))=0.779178637745 FROM 0.02 TO 0.025
+is_pk: MAX(-Ix(D1:2))=16.5877075195 FROM 0.02 TO 0.025
+is_rms: RMS(Ix(D1:2))=4.86905827552 FROM 0.02 TO 0.025
+is_avg: AVG(-Ix(D1:2))=3.01961623003 FROM 0.02 TO 0.025
+vds_max: MAX(V(drain,sw))=224.458783895 FROM 0.02 TO 0.025
+vd_min: MIN(V(t1_s2,d1_k))=-36.919772625 FROM 0.02 TO 0.025
+vcc_avg: AVG(V(vcc))=12.68338386 FROM 0.02 TO 0.025
+vcc_min: MIN(V(vcc))=12.3042840958 FROM 0.02 TO 0.025
+vcc_max: MAX(V(vcc))=13.0147686005 FROM 0.02 TO 0.025
+vcomp_avg: AVG(V(comp))=3.40126176273 FROM 0.02 TO 0.025
+vgs_max: MAX(V(gate,sw))=11.4585481696 FROM 0.02 TO 0.025
+vcs_max: MAX(V(cs))=0.689142346382 FROM 0.02 TO 0.025
+iin_rms: RMS(I(VREDE))=0.510635357605 FROM 0.02 TO 0.025
+pin: AVG(-V(j1_1,j1_2)*I(VREDE))=25.0383492745 FROM 0.02 TO 0.025
+po: AVG(V(vo,sgnd)*I(RCARGA))=36.2051139961 FROM 0.02 TO 0.025
+pmos: AVG(V(drain,sw)*Ix(Q1:drain))=0.509334983685 FROM 0.02 TO 0.025
+pdiode: AVG(-V(t1_s2,d1_k)*Ix(D1:2))=2.05802740261 FROM 0.02 TO 0.025
+psnub: AVG(V(bulk,d2_k)*(I(R5)+I(R6)))=1.34283565137 FROM 0.02 TO 0.025
+tsw10=0.000154510884556 FROM 0.0243862973578 TO 0.0245408082424
+fsw: 10/Tsw10=64720.3595315
+eff: Po/Pin=1.44598645858
+t_vo11: time=0.00536939376717 at 0.00536939376717
+vo_pico: MAX(V(vo,sgnd))=12.0386508107 FROM 0 TO 0.025
+vds_partida: MAX(V(drain,sw))=257.844061096 FROM 0 TO 0.025
+ip_partida: MAX(Ix(T1:P1))=3.09029865265 FROM 0 TO 0.025
+vcc_min_partida: MIN(V(vcc))=8.34359264374 FROM 0 TO 0.025
