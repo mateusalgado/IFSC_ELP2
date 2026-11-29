@@ -4,18 +4,18 @@ Orçamento de engenharia em US$: preços herdados da A e provisões B para compo
 
 | Bloco | Itens | US$ (1 un.) | US$ (100 un.) | % |
 |---|---|---|---|---|
-| Secundario | 11 | 6.68 | 4.21 | 15.5 |
-| Transformador | 3 | 6.30 | 4.05 | 14.7 |
-| Filtro EMI | 6 | 5.96 | 3.85 | 13.9 |
+| Secundario | 11 | 6.68 | 4.21 | 15.4 |
+| Transformador | 3 | 6.30 | 4.05 | 14.6 |
+| Filtro EMI | 6 | 5.96 | 3.85 | 13.8 |
 | PCI (face simples, 110x100 mm, fenolite FR-2 1,6 mm) | 1 | 5.00 | 1.20 | 11.6 |
 | Potencia primaria | 4 | 4.10 | 2.78 | 9.5 |
-| Retificador e bulk | 2 | 3.90 | 2.55 | 9.1 |
-| Entrada e protecoes | 5 | 3.20 | 2.08 | 7.4 |
+| Retificador e bulk | 2 | 3.90 | 2.55 | 9.0 |
+| Entrada e protecoes | 5 | 3.45 | 2.23 | 8.0 |
 | Mecanica | 15 | 2.80 | 1.42 | 6.5 |
 | Comando UC3845 | 16 | 2.55 | 1.38 | 5.9 |
 | Realimentacao | 10 | 1.26 | 0.64 | 2.9 |
 | Snubber RCD | 4 | 1.25 | 0.70 | 2.9 |
-| **Total por fonte** | 77 | **43.00** (R$ 237) | **24.86** (R$ 137) | 100 |
+| **Total por fonte** | 77 | **43.25** (R$ 238) | **25.01** (R$ 138) | 100 |
 
 ## BOM completa
 
@@ -25,7 +25,7 @@ Orçamento de engenharia em US$: preços herdados da A e provisões B para compo
 | F1 | 1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | 38312000000 (série 383, TR5, 2 A T, 300 V) | Littelfuse | Farnell/Mouser série 383 | 0.90 | 0.600 | Tensão nominal ≥ 300 V porque a entrada vai até 264 V (um fusível de 250 V ficaria abaixo da tensão de trabalho). TR5 em soquete (troca sem dessoldar, 10 × 10 mm na placa). I²t de fusão 17,8 A²s ≥ 0,87/0,22 = 4,0 A²s do inrush (Littelfuse Fuseology). As séries 372/382 são de 250 V e a 392 é TE5. |
 | F1h | 1 | Soquete para fusível TR5, PTH | série 560 [conferir PN] | Littelfuse | Mouser série 560 | 0.40 | 0.250 | Rev. B1: footprint Fuseholder_TR5_Littelfuse_No560_No460. O soquete 560 é de 250 V: para operar até 264 V~ soldar o fusível direto nas ilhas (mesmo passo de 5,08 mm) |
 | RV1 | 1 | Varistor 275 VAC disco 14 mm | B72214S0271K101 | TDK/EPCOS | Mouser 871-B72214S0271K101 | 0.45 | 0.280 |  |
-| RT1 | 1 | Termistor NTC de inrush 10 ohm, 2 A | SL10 10002 | Ametherm | Digi-Key 570-1024-ND | 0.65 | 0.400 | Footprint Ø 10,5 mm passo 5 mm. ATENÇÃO energia: o SL10 10002 admite 10 J (Vishay doc. 24503) e a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %); em 220 V~ são 7,3 J. Protótipo: partir a frio só até 240 V~ ou trocar por NTC 10 Ω com E ≥ 15 J, Ø ≤ 10,5 mm, passo 5 mm. Candidato: Vishay/Ametherm SL10 10003 (10 Ω ±20 %, 3 A, 17 J, 265 V~; https://www.vishay.com/docs/24503/sl10.pdf), corpo Ø 10,0 ± 1,0 mm e fio 0,8 mm [conferir Ø máx. 11 mm e a cota S = 7,8 mm contra o footprint]. Segundo candidato não verificado em datasheet [conferir] |
+| RT1 | 1 | Termistor NTC de inrush 10 ohm, 3 A, 17 J | SL10 10003 (SL1010003) | Vishay/Ametherm | Mouser/Digi-Key SL1010003 [conferir código] | 0.90 | 0.550 | Rev. B1 (29/11): trocado o SL10 10002 (10 J, passo 5,1 mm) pelo SL10 10003: a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %) e o 10003 admite 17 J (Vishay doc. 24503). Footprint próprio fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2 (passo 7,8 mm, furo 1,2 mm). Preço estimado, conferir. Montar afastado ~2 mm da placa (trabalha quente). |
 | CX1 | 1 | Capacitor X2 220 nF 305 VAC | B32922C3224K | TDK/EPCOS | Mouser 871-B32922C3224K | 0.55 | 0.320 |  |
 | CX2 | 1 | Capacitor X2 100 nF 305 VAC | B32921C3104M | TDK/EPCOS | Mouser 871-B32921C3104M | 0.40 | 0.240 | Rev. B1: passo 10 mm (B32921) |
 | L1 | 1 | Choke de modo comum | RN214-1.2-02-10M | TE / Schaffner | Schaffner série RN | 4.50 | 3.000 | Orçamento B. Rdc 195 mΩ por enrolamento. Pinos 1-2 e 3-4; pontos em 1 e 3. |

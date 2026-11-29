@@ -6,7 +6,7 @@ Gerado por `02_Calculos/verificacao_blocos.py`. Para cada circuito do esquemáti
 |---|---|---|---|
 | 1. Entrada e proteções | J1 | ✓ atende | — |
 | 1. Entrada e proteções | F1 | ⚠ ajustar | F1 = Littelfuse 383 (38312000000); soquete só até 250 V~ |
-| 1. Entrada e proteções | RT1 | ⚠ ajustar | decidir: SL10 10003 (muda footprint) ou limitar a 230 V~ |
+| 1. Entrada e proteções | RT1 | ✓ atende | SL10 10003 (17 J), footprint de passo 7,8 mm |
 | 1. Entrada e proteções | RV1 | ✓ atende | — |
 | 2. Filtro de EMI | CX1 | ✓ atende | — |
 | 2. Filtro de EMI | L1 | ✓ atende | — |
@@ -47,7 +47,7 @@ Gerado por `02_Calculos/verificacao_blocos.py`. Para cada circuito do esquemáti
 | 12. Realimentação isolada | U2 | ✓ atende | — |
 | 12. Realimentação isolada | U3 | ✓ atende | — |
 
-42 itens verificados; 3 com ajuste.
+42 itens verificados; 2 com ajuste.
 
 ### A.1 Entrada e proteções (J1, F1, RT1, RV1)
 
@@ -72,17 +72,17 @@ Recebe a rede (90–264 V~), interrompe sobrecorrente (F1), limita o pico de car
 - **Critério e referência:** Aula 07: 2 a 3 × a corrente nominal e ação lenta quando há corrente de partida [4]; Littelfuse 383 (TR5, 300 V~, PN 38312000000): I²t de fusão 17,8 A²s, ruptura 100 A a 300 V~ [19]
 - **Situação:** ⚠ ajustar. O fusível atende (I²t 17,8 A²s ≥ 4,0 A²s); a série certa é a **383** (as 372/382 são de 250 V). Porém o porta-fusível 560 é de 250 V: para trabalhar até 264 V~ soldar o fusível direto nas ilhas (o passo é o mesmo, 5,08 mm); com o soquete, limitar a 250 V~.
 
-#### RT1 — NTC 10 Ω (SL10 10002)
+#### RT1 — NTC 10 Ω (SL10 10003)
 
 - **Função e necessidade:** limita o pico de carga do C1 ao ligar. Sem ele, I<sub>pk</sub> = V<sub>pk</sub>/R<sub>s</sub> = 373,4/2,0 = 187 A, acima do I<sub>FSM</sub> da ponte (150 A). Necessário.
 - **Cálculo:**
-  - Com o NTC: I<sub>pk</sub> = 31,1 A < I<sub>FSM</sub> = 150 A
-  - Energia em cada ligação a 264 V~: E = ½·C1·V<sub>pk</sub>² = ½·150 µF·373,4² = **10,5 J** (com C1 +20 %: 12,5 J) > 10 J do SL10 10002
-  - A 220 V~: E = ½·150 µ·311² = 7,3 J (8,7 J com +20 %) ≤ 10 J
-  - Capacitância máxima do SL10 10002 a 240 V~ = 135 µF < 150 µF (equivale a 161 µF a 220 V~ pela mesma energia)
-  - Perda a quente: P = I<sub>in,rms</sub>²·R<sub>quente</sub> = 0,887²·0,65 = 0,51 W (R a ~1 A = 0,6 Ω)
-- **Critério e referência:** E<sub>máx</sub> ≥ ½CV² (método da Ametherm, sem derating) [18]: SL10 10002 = 10 J (passo 5,1 mm) ; SL10 10003 = 17 J (passo 7,8 mm)
-- **Situação:** ⚠ ajustar. O SL10 10002 atende até ~230 V~ (127 e 220 V~ nominais), mas não a 264 V~. Para cobrir a faixa toda: SL10 10003 (17 J), que tem passo de 7,8 mm (o footprint atual é de 5 mm: exige mudar a placa) ou outro NTC 10 Ω de ≥ 13 J com passo de 5 mm.
+  - Com o NTC: I<sub>pk</sub> = 31,1 A ; no R<sub>25</sub> mínimo (10 Ω − 20 % = 8 Ω): 373,4/(8 + 2,0) = 37,3 A < I<sub>FSM</sub> = 150 A
+  - Energia em cada ligação a 264 V~: E = ½·C1·V<sub>pk</sub>² = ½·150 µF·373,4² = **10,5 J** (com C1 +20 %: 12,5 J) ≤ 17 J do SL10 10003 (folga de 36 % no pior caso)
+  - O SL10 10002 (o anterior, 10 J e no máximo 135 µF a 240 V~) não atendia: 10,5 J > 10 J; só serviria até ≈ 230 V~ (a 220 V~: ½·150 µ·311² = 7,3 J)
+  - Corrente em regime: I<sub>in,rms</sub> = 0,887 A ≤ 3 A (máx. a 65 °C)
+  - Perda a quente: R = 0,71 Ω a 1,5 A e 0,28 Ω a 3 A (datasheet); a 0,89 A, com R ∝ I<sup>−n</sup> ajustado nesses dois pontos (n = 1,34): R ≈ 1,4 Ω → P = 0,887²·1,4 = 1,1 W (estimativa). A simulação com os modelos dos fabricantes usa 1,9 Ω, acima disso
+- **Critério e referência:** E<sub>máx</sub> ≥ ½CV² (método da Ametherm, sem derating) [18]: SL10 10003 = 17 J, 3 A, D 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm
+- **Situação:** ✓ atende. Footprint próprio `NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2` (passo 7,8 mm, furo 1,2 mm para o terminal de 0,8 ± 0,1 mm), com a placa ajustada (DRC sem erros). O NTC trabalha quente (≈ 100 °C acima do ambiente: 1,1 W / 11 mW/°C): montar afastado ~2 mm da placa e não religar logo após desligar.
 
 #### RV1 — varistor S14K275
 

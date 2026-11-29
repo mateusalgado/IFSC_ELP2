@@ -100,7 +100,7 @@ DS = dict(
     # TDK SIOV S14K275 (B72214S0271K101)
     mov_vrms=275.0, mov_v1ma=430.0, mov_vclamp=710.0, mov_iclass=50.0, mov_imax=4500.0, mov_wmax=71.0,
     # Vishay/Ametherm SL10 (doc. 24503, 13-Aug-2026; folha Ametherm 2008: 135 uF a 240 V~)
-    ntc_emax=10.0, ntc_cmax240=135e-6, ntc_rhot=0.65, ntc_emax3=17.0, ntc_passo=5.1, ntc_passo3=7.8,
+    ntc_emax=10.0, ntc_cmax240=135e-6, ntc_rhot=0.65, ntc_emax3=17.0, ntc_passo=5.1, ntc_passo3=7.8, ntc_imax3=3.0, ntc_r50_3=0.71, ntc_r100_3=0.28, ntc_kd3=11e-3,
     # IEC 62368-1: corrente de toque ES1 0,5 mA rms (o limite de 0,25 mA é o da IEC 60950-1); descarga medida a 2 s (cl. 5.5.2.2)
     y_ileak_lim=0.5e-3, y_ileak_60950=0.25e-3, iec_vlim=60.0, iec_tlim=2.0,
     # Littelfuse 383 (TR5, 300 V, PN 38312000000), porta-fusível 560 (250 V), Fuseology (22 % para 1e5 pulsos)
@@ -214,19 +214,24 @@ def bloco_entrada():
          f"Porém o porta-fusível 560 é de {DS['lf_holder_v']:.0f} V: para trabalhar até 264 V~ soldar o fusível direto nas ilhas (o passo é o mesmo, 5,08 mm); com o soquete, limitar a {DS['lf_holder_v']:.0f} V~.",
          "F1 = Littelfuse 383 (38312000000); soquete só até 250 V~")
     e_ntc = 0.5 * C1 * VPK_MAX ** 2
+    n_ntc = math.log(DS['ntc_r50_3'] / DS['ntc_r100_3']) / math.log(2.0)
+    r_ntc_q = DS['ntc_r50_3'] * (1.5 / I_IN) ** n_ntc
     v220 = 220 * math.sqrt(2); e220 = 0.5 * C1 * v220 ** 2
-    item("RT1", "NTC 10 Ω (SL10 10002)",
+    item("RT1", "NTC 10 Ω (SL10 10003)",
          f"limita o pico de carga do C1 ao ligar. Sem ele, I<sub>pk</sub> = V<sub>pk</sub>/R<sub>s</sub> = {f(VPK_MAX, 1)}/{f(ent['R_SERIE'], 1)} = {VPK_MAX/ent['R_SERIE']:.0f} A, "
          f"acima do I<sub>FSM</sub> da ponte ({DS['br_ifsm']:.0f} A). Necessário.",
-         [f"Com o NTC: I<sub>pk</sub> = {f(i_pk_ntc, 1)} A < I<sub>FSM</sub> = {DS['br_ifsm']:.0f} A",
-          f"Energia em cada ligação a 264 V~: E = ½·C1·V<sub>pk</sub>² = ½·{C1*1e6:.0f} µF·{f(VPK_MAX, 1)}² = **{f(e_ntc, 1)} J** (com C1 +20 %: {f(1.2*e_ntc, 1)} J) > {f(DS['ntc_emax'], 0)} J do SL10 10002",
-          f"A 220 V~: E = ½·{C1*1e6:.0f} µ·{f(v220, 0)}² = {f(e220, 1)} J ({f(1.2*e220, 1)} J com +20 %) ≤ {f(DS['ntc_emax'], 0)} J",
-          f"Capacitância máxima do SL10 10002 a 240 V~ = {DS['ntc_cmax240']*1e6:.0f} µF < 150 µF (equivale a {DS['ntc_cmax240']*1e6*(240/220)**2:.0f} µF a 220 V~ pela mesma energia)",
-          f"Perda a quente: P = I<sub>in,rms</sub>²·R<sub>quente</sub> = {f(I_IN, 3)}²·{f(DS['ntc_rhot'])} = {f(I_IN**2*DS['ntc_rhot'])} W (R a ~1 A = 0,6 Ω)"],
-         f"E<sub>máx</sub> ≥ ½CV² (método da Ametherm, sem derating) {R('NTC')}: SL10 10002 = {f(DS['ntc_emax'], 0)} J (passo {f(DS['ntc_passo'], 1)} mm) ; SL10 10003 = {f(DS['ntc_emax3'], 0)} J (passo {f(DS['ntc_passo3'], 1)} mm)",
-         AJ + f". O SL10 10002 atende até ~230 V~ (127 e 220 V~ nominais), mas não a 264 V~. Para cobrir a faixa toda: SL10 10003 ({f(DS['ntc_emax3'], 0)} J), "
-         f"que tem passo de {f(DS['ntc_passo3'], 1)} mm (o footprint atual é de 5 mm: exige mudar a placa) ou outro NTC 10 Ω de ≥ 13 J com passo de 5 mm.",
-         "decidir: SL10 10003 (muda footprint) ou limitar a 230 V~")
+         [f"Com o NTC: I<sub>pk</sub> = {f(i_pk_ntc, 1)} A ; no R<sub>25</sub> mínimo (10 Ω − 20 % = 8 Ω): {f(VPK_MAX, 1)}/(8 + {f(ent['R_SERIE'], 1)}) = {f(VPK_MAX/(8+ent['R_SERIE']), 1)} A < I<sub>FSM</sub> = {DS['br_ifsm']:.0f} A",
+          f"Energia em cada ligação a 264 V~: E = ½·C1·V<sub>pk</sub>² = ½·{C1*1e6:.0f} µF·{f(VPK_MAX, 1)}² = **{f(e_ntc, 1)} J** (com C1 +20 %: {f(1.2*e_ntc, 1)} J) ≤ {f(DS['ntc_emax3'], 0)} J do SL10 10003 "
+          f"(folga de {100*(DS['ntc_emax3']/(1.2*e_ntc)-1):.0f} % no pior caso)",
+          f"O SL10 10002 (o anterior, {f(DS['ntc_emax'], 0)} J e no máximo {DS['ntc_cmax240']*1e6:.0f} µF a 240 V~) não atendia: {f(e_ntc, 1)} J > {f(DS['ntc_emax'], 0)} J; só serviria até ≈ 230 V~ "
+          f"(a 220 V~: ½·{C1*1e6:.0f} µ·{f(v220, 0)}² = {f(e220, 1)} J)",
+          f"Corrente em regime: I<sub>in,rms</sub> = {f(I_IN, 3)} A ≤ {f(DS['ntc_imax3'], 0)} A (máx. a 65 °C)",
+          f"Perda a quente: R = {f(DS['ntc_r50_3'], 2)} Ω a 1,5 A e {f(DS['ntc_r100_3'], 2)} Ω a 3 A (datasheet); a {f(I_IN, 2)} A, com R ∝ I<sup>−n</sup> ajustado nesses dois pontos "
+          f"(n = {f(n_ntc, 2)}): R ≈ {f(r_ntc_q, 1)} Ω → P = {f(I_IN, 3)}²·{f(r_ntc_q, 1)} = {f(I_IN**2*r_ntc_q, 1)} W (estimativa). A simulação com os modelos dos fabricantes usa 1,9 Ω, acima disso"],
+         f"E<sub>máx</sub> ≥ ½CV² (método da Ametherm, sem derating) {R('NTC')}: SL10 10003 = {f(DS['ntc_emax3'], 0)} J, 3 A, D 10 ± 1 mm, passo {f(DS['ntc_passo3'], 1)} mm, terminal 0,8 mm",
+         OK + f". Footprint próprio `NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2` (passo {f(DS['ntc_passo3'], 1)} mm, furo 1,2 mm para o terminal de 0,8 ± 0,1 mm), com a placa ajustada (DRC sem erros). "
+         f"O NTC trabalha quente (≈ 100 °C acima do ambiente: {f(I_IN**2*r_ntc_q, 1)} W / {f(DS['ntc_kd3']*1e3, 0)} mW/°C): montar afastado ~2 mm da placa e não religar logo após desligar.",
+         "SL10 10003 (17 J), footprint de passo 7,8 mm")
     item("RV1", "varistor S14K275",
          f"grampeia surtos da rede entre fase e neutro antes do filtro; exigido pelo enunciado {R('ENUN')}. Necessário.",
          [f"V<sub>rms,máx</sub> do varistor ≥ V<sub>ac,máx</sub>: {DS['mov_vrms']:.0f} V ≥ {VAC_MAX:.0f} V",

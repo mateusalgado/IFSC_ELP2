@@ -77,7 +77,7 @@ Formas de onda a salvar (PNG/CSV do osciloscópio, nome `osc_<Vac>V_<carga>pct_<
 | V<sub>ds</sub> máx na partida | ≤ 552 V (85 %, transitório; S: **517 V** em 264 V); se passar → L<sub>lk</sub> alta, refazer o sanduíche | | |
 | Pico de I<sub>p</sub> na partida | ≤ 3,8 A por < 1 ms (S: 3,06–3,69 A; limite do CI 2,65–3,73 A) | | |
 | VCC mínimo após o UVLO | > 7,6 V (S: 8,3 V com I<sub>CC</sub> 11 mA; 8,27 V com 17 mA) | | |
-| Energia no NTC (RT1 SL10 10002, 10 J) | partir a frio só até 240 V~ (264 V~ exige 10,4 J) | | |
+| Energia no NTC (RT1 SL10 10003, 17 J) | partida a frio até 264 V~ (exige 10,5 J; 12,5 J com C1 +20 %); esperar ≈ 1,5 min entre desligar e religar | | |
 
 ## 5. Degraus de carga 50 ↔ 100 % – guia §5.3
 

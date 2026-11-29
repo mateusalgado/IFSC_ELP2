@@ -35,7 +35,7 @@ Pin = Po/eta = 36/0.82 = 43.90 W ; Rs = 2.0 ohm
 ## Proteções e componentes de entrada
 
 - Corrente eficaz de entrada máxima (90 VAC): 0.89 A → fusível 2,5× = 2.22 A → **T 2 A / 500 V (5x20 mm, ação lenta)**
-- Inrush sem NTC (264 VAC): 187 A ; com NTC 10 Ω frio: 31.1 A → **NTC 10 Ω / 2–3 A (ex.: 10D-9 ou 10D-11)**
+- Inrush sem NTC (264 VAC): 187 A ; com NTC 10 Ω frio: 31.1 A → **NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)**
 - Varistor: **MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A**
 - Ponte: I_med = 0.192 A, I_rms = 0.63 A, I_pico = 2.7 A, VRRM ≥ 560 V → **GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)**
 - Bulk: 150 µF / 400 V, I_C,rms = 0.80 A (90 VAC) → **Nichicon UCY2G151MHD (150 µF/400 V, 105 °C)**

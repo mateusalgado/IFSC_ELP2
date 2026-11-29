@@ -15,8 +15,8 @@
     {
       "bloco": "1. Entrada e proteções",
       "refs": "RT1",
-      "situacao": "⚠ ajustar",
-      "acao": "decidir: SL10 10003 (muda footprint) ou limitar a 230 V~"
+      "situacao": "✓ atende",
+      "acao": "SL10 10003 (17 J), footprint de passo 7,8 mm"
     },
     {
       "bloco": "1. Entrada e proteções",

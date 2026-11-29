@@ -174,7 +174,7 @@ if VE:
     vrow += [
         ("C1 – corrente eficaz (100 Hz + 65 kHz, 90 V~)", f"{f(g(pr, 'capacitor_bulk', 'i_rms_req'))} A (só 100 Hz)", f"{f(VE['Icbulk_rms'])} A → {f(VE['Icbulk_eq_120Hz'])} A equiv. em 120 Hz", "1,03 A (120 Hz, 105 °C)", pct(VE['Icbulk_eq_120Hz'], 1.03), "**OK**"),
         ("C1 – vale de V<sub>bulk</sub> (90 V~, 50 Hz; C1 nominal / −20 %)", f"{f(e90['vbulk_min'], 1)} V", f"{f(VE['Vbulk_min_150uF'], 1)} / {f(VE['Vbulk_min_120uF'], 1)} V", "≥ 94,6 V (premissa do T1)", "—", "**OK**"),
-        ("RT1 – energia na partida a frio (264 V~; C1 +20 %)", f"{f(e_ntc(264), 1)} / {f(e_ntc(264, 1.2), 1)} J", "—", "10 J (SL10 10002)", f"{pct(e_ntc(264), 10)}–{pct(e_ntc(264, 1.2), 10)}", "**ATENÇÃO**: partir a frio até 240 V~ ou NTC ≥ 15 J"),
+        ("RT1 – energia na partida a frio (264 V~; C1 +20 %)", f"{f(e_ntc(264), 1)} / {f(e_ntc(264, 1.2), 1)} J", "—", "17 J (SL10 10003)", f"{pct(e_ntc(264), 17)}–{pct(e_ntc(264, 1.2), 17)}", "atende (o SL10 10002, de 10 J, não atendia)"),
     ]
 if VO_:
     vrow += [

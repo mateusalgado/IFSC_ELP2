@@ -1,6 +1,6 @@
 # Pedido de compra – 1 protótipo (Possibilidade II) – revisão B1 (23/11/2026)
 
-Gerado de `05_BOM_Custo/BOM.csv` por `pedido_compra.py`. Quantidades = por placa + sobressalentes; preços de referência (orçamento de engenharia, out/nov 2026), sem frete nem impostos. **Total estimado: US$ 88.24 (≈ R$ 485 a R$ 5,50/US$)** — a PCI de face simples (fenolite FR-2, 110 × 100 mm, cobre só embaixo) entra pelo lote mínimo de 5 placas (US$ 25 com frete) ou é corroída no laboratório.
+Gerado de `05_BOM_Custo/BOM.csv` por `pedido_compra.py`. Quantidades = por placa + sobressalentes; preços de referência (orçamento de engenharia, out/nov 2026), sem frete nem impostos. **Total estimado: US$ 88.74 (≈ R$ 488 a R$ 5,50/US$)** — a PCI de face simples (fenolite FR-2, 110 × 100 mm, cobre só embaixo) entra pelo lote mínimo de 5 placas (US$ 25 com frete) ou é corroída no laboratório.
 
 > **Substitui o pedido da revisão B (09/11).** Não comprar mais: STPS20H100CT (→ STPS20150CT), PC817X2NSZ9F (→ LTV-817M, 400 mil), fusível 5 × 20 com clipes Keystone 3517 (→ TR5 em soquete Littelfuse 560), dissipadores clip 574502B (→ Fischer FK 224, parafusados), resistores de grampo de 2 W (→ 3 W) e R15 de 1/2 W (→ 2 W). Os Gerbers de 2 camadas (140 × 90 mm) estão superados: pedir/corroer a placa B1 de face simples.
 
@@ -12,7 +12,7 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | F1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm) | Littelfuse 38312000000 (série 383, TR5, 2 A T, 300 V) | Farnell/Mouser série 383 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
 | F1h | Soquete para fusível TR5, PTH | Littelfuse No. 560 (passo 5,08 mm) | Littelfuse série 560 [conferir PN] | Mouser série 560 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
 | RV1 | Varistor 275 VAC disco 14 mm | S14K275 | TDK/EPCOS B72214S0271K101 | Mouser 871-B72214S0271K101 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.90 |
-| RT1 | Termistor NTC de inrush 10 ohm, 2 A | 10 ohm @25 C, Ø ≤ 10 mm, passo 5,1 mm | Ametherm SL10 10002 | Digi-Key 570-1024-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.30 |
+| RT1 | Termistor NTC de inrush 10 ohm, 3 A, 17 J | 10 ohm ±20 % @25 C, Ø 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm | Vishay/Ametherm SL10 10003 (SL1010003) | Mouser/Digi-Key SL1010003 [conferir código] | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
 | CX1 | Capacitor X2 220 nF 305 VAC | 220 nF X2, passo 15 mm | TDK/EPCOS B32922C3224K | Mouser 871-B32922C3224K | 1 | 3 | mínimo de loja / reserva | 1.65 |
 | CX2 | Capacitor X2 100 nF 305 VAC | 100 nF X2, passo 10 mm | TDK/EPCOS B32921C3104M | Mouser 871-B32921C3104M | 1 | 3 | mínimo de loja / reserva | 1.20 |
 | L1 | Choke de modo comum | 2 x 10 mH, 1,2 A a 40 °C, 300 VCA | TE / Schaffner RN214-1.2-02-10M | Schaffner série RN | 1 | 1 |  | 4.50 |
@@ -67,7 +67,7 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | TP1-TP11 | Ponto de teste (terminal PTH) | Keystone 5000 ou pino de header | Keystone 5000 | Mouser 534-5000 | 11 | 11 |  | 2.20 |
 | H1-H4 | Espacador M3 x 10 mm + parafuso e porca | M3 | diversos - | lojas BR | 4 | 4 |  | 0.60 |
 | PCB | Placa de circuito impresso face simples, fenolite FR-2 1,6 mm, cobre 35 um, 110 x 100 mm, sem máscara (estanhada ou envernizada) | fonte_flyback_12V3A (gerbers/ B.Cu + furação) | fornecedor nacional ou corrosão no laboratório - | cotacao on-line com os Gerbers | 1 | 5 | lote mínimo do fabricante (5 placas) | 25.00 |
-| **Total** | | | | | | | | **88.24** |
+| **Total** | | | | | | | | **88.74** |
 
 ## Itens fora da BOM (bancada e montagem)
 

@@ -88,7 +88,7 @@ FP = dict(
     GBU="Diode_THT:Diode_Bridge_Vishay_GBU",
     FUSE="Fuse:Fuseholder_TR5_Littelfuse_No560_No460",                          # fusivel TR5 em soquete: troca sem solda, 10 x 10 mm
     MOV="fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",                              # S14K275: disco 14 mm (D 15,5 max)
-    NTC="Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm",                         # NTC 10R (SL10, passo 5,1 mm)
+    NTC="fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2",                            # NTC 10R SL10 10003 (17 J, passo 7,8 mm, terminal 0,8 mm)
     CM="fonte:Choke_Schaffner_RN214_Furo1.3",
     L_pos="Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",               # 3,3 uH / >= 4 A (DCR 27 mOhm)
     TERM="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",

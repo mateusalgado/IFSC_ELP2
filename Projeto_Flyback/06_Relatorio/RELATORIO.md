@@ -67,7 +67,7 @@ A tabela 1 reúne os requisitos — os do enunciado e os fixados por nós — e 
 | Filtro de EMI | X2 + choke de modo comum + X2 + Y1 | enunciado | cálculo (curva ideal) | f<sub>DM</sub> 43 kHz, f<sub>CM</sub> 24 kHz [C]; medição com LISN pendente |
 | Isolação | transformador + opto + 6,4 mm na PCI | IEC 62368-1 (reforçada, 250 V) | construção do T1, opto de 400 mil, regras do DRC | fita tripla + margem de 3 mm no T1; LTV-817M; 7,50 mm medidos na placa [CAD] |
 | Estabilidade | margem de fase ≥ 45° | Aula 05 | modelo de pequenos sinais + degraus simulados | MF 88° (mín. 85°) [C]; degraus sem oscilação [S] |
-| Construção | PTH, face simples | Aula 08; Possibilidade II | DRC e ERC no KiCad | fenolite FR-2, 110 × 100 mm; DRC: 0 erros; ERC: 0 violações (`erc.json`, 2026-11-27) [CAD] |
+| Construção | PTH, face simples | Aula 08; Possibilidade II | DRC e ERC no KiCad | fenolite FR-2, 110 × 100 mm; DRC: 0 erros; ERC: 0 violações (`erc.json`, 2026-11-29) [CAD] |
 
 ### 1.3 Itens do enunciado e onde são atendidos
 
@@ -275,7 +275,7 @@ $$E_{NTC}=\frac{1}{2}C_b\,V_{pk,\text{máx}}^2=\frac{1}{2}\times 150\cdot 10^{-6
 Com C1 +20 % são 12,5 J, e em 220 V~, 7,3 J. O varistor deve ficar acima da tensão máxima de operação, 264 V~, para não conduzir em regime (Aula 07, slide 14): **MOV de 275 V~ (S14K275)**, com tensão de grampo de ≈ 710 V a 50 A (datasheet).
 :::
 
-**Decisão e margem.** Adotou-se o fusível de 2 A, 2,3 vezes a corrente eficaz máxima de entrada, de ação lenta para não queimar na energização, no formato subminiatura TR5 em soquete (troca sem dessoldar) e com **tensão nominal ≥ 300 V~**, porque a entrada vai até 264 V~ e um fusível de 250 V ficaria abaixo da tensão de trabalho; na compra confere-se I²t ≥ 0,9 A²s, o do *inrush* em 264 V~. O NTC reduz a corrente de energização de 187 A para 31 A; em regime ele aquece e a resistência cai a ≈ 1 Ω, perda incluída no orçamento da seção 4.11. O SL10 10002 (10 J, datasheet) atende a frio até ≈ 230 V~; para partir a frio em 264 V~ é preciso o SL10 10003 (17 J), de passo 7,8 mm (seção 5.9 e apêndice A). O fusível de 300 V é o Littelfuse 383 (TR5, 38312000000): I²t de fusão de 17,8 A²s contra 0,87 A²s do pico de ligação, dentro do fator de pulso de 22 % da Littelfuse para 10⁵ ligações (≥ 4,0 A²s).
+**Decisão e margem.** Adotou-se o fusível de 2 A, 2,3 vezes a corrente eficaz máxima de entrada, de ação lenta para não queimar na energização, no formato subminiatura TR5 em soquete (troca sem dessoldar) e com **tensão nominal ≥ 300 V~**, porque a entrada vai até 264 V~ e um fusível de 250 V ficaria abaixo da tensão de trabalho; na compra confere-se I²t ≥ 0,9 A²s, o do *inrush* em 264 V~. O NTC reduz a corrente de energização de 187 A para 31 A; em regime ele aquece e a resistência cai a ≈ 1 Ω, perda incluída no orçamento da seção 4.11. Adotou-se o NTC **Vishay/Ametherm SL10 10003** (10 Ω ± 20 %, 3 A, 17 J): ele cobre a partida a frio em 264 V~ com C1 +20 % (12,5 J, folga de 36 %). O SL10 10002, de 10 J, só serviria até ≈ 230 V~. O SL10 10003 tem passo de 7,8 mm e terminal de 0,8 mm, por isso o RT1 usa um *footprint* próprio (furo de 1,2 mm) (apêndice A). O fusível de 300 V é o Littelfuse 383 (TR5, 38312000000): I²t de fusão de 17,8 A²s contra 0,87 A²s do pico de ligação, dentro do fator de pulso de 22 % da Littelfuse para 10⁵ ligações (≥ 4,0 A²s).
 
 ### 4.2 Filtro de EMI
 
@@ -872,7 +872,7 @@ Depois do projeto, cada circuito do esquemático foi conferido de novo, componen
 
 | Bloco | Situação | Ação |
 |---|---|---|
-| 1. Entrada e proteções | J1 e RV1 atendem; F1 e RT1 com ressalva | F1 = Littelfuse 383 (300 V); soquete 560 só até 250 V~. RT1: SL10 10002 atende até ≈ 230 V~; 264 V~ exige o SL10 10003 (passo 7,8 mm) |
+| 1. Entrada e proteções | J1, RT1 e RV1 atendem; F1 com ressalva | F1 = Littelfuse 383 (300 V); soquete 560 só até 250 V~. RT1 **trocado** pelo SL10 10003 (17 J, passo 7,8 mm, *footprint* novo): o SL10 10002 (10 J) só atendia até ≈ 230 V~ |
 | 2. Filtro de EMI | todos atendem | fuga do CY1 de 0,24 mA (limite ES1 de 0,5 mA da IEC 62368-1); descarga das X a 60 V em 0,55 s (norma: 2 s) |
 | 3. Retificador e barramento | atendem | C1 com 85 % da corrente eficaz nominal (componentes de 120 Hz e de 65 kHz somados) |
 | 4. Partida e VCC | atendem | exige o UC3845**B** (I<sub>start</sub> ≤ 0,5 mA) |
@@ -885,7 +885,7 @@ Depois do projeto, cada circuito do esquemático foi conferido de novo, componen
 | 11. Filtro de saída | atendem | — |
 | 12. Realimentação | **corrigido** | R14 4,7 kΩ → 1,5 kΩ, R19 2,74 kΩ → 866 Ω, C8 1 nF → 3,3 nF (seção 4.10) |
 
-A única mudança de valor foi na realimentação; a placa não mudou (mesmo posicionamento, mesmas trilhas, DRC 0/0), só os valores impressos dos três componentes. As demais ressalvas dependem da peça comprada (FK 224, carretel do T1) ou da faixa de tensão do ensaio (NTC e soquete do fusível).
+Houve duas mudanças. Na realimentação mudaram só os valores (mesmo posicionamento e mesmas trilhas). No RT1 mudou o *footprint*, para o passo de 7,8 mm do SL10 10003: o NTC ficou no mesmo lugar, o furo do terminal 2 subiu 2,8 mm sobre a trilha que já existia e o DRC continua 0/0. As demais ressalvas dependem da peça comprada (FK 224, carretel do T1) ou da faixa de tensão do ensaio (soquete do fusível).
 
 ## 5. Simulação
 
@@ -1060,7 +1060,7 @@ A verificação confronta cada componente de potência e de controle com o seu d
 | R15 – potência do RC de D1 (264 V~) | 0,85 W | ≈ 0,77 W (estimada) | 2 W (PR02) | 42 % | **OK** |
 | C1 – corrente eficaz (100 Hz + 65 kHz, 90 V~) | 0,80 A (só 100 Hz) | 0,97 A → 0,85 A equiv. em 120 Hz | 1,03 A (120 Hz, 105 °C) | 82 % | **OK** |
 | C1 – vale de V<sub>bulk</sub> (90 V~, 50 Hz; C1 nominal / −20 %) | 104,1 V | 103,8 / 99,6 V | ≥ 94,6 V (premissa do T1) | — | **OK** |
-| RT1 – energia na partida a frio (264 V~; C1 +20 %) | 10,5 / 12,5 J | — | 10 J (SL10 10002) | 105 %–125 % | **ATENÇÃO**: partir a frio até 240 V~ ou NTC ≥ 15 J |
+| RT1 – energia na partida a frio (264 V~; C1 +20 %) | 10,5 / 12,5 J | — | 17 J (SL10 10003) | 61 %–74 % | atende (o SL10 10002, de 10 J, não atendia) |
 | C10–C12 – corrente eficaz por capacitor | 1,50 A | 1,28 A (1,44 A na partida) | 2,25 A (ZLH 10 × 23) | 67 % | **OK** |
 | L2 – corrente média (regime) | 3,0 A | 3,02 A | I<sub>DC</sub> 3,6 A (ΔT 20 °C) | 84 % | **OK** |
 | U1 – VCC mínimo com 5 % de carga (I<sub>CC</sub> 11 mA / 17 mA) | 9,4 V (I<sub>CC</sub> máx.) | 11,3 / 11,4 V | UVLO desliga em 7,0–8,2 V | 3,2 V acima de 8,2 V | **OK** |
@@ -1073,7 +1073,7 @@ A verificação confronta cada componente de potência e de controle com o seu d
 
 1. **Curto-circuito em 264 V~.** Com o curto ideal de 10 mΩ a corrente em degraus chega a 8,64 A e o dreno a <b>644 V (99 % de 650 V)</b>, acima do critério de falha. A causa é o banco C10–C12 descarregando pelo L2 no curto: a tensão do banco fica negativa (-2,47 V) e o núcleo não se desmagnetiza. Um resistor de 1 Ω em paralelo com L2 foi avaliado para amortecer esse laço e **não resolve** (633 V; banco em -2,33 V; figura 11), porque a impedância característica do laço, √(L2/C) ≈ 33 mΩ, é muito menor que 1 Ω; por isso não foi adotado. Com um curto de 50 mΩ, mais próximo da chave e dos fios da bancada, não há escada: 508 V e 3,31 A. Um Schottky reverso sobre o banco (anodo em SGND) limita o dreno a 578 V e fica como alternativa. Na bancada o curto é feito primeiro em 127 V~ e em 220 V~; o ensaio em 264 V~ só é liberado se o dreno medido na aplicação do curto em 220 V~ ficar ≤ 520 V.
 2. **Saturação no limite de corrente.** Com o E-30/15/14 (A<sub>mín</sub> ≈ 98 mm², estimada) B fica em 0,38 T no limite máximo de corrente, abaixo dos 0,39 T adotados a 100 °C, mas com pouca folga (figura 6). O transformador é ensaiado a quente com a rampa de corrente até ≥ 3,8 A; se ela curvar antes de 3,7 A, R9/R10 passam de 0,68 Ω para 0,75 Ω.
-3. **NTC de partida.** A partida a frio em 264 V~ exige 10,5 J (12,5 J com C1 +20 %), acima dos 10 J do SL10 10002, e a folha da Ametherm limita esse NTC a 135 µF em 240 V~ (C1 = 150 µF). Em 220 V~ (7,3 J) ele atende. No protótipo, ensaiado em 127 e 220 V~, a partida a frio fica limitada a ≈ 230 V~; para cobrir os 264 V~ usa-se o SL10 10003 (17 J), que tem passo de 7,8 mm e exige alterar o *footprint* do RT1 (apêndice A).
+3. **NTC de partida.** A partida a frio em 264 V~ exige 10,5 J (12,5 J com C1 +20 %), acima dos 10 J do SL10 10002 previsto antes. Por isso o RT1 passou a ser o SL10 10003 (17 J), com *footprint* de passo 7,8 mm (apêndice A). Ele trabalha quente (≈ 1,1 W estimado em 90 V~ a plena carga) e esfria com constante térmica de 30 s (≈ 1,5 min para voltar ao frio); religar logo após desligar dá uma corrente de energização maior, limitada pela resistência da rede e do fusível.
 4. **Optoacoplador.** A malha foi projetada para CTR de 0,5 a 1,6. O LTV-817M é comprado no rank A (80–160 %): com o rank B (até 260 %) a margem de ganho cairia para 4,9 dB. A corrente do LED foi revista na verificação por bloco (seção 4.10): R14, R19 e C8 mudaram para que o opto controle o COMP também com o CTR mínimo do rank A.
 5. **Carga leve.** Em 264 V~ com 5 % de carga o pico de borda no CS, depois do filtro, fica próximo do nível de corte; na bancada, se houver pulsos truncados, C3 passa de 100 pF para 220 pF. Com I<sub>CC</sub> = 17 mA, o sobressinal inicial pode deixar o CI sem pulsos por ≈ 40 ms e levar o VCC ao UVLO (a fonte reinicia sozinha); o ensaio de degrau 100 → 5 % em 90 V~ verifica esse caso. Se o VCC medido ficar abaixo de 9 V, R13 passa de 47 Ω para 33 Ω e o ensaio de curto é repetido.
 6. **Rendimento.** O rendimento simulado em 220 V~ é 84,6 %; somando as perdas que o modelo não tem (núcleo e resistência real do L2, ≈ 0,5 W) fica em ≈ 83,5 %, coerente com o cálculo (82,8 %). A meta interna de 85 % não é atingida; o enunciado não fixa rendimento.
@@ -1082,7 +1082,7 @@ A verificação confronta cada componente de potência e de controle com o seu d
 
 ### 6.1 Esquemático
 
-O esquemático (figura 26; `04_KiCad/fonte_flyback_12V3A.kicad_sch`) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação; ERC com 0 violações (`erc.json`, 2026-11-27). O *netlist*, a lista de materiais, a ficha do transformador e o esquemático LTspice da figura 15 saem do mesmo arquivo, e por isso descrevem a mesma ligação.
+O esquemático (figura 26; `04_KiCad/fonte_flyback_12V3A.kicad_sch`) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação; ERC com 0 violações (`erc.json`, 2026-11-29). O *netlist*, a lista de materiais, a ficha do transformador e o esquemático LTspice da figura 15 saem do mesmo arquivo, e por isso descrevem a mesma ligação.
 
 <div class="rot">
 
@@ -1197,19 +1197,19 @@ O DRC do KiCad com as regras da tabela 29 terminou com **0 erros e 0 ligações 
 
 ## 7. Lista de materiais e custo
 
-A lista de materiais (`05_BOM_Custo/BOM.xlsx`) tem 59 itens, cada um com *part number*, fabricante e código de distribuidor. É um orçamento de engenharia, com preços de distribuidores de outubro e novembro de 2026 e provisões para os itens ainda sem cotação; não é uma cotação de compra. O custo é de **US$ 43,00 por fonte em 1 unidade** (≈ R$ 237) e **US$ 24,86 em 100 unidades**. A placa de face simples em fenolite entra com US$ 5,00 por unidade (lote de 5 placas a ≈ US$ 25 com frete); para montar um único exemplar comprando esse lote, a saída de caixa é de ≈ US$ 63 antes de impostos (menos se a placa for corroída no laboratório). Os blocos mais caros são o secundário (diodo com dissipador e capacitores), o filtro de EMI (principalmente o choke), o transformador e a placa (tabela 33).
+A lista de materiais (`05_BOM_Custo/BOM.xlsx`) tem 59 itens, cada um com *part number*, fabricante e código de distribuidor. É um orçamento de engenharia, com preços de distribuidores de outubro e novembro de 2026 e provisões para os itens ainda sem cotação; não é uma cotação de compra. O custo é de **US$ 43,25 por fonte em 1 unidade** (≈ R$ 238) e **US$ 25,01 em 100 unidades**. A placa de face simples em fenolite entra com US$ 5,00 por unidade (lote de 5 placas a ≈ US$ 25 com frete); para montar um único exemplar comprando esse lote, a saída de caixa é de ≈ US$ 63 antes de impostos (menos se a placa for corroída no laboratório). Os blocos mais caros são o secundário (diodo com dissipador e capacitores), o filtro de EMI (principalmente o choke), o transformador e a placa (tabela 33).
 
 **Tabela 33 – Custo por bloco funcional.**
 
 | Bloco | Itens | US$ (1 un.) | US$ (100 un.) | % do total |
 |---|---|---|---|---|
-| Secundario | 11 | 6,68 | 4,21 | 15,5 |
-| Transformador | 3 | 6,30 | 4,05 | 14,7 |
-| Filtro EMI | 6 | 5,96 | 3,85 | 13,9 |
+| Secundario | 11 | 6,68 | 4,21 | 15,4 |
+| Transformador | 3 | 6,30 | 4,05 | 14,6 |
+| Filtro EMI | 6 | 5,96 | 3,85 | 13,8 |
 | PCI (face simples, 110x100 mm, fenolite FR-2 1,6 mm) | 1 | 5,00 | 1,20 | 11,6 |
 | Potencia primaria | 4 | 4,10 | 2,78 | 9,5 |
-| Retificador e bulk | 2 | 3,90 | 2,55 | 9,1 |
-| Entrada e protecoes | 5 | 3,20 | 2,08 | 7,4 |
+| Retificador e bulk | 2 | 3,90 | 2,55 | 9,0 |
+| Entrada e protecoes | 5 | 3,45 | 2,23 | 8,0 |
 | Mecanica | 15 | 2,80 | 1,42 | 6,5 |
 | Comando UC3845 | 16 | 2,55 | 1,38 | 5,9 |
 | Realimentacao | 10 | 1,26 | 0,64 | 2,9 |

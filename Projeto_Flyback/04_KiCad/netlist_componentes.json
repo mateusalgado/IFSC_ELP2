@@ -14,7 +14,7 @@
  {
   "ref": "RT1",
   "value": "NTC 10R",
-  "footprint": "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P5.00mm",
+  "footprint": "fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2",
   "lib_id": "Device:Thermistor_NTC"
  },
  {

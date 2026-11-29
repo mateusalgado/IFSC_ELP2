@@ -58,7 +58,7 @@
   </ul></div>
   <div><table>
     <tr><th>Bloco</th><th>Escolha (revisão B1)</th></tr>
-    <tr><td>Proteções</td><td>Fusível TR5 T 2 A / 300 V~ (Littelfuse 383) em soquete 560 (250 V), NTC 10 Ω, varistor S14K275</td></tr>
+    <tr><td>Proteções</td><td>Fusível TR5 T 2 A / 300 V~ (Littelfuse 383) em soquete 560 (250 V), NTC 10 Ω SL10 10003 (17 J), varistor S14K275</td></tr>
     <tr><td>EMI</td><td>X2 220 nF + choke Schaffner 2 × 10 mH / 1,2 A + X2 100 nF, Y1 2,2 nF (K)</td></tr>
     <tr><td>Retificador</td><td>GBU4J + <strong>150 µF/400 V</strong></td></tr>
     <tr><td>Flyback</td><td><strong>STF13N65M2 (TO-220FP isolado)</strong>, E-30/15/14 IP12R <strong>30 : 5 : 7</strong>, L<sub>p</sub> 299 µH, 65 kHz, MCD</td></tr>
@@ -294,7 +294,7 @@
     <li>Transformador E-30/15/14 (30/5/7 espiras) com folga de saturação (0,17 T no nominal, ≤ 0,38 T na seção mínima no limite de corrente); diodo de 150 V; dissipadores parafusados com T<sub>j</sub> de 67 °C (Q1) e 82 °C (D1)</li>
     <li><strong>Curto-circuito protegido</strong>: limite ciclo a ciclo + desligamento por UVLO e hiccup (≈ 231 ms até o UVLO, 127 ms desligado); VCC ≥ 11,3 V mesmo com 5 % de carga</li>
     <li>Placa de face simples 110 × 100 mm, fabricável no laboratório: 7,5 mm primário–secundário, 7 jumpers, <strong>DRC 0 erros</strong>; custo US$ 43,00 (1 un.) / US$ 24,86 (100 un.)</li>
-    <li><strong>Verificação por bloco</strong> (apêndice A do relatório): 55 componentes conferidos contra datasheets, notas de aplicação e normas; corrigidos R14/R19/C8 (corrente do LED do opto); ressalvas de compra: NTC SL10 10002 só até ≈ 230 V~ a frio, soquete do fusível de 250 V, fixação do FK 224</li>
+    <li><strong>Verificação por bloco</strong> (apêndice A do relatório): 55 componentes conferidos contra datasheets, notas de aplicação e normas; corrigidos R14/R19/C8 (corrente do LED do opto); NTC trocado pelo SL10 10003 (17 J; o SL10 10002 só aguentava a partida a frio até ≈ 230 V~), com <em>footprint</em> de passo 7,8 mm; ressalvas de compra: soquete do fusível de 250 V, fixação do FK 224</li>
     <li>Nenhuma medição física ainda — protótipo em montagem com guia, pedido de compra e registro de medições da B1</li>
     <li>Trabalho futuro: medir L<sub>lk</sub> e a saturação do trafo real, emissões conduzidas com LISN, partida mais rápida em 90 V</li>
   </ul>
