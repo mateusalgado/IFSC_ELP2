@@ -269,7 +269,7 @@ Figura: assets/snubber_compromisso.png
 
 ## Outros
 
-- VREF: 1 µF cerâmico ao GND junto ao pino (≥ 0,1 µF) ; VCC: 100 nF cerâmico + C_VCC ; VFB ao GND (amplificador de erro em saturação alta; o controle é feito pelo optoacoplador no pino COMP com pull-up de 4,7 kΩ ao VREF)
+- VREF: 1 µF cerâmico ao GND junto ao pino (≥ 0,1 µF) ; VCC: 100 nF cerâmico + C_VCC ; VFB ao GND (amplificador de erro em saturação alta; o controle é feito pelo optoacoplador no pino COMP com pull-up de 1,5 kΩ ao VREF; R14, R19 e C8 em compensador.py)
 
 
 
@@ -335,8 +335,10 @@ Figura: assets/perdas_semicondutores.png
 ## Divisor de realimentação
 
 - Rb = **2.49 kΩ**, Ra = **9.53 kΩ** (1 %) → Vo = 2,495·(1 + Ra/Rb) = **12.04 V**
-- R_LED = **2740 Ω** → I_LED máx = 3.0 mA (Vka = 2,5 V) ; R_bias = 1 kΩ em paralelo com o LED → I_ka ≥ 1.2 mA (TL431 exige ≥ 1 mA)
-- COMP: pull-up R_pu = 4.7 kΩ ao VREF ; C_p = 1 nF (polo em 33.9 kHz) ; LTV-817M CTR = 1.0 (rank A, 0,8–1,6)
+- R_LED = **866 Ω** (R19) e R_pu = **1.5 kΩ** (R14): Rpu/Rled = 1.732 (mesmo ganho do opto do projeto anterior, 4,7 k/2,74 k = 1.715)
+- Corrente que R19 entrega ao LED (TL431 em Vka = 2,5 V, R_bias em paralelo): I_LED = (Vo − 2,495 − VF)/R_LED − VF/R_bias = 8.44 mA ; corrente que o opto precisa absorver com COMP = 1.4 V: (5 − 1.4)/R_pu + I_AE = 3.40 mA → com CTR mínimo efetivo 0.54: I_LED necessária = 6.25 mA → folga 1.35
+- R_bias = 1 kΩ em paralelo com o LED → I_ka ≥ 1.2 mA (TL431A: I_mín ≤ 0,6 mA; recomendado ≥ 1 mA)
+- COMP: pull-up R_pu = 1.5 kΩ ao VREF ; C_p = 3.3 nF (polo em 32.2 kHz) ; LTV-817M CTR = 1.0 (rank A, 0,8–1,6)
 
 ## Planta (controle → saída), modo corrente de pico em MCD
 
@@ -348,17 +350,17 @@ Figura: assets/perdas_semicondutores.png
 
 ## Compensador tipo 2 (zero sobre o polo da planta em plena carga, fc alvo = 0.8 kHz)
 
-- |Gvc(fc)| = -14.9 dB → ganho necessário do compensador 14.9 dB → Rz/Ra = 2.23 → Rz calculado = 21.24 kΩ (E96 mais próximo 21.0 kΩ) ; **adotado Rz = 21.5 kΩ (E96, R18 do esquemático)**, **Cz = 270 nF** → fz = 27.4 Hz (com 21.0 kΩ seria 28.1 Hz; o ganho médio muda +0.1 dB, desprezível). As margens abaixo usam o valor adotado.
+- |Gvc(fc)| = -14.9 dB → ganho necessário do compensador 14.9 dB → Rz/Ra = 2.20 → Rz calculado = 20.94 kΩ (E96 mais próximo 21.0 kΩ) ; **adotado Rz = 21.5 kΩ (E96, R18 do esquemático)**, **Cz = 270 nF** → fz = 27.4 Hz (com 21.0 kΩ seria 28.1 Hz; o ganho médio muda +0.1 dB, desprezível). As margens abaixo usam o valor adotado.
 
 ## Margens de estabilidade
 
 | condição | fc (kHz) | margem de fase (°) | margem de ganho (dB) |
 |---|---|---|---|
-| carga100_ctr1.0 | 0,80 | 88 | 13 |
+| carga100_ctr1.0 | 0,81 | 88 | 13 |
 | carga10_ctr1.0 | 0,25 | 86 | 23 |
-| carga100_ctr1.6 | 1,37 | 86 | 9 |
+| carga100_ctr1.6 | 1,39 | 85 | 9 |
 | carga100_ctr0.5 | 0,39 | 90 | 19 |
-- Rank do opto: com o rank B (CTR até 2.6) a plena carga, fc = 3.56 kHz, MF = 51°, MG = 5.0 dB (< 6 dB) → **compra-se o LTV-817M rank A (CTR 80–160 %)**, que fica dentro da faixa analisada (0,5–1,6).
+- Rank do opto: com o rank B (CTR até 2.6) a plena carga, fc = 3.62 kHz, MF = 49°, MG = 4.9 dB (< 6 dB) → **compra-se o LTV-817M rank A (CTR 80–160 %)**, que fica dentro da faixa analisada (0,5–1,6).
 
 Critério MF ≥ 45° em todas as condições: **atende**
 - Observação: em 90 VAC/plena carga o conversor entra levemente em MCC (D ≈ 0,44 < 0,5): o ganho da planta cai e surge o zero no semiplano direito em alta frequência (> 10 kHz, fora da banda); a simulação em LTspice verifica o degrau de carga nessa condição.

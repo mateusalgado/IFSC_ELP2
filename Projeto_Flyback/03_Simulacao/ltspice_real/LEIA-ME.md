@@ -20,7 +20,7 @@ As figuras estão em [prints/](prints/LEGENDAS.md).
 | `flyback_real_partida_90V.asc` | partida a 90 V~ com carga plena (C1 carregado, VCC logo acima do UVLO) |
 | `*.asy` | símbolos das peças com modelo em subcircuito (U1 DIP-8, T1, L1, BR1, D1, U2, U3, RV1), com os números de pino da placa |
 | `modelos_oficiais/` | modelos baixados dos fabricantes, sem alteração. Origem, data, hash e licença em [modelos_oficiais/FONTES.md](modelos_oficiais/FONTES.md) |
-| `modelos_proprios/proprios.lib` | modelos nossos: T1, L1, RV1, U3 (PC817 com o CTR do LTV-817M rank B), UF4004, os alternativos `STF13N65M2_AJ` e `UC3845_AJ` e os adaptadores do U1 |
+| `modelos_proprios/proprios.lib` | modelos nossos: T1, L1, RV1, U3 (PC817 com o CTR do LTV-817M rank A; o rank B continua disponível como LTV817M_B), UF4004, os alternativos `STF13N65M2_AJ` e `UC3845_AJ` e os adaptadores do U1 |
 | `modelos_proprios/ucc28c45_ltspice.lib`, `tl431_ltspice.lib` | cópias dos modelos da TI adaptadas ao LTspice, geradas por `converte_modelos_ti.py` (ver COMPARACAO.md, seção 3) |
 | `gera_asc_real.py` | gera os `.asc` e os `.asy`; com `--verifica`, netlista no LTspice e confere peça a peça contra o netlist do KiCad |
 | `executa_real.py` | roda os casos em lote (fora do repositório) e grava `medidas_real.json`; os logs vão para `logs/` |
@@ -120,7 +120,7 @@ Na linha `.param`:
 | BR1 GBU4J | `gbu4m` | Vishay (oficial, da mesma família) |
 | U2 TL431 | `TL431` | TI (oficial; cópia com o REF medido contra o anodo e N do grampo = 0,1) |
 | D3 1N4148 | `1N4148` | biblioteca do LTspice (onsemi) |
-| U3 LTV-817M | `PC817` com Igain = 1,5 m (CTR ≈ 1,8 a 5 mA; ≈ 1,25 a 1 mA) | biblioteca do LTspice; a Lite-On não publica modelo |
+| U3 LTV-817M | `PC817` com Igain = 1,0 m (CTR ≈ 1,23 a 5 mA e 1,05 a 2 mA, meio do rank A; Igain = 0,7 m dá o CTR mínimo do rank A, 0,82 a 5 mA) | biblioteca do LTspice; a Lite-On não publica modelo |
 | **Q1 STF13N65M2** | **`STF13N65M2_AJ`** (VDMOS da simulação ajustada) | nosso. O oficial ST `STF13N65M2_V2` diverge no circuito completo |
 | **U1 UC3845BN** | **`UC3845_AJ`** (comportamental da simulação ajustada, 8 pinos) | nosso. O oficial TI `UC3845BN` (UCC28C45 + adaptador) trava no circuito completo |
 | T1, L1, RV1 | `T1_EE30_15_14_30_5_7`, `CHOKE_CM_RN214`, `VAR_S14K275` | nossos |

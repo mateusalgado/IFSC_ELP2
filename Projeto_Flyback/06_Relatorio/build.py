@@ -167,7 +167,9 @@ def main():
                 raise
             import time; time.sleep(1.5)
     pdf = src.parent / "RELATORIO_MATEUS_SALGADO_PROJETO.pdf"   # convencao das tarefas (o HTML intermediario continua RELATORIO_VISUAL.html)
-    subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + str(pdf), "--run-all-compositor-stages-before-draw",
+    import tempfile
+    perfil = tempfile.mkdtemp(prefix="chrome_pdf_")      # perfil proprio: funciona com o Chrome do usuario aberto
+    subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", f"--user-data-dir={perfil}", "--no-pdf-header-footer", "--print-to-pdf=" + str(pdf), "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=20000", html.resolve().as_uri()], check=True, capture_output=True)
     tmp.unlink(); hdr.unlink()
     print("ok:", html.name, f"{html.stat().st_size / 1e6:.1f} MB (imagens embutidas)", pdf.name, f"{pdf.stat().st_size / 1e6:.1f} MB")

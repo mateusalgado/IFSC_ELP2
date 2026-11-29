@@ -22,8 +22,8 @@ Orçamento de engenharia em US$: preços herdados da A e provisões B para compo
 | Refs | Qtd | Descricao | Part number | Fabricante | Distribuidor | US$ un. (1) | US$ un. (100) | Obs. |
 |---|---|---|---|---|---|---|---|---|
 | J1 | 1 | Borne a parafuso 2 vias 5,08 mm (entrada CA) | 1715721 | Phoenix Contact | Mouser 651-1715721 | 0.80 | 0.550 |  |
-| F1 | 1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | TR5 lento 2 A 300 VCA (ex.: série 392) [conferir PN] | Littelfuse | Mouser/Farnell série 372 | 0.90 | 0.600 | Tensão nominal ≥ 300 V porque a entrada vai até 264 V (um fusível de 250 V ficaria abaixo da tensão de trabalho). TR5 em soquete (troca sem dessoldar, 10 × 10 mm na placa). Conferir I²t ≥ 0,9 A²s do inrush a 264 V com NTC frio. |
-| F1h | 1 | Soquete para fusível TR5, PTH | série 560 [conferir PN] | Littelfuse | Mouser série 560 | 0.40 | 0.250 | Rev. B1: footprint Fuseholder_TR5_Littelfuse_No560_No460 |
+| F1 | 1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | 38312000000 (série 383, TR5, 2 A T, 300 V) | Littelfuse | Farnell/Mouser série 383 | 0.90 | 0.600 | Tensão nominal ≥ 300 V porque a entrada vai até 264 V (um fusível de 250 V ficaria abaixo da tensão de trabalho). TR5 em soquete (troca sem dessoldar, 10 × 10 mm na placa). I²t de fusão 17,8 A²s ≥ 0,87/0,22 = 4,0 A²s do inrush (Littelfuse Fuseology). As séries 372/382 são de 250 V e a 392 é TE5. |
+| F1h | 1 | Soquete para fusível TR5, PTH | série 560 [conferir PN] | Littelfuse | Mouser série 560 | 0.40 | 0.250 | Rev. B1: footprint Fuseholder_TR5_Littelfuse_No560_No460. O soquete 560 é de 250 V: para operar até 264 V~ soldar o fusível direto nas ilhas (mesmo passo de 5,08 mm) |
 | RV1 | 1 | Varistor 275 VAC disco 14 mm | B72214S0271K101 | TDK/EPCOS | Mouser 871-B72214S0271K101 | 0.45 | 0.280 |  |
 | RT1 | 1 | Termistor NTC de inrush 10 ohm, 2 A | SL10 10002 | Ametherm | Digi-Key 570-1024-ND | 0.65 | 0.400 | Footprint Ø 10,5 mm passo 5 mm. ATENÇÃO energia: o SL10 10002 admite 10 J (Vishay doc. 24503) e a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %); em 220 V~ são 7,3 J. Protótipo: partir a frio só até 240 V~ ou trocar por NTC 10 Ω com E ≥ 15 J, Ø ≤ 10,5 mm, passo 5 mm. Candidato: Vishay/Ametherm SL10 10003 (10 Ω ±20 %, 3 A, 17 J, 265 V~; https://www.vishay.com/docs/24503/sl10.pdf), corpo Ø 10,0 ± 1,0 mm e fio 0,8 mm [conferir Ø máx. 11 mm e a cota S = 7,8 mm contra o footprint]. Segundo candidato não verificado em datasheet [conferir] |
 | CX1 | 1 | Capacitor X2 220 nF 305 VAC | B32922C3224K | TDK/EPCOS | Mouser 871-B32922C3224K | 0.55 | 0.320 |  |
@@ -67,15 +67,15 @@ Orçamento de engenharia em US$: preços herdados da A e provisões B para compo
 | C5 | 1 | Capacitor do VCC 220 uF / 35 V | EEU-FR1V221 | Panasonic | Mouser 667-EEU-FR1V221 | 0.30 | 0.160 |  |
 | D4 | 1 | Diodo do auxiliar 400 V / 1 A ultrarrapido | UF4004-E3/54 | Vishay | Mouser 625-UF4004-E3 | 0.18 | 0.080 |  |
 | R13 | 1 | Resistor serie do auxiliar 47 ohm | CFR-25JB-52-47R | Yageo | Mouser 603-CFR-25JB-52-47R | 0.02 | 0.010 | Rev. B1: 100 → 47 Ω (VCC ≥ 10,7 V simulado com 5 % de carga) |
-| R14 | 1 | Resistor de pull-up do COMP 4,7 kohm | CFR-25JB-52-4K7 | Yageo | Mouser 603-CFR-25JB-52-4K7 | 0.02 | 0.010 |  |
-| C8 | 1 | Capacitor do COMP 1 nF C0G, passo 5 mm | FG28C0G1H102JNT06 [conferir] | TDK | Mouser série FG28 | 0.15 | 0.080 |  |
+| R14 | 1 | Resistor de pull-up do COMP 1,5 kohm | CFR-25JB-52-1K5 | Yageo | Mouser 603-CFR-25JB-52-1K5 | 0.02 | 0.010 | Rev. B1 (27/11): 4,7 k → 1,5 k junto com R19 e C8 (o opto precisa absorver a corrente de fonte do amplificador de erro, ~1 mA, com VFB aterrado); mesmo ganho de malha |
+| C8 | 1 | Capacitor do COMP 3,3 nF C0G, passo 5 mm | FG28C0G1H332JNT06 [conferir] | TDK | Mouser série FG28 | 0.15 | 0.080 | Rev. B1 (27/11): 1 nF → 3,3 nF (polo R14·C8 mantido em ~32 kHz) |
 | U3 | 1 | Optoacoplador, terminais de 400 mil (8,6 mm entre ilhas), rank de CTR A | LTV-817M rank A [conferir sufixo do PN] | Lite-On | Mouser / LCSC | 0.40 | 0.220 | Rank A (CTR 0,8-1,6, Lite-On DS-70-96-0016): a malha foi projetada e simulada com CTR 0,5-1,6 (MF ≥ 86°, MG ≥ 9 dB). Com o rank B (CTR até 2,6) a MG cai para 5,0 dB (< 6 dB, compensador.py). Não comprar rank B/C/D. Opção M (400 mil): 6,4 mm entre primário e secundário |
 | U2 | 1 | Referencia ajustavel 2,5 V | TL431ACLPR | Texas Instruments | Mouser 595-TL431ACLP | 0.30 | 0.120 |  |
 | R16 | 1 | Resistor divisor Ra 9,53 kohm 1 % | MFR-25FBF52-9K53 | Yageo | Mouser 603-MFR-25FBF52-9K53 | 0.03 | 0.015 |  |
 | R17 | 1 | Resistor divisor Rb 2,49 kohm 1 % | MFR-25FBF52-2K49 | Yageo | Mouser 603-MFR-25FBF52-2K49 | 0.03 | 0.015 |  |
 | R18 | 1 | Resistor do compensador Rz 21,5 kohm 1 % | MFR-25FBF52-21K5 | Yageo | Mouser 603-MFR-25FBF52-21K5 | 0.03 | 0.015 |  |
 | C14 | 1 | Capacitor do compensador Cz 270 nF filme poliéster, passo 5 mm | série B32529 0,27 uF [conferir PN] | TDK/EPCOS | Mouser série B32529 | 0.25 | 0.140 | Rev. B1: filme no lugar de X7R (capacitância estável). WIMA MKS2 só tem série E6: se usar 0,33 uF (MKS2C033301C00), fz cai 18 % |
-| R19 | 1 | Resistor do LED do opto 2,74 kohm 1 % | MFR-25FBF52-2K74 | Yageo | Mouser 603-MFR-25FBF52-2K74 | 0.03 | 0.015 |  |
+| R19 | 1 | Resistor do LED do opto 866 ohm 1 % | MFR-25FBF52-866R | Yageo | Mouser 603-MFR-25FBF52-866R | 0.03 | 0.015 | Rev. B1 (27/11): 2,74 k → 866 Ω: I_LED disponível 8,4 mA contra 6,3 mA necessários com o CTR mínimo do rank A (antes 1,85 mA contra 3,3 mA) |
 | R20 | 1 | Resistor de polarizacao do TL431 1 kohm | CFR-25JB-52-1K | Yageo | Mouser 603-CFR-25JB-52-1K | 0.02 | 0.010 |  |
 | TP1-TP11 | 11 | Ponto de teste (terminal PTH) | 5000 | Keystone | Mouser 534-5000 | 0.20 | 0.100 | opcional: pino de header |
 | H1-H4 | 4 | Espacador M3 x 10 mm + parafuso e porca | - | diversos | lojas BR | 0.15 | 0.080 |  |

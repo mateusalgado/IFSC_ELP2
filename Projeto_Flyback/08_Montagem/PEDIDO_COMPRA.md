@@ -9,7 +9,7 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | Refs | Descrição | Valor | Fabricante / PN | Fornecedor | por placa | comprar | motivo | US$ |
 |---|---|---|---|---|---|---|---|---|
 | J1 | Borne a parafuso 2 vias 5,08 mm (entrada CA) | MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0) | Phoenix Contact 1715721 | Mouser 651-1715721 | 1 | 1 |  | 0.80 |
-| F1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm) | Littelfuse TR5 lento 2 A 300 VCA (ex.: série 392) [conferir PN] | Mouser/Farnell série 372 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
+| F1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm) | Littelfuse 38312000000 (série 383, TR5, 2 A T, 300 V) | Farnell/Mouser série 383 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
 | F1h | Soquete para fusível TR5, PTH | Littelfuse No. 560 (passo 5,08 mm) | Littelfuse série 560 [conferir PN] | Mouser série 560 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
 | RV1 | Varistor 275 VAC disco 14 mm | S14K275 | TDK/EPCOS B72214S0271K101 | Mouser 871-B72214S0271K101 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.90 |
 | RT1 | Termistor NTC de inrush 10 ohm, 2 A | 10 ohm @25 C, Ø ≤ 10 mm, passo 5,1 mm | Ametherm SL10 10002 | Digi-Key 570-1024-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.30 |
@@ -54,15 +54,15 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | C5 | Capacitor do VCC 220 uF / 35 V | 220 uF 35 V 105 C | Panasonic EEU-FR1V221 | Mouser 667-EEU-FR1V221 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.60 |
 | D4 | Diodo do auxiliar 400 V / 1 A ultrarrapido | UF4004 | Vishay UF4004-E3/54 | Mouser 625-UF4004-E3 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.36 |
 | R13 | Resistor serie do auxiliar 47 ohm | 47 ohm 5 % 1/4 W | Yageo CFR-25JB-52-47R | Mouser 603-CFR-25JB-52-47R | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.04 |
-| R14 | Resistor de pull-up do COMP 4,7 kohm | 4,7 kohm 5 % | Yageo CFR-25JB-52-4K7 | Mouser 603-CFR-25JB-52-4K7 | 1 | 3 | mínimo de loja / reserva | 0.06 |
-| C8 | Capacitor do COMP 1 nF C0G, passo 5 mm | 1 nF 50 V C0G | TDK FG28C0G1H102JNT06 [conferir] | Mouser série FG28 | 1 | 2 | reserva | 0.30 |
+| R14 | Resistor de pull-up do COMP 1,5 kohm | 1,5 kohm 5 % | Yageo CFR-25JB-52-1K5 | Mouser 603-CFR-25JB-52-1K5 | 1 | 3 | mínimo de loja / reserva | 0.06 |
+| C8 | Capacitor do COMP 3,3 nF C0G, passo 5 mm | 3,3 nF 50 V C0G | TDK FG28C0G1H332JNT06 [conferir] | Mouser série FG28 | 1 | 2 | reserva | 0.30 |
 | U3 | Optoacoplador, terminais de 400 mil (8,6 mm entre ilhas), rank de CTR A | LTV-817M rank A (CTR 80-160 %) | Lite-On LTV-817M rank A [conferir sufixo do PN] | Mouser / LCSC | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
 | U2 | Referencia ajustavel 2,5 V | TL431ACLPR TO-92 (terminais dobrados, passo 2,54) | Texas Instruments TL431ACLPR | Mouser 595-TL431ACLP | 1 | 1 |  | 0.30 |
 | R16 | Resistor divisor Ra 9,53 kohm 1 % | 9,53 kohm 1 % | Yageo MFR-25FBF52-9K53 | Mouser 603-MFR-25FBF52-9K53 | 1 | 3 | mínimo de loja / reserva | 0.09 |
 | R17 | Resistor divisor Rb 2,49 kohm 1 % | 2,49 kohm 1 % | Yageo MFR-25FBF52-2K49 | Mouser 603-MFR-25FBF52-2K49 | 1 | 3 | mínimo de loja / reserva | 0.09 |
 | R18 | Resistor do compensador Rz 21,5 kohm 1 % | 21,5 kohm 1 % | Yageo MFR-25FBF52-21K5 | Mouser 603-MFR-25FBF52-21K5 | 1 | 3 | mínimo de loja / reserva | 0.09 |
 | C14 | Capacitor do compensador Cz 270 nF filme poliéster, passo 5 mm | 0,27 uF 63 V filme MKT, passo 5 mm | TDK/EPCOS série B32529 0,27 uF [conferir PN] | Mouser série B32529 | 1 | 3 | mínimo de loja / reserva | 0.75 |
-| R19 | Resistor do LED do opto 2,74 kohm 1 % | 2,74 kohm 1 % | Yageo MFR-25FBF52-2K74 | Mouser 603-MFR-25FBF52-2K74 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.06 |
+| R19 | Resistor do LED do opto 866 ohm 1 % | 866 ohm 1 % | Yageo MFR-25FBF52-866R | Mouser 603-MFR-25FBF52-866R | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.06 |
 | R20 | Resistor de polarizacao do TL431 1 kohm | 1 kohm 5 % | Yageo CFR-25JB-52-1K | Mouser 603-CFR-25JB-52-1K | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.04 |
 | TP1-TP11 | Ponto de teste (terminal PTH) | Keystone 5000 ou pino de header | Keystone 5000 | Mouser 534-5000 | 11 | 11 |  | 2.20 |
 | H1-H4 | Espacador M3 x 10 mm + parafuso e porca | M3 | diversos - | lojas BR | 4 | 4 |  | 0.60 |

@@ -54,7 +54,7 @@ R_z ref nz 21500.0
 C_z nz ka 2.700e-07
 B_431 ka sgnd I=max(0, 0.5*(V(ref,sgnd)-2.495))
 D_431 sgnd ka DIDEAL
-R_led vo ledk 2740.0
+R_led vo ledk 866.0
 D_led ledk ka DLED
 R_bias ledk ka 1000.0
 * PC817: polo do fototransistor ~10 kHz (tau 15,9 us) com a carga de 4,7 kohm
@@ -63,8 +63,8 @@ R_if uc_if uc_iff 1k
 C_if uc_iff 0 15.9n
 G_opto comp 0 VALUE={1.0*V(uc_iff)}
 D_oc 0 comp DIDEAL
-C_pc comp 0 1.000e-09
-R_pu vref comp 4700.0
+C_pc comp 0 3.300e-09
+R_pu vref comp 1500.0
 * ---- alimentacao do CI: startup + auxiliar ----
 R_st1 bulk nst 82000
 R_st2 nst vcc 82000

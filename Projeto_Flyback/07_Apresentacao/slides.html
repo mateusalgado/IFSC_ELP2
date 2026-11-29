@@ -58,7 +58,7 @@
   </ul></div>
   <div><table>
     <tr><th>Bloco</th><th>Escolha (revisão B1)</th></tr>
-    <tr><td>Proteções</td><td>Fusível TR5 T 2 A / ≥ 300 V~ em soquete Littelfuse 560, NTC 10 Ω, varistor S14K275</td></tr>
+    <tr><td>Proteções</td><td>Fusível TR5 T 2 A / 300 V~ (Littelfuse 383) em soquete 560 (250 V), NTC 10 Ω, varistor S14K275</td></tr>
     <tr><td>EMI</td><td>X2 220 nF + choke Schaffner 2 × 10 mH / 1,2 A + X2 100 nF, Y1 2,2 nF (K)</td></tr>
     <tr><td>Retificador</td><td>GBU4J + <strong>150 µF/400 V</strong></td></tr>
     <tr><td>Flyback</td><td><strong>STF13N65M2 (TO-220FP isolado)</strong>, E-30/15/14 IP12R <strong>30 : 5 : 7</strong>, L<sub>p</sub> 299 µH, 65 kHz, MCD</td></tr>
@@ -154,7 +154,7 @@
     <li>Partida 2 × 82 kΩ/1 W, C<sub>VCC</sub> 220 µF; <strong>UC3845BN obrigatório</strong> (I<sub>start</sub> ≤ 0,5 mA)</li>
     <li>Auxiliar 7 esp. (≈ 17 V), UF4004 + <strong>R13 = 47 Ω</strong>: VCC ≥ 11,6 V a 10 % e 9,4 V a 5 % com I<sub>CC</sub> máx. [C]; 11,3 V a 5 % [S]</li>
     <li><strong>Hiccup</strong>: no curto o auxiliar cai, VCC desce até o UVLO, o CI desliga e R<sub>start</sub> recarrega → 220 V: 165 ms até o UVLO, 133 ms de recarga, 14,2 ms ligado, ciclo de falha 9,7 % [C]</li>
-    <li>Realimentação: TL431 (R<sub>a</sub> 9,53 k / R<sub>b</sub> 2,49 k), <strong>LTV-817M</strong> (400 mil, rank A: CTR 0,8–1,6), pull-up 4,7 kΩ no COMP</li>
+    <li>Realimentação: TL431 (R<sub>a</sub> 9,53 k / R<sub>b</sub> 2,49 k), <strong>LTV-817M</strong> (400 mil, rank A: CTR 0,8–1,6); VFB aterrado: o opto absorve também ~1 mA do amplificador de erro → <strong>R14 = 1,5 kΩ, R19 = 866 Ω, C8 = 3,3 nF</strong> (I<sub>LED</sub> 8,4 mA disponível × 6,4 mA no CTR mínimo; antes 4,7 k / 2,74 k / 1 nF não regulava em carga leve com CTR mínimo)</li>
     <li>Compensador tipo 2: R<sub>z</sub> = 21,5 kΩ, C<sub>z</sub> = 270 nF (filme MKS2) → f<sub>c</sub> = 0,79 kHz, <strong>MF = 88°</strong>, MG 13 dB; ≥ 86° em 10 % e CTR 0,5–1,6</li>
     <li>Snubber RCD: 9 kΩ (2 × 18 kΩ/3 W), 22 nF/630 V, UF4007; 2,0 W nominal, 6,0 W no limite de corrente</li>
   </ul></div>
@@ -248,7 +248,7 @@
     <li>IPC-2221B B2 em classes de rede: 0,4 / 0,6 / 2,5 / 2,8 mm; <strong>primário–secundário 7,50 mm medidos</strong> (mín. 6,4 mm, IEC 62368-1) + fendas de 1,2 mm; opto de 400 mil</li>
     <li><strong>7 jumpers de fio</strong> (W1–W7), só em sinais de baixa tensão (VCC, COMP, VREF, terras de sinal)</li>
     <li><strong>DRC: 0 erros, 0 ligações não conectadas</strong>; ensaio de cobertura: 8 de 8 regras disparam</li>
-    <li>Pendente: medir o carretel do T1 (12 pinos, fileiras a 23 mm) e conferir a montagem dos FK 224</li>
+    <li>Pendente: medir o carretel do T1 (12 pinos, fileiras a 23 mm) e conferir a variante e a fixação dos FK 224 (o catálogo os mostra de encaixe por lingueta)</li>
   </ul></div>
   <div class="fig"><img src="../06_Relatorio/assets/pcb_final_completa.png" style="max-height:118mm"><div class="cap">Placa final: cobre (azul), serigrafia e jumpers (amarelo)</div></div></div>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>14 / 17</span></div>
@@ -294,6 +294,7 @@
     <li>Transformador E-30/15/14 (30/5/7 espiras) com folga de saturação (0,17 T no nominal, ≤ 0,38 T na seção mínima no limite de corrente); diodo de 150 V; dissipadores parafusados com T<sub>j</sub> de 67 °C (Q1) e 82 °C (D1)</li>
     <li><strong>Curto-circuito protegido</strong>: limite ciclo a ciclo + desligamento por UVLO e hiccup (≈ 231 ms até o UVLO, 127 ms desligado); VCC ≥ 11,3 V mesmo com 5 % de carga</li>
     <li>Placa de face simples 110 × 100 mm, fabricável no laboratório: 7,5 mm primário–secundário, 7 jumpers, <strong>DRC 0 erros</strong>; custo US$ 43,00 (1 un.) / US$ 24,86 (100 un.)</li>
+    <li><strong>Verificação por bloco</strong> (apêndice A do relatório): 55 componentes conferidos contra datasheets, notas de aplicação e normas; corrigidos R14/R19/C8 (corrente do LED do opto); ressalvas de compra: NTC SL10 10002 só até ≈ 230 V~ a frio, soquete do fusível de 250 V, fixação do FK 224</li>
     <li>Nenhuma medição física ainda — protótipo em montagem com guia, pedido de compra e registro de medições da B1</li>
     <li>Trabalho futuro: medir L<sub>lk</sub> e a saturação do trafo real, emissões conduzidas com LISN, partida mais rápida em 90 V</li>
   </ul>

@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE.parent))
 from rawread import read_raw                          # noqa: E402
 
 RUNS = Path("/mnt/c/Users/mateu/ELP2_sim_runs/REAL")
-RUNS_AJ = Path("/mnt/c/Users/mateu/ELP2_sim_runs/REV_B1")
+RUNS_AJ = Path(__import__("os").environ.get("ELP2_RUNS_LOCAL", "/mnt/c/Users/mateu/ELP2_sim_runs/REV_B"))
 OUT = HERE / "prints"
 OUT.mkdir(exist_ok=True)
 # cores padrão dos traços do LTspice (verde, azul, vermelho, ciano, magenta, amarelo)

@@ -256,7 +256,7 @@
     },
     {
       "ref": "R_pu",
-      "valor": "4,7 kΩ",
+      "valor": "1,5 kΩ",
       "descricao": "pull-up COMP–VREF",
       "pn": "",
       "qtd": 1

@@ -1,7 +1,7 @@
 """Figuras "tela de osciloscópio" das simulações com os modelos dos fabricantes (ltspice_real/prints/*.png).
 
 Lê os .raw de C:\\Users\\<user>\\ELP2_sim_runs\\REAL (fora do repositório) com ../rawread.py.
-Os .raw da simulação ajustada (REV_B1) entram só nas figuras de comparação.
+Os .raw da simulação ajustada (ELP2_RUNS_LOCAL, padrão REV_B) entram só nas figuras de comparação.
 Roda no Python do WSL (tem matplotlib):  python3 plota_real.py
 Sem ponto de prova diferencial: as tensões do primário são medidas contra o PGND (TP9), as do secundário contra o
 SGND (TP11), como na bancada com o osciloscópio aterrado (primário via transformador isolador).
@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE.parent))
 from rawread import read_raw             # noqa: E402
 
 RUNS = Path("/mnt/c/Users/mateu/ELP2_sim_runs/REAL")
-RUNS_AJ = Path("/mnt/c/Users/mateu/ELP2_sim_runs/REV_B1")
+RUNS_AJ = Path(__import__("os").environ.get("ELP2_RUNS_LOCAL", "/mnt/c/Users/mateu/ELP2_sim_runs/REV_B"))
 OUT = HERE / "prints"
 OUT.mkdir(exist_ok=True)
 COR = ["#f5e050", "#3fd8f0", "#f060d8", "#58f070"]          # CH1 amarelo, CH2 ciano, CH3 magenta, CH4 verde

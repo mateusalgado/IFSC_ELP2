@@ -5,7 +5,7 @@ Este guia serve para a decisão **montar ou não montar** (Possibilidade II do e
 > **O que mudou da B para a B1 (leia antes de comprar ou enrolar).**
 > - **Transformador:** passou para o núcleo disponível **E-30/15/14 (Thornton NEE-30/15/14, IP12R, empilhamento duplo do 30/15/7)** com **30/5/7 espiras, entreferro total 0,46 mm, B = 0,17 T, L<sub>p</sub> = 299 µH** (mesmo L<sub>p</sub> e n ≈ 6: o resto do circuito não muda). Com o dobro da seção, o B no limite de corrente do UC3845 fica em 0,31 T na A<sub>e</sub> e 0,38 T na seção mínima, abaixo da saturação do IP12R a 100 °C (≈ 0,39 T); no E-30/15/7 chegava a 0,43 T na seção mínima. **Se o T1 já foi enrolado num E-30/15/7, ele precisa ser refeito** no E-30/15/14 (núcleo e carretel novos; o carretel tem 12 terminais e a PCI muda o footprint do T1).
 > - **Placa:** a PCI de 2 camadas (FR-4, 140 × 90 mm) e os seus Gerbers estão **superados**. A B1 é de **face simples** (fenolite FR-2 1,6 mm, cobre só embaixo, 110 × 100 mm, sem máscara), com jumpers de fio no lado dos componentes. Não pedir nem corroer a placa antiga.
-> - **Componentes:** D1 STPS20150CT (150 V), dissipadores Fischer FK 224 parafusados em Q1 e D1, R5/R6 de 3 W em pé, R15 de 2 W, C9 de 250 V, R11 = 1 kΩ, R13 = 47 Ω, fusível TR5 em soquete, opto LTV-817M de 400 mil. Os laços de corrente JP1/JP2 foram removidos. Lista completa na seção 2.
+> - **Componentes:** D1 STPS20150CT (150 V), dissipadores Fischer FK 224 parafusados em Q1 e D1, R5/R6 de 3 W em pé, R15 de 2 W, C9 de 250 V, R11 = 1 kΩ, R13 = 47 Ω, fusível TR5 de 300 V (Littelfuse 383) em soquete, opto LTV-817M de 400 mil; verificação por bloco (27/11): R14 = 1,5 kΩ, R19 = 866 Ω, C8 = 3,3 nF (antes 4,7 kΩ / 2,74 kΩ / 1 nF). Os laços de corrente JP1/JP2 foram removidos. Lista completa na seção 2.
 
 > **Atenção – rede elétrica.** O primário fica em até 370 V CC (264 VAC) e **não é isolado da rede**. Lâmpada em série limita corrente e variac ajusta tensão: **nenhum dos dois isola**. Energize o protótipo somente pelo **transformador isolador do laboratório** (ou pela bancada isolada e supervisionada pelo responsável), mantenha o **terra de proteção do osciloscópio ligado** e meça o primário só com **sonda diferencial** especificada para a tensão diferencial (≥ 700 V), tensão de modo comum e categoria (CAT II 600 V ou superior). Nunca ligue a garra de terra de uma sonda comum a qualquer ponto do primário. O capacitor de barramento C1 (150 µF / 400 V) guarda **≈ 10 J** a 370 V: antes de tocar na placa, descarregue com **resistor de 4,7 kΩ / 10 W de fio** com cabos isolados (τ ≈ 0,7 s; potência inicial 29 W, energia absorvida 10 J, dentro da capacidade de pulso de um resistor de 10 W) e **confirme < 30 V com multímetro CAT II 600 V** antes de manusear. Na placa de face simples **sem máscara** todo o cobre do primário fica exposto por baixo: apoie a placa em espaçadores isolantes, nunca sobre a bancada metálica, e não a vire energizada. O ensaio de curto-circuito na saída só é liberado com os limites da seção 5.4.
 
@@ -30,7 +30,7 @@ Lista completa com part numbers e preços de referência em `05_BOM_Custo/BOM.xl
 | T1 | E-30/15/7, 42 / 7 / 9 espiras, 0,45 mm, 294 µH | **E-30/15/14, 30 / 5 / 7 espiras, entreferro total 0,46 mm, 299 µH, carretel 12 pinos** | B = 0,17 T no nominal e 0,31 T (A<sub>e</sub>) / 0,38 T (A<sub>mín</sub>) no limite de corrente, abaixo da saturação (0,39 T a 100 °C) |
 | T1i | fita de poliéster fora da BOM | **3 camadas de fita de poliéster entre primário e secundário + fita de margem 3 mm** (ou TIW no secundário) | isolação reforçada dentro do trafo |
 | D1 | STPS20H100CT (100 V) | **STPS20150CT (150 V)** | a simulação dá 86–89 V de pico reverso (89 % de 100 V) |
-| HS1, HS2 | clip de mola Aavid 574502B (24 °C/W) | **Fischer FK 224 SA 220 1 (18 °C/W), parafusado M3 + pasta térmica** | o clip de mola não prende o TO-220FP |
+| HS1, HS2 | clip de mola Aavid 574502B (24 °C/W) | **Fischer FK 224 SA 220 1 (18 °C/W), parafusado M3 + pasta térmica** | o clip de mola não prende o TO-220FP. **Conferir na peça:** o catálogo Fischer (pág. C 11) também classifica o FK 224 como de encaixe por lingueta, sem furo M3 desenhado, nas variantes “220 1” e “220 2”; se a lingueta não prender o TO-220FP, fixar com parafuso M3 + porca pelo furo do encapsulamento (furar a chapa) |
 | ISO2 | — | **mica + bucha para D1** | a aba do D1 é o catodo (+12 V) |
 | R5, R6 | 18 kΩ / 2 W | **18 kΩ / 3 W, em pé, corpo 2 mm acima da placa** | no limite de corrente o grampo dissipa 3 W por resistor |
 | R15 | 15 Ω / 1/2 W | **15 Ω / 2 W** | P = C·V²·f<sub>s</sub> ≤ 0,9 W (264 V~) |
@@ -47,7 +47,7 @@ Lista completa com part numbers e preços de referência em `05_BOM_Custo/BOM.xl
 | JP1, JP2 | laços para sonda de corrente | **removidos** | placa de face simples |
 | PCI | 2 camadas FR-4 140 × 90 mm, máscara, malhas PGND/SGND | **face simples, fenolite FR-2 1,6 mm, 110 × 100 mm, sem máscara, jumpers de fio** | pode ser feita no laboratório |
 
-**RT1 (NTC de partida):** o SL10 10002 da BOM admite 10 J; a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %). Com o SL10 10002, **partir a frio só até 240 V~** (220 V~: 7,3 J). Para ensaiar a partida a frio em 264 V~, trocar por NTC de 10 Ω com E ≥ 15 J que caiba no footprint (Ø ≤ 10,5 mm, passo 5 mm), por exemplo Vishay/Ametherm SL10 10003 (17 J) — conferir diâmetro e passo antes (BOM, observação do RT1).
+**RT1 (NTC de partida):** o SL10 10002 da BOM admite 10 J; a partida a frio em 264 V~ exige ½·C·V² = 10,4 J (12,5 J com C1 +20 %). Com o SL10 10002, **partir a frio só até 240 V~** (220 V~: 7,3 J). Para ensaiar a partida a frio em 264 V~, trocar por NTC de 10 Ω com E ≥ 15 J que caiba no footprint (Ø ≤ 10,5 mm, passo 5 mm), por exemplo Vishay/Ametherm SL10 10003 (17 J). Atenção: o SL10 10003 tem passo de 7,8 mm (datasheet Vishay 24503) e não entra no footprint de 5 mm sem dobrar os terminais; a folha da Ametherm também limita o SL10 10002 a 135 µF em 240 V~ (C1 = 150 µF).
 
 **R21 (1 Ω em paralelo com L2): não comprar.** A simulação de verificação mostrou que ele não amortece o transitório do curto (seção 5.4).
 
@@ -57,11 +57,11 @@ Mantidos da B: C1 150 µF/400 V, choke Schaffner RN214 2 × 10 mH / 1,2 A, R9/R1
 |---|---|---|
 | MOSFET 650 V isolado | STF13N65M2 (TO-220FP); IPA65R400CE | FQPF13N65 (TO-220F) |
 | Diodo de saída (≥ 150 V) | STPS20150CT | MBR20150CT (2 × 10 A, 150 V, TO-220) |
-| Dissipador (Q1 e D1) | Fischer FK 224 SA 220 1 (18 °C/W) | dissipador de alumínio em U para TO-220 com R<sub>θSA</sub> ≤ 18 °C/W, **parafusado** (clip de mola não serve) |
+| Dissipador (Q1 e D1) | Fischer FK 224 SA 220 1 (18 °C/W) | dissipador de alumínio em U para TO-220 com R<sub>θSA</sub> ≤ 18 °C/W, **parafusado** (conferir se a lingueta do FK 224 prende o TO-220FP) |
 | Ponte | GBU4J | KBP206, GBU406 |
 | UC3845 | UC3845BN (ST) / UC3845BNG (onsemi) | só a versão **B** (I<sub>start</sub> ≤ 0,5 mA), DIP-8 |
 | Optoacoplador 400 mil | Lite-On LTV-817M rank A | Everlight EL817 opção M (terminais largos), rank A, CTR 80–160 % |
-| Fusível e soquete | Littelfuse TR5 série 372 T 2 A + soquete série 560 | TR5 T 2 A / 250 V de outro fabricante, passo 5,08 mm |
+| Fusível e soquete | Littelfuse TR5 **série 383** T 2 A / 300 V (38312000000) + soquete série 560 (250 V) | TR5 T 2 A ≥ 300 V de outro fabricante, passo 5,08 mm; as séries 372/382 são de 250 V. Para ensaiar acima de 250 V~, soldar o fusível direto nas ilhas (o soquete é de 250 V) |
 | Núcleo + carretel | par E 30/15/14 de ferrite de potência (N87, 3C90 ou similar, A<sub>e</sub> ≈ 120 mm²) [conferir disponibilidade] | **Thornton NEE-30/15/14 IP12R** (núcleo do projeto, já disponível) + carretel horizontal 12 pinos (6 + 6, passo 5 mm, fileiras a 23 mm; Eletrodex, não verificado). O carretel da Thornton (CE-30/15/14-1/0-POM) **não tem pinos**. **Conferir o carretel comprado** contra o footprint do T1 (número de pinos, passo, distância entre fileiras) |
 | Choke MC 2 × 10 mH / 1,2 A | Schaffner RN214-1.2-02-10M | choke 10 mH / ≥ 1 A de fonte ATX (medir L e R<sub>dc</sub>) |
 | Capacitores X2/Y1 | EPCOS B32922 (CX1), B32921 (CX2) / Vishay VY1 2,2 nF K | qualquer X2 305 VAC e Y1 250 VAC certificados, mesmo passo |
@@ -129,7 +129,7 @@ A placa B1 tem **cobre só na face de baixo** (solda) e os componentes em cima. 
 1. **Primeiro os jumpers de fio (W)**, rentes à placa, **fio nu 0,6 mm**: W1…Wn conforme a lista de jumpers da PCI (`04_KiCad/rotas.json`). Conferir cada jumper com a lista (rede e posição) antes de soldar; nenhum jumper atravessa a barreira primário–secundário.
 2. Resistores de 1/4 W e 1 W → diodos → soquete DIP-8 → cerâmicos MLCC de passo 5 mm e filmes pequenos (C3, C4, C6–C9, C14) → TL431 (TO-92, lado plano conforme serigrafia: pinos K-A-REF = 1-2-3) → opto LTV-817M (pino 1 marcado) → eletrolíticos pequenos.
 3. **R5 e R6 (18 kΩ / 3 W) e R15 (15 Ω / 2 W) em pé, com o corpo 2 mm acima da placa** (calço de papelão de 2 mm durante a solda): dissipam ≈ 1 W em regime e até 3 W no limite de corrente.
-4. **Q1 e D1 nos dissipadores Fischer FK 224** (montar o conjunto fora da placa e depois soldar): Q1 (TO-220FP, **sem mica**, já é isolado) com pasta térmica fina e parafuso M3; D1 (TO-220, **aba = catodo, +12 V**) com **mica + bucha isolante** e pasta. Medir com o multímetro: **sem continuidade entre a aba de D1 e o dissipador** (escala de MΩ). Soldar primeiro os pinos de fixação do dissipador, depois os terminais do semicondutor.
+4. **Q1 e D1 nos dissipadores Fischer FK 224** (montar o conjunto fora da placa e depois soldar): Q1 (TO-220FP, **sem mica**, já é isolado) com pasta térmica fina, preso pela lingueta do FK 224 ou, se ela não prender o encapsulamento isolado, por parafuso M3 + porca; D1 (TO-220, **aba = catodo, +12 V**) com **mica + bucha isolante** e pasta. Medir com o multímetro: **sem continuidade entre a aba de D1 e o dissipador** (escala de MΩ). Soldar primeiro os pinos de fixação do dissipador, depois os terminais do semicondutor.
 5. Bornes J1 e J2, **soquete do fusível F1** (o fusível TR5 só entra antes do bloco 1), NTC, varistor, X2 (CX1, CX2), **CY1 (Y1) de BULK ao retorno do secundário, junto ao T1, sobre a fenda** → choke L1 (pinos 1-2 e 3-4 são os enrolamentos; pontos em 1 e 3), indutor L2 → C1 (150 µF/400 V) → **T1 por último**, conferindo a pinagem da seção 3.
 6. Limpar o fluxo (isopropílico) e inspecionar por baixo com lupa: pontes de solda entre ilhas próximas, ilhas levantadas, fendas livres.
 
@@ -151,17 +151,17 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 
 | Grandeza | Onde medir | C | S (B1) | Aceite |
 |---|---|---|---|---|
-| V<sub>o</sub> (0,3–3 A, 90–264 V) | J2 / TP10–TP11 | 12,04 V | 12,06–12,06 V | 11,4–12,6 V |
-| Ondulação de chaveamento (p-p, 20 MHz) | TP10 | 2,6 mV (após LC) | ≤ 5,2 mV | ≤ 120 mV |
-| Excursão total de V<sub>o</sub> em ciclos inteiros da rede | TP10 | — | ≤ 11,4 mV | ≤ 120 mV |
+| V<sub>o</sub> (0,3–3 A, 90–264 V) | J2 / TP10–TP11 | 12,04 V | 12,07–12,08 V | 11,4–12,6 V |
+| Ondulação de chaveamento (p-p, 20 MHz) | TP10 | 2,6 mV (após LC) | ≤ 6,8 mV | ≤ 120 mV |
+| Excursão total de V<sub>o</sub> em ciclos inteiros da rede | TP10 | — | ≤ 9,9 mV | ≤ 120 mV |
 | f<sub>sw</sub> | TP4 ou pino 6 | 64,7 kHz | 64,7 kHz | 60–70 kHz |
-| V<sub>bulk</sub> mín. (90 V, 3 A, 50 Hz) | TP1 | 104 V (150 µF) | 103,8 V | ≥ 95 V |
+| V<sub>bulk</sub> mín. (90 V, 3 A, 50 Hz) | TP1 | 104 V (150 µF) | 103,7 V | ≥ 95 V |
 | I<sub>p</sub> (90 V, 3 A) | TP3 ÷ 0,34 Ω | 2,12 A | 2,05 A | ≤ 2,5 A |
 | V<sub>ds</sub> máx (264 V, 3 A) | dreno (diferencial) | 504 V (522 V com L<sub>lk</sub> 3 %) | 483 V (498 V com L<sub>lk</sub> 3 %) | **≤ 520 V** (80 % de 650 V); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
 | V<sub>rev</sub> máx em D1 | D1 (K–A) | 75 V | 86 V | ≤ 120 V (80 % de 150 V) |
-| Rendimento em plena carga (potência ativa) | wattímetro ou v(t)·i(t) | 81,7–82,8 % (82,8 % em 220 V) | 82,1–84,6 % (84,6 % em 220 V; ≈ 83,5 % somando as perdas do núcleo e da DCR real do L2) | esperado 83–84 % em 220 V; ≥ 82 % (hipótese de cálculo). Registrar a meta interna de 85 % como **não atingida** |
+| Rendimento em plena carga (potência ativa) | wattímetro ou v(t)·i(t) | 81,7–82,8 % (82,8 % em 220 V) | 82,0–84,6 % (84,6 % em 220 V; ≈ 83,5 % somando as perdas do núcleo e da DCR real do L2) | esperado 83–84 % em 220 V; ≥ 82 % (hipótese de cálculo). Registrar a meta interna de 85 % como **não atingida** |
 | VCC a 100 % | TP5 | 14,4–14,9 V | 16,2–16,4 V | 12–18 V |
-| VCC a 10 % / 5 % de carga (90 e 264 V) | TP5 | 11,6–13,0 V / 9,4–11,4 V (I<sub>CC</sub> máx. / típ.) | 13,4–13,8 V / ≥ 11,3 V (I<sub>CC</sub> 11 mA); ≥ 11,3 V com I<sub>CC</sub> = 17 mA | **> 9 V**, sem hiccup (o UVLO desliga em até 8,2 V). Se ficar abaixo: **R13 de 47 Ω para 33 Ω** e repetir o ensaio de curto (o hiccup precisa continuar) |
+| VCC a 10 % / 5 % de carga (90 e 264 V) | TP5 | 11,6–13,0 V / 9,4–11,4 V (I<sub>CC</sub> máx. / típ.) | 13,8–14,0 V / ≥ 12,2 V (I<sub>CC</sub> 11 mA); ≥ 11,4 V com I<sub>CC</sub> = 17 mA | **> 9 V**, sem hiccup (o UVLO desliga em até 8,2 V). Se ficar abaixo: **R13 de 47 Ω para 33 Ω** e repetir o ensaio de curto (o hiccup precisa continuar) |
 | Pico de borda no CS em carga leve (264 V, 10 % e 5 %) | TP8 (pino 3, após o filtro) | τ = 100 ns | pico ≤ 0,097 V após o filtro; nível de corte 0,130 V (10 %) e 0,087 V (5 %) | pico abaixo do nível de corte, sem pulsos truncados nem funcionamento errático. Se houver: **C3 de 100 pF para 220 pF** (τ = 220 ns < t<sub>on,mín</sub>/2 ≈ 260 ns) |
 | Temperaturas após 30 min a plena carga (90 V e 264 V) | IR/termopar no dissipador, no núcleo e no corpo | T<sub>j</sub> 67 / 82 °C com T<sub>a</sub> = 40 °C (Q1 / D1 com mica); ΔT do trafo 19 °C | — | dissipadores de Q1 e D1 ≤ 70–80 °C; T1: ΔT ≤ 40 °C; L2: ΔT ≤ 25 °C; R5/R6 e R15 sem escurecer; C1 frio (> 10 mm de R5/R6) |
 | V<sub>rev</sub> em D1 com a L<sub>lk</sub> real (264 V) | D1 (K–A), diferencial | — | 89 V (L<sub>lk</sub> 3 %) | ≤ 120 V (80 % de 150 V) |
@@ -171,8 +171,8 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 | Grandeza | C | S (B1) | Aceite |
 |---|---|---|---|
 | Tempo até UVLO (8,4 V) em 90 / 264 V | 4,3 s / 1,0 s (I<sub>start</sub> típ.) | 7,34 s / 1,05 s (I<sub>start</sub> máx.) | < 10 s |
-| V<sub>o</sub> ≥ 11,4 V após o início do chaveamento | — | 5,3 ms / 4,1 ms | < 50 ms, sem sobretensão > 12,6 V |
-| V<sub>ds</sub> máx na partida a frio em 264 V | 522 V (no limite de corrente) | 519 V | **≤ 552 V** (85 % de 650 V, critério de transitório); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
+| V<sub>o</sub> ≥ 11,4 V após o início do chaveamento | — | 8,7 ms / 8,6 ms | < 50 ms, sem sobretensão > 12,6 V |
+| V<sub>ds</sub> máx na partida a frio em 264 V | 522 V (no limite de corrente) | 517 V | **≤ 552 V** (85 % de 650 V, critério de transitório); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
 | VCC mínimo logo após o UVLO (afundamento) | — | 8,31 V (I<sub>CC</sub> 11 mA); 8,28 V com I<sub>CC</sub> = 17 mA | > 7,6 V típ. (desliga em 7,0–8,2 V): a partida não pode reiniciar |
 | Pico de I<sub>p</sub> na partida (primeiros ciclos, saída em zero → sem reset do núcleo) | 2,65–3,73 A (limite ciclo a ciclo; B ≤ 0,31 T) | 3,69 A por < 1 ms | ≤ 3,8 A por < 1 ms; parar se > 4 A ou se durar > 2 ms |
 
@@ -180,20 +180,20 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 
 | Grandeza | S (B1) | Aceite |
 |---|---|---|
-| Afundamento / sobressinal de V<sub>o</sub> (90 V e 264 V) | 90 V: -114 mV na subida / +114 mV na descida; 264 V: -113 / +114 mV | dentro de 11,4–12,6 V |
-| Retorno à faixa ± 1 % / ± 0,5 % | não sai de ± 1 % (desvio máx. 114 mV); ± 0,5 % em 4,4 ms | < 5 ms, sem oscilação sustentada |
+| Afundamento / sobressinal de V<sub>o</sub> (90 V e 264 V) | 90 V: -108 mV na subida / +108 mV na descida; 264 V: -107 / +108 mV | dentro de 11,4–12,6 V |
+| Retorno à faixa ± 1 % / ± 0,5 % | não sai de ± 1 % (desvio máx. 108 mV); ± 0,5 % em 3,9 ms | < 5 ms, sem oscilação sustentada |
 
 ### 5.4 Curto-circuito na saída – limites para liberar o ensaio
 
-Comportamento previsto (simulação B1, 220 V): ao aplicar o curto o primário sobe por alguns ciclos acima do limite (não há reset do núcleo com a saída em zero) até 8,2 A e V<sub>ds</sub> = 570 V; em seguida a limitação ciclo a ciclo segura I<sub>p</sub> em 3,5 A, D1 conduz 15,7 A eficazes e, com R13 = 47 Ω, o VCC cai e o CI **desliga por UVLO**: cálculo 165 ms até o UVLO, 133 ms de recarga, 14,2 ms ligado por tentativa, ciclo de trabalho da falha 9,7 %; simulação B1 **231 ms até o UVLO e 127 ms desligado**. Ao remover o curto a fonte religa na tentativa seguinte do hiccup (simulação: I<sub>p</sub> 3,5 A, VCC mín. 8,2 V, V<sub>o</sub> volta a 12,06 V sem sobretensão).
+Comportamento previsto (simulação B1, 220 V): ao aplicar o curto o primário sobe por alguns ciclos acima do limite (não há reset do núcleo com a saída em zero) até 8,2 A e V<sub>ds</sub> = 570 V; em seguida a limitação ciclo a ciclo segura I<sub>p</sub> em 3,5 A, D1 conduz 15,7 A eficazes e, com R13 = 47 Ω, o VCC cai e o CI **desliga por UVLO**: cálculo 165 ms até o UVLO, 133 ms de recarga, 14,2 ms ligado por tentativa, ciclo de trabalho da falha 9,7 %; simulação B1 **230 ms até o UVLO e 127 ms desligado**. Ao remover o curto a fonte religa na tentativa seguinte do hiccup (simulação: I<sub>p</sub> 3,5 A, VCC mín. 8,2 V, V<sub>o</sub> volta a 12,06 V sem sobretensão).
 
 O pico de aplicação de 8,2 A vem do **modelo linear** do transformador. No núcleo real, acima de ≈ 3,8 A (0,39 T a 100 °C na seção mínima; ≈ 4,8 A pela A<sub>e</sub>; B = 0,17 T em 2,12 A) a indutância cai e a corrente sobe **mais depressa** até o comparador cortar (atraso de 150–300 ns): a saturação não encurta o transitório, ela o agrava. Os picos simulados ficam dentro dos limites pulsados dos datasheets (Q1: I<sub>DM</sub> = 40 A, ST DocID026893 rev. 2; D1: I<sub>FSM</sub> = 180 A, STPS20150CT rev. 8), mas é por isso que o primeiro ensaio é em 127 V, curto e com critério de parada.
 
-**Curto em 264 V (simulação de verificação, curto de 10 mΩ, modelo linear do T1 e do L2):** sem amortecimento, V<sub>ds</sub> = 643 V (99 % de 650 V) e I<sub>p</sub> = 8,63 A na aplicação; com R21 = 1 Ω em paralelo com L2, V<sub>ds</sub> = 633 V (97 %) e I<sub>p</sub> = 8,30 A. Critério de liberação: V<sub>ds</sub> ≤ 585 V (90 % de 650 V) na aplicação. **O R21 de 1 Ω não resolve** (o banco C10–C12 ainda vai a -2,32 V: a impedância característica do laço banco–L2–curto, √(L2/C) ≈ 33 mΩ, é muito menor que 1 Ω, e o resistor quase não amortece) e **não foi adotado**. Com um curto de 50 mΩ, mais próximo da chave e do fio da bancada, não há escada: V<sub>ds</sub> = 509 V e I<sub>p</sub> = 3,32 A. Um Schottky reverso no banco (1N5822, anodo em SGND e catodo em VOUT, soldado nas ilhas de C12) limita o banco a -1,43 V e o dreno a 577 V; fica como alternativa, não montada. Portanto o curto em 264 V continua condicionado à medição em 220 V (abaixo).
+**Curto em 264 V (simulação de verificação, curto de 10 mΩ, modelo linear do T1 e do L2):** sem amortecimento, V<sub>ds</sub> = 644 V (99 % de 650 V) e I<sub>p</sub> = 8,64 A na aplicação; com R21 = 1 Ω em paralelo com L2, V<sub>ds</sub> = 633 V (97 %) e I<sub>p</sub> = 8,31 A. Critério de liberação: V<sub>ds</sub> ≤ 585 V (90 % de 650 V) na aplicação. **O R21 de 1 Ω não resolve** (o banco C10–C12 ainda vai a -2,33 V: a impedância característica do laço banco–L2–curto, √(L2/C) ≈ 33 mΩ, é muito menor que 1 Ω, e o resistor quase não amortece) e **não foi adotado**. Com um curto de 50 mΩ, mais próximo da chave e do fio da bancada, não há escada: V<sub>ds</sub> = 508 V e I<sub>p</sub> = 3,31 A. Um Schottky reverso no banco (1N5822, anodo em SGND e catodo em VOUT, soldado nas ilhas de C12) limita o banco a -1,43 V e o dreno a 578 V; fica como alternativa, não montada. Portanto o curto em 264 V continua condicionado à medição em 220 V (abaixo).
 
 **Ordem do ensaio de curto:** 127 V → 220 V, 2 s cada, medindo I<sub>p</sub> (TP3) e V<sub>ds</sub> (sonda diferencial, disparo na aplicação). **264 V só se** (1) V<sub>ds</sub> na aplicação do curto em 220 V ficou ≤ 520 V, ou (2) o Schottky reverso no banco (alternativa acima) estiver montado e o ensaio de saturação a quente tiver passado. Com o SL10 10002 no RT1, energizar em 264 V só com o NTC já morno (ver seção 2). Em qualquer tensão confirmar o hiccup (VCC abaixo de 7,6 V em ≈ 150–250 ms) e o religamento ao remover o curto.
 
-Liberação do ensaio físico de curto **somente** se: (a) a simulação B1 mostrar o desligamento por UVLO e a recuperação (documentado em `06_Relatorio`, seção de simulação); (b) o ensaio de saturação do T1 (seção 3) mostrar rampa reta até ≥ 3,8 A; (c) o ensaio for feito com isolador, carga por chave de curto com resistência ≤ 50 mΩ e fio curto, a 127 V primeiro; (d) duração máxima de **2 s** no primeiro ensaio, com osciloscópio em TP3 (corrente) e VCC (TP5); (e) critério de parada: I<sub>p</sub> sustentada > 3,8 A (acima do limite máximo do CI, 3,73 A), VCC não cair abaixo de 8 V em 300 ms (simulação: 231 ms), ou aquecimento de D1 > 100 °C. Só depois de confirmado o hiccup, estender para 30 s.
+Liberação do ensaio físico de curto **somente** se: (a) a simulação B1 mostrar o desligamento por UVLO e a recuperação (documentado em `06_Relatorio`, seção de simulação); (b) o ensaio de saturação do T1 (seção 3) mostrar rampa reta até ≥ 3,8 A; (c) o ensaio for feito com isolador, carga por chave de curto com resistência ≤ 50 mΩ e fio curto, a 127 V primeiro; (d) duração máxima de **2 s** no primeiro ensaio, com osciloscópio em TP3 (corrente) e VCC (TP5); (e) critério de parada: I<sub>p</sub> sustentada > 3,8 A (acima do limite máximo do CI, 3,73 A), VCC não cair abaixo de 8 V em 300 ms (simulação: 230 ms), ou aquecimento de D1 > 100 °C. Só depois de confirmado o hiccup, estender para 30 s.
 
 ## 6. Diagnóstico rápido
 

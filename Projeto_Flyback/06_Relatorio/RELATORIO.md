@@ -32,11 +32,11 @@ e itens do Enunciado do Projeto Semestral (Tema II, Possibilidade II). O relató
 | Topologia | Flyback MCD | 64,7 kHz, modo corrente de pico |
 | Rendimento em 220 V [S] | 84,6 % | meta 85 %, cálculo 82,8 % |
 | V<sub>ds</sub> máx. em 264 V [S] | 483 V | 74 % de 650 V |
-| Regulação [S] | 12,058–12,063 V | ondulação ≤ 5,2 mV |
-| Curto-circuito [S] | hiccup | UVLO em 231 ms, 127 ms desligado |
+| Regulação [S] | 12,067–12,079 V | ondulação ≤ 6,8 mV |
+| Curto-circuito [S] | hiccup | UVLO em 230 ms, 127 ms desligado |
 | Placa [CAD] | face simples | fenolite FR-2, 110 × 100 mm, DRC sem erros |
 
-**Resumo.** Este relatório apresenta o projeto de uma fonte CA-CC isolada de 36 W (12 V / 3 A) com entrada universal de 90 a 264 V~, desenvolvida no Tema II do projeto semestral: ponte retificadora com filtro capacitivo seguida de um conversor flyback em condução descontínua, controlado pelo UC3845B em modo corrente de pico e regulado por TL431 e optoacoplador. O projeto segue a metodologia da disciplina (Aula 03): parte da especificação, dimensiona cada estágio com as equações das Aulas 02 a 08 — proteções, filtro de EMI, capacitor de *bulk*, transformador, MOSFET e perdas, grampo RCD, diodo e filtro de saída, componentes do CI, compensador e dissipadores —, verifica as escolhas por simulação no LTspice e termina no esquemático, na lista de materiais com custo e no layout de uma placa de face simples em fenolite. Na simulação a saída fica entre 12,058 e 12,063 V em toda a faixa de entrada e de carga, o rendimento é de 84,6 % em 220 V~, a tensão máxima no MOSFET é de 483 V (74 % da nominal) e o curto-circuito termina em desligamento por subtensão do CI (*hiccup*). Um segundo esquemático no LTspice, com os modelos SPICE dos fabricantes, confirma esses resultados com diferenças de poucos por cento. A placa passou no verificador de regras do KiCad sem erros. O protótipo está em preparação; ainda não há medições.
+**Resumo.** Este relatório apresenta o projeto de uma fonte CA-CC isolada de 36 W (12 V / 3 A) com entrada universal de 90 a 264 V~, desenvolvida no Tema II do projeto semestral: ponte retificadora com filtro capacitivo seguida de um conversor flyback em condução descontínua, controlado pelo UC3845B em modo corrente de pico e regulado por TL431 e optoacoplador. O projeto segue a metodologia da disciplina (Aula 03): parte da especificação, dimensiona cada estágio com as equações das Aulas 02 a 08 — proteções, filtro de EMI, capacitor de *bulk*, transformador, MOSFET e perdas, grampo RCD, diodo e filtro de saída, componentes do CI, compensador e dissipadores —, verifica as escolhas por simulação no LTspice e termina no esquemático, na lista de materiais com custo e no layout de uma placa de face simples em fenolite. Na simulação a saída fica entre 12,067 e 12,079 V em toda a faixa de entrada e de carga, o rendimento é de 84,6 % em 220 V~, a tensão máxima no MOSFET é de 483 V (74 % da nominal) e o curto-circuito termina em desligamento por subtensão do CI (*hiccup*). Um segundo esquemático no LTspice, com os modelos SPICE dos fabricantes, confirma esses resultados com diferenças de poucos por cento. A placa passou no verificador de regras do KiCad sem erros. O protótipo está em preparação; ainda não há medições.
 
 ## 1. Introdução
 
@@ -56,18 +56,18 @@ A tabela 1 reúne os requisitos — os do enunciado e os fixados por nós — e 
 
 | Requisito | Especificado | Origem do requisito | Verificação | Resultado |
 |---|---|---|---|---|
-| Tensão de entrada | 90–264 V~, 50/60 Hz | enunciado (220 V ou multitensão) | cálculo + simulação em 90/127/220/264 V | V<sub>o</sub> 12,058–12,063 V em toda a faixa [S] |
+| Tensão de entrada | 90–264 V~, 50/60 Hz | enunciado (220 V ou multitensão) | cálculo + simulação em 90/127/220/264 V | V<sub>o</sub> 12,067–12,079 V em toda a faixa [S] |
 | Tensão e corrente de saída | 12,0 V ± 5 %, 0,15–3,0 A (36 W) | escolha nossa (< 25 V) | simulação de 5 a 100 % de carga | regulação < 0,1 % [S] |
-| Ondulação de saída | ≤ 120 mV p-p | prática para fontes de mesa | simulação (comutação e ciclos de rede) | ≤ 5,2 mV / ≤ 36,0 mV [S] |
+| Ondulação de saída | ≤ 120 mV p-p | prática para fontes de mesa | simulação (comutação e ciclos de rede) | ≤ 6,8 mV / ≤ 9,9 mV [S] |
 | Frequência de comutação | 65 kHz | compromisso tamanho × perdas; D ≤ 0,5 no UC3845 | R<sub>T</sub>/C<sub>T</sub> | 64,7 kHz [C] |
-| Rendimento | meta 85 % em 220 V | boa prática para 36 W | simulação em plena carga | 84,6 % em 220 V; 82,1–84,6 % na faixa [S] |
-| Tensão no MOSFET | ≤ 80 % de 650 V (520 V) em regime; ≤ 85 % (552 V) na partida; ≤ 90 % (585 V) em falha | Aula 03 (margem de tensão) | simulação em 264 V, L<sub>lk</sub> 2 e 3 %, partida, curto | 483 V em regime, 519 V na partida, 570 V na aplicação do curto em 220 V [S] |
+| Rendimento | meta 85 % em 220 V | boa prática para 36 W | simulação em plena carga | 84,6 % em 220 V; 82,0–84,6 % na faixa [S] |
+| Tensão no MOSFET | ≤ 80 % de 650 V (520 V) em regime; ≤ 85 % (552 V) na partida; ≤ 90 % (585 V) em falha | Aula 03 (margem de tensão) | simulação em 264 V, L<sub>lk</sub> 2 e 3 %, partida, curto | 483 V em regime, 517 V na partida, 570 V na aplicação do curto em 220 V [S] |
 | Tensão no diodo de saída | ≤ 80 % de V<sub>RRM</sub> | Aula 03 | simulação em 264 V | 86 V = 57 % de 150 V [S] |
-| Proteções | fusível, NTC, varistor, limite ciclo a ciclo, hiccup no curto, grampo RCD | enunciado (surtos, snubber); Aula 07 (curto) | cálculo + simulação do curto | desligamento por UVLO em 231 ms e religamento após a remoção [S] |
+| Proteções | fusível, NTC, varistor, limite ciclo a ciclo, hiccup no curto, grampo RCD | enunciado (surtos, snubber); Aula 07 (curto) | cálculo + simulação do curto | desligamento por UVLO em 230 ms e religamento após a remoção [S] |
 | Filtro de EMI | X2 + choke de modo comum + X2 + Y1 | enunciado | cálculo (curva ideal) | f<sub>DM</sub> 43 kHz, f<sub>CM</sub> 24 kHz [C]; medição com LISN pendente |
 | Isolação | transformador + opto + 6,4 mm na PCI | IEC 62368-1 (reforçada, 250 V) | construção do T1, opto de 400 mil, regras do DRC | fita tripla + margem de 3 mm no T1; LTV-817M; 7,50 mm medidos na placa [CAD] |
-| Estabilidade | margem de fase ≥ 45° | Aula 05 | modelo de pequenos sinais + degraus simulados | MF 88° (mín. 86°) [C]; degraus sem oscilação [S] |
-| Construção | PTH, face simples | Aula 08; Possibilidade II | DRC e ERC no KiCad | fenolite FR-2, 110 × 100 mm; DRC: 0 erros; ERC: 0 violações (`erc.json`, 2026-11-24) [CAD] |
+| Estabilidade | margem de fase ≥ 45° | Aula 05 | modelo de pequenos sinais + degraus simulados | MF 88° (mín. 85°) [C]; degraus sem oscilação [S] |
+| Construção | PTH, face simples | Aula 08; Possibilidade II | DRC e ERC no KiCad | fenolite FR-2, 110 × 100 mm; DRC: 0 erros; ERC: 0 violações (`erc.json`, 2026-11-27) [CAD] |
 
 ### 1.3 Itens do enunciado e onde são atendidos
 
@@ -231,7 +231,7 @@ As seções 4 a 8 formam os resultados do trabalho. Como cada etapa lê os resul
 
 | Hipótese | Valor | Justificativa |
 |---|---|---|
-| Rendimento, η | 0,82 | conservador para 36 W com grampo RCD; o orçamento de perdas dá 81,7–82,8 % [C] e a simulação 82,1–84,6 % [S] |
+| Rendimento, η | 0,82 | conservador para 36 W com grampo RCD; o orçamento de perdas dá 81,7–82,8 % [C] e a simulação 82,0–84,6 % [S] |
 | Razão cíclica máxima, D<sub>máx</sub> | 0,43 | abaixo dos 0,5 do UC3845, com folga para o atraso do comparador |
 | Vale do *bulk* para o projeto, V<sub>b,mín</sub> | 94,6 V | hipótese conservadora; com o capacitor escolhido o vale é 104,1 V [C] |
 | Densidade de fluxo, B<sub>máx</sub> | 0,18 T | no limite de corrente B chega a 0,27–0,31 T na A<sub>e</sub> e 0,38 T na seção mínima, abaixo de B<sub>sat</sub> ≈ 0,39 T a 100 °C (seção 4.4) |
@@ -275,7 +275,7 @@ $$E_{NTC}=\frac{1}{2}C_b\,V_{pk,\text{máx}}^2=\frac{1}{2}\times 150\cdot 10^{-6
 Com C1 +20 % são 12,5 J, e em 220 V~, 7,3 J. O varistor deve ficar acima da tensão máxima de operação, 264 V~, para não conduzir em regime (Aula 07, slide 14): **MOV de 275 V~ (S14K275)**, com tensão de grampo de ≈ 710 V a 50 A (datasheet).
 :::
 
-**Decisão e margem.** Adotou-se o fusível de 2 A, 2,3 vezes a corrente eficaz máxima de entrada, de ação lenta para não queimar na energização, no formato subminiatura TR5 em soquete (troca sem dessoldar) e com **tensão nominal ≥ 300 V~**, porque a entrada vai até 264 V~ e um fusível de 250 V ficaria abaixo da tensão de trabalho; na compra confere-se I²t ≥ 0,9 A²s, o do *inrush* em 264 V~. O NTC reduz a corrente de energização de 187 A para 31 A; em regime ele aquece e a resistência cai a ≈ 1 Ω, perda incluída no orçamento da seção 4.11. O SL10 10002 (10 J, datasheet) atende até 240 V~ a frio; para partir a frio em 264 V~ usa-se um NTC de 10 Ω com E ≥ 15 J no mesmo *footprint* (seção 5.9).
+**Decisão e margem.** Adotou-se o fusível de 2 A, 2,3 vezes a corrente eficaz máxima de entrada, de ação lenta para não queimar na energização, no formato subminiatura TR5 em soquete (troca sem dessoldar) e com **tensão nominal ≥ 300 V~**, porque a entrada vai até 264 V~ e um fusível de 250 V ficaria abaixo da tensão de trabalho; na compra confere-se I²t ≥ 0,9 A²s, o do *inrush* em 264 V~. O NTC reduz a corrente de energização de 187 A para 31 A; em regime ele aquece e a resistência cai a ≈ 1 Ω, perda incluída no orçamento da seção 4.11. O SL10 10002 (10 J, datasheet) atende a frio até ≈ 230 V~; para partir a frio em 264 V~ é preciso o SL10 10003 (17 J), de passo 7,8 mm (seção 5.9 e apêndice A). O fusível de 300 V é o Littelfuse 383 (TR5, 38312000000): I²t de fusão de 17,8 A²s contra 0,87 A²s do pico de ligação, dentro do fator de pulso de 22 % da Littelfuse para 10⁵ ligações (≥ 4,0 A²s).
 
 ### 4.2 Filtro de EMI
 
@@ -339,7 +339,7 @@ com I<sub>méd</sub> = 0,192 A, I<sub>rms</sub> = 0,63 A e I<sub>pico</sub> = 2,
 
 ![Figura 3 – Estágio de entrada: tensão de bulk e corrente da rede em 90 e 264 V~ (entrada.py) [C].](assets/entrada_formas_de_onda.png)
 
-**Decisão e tecnologia.** O capacitor de 150 µF é o menor valor comercial que mantém o vale acima de 90 V com a tolerância de −20 % (a simulação com 120 µF dá 99,6 V [S], seção 5.6). Só o eletrolítico de alumínio fornece essa energia de sustentação em volume razoável; escolheu-se a série de 105 °C porque a vida útil do eletrolítico cresce quanto mais abaixo da temperatura nominal ele opera (Aula 03, slides 39–41).
+**Decisão e tecnologia.** O capacitor de 150 µF é o menor valor comercial que mantém o vale acima de 90 V com a tolerância de −20 % (a simulação com 120 µF dá 99,5 V [S], seção 5.6). Só o eletrolítico de alumínio fornece essa energia de sustentação em volume razoável; escolheu-se a série de 105 °C porque a vida útil do eletrolítico cresce quanto mais abaixo da temperatura nominal ele opera (Aula 03, slides 39–41).
 
 ### 4.4 Transformador
 
@@ -540,11 +540,11 @@ No limite de corrente (I<sub>p</sub> até 3,73 A, L<sub>lk</sub> = 3 %) a potên
 
 ![Figura 7 – Compromisso entre potência dissipada e tensão de grampo (snubber.py) [C].](assets/snubber_compromisso.png)
 
-![Figura 8 – Dreno sem o grampo RCD em 264 V~ (gráfico nosso a partir da simulação): a dispersão levaria V<sub>ds</sub> a 858 V, acima da classe do MOSFET.](assets/sem_snubber_264V_comut.png)
+![Figura 8 – Dreno sem o grampo RCD em 264 V~ (gráfico nosso a partir da simulação): a dispersão levaria V<sub>ds</sub> a 856 V, acima da classe do MOSFET.](assets/sem_snubber_264V_comut.png)
 
 </div>
 
-**Decisão e tecnologia.** V<sub>c</sub> = 1,8·V<sub>r</sub> mantém o dreno abaixo de 520 V com perda de cerca de 2 W, a segunda maior parcela do orçamento. Com 3 % de dispersão o cálculo dá 523 V, 0,6 % acima do critério; a simulação, que inclui a recuperação de D2 e a capacitância do dreno, dá 498 V (seção 5.6), e a dispersão real é medida no T1 antes da montagem. Sem o grampo a dispersão levaria o dreno a 858 V (figura 8), o que confirma a necessidade do *snubber* pedido no enunciado. O TVS P6KE180A levaria o dreno a ≈ 616 V e não foi adotado. O capacitor C2 é de **filme de polipropileno**: recebe a corrente de pico do primário a cada bloqueio e o PP suporta esse dV/dt com perdas muito baixas.
+**Decisão e tecnologia.** V<sub>c</sub> = 1,8·V<sub>r</sub> mantém o dreno abaixo de 520 V com perda de cerca de 2 W, a segunda maior parcela do orçamento. Com 3 % de dispersão o cálculo dá 523 V, 0,6 % acima do critério; a simulação, que inclui a recuperação de D2 e a capacitância do dreno, dá 498 V (seção 5.6), e a dispersão real é medida no T1 antes da montagem. Sem o grampo a dispersão levaria o dreno a 856 V (figura 8), o que confirma a necessidade do *snubber* pedido no enunciado. O TVS P6KE180A levaria o dreno a ≈ 616 V e não foi adotado. O capacitor C2 é de **filme de polipropileno**: recebe a corrente de pico do primário a cada bloqueio e o PP suporta esse dV/dt com perdas muito baixas.
 
 ### 4.7 Secundário e diodo de saída
 
@@ -668,8 +668,8 @@ O resistor série do auxiliar é **R13 = 47 Ω** (compromisso hiccup × carga le
 | 100 % | 2,12 | 0,542 | 15,6 | 15,2 | 16,2–16,3 |
 | 50 % | 1,50 | 0,384 | 15,1 | 14,5 | 15,7–15,9 |
 | 20 % | 0,95 | 0,243 | 14,1 | 13,2 | — |
-| 10 % | 0,67 | 0,172 | 13,0 | 11,6 | 13,4–13,8 |
-| 5 % | 0,47 | 0,121 | 11,4 | 9,4 | 11,3–12,0 |
+| 10 % | 0,67 | 0,172 | 13,0 | 11,6 | 13,8–14,0 |
+| 5 % | 0,47 | 0,121 | 11,4 | 9,4 | 12,2–12,5 |
 
 **Tempo de partida.** A tabela 12 usa a corrente de partida típica de 0,3 mA (datasheet); com o máximo de 0,5 mA a simulação dá 7,3 s em 90 V~ e 1,1 s em 264 V~ [S]. A partida lenta em rede baixa é aceitável para uma fonte de mesa; um produto usaria 2 × 68 kΩ (mais perda em 264 V~) ou partida ativa.
 
@@ -715,7 +715,7 @@ A corrente eficaz média de D1 no curto prolongado cai na proporção da raiz de
 
 ![Figura 10 – Curto-circuito em 220 V~ (gráfico nosso a partir da simulação): aplicação, curto sustentado até o desligamento por UVLO, recarga e religamento após a remoção; compara com os tempos da tabela 13.](assets/curto_220V_janelas.png)
 
-<div class="note"><b>Ponto de atenção: corrente em degraus na aplicação do curto.</b> Com a saída em curto o secundário fica em ≈ 0 V e a tensão refletida ao primário no bloqueio cai para n·(V<sub>F</sub> + quedas resistivas), poucos volts. Mesmo que o comparador encerre o pulso de imediato, o MOSFET conduz por um <b>tempo mínimo</b> — atraso do comparador e do <i>driver</i> (até ≈ 300 ns) mais o filtro do pino CS (τ = 100 ns), ≈ 400 ns — e nesse tempo a corrente sobe V<sub>bulk</sub>·t<sub>on,mín</sub>/L<sub>p</sub> ≈ 0,40 A em 220 V~. Como o bloqueio não retira esse incremento, a corrente cresce um degrau por ciclo (efeito <i>staircase</i>) até que as quedas no diodo e nos enrolamentos equilibrem o ciclo. O limite ciclo a ciclo não impede o efeito, porque atua sobre o pico de cada pulso e não sobre o tempo mínimo. Na simulação o transitório dura alguns milissegundos e chega a 8,20 A com 570 V no dreno em 220 V~; como o modelo é linear, <b>no transformador real a corrente acima de ≈ 4,8 A encontrará o núcleo saturado</b> e poderá subir mais depressa do que o simulado. Verificações previstas na bancada: (1) medir a corrente de dreno com sonda de corrente (ou a tensão em R<sub>sense</sub>, TP3) na aplicação do curto, a primeira vez em tensão reduzida e com duração curta; (2) comparar o pico medido com a corrente pulsada máxima (I<sub>DM</sub>) e a área de operação segura do STF13N65M2 (Aula 03, slide 18); (3) se a margem for pequena, fazer o VCC cair mais rápido no curto (C<sub>VCC</sub> menor ou R13 maior, respeitando o VCC em carga leve da tabela 11).</div>
+<div class="note"><b>Ponto de atenção: corrente em degraus na aplicação do curto.</b> Com a saída em curto o secundário fica em ≈ 0 V e a tensão refletida ao primário no bloqueio cai para n·(V<sub>F</sub> + quedas resistivas), poucos volts. Mesmo que o comparador encerre o pulso de imediato, o MOSFET conduz por um <b>tempo mínimo</b> — atraso do comparador e do <i>driver</i> (até ≈ 300 ns) mais o filtro do pino CS (τ = 100 ns), ≈ 400 ns — e nesse tempo a corrente sobe V<sub>bulk</sub>·t<sub>on,mín</sub>/L<sub>p</sub> ≈ 0,40 A em 220 V~. Como o bloqueio não retira esse incremento, a corrente cresce um degrau por ciclo (efeito <i>staircase</i>) até que as quedas no diodo e nos enrolamentos equilibrem o ciclo. O limite ciclo a ciclo não impede o efeito, porque atua sobre o pico de cada pulso e não sobre o tempo mínimo. Na simulação o transitório dura alguns milissegundos e chega a 8,21 A com 570 V no dreno em 220 V~; como o modelo é linear, <b>no transformador real a corrente acima de ≈ 4,8 A encontrará o núcleo saturado</b> e poderá subir mais depressa do que o simulado. Verificações previstas na bancada: (1) medir a corrente de dreno com sonda de corrente (ou a tensão em R<sub>sense</sub>, TP3) na aplicação do curto, a primeira vez em tensão reduzida e com duração curta; (2) comparar o pico medido com a corrente pulsada máxima (I<sub>DM</sub>) e a área de operação segura do STF13N65M2 (Aula 03, slide 18); (3) se a margem for pequena, fazer o VCC cair mais rápido no curto (C<sub>VCC</sub> menor ou R13 maior, respeitando o VCC em carga leve da tabela 11).</div>
 
 ![Figura 11 – Aplicação do curto em 264 V~ (gráfico nosso a partir da simulação): dreno, corrente do primário e tensão do banco de saída, sem e com um resistor de 1 Ω em paralelo com L2 (alternativa avaliada e não adotada, seção 5.9).](assets/fig_curto_264V_amort.png)
 
@@ -732,35 +732,43 @@ O divisor do TL431 (resistores de 1 %) fixa a tensão de saída:
 
 $$V_o=2{,}495\left(1+\frac{R_a}{R_b}\right)=2{,}495\times\left(1+\frac{ 9,53 }{ 2,49 }\right)=\mathbf{ 12,04 }\ \text{V}$$
 
-R<sub>LED</sub> = 2,74 kΩ limita a corrente do LED a ≈ 3 mA e R<sub>bias</sub> = 1 kΩ garante I<sub>KA</sub> ≥ 1 mA no TL431 (datasheet). No lado do CI, o *pull-up* R<sub>pu</sub> = 4,7 kΩ ao VREF com C<sub>p</sub> = 1 nF forma um polo; com CTR = 1,0 nominal (faixa 0,5–1,6 verificada) e optoacoplador **LTV-817M rank A** (CTR 0,8–1,6, datasheet; terminais de 400 mil, seção 6.3):
+O pino VFB do UC3845 está aterrado: o amplificador de erro interno fica saturado em nível alto e **fornece** corrente ao COMP (−0,5 mA mín., −1,0 mA típ., sem máximo no datasheet). O fototransistor do opto precisa absorver essa corrente mais a do *pull-up* R<sub>pu</sub> = R14 para levar o COMP até ≈ 1,4 V (razão cíclica mínima, carga leve). Com o CTR mínimo efetivo de 0,53 (rank A mínimo 0,8 × 0,83 da curva CTR × I<sub>F</sub> a 2 mA × 0,8 de envelhecimento):
 
-$$f_{p,\text{opto}}=\frac{1}{2\pi R_{pu}C_p}=\frac{1}{2\pi\times 4,7\cdot 10^{3}\times 1\cdot 10^{-9}}=33,9\ \text{kHz}$$
+$$I_{LED,\text{nec}}=\frac{(V_{REF}-V_{COMP})/R_{pu}+I_{AE}}{CTR_{\text{mín}}}=\frac{(5-1{,}4)/1,5\cdot 10^{3}+1{,}0\cdot 10^{-3}}{ 0,53 }=6,40\ \text{mA}$$
 
-A planta (controle → saída, modo corrente em MCD) tem o polo dominante da carga com o banco de saída, o zero da RSE, a ressonância do pós-filtro L2–C13 em 4,0 kHz e o polo do optoacoplador em ≈ 10 kHz. O compensador tipo 2 põe o zero sobre o polo da planta, com f<sub>c</sub> alvo de 0,8 kHz; R<sub>z</sub> calculado = 21,24 kΩ → **R18 = R<sub>z</sub> = 21,5 kΩ (E96)** e **C<sub>z</sub> = 270 nF** (filme de poliéster):
+A corrente que R19 = R<sub>LED</sub> entrega ao LED, descontada a que desvia por R<sub>bias</sub> = R20 em paralelo com ele:
+
+$$I_{LED,\text{disp}}=\frac{V_o-V_{KA,\text{mín}}-V_F}{R_{LED}}-\frac{V_F}{R_{bias}}=\frac{ 12,04-2{,}495-1{,}2}{ 866 }-\frac{1{,}2}{ 1\cdot 10^{3}}=\mathbf{ 8,44 }\ \text{mA}$$
+
+A folga é 1,32. Com os valores anteriores (R14 = 4,7 kΩ, R19 = 2,74 kΩ, C8 = 1 nF) ela era 0,56 (1,85 mA disponíveis contra 3,32 mA necessários): com um opto de CTR mínimo a saída sairia de regulação em carga leve, o que a simulação com os modelos dos fabricantes confirmou (12,61 V em 264 V~ com 5 % de carga; 12,05 V com os valores novos). Os três valores foram escalados juntos, de modo que o ganho do opto CTR·R<sub>pu</sub>/R<sub>LED</sub> e o polo R<sub>pu</sub>·C<sub>p</sub> ficaram iguais e a malha não mudou. R<sub>bias</sub> = 1 kΩ garante I<sub>KA</sub> ≥ 1 mA no TL431 (mínimo de regulação 0,6 mA, datasheet). No lado do CI, R<sub>pu</sub> = 1,5 kΩ ao VREF com C<sub>p</sub> = C8 = 3 nF forma um polo; com CTR = 1,0 nominal (faixa 0,5–1,6 verificada) e optoacoplador **LTV-817M rank A** (CTR 0,8–1,6, datasheet; terminais de 400 mil, seção 6.3):
+
+$$f_{p,\text{opto}}=\frac{1}{2\pi R_{pu}C_p}=\frac{1}{2\pi\times 1,5\cdot 10^{3}\times 3\cdot 10^{-9}}=32,2\ \text{kHz}$$
+
+A planta (controle → saída, modo corrente em MCD) tem o polo dominante da carga com o banco de saída, o zero da RSE, a ressonância do pós-filtro L2–C13 em 4,0 kHz e o polo do optoacoplador em ≈ 10 kHz. O compensador tipo 2 põe o zero sobre o polo da planta, com f<sub>c</sub> alvo de 0,8 kHz; R<sub>z</sub> calculado = 20,94 kΩ → **R18 = R<sub>z</sub> = 21,5 kΩ (E96)** e **C<sub>z</sub> = 270 nF** (filme de poliéster):
 
 $$f_z=\frac{1}{2\pi R_zC_z}=\frac{1}{2\pi\times 21,5\cdot 10^{3}\times 270\cdot 10^{-9}}=\mathbf{ 27 }\ \text{Hz}$$
 
-Resultado em plena carga: f<sub>c</sub> = 0,80 kHz, **margem de fase 88°** e margem de ganho 13 dB; mínimo de 86° entre 10 % de carga e CTR de 0,5 a 1,6 (tabela 14). Com o rank B (CTR até 2,6) a margem de ganho em plena carga cairia para 5,0 dB, abaixo de 6 dB.
+Resultado em plena carga: f<sub>c</sub> = 0,81 kHz, **margem de fase 88°** e margem de ganho 13 dB; mínimo de 85° entre 10 % de carga e CTR de 0,5 a 1,6 (tabela 14). Com o rank B (CTR até 2,6) a margem de ganho em plena carga cairia para 4,9 dB, abaixo de 6 dB.
 :::
 
 **Tabela 14 – Margens de estabilidade do modelo [C].**
 
 | Condição | f<sub>c</sub> (kHz) | Margem de fase (°) | Margem de ganho (dB) |
 |---|---|---|---|
-| carga 100 %, CTR 1,0 | 0,80 | 88 | 13 |
+| carga 100 %, CTR 1,0 | 0,81 | 88 | 13 |
 | carga 10 %, CTR 1,0 | 0,25 | 86 | 23 |
-| carga 100 %, CTR 1,6 | 1,37 | 86 | 9 |
+| carga 100 %, CTR 1,6 | 1,39 | 85 | 9 |
 | carga 100 %, CTR 0,5 | 0,39 | 90 | 19 |
 
 <div class="fig2">
 
 ![Figura 12 – Bode da planta com pós-filtro, do compensador e da malha aberta (compensador.py) [C].](assets/compensador_bode.png)
 
-![Figura 13 – Degraus de carga 50 → 100 → 50 % em 90 V~ (gráfico nosso a partir da simulação): desvio ≤ 114 mV e retorno a ±0,5 % em ≤ 4,4 ms, sem oscilação.](assets/degrau_90V_rede.png)
+![Figura 13 – Degraus de carga 50 → 100 → 50 % em 90 V~ (gráfico nosso a partir da simulação): desvio ≤ 108 mV e retorno a ±0,5 % em ≤ 3,9 ms, sem oscilação.](assets/degrau_90V_rede.png)
 
 </div>
 
-**Decisão e tecnologia.** A frequência de cruzamento baixa (0,25 a 1,37 kHz) deixa a ressonância do pós-filtro e o polo do optoacoplador fora da região de cruzamento, com margem de fase folgada mesmo com o pior CTR. As margens vêm do modelo; os degraus simulados (figura 13) confirmam a ausência de oscilação, mas não medem a margem. C<sub>z</sub> é de **filme de poliéster**: um X7R perderia capacitância com a tensão e a temperatura e deslocaria o zero e a margem de fase. O capacitor do pino COMP (C8) é C0G.
+**Decisão e tecnologia.** A frequência de cruzamento baixa (0,25 a 1,39 kHz) deixa a ressonância do pós-filtro e o polo do optoacoplador fora da região de cruzamento, com margem de fase folgada mesmo com o pior CTR. As margens vêm do modelo; os degraus simulados (figura 13) confirmam a ausência de oscilação, mas não medem a margem. C<sub>z</sub> é de **filme de poliéster**: um X7R perderia capacitância com a tensão e a temperatura e deslocaria o zero e a margem de fase. O capacitor do pino COMP (C8) é C0G.
 
 ### 4.11 Dissipadores e orçamento de perdas
 
@@ -798,7 +806,7 @@ A ponte dispensa dissipador.
 | D1 STPS20150CT | TO-220 (aba = catodo) | 2,04 | ≈ 166 °C | 175 °C | 82 °C | **obrigatório**: quase no limite sem dissipador |
 | BR1 GBU4J | GBU (SIP) | 0,67 | 57 °C | 150 °C | — | **dispensa**: abaixo de 100 °C |
 
-**Escolha do dissipador.** Para Q1 e D1 adotamos o **Fischer FK 224 SA 220 1**: perfil em U de alumínio, 18 °C/W em convecção natural (datasheet), fixado pelo furo do encapsulamento com parafuso M3 e pasta térmica e soldado à placa por pinos próprios — o dissipador fica preso à placa, e não pendurado nos terminais do semicondutor. Dissipadores de clip de mola foram descartados porque são feitos para a espessura do TO-220 metálico e não prendem o TO-220FP. A placa deve ficar na horizontal, com os dissipadores em pé: o R<sub>θSA</sub> de catálogo vale para o dissipador na vertical (Aula 02, slide 37). Os demais componentes quentes — resistores do grampo (até 3,0 W cada em sobrecarga), R15 e o NTC — dissipam no próprio corpo e ficam afastados dos eletrolíticos (Aula 08, slide 16).
+**Escolha do dissipador.** Para Q1 e D1 adotamos o **Fischer FK 224 SA 220**: dissipador de chapa de alumínio dobrada em U, 25 × 25,4 × 8,3 mm, 18 K/W (catálogo Fischer, pág. C 11, que não informa a condição de ensaio), soldado à placa pelas patas próprias — o dissipador fica preso à placa, e não pendurado nos terminais do semicondutor. **Atenção (verificação por bloco, apêndice A):** o catálogo classifica o FK 224 como dissipador de encaixe ("clip-on"), com o encapsulamento preso por lingueta de mola, sem furo M3 desenhado, e com duas variantes (“220 1” e “220 2”) que a compra precisa especificar. Antes de fabricar a placa confere-se na peça se a lingueta prende o TO-220FP do Q1 (mais grosso que o TO-220 metálico) e onde ficam as patas de solda; se não prender, fixa-se o encapsulamento com parafuso M3, porca e pasta térmica pelo furo do próprio encapsulamento, furando a chapa do dissipador. A placa deve ficar na horizontal, com os dissipadores em pé: o R<sub>θSA</sub> de catálogo vale para o dissipador na vertical (Aula 02, slide 37). Os demais componentes quentes — resistores do grampo (até 3,0 W cada em sobrecarga), R15 e o NTC — dissipam no próprio corpo e ficam afastados dos eletrolíticos (Aula 08, slide 16).
 
 **Tabela 16 – Orçamento de perdas em plena carga (W) e rendimento estimado [C].**
 
@@ -853,8 +861,31 @@ Antes de fechar a placa, cada bloco foi revisto com a pergunta "este componente 
 | Banco C10–C12 (3 × 1000 µF) | A corrente eficaz no banco é 4,51 A; três capacitores suportam 3 × 2,25 = 6,75 A (catálogo, 105 °C). Com dois, 4,5 A, a folga sobre 4,51 A seria nula. | **Mantidos os três.** |
 | C5 = 220 µF (VCC) | A partida pelo resistor leva 7,3 s em 90 V~ no pior caso (I<sub>start</sub> máximo do CI). Com 100 µF a partida ficaria ≈ 2,2 vezes mais rápida, mas t<sub>hold</sub> cairia de 9,2 ms para ≈ 4 ms, menos que os ≈ 6 ms que o auxiliar leva para assumir, e os tempos do hiccup mudariam na mesma proporção. | **Mantido 220 µF.** 100 µF fica como candidato a avaliar por simulação e na bancada (VCC mínimo na partida a 90 V~ e tempos do hiccup). |
 | Pares R9/R10, R5/R6, R1/R2, R3/R4 | R9/R10 (2 × 0,68 Ω / 1 W): R<sub>s</sub> = 0,34 Ω com valores comerciais e a potência dividida. R5/R6 (2 × 18 kΩ / 3 W): até 6,0 W no limite de corrente, 3,0 W em cada. R1/R2 (2 × 470 kΩ) e R3/R4 (2 × 82 kΩ): o pico de 373 V passa da tensão máxima de trabalho de um resistor de ¼ W (≈ 250 V), e a partida dissipa até 0,83 W em 264 V~. | **Mantidos os pares** (divisão de calor e de tensão, valores comerciais). |
-| Fusível | A entrada vai até 264 V~; um fusível de 250 V ficaria abaixo da tensão de trabalho. | **TR5 T 2 A com tensão nominal ≥ 300 V~**, em soquete. |
+| Fusível | A entrada vai até 264 V~; um fusível de 250 V ficaria abaixo da tensão de trabalho. | **TR5 T 2 A de 300 V~ (Littelfuse série 383, 38312000000)**. O soquete 560 é de 250 V: para operar até 264 V~ o fusível é soldado direto nas ilhas (mesmo passo); com o soquete, a entrada fica limitada a 250 V~. |
 | Demais blocos | Controle (filtro do CS, compensador, desacoplamentos), proteções (NTC, varistor, hiccup), filtro de EMI, D1 de 150 V e dissipadores são exigidos pelo enunciado ou pelas margens das seções 4.1 a 4.11. | **Mantidos**, com a justificativa de cada seção. |
+
+### 4.14 Verificação dos componentes por bloco
+
+Depois do projeto, cada circuito do esquemático foi conferido de novo, componente por componente, contra fontes primárias: os datasheets dos fabricantes (UC3845B da onsemi e da ST, UCx84x da TI, TL431, LTV-817, STF13N65M2, STPS20150C, GBU4J, UF400x, 1N4148, varistor, NTC, fusível, capacitores, resistores, choke, indutor e dissipador), as notas de aplicação (TI SLUS223 – aplicação típica, onsemi AN-4147 e AN-4137, TND381, Todd/Unitrode) e as normas (IEC 62368-1, IPC-2221B). Para cada componente o apêndice A registra a função, se ele é necessário (o que acontece sem ele), o cálculo no formato fórmula = substituição = resultado, a fonte do critério e a situação. O script `02_Calculos/verificacao_blocos.py` refaz as contas a partir dos mesmos resultados do projeto.
+
+**Tabela 19a – Resultado da verificação por bloco [C].**
+
+| Bloco | Situação | Ação |
+|---|---|---|
+| 1. Entrada e proteções | J1 e RV1 atendem; F1 e RT1 com ressalva | F1 = Littelfuse 383 (300 V); soquete 560 só até 250 V~. RT1: SL10 10002 atende até ≈ 230 V~; 264 V~ exige o SL10 10003 (passo 7,8 mm) |
+| 2. Filtro de EMI | todos atendem | fuga do CY1 de 0,24 mA (limite ES1 de 0,5 mA da IEC 62368-1); descarga das X a 60 V em 0,55 s (norma: 2 s) |
+| 3. Retificador e barramento | atendem | C1 com 85 % da corrente eficaz nominal (componentes de 120 Hz e de 65 kHz somados) |
+| 4. Partida e VCC | atendem | exige o UC3845**B** (I<sub>start</sub> ≤ 0,5 mA) |
+| 5. Oscilador e referência | atendem | — |
+| 6. Chave e acionamento | Q1, R7, D3, R8 atendem; HS1 com ressalva | conferir a variante e a fixação do FK 224 no TO-220FP |
+| 7. Sensor de corrente | atendem | — |
+| 8. Grampo RCD | atendem | — |
+| 9. Transformador | atende | medir o carretel e L<sub>p</sub>; B<sub>sat</sub> a 100 °C é extrapolado da curva de 80 °C |
+| 10. Retificador de saída | atendem | — |
+| 11. Filtro de saída | atendem | — |
+| 12. Realimentação | **corrigido** | R14 4,7 kΩ → 1,5 kΩ, R19 2,74 kΩ → 866 Ω, C8 1 nF → 3,3 nF (seção 4.10) |
+
+A única mudança de valor foi na realimentação; a placa não mudou (mesmo posicionamento, mesmas trilhas, DRC 0/0), só os valores impressos dos três componentes. As demais ressalvas dependem da peça comprada (FK 224, carretel do T1) ou da faixa de tensão do ensaio (NTC e soquete do fusível).
 
 ## 5. Simulação
 
@@ -891,7 +922,7 @@ Cada caso tem um objetivo e uma janela de medição definidos antes da simulaç�
 
 ### 5.3 Regime permanente
 
-A tabela 21 compara, ponto a ponto, o cálculo da seção 4.4 com a simulação; a ondulação aparece como ondulação de comutação (20 períodos) e como excursão total em ciclos inteiros da rede. Em todos os 14 casos de regime, inclusive os de 5 % de carga, V<sub>o</sub> fica entre 12,058 e 12,063 V.
+A tabela 21 compara, ponto a ponto, o cálculo da seção 4.4 com a simulação; a ondulação aparece como ondulação de comutação (20 períodos) e como excursão total em ciclos inteiros da rede. Em todos os 14 casos de regime, inclusive os de 5 % de carga, V<sub>o</sub> fica entre 12,067 e 12,079 V.
 
 **Tabela 21 – Cálculo [C] × simulação [S] em regime permanente.**
 
@@ -901,7 +932,7 @@ A tabela 21 compara, ponto a ponto, o cálculo da seção 4.4 com a simulação;
 
 {{perdas}}
 
-**Primário.** As figuras 16 e 17 mostram dois períodos de comutação em 220 e 264 V~: a corrente do primário sobe em rampa até ≈ 2,06 A, o dreno fica no patamar V<sub>bulk</sub> + V<sub>r</sub> enquanto o secundário conduz, o grampo corta o pico da dispersão e, depois da desmagnetização, aparece a oscilação típica da MCD entre L<sub>p</sub> e a capacitância do dreno. Em 264 V~ o dreno chega a 478 V (74 % de 650 V) com os modelos dos fabricantes e a 483 V no lote principal.
+**Primário.** As figuras 16 e 17 mostram dois períodos de comutação em 220 e 264 V~: a corrente do primário sobe em rampa até ≈ 2,05 A, o dreno fica no patamar V<sub>bulk</sub> + V<sub>r</sub> enquanto o secundário conduz, o grampo corta o pico da dispersão e, depois da desmagnetização, aparece a oscilação típica da MCD entre L<sub>p</sub> e a capacitância do dreno. Em 264 V~ o dreno chega a 478 V (74 % de 650 V) com os modelos dos fabricantes e a 483 V no lote principal.
 
 ![Figura 16 – 220 V~, plena carga: tensão de dreno (TP2), grampo e bulk (TP1); corrente do primário e de dreno [S].](assets/lt_01_vds_ip_220V.png)
 
@@ -913,21 +944,21 @@ A tabela 21 compara, ponto a ponto, o cálculo da seção 4.4 com a simulação;
 
 ![Figura 19 – Corrente e tensão no diodo de saída D1 (modelo ST), 220 V~: MCD e tensão reversa de 75 V em 150 V [S].](assets/lt_04_diodo_d1_220V.png)
 
-**Saída e entrada.** A figura 20 mostra a saída medida entre TP10 e TP11, a tensão sobre C10–C12 (antes do pós-filtro) e a corrente na carga ao longo de um ciclo da rede: V<sub>o</sub> = 12,046 V com 3,5 mV de ondulação de comutação. A figura 21 mostra C1 em 90 V~ / 50 Hz: vale de 103,4 V e ondulação de 20,5 V, como no cálculo da seção 4.3.
+**Saída e entrada.** A figura 20 mostra a saída medida entre TP10 e TP11, a tensão sobre C10–C12 (antes do pós-filtro) e a corrente na carga ao longo de um ciclo da rede: V<sub>o</sub> = 12,049 V com 3,2 mV de ondulação de comutação. A figura 21 mostra C1 em 90 V~ / 50 Hz: vale de 103,4 V e ondulação de 20,5 V, como no cálculo da seção 4.3.
 
 ![Figura 20 – Saída (TP10–TP11), tensão sobre C10–C12 e corrente na carga, 220 V~ [S].](assets/lt_05_vo_ripple_220V.png)
 
 ![Figura 21 – Tensão em C1 (TP1) e corrente da rede em 90 V~ / 50 Hz, plena carga [S].](assets/lt_07_bulk_90V.png)
 
-**Análise.** A tensão de saída fica entre 12,058 e 12,063 V em toda a faixa (regulação de linha e carga < 0,1 %). Em plena carga a corrente de pico do primário difere -3,4 % da teoria (limiar efetivo do comparador e atraso do filtro), I<sub>s,pk</sub> +9,3 %, I<sub>s,rms</sub> -10,1 % (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>) e V<sub>ds</sub> -4,7 % em 264 V (grampo real abaixo de 1,8·V<sub>r</sub>). Nos casos de carga leve as diferenças de V<sub>ds</sub> (grampo mais baixo com menos energia de dispersão) e de I<sub>s,pk</sub> passam de 10 %, sempre a favor da segurança; a explicação está nas hipóteses do cálculo (triângulo ideal no vale de V<sub>bulk</sub> e grampo fixo em 1,8·V<sub>r</sub>), e os casos estão listados na tabela 27. O rendimento simulado em 220 V~ / 3 A é 84,6 % (meta 85 %; cálculo 82,8 %), e as maiores perdas são as do diodo (1,97 W) e do grampo (1,35 W), como previa o orçamento da seção 4.11.
+**Análise.** A tensão de saída fica entre 12,067 e 12,079 V em toda a faixa (regulação de linha e carga < 0,1 %). Em plena carga a corrente de pico do primário difere -3,4 % da teoria (limiar efetivo do comparador e atraso do filtro), I<sub>s,pk</sub> +9,4 %, I<sub>s,rms</sub> -10,0 % (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>) e V<sub>ds</sub> -4,7 % em 264 V (grampo real abaixo de 1,8·V<sub>r</sub>). Nos casos de carga leve as diferenças de V<sub>ds</sub> (grampo mais baixo com menos energia de dispersão) e de I<sub>s,pk</sub> passam de 10 %, sempre a favor da segurança; a explicação está nas hipóteses do cálculo (triângulo ideal no vale de V<sub>bulk</sub> e grampo fixo em 1,8·V<sub>r</sub>), e os casos estão listados na tabela 27. O rendimento simulado em 220 V~ / 3 A é 84,6 % (meta 85 %; cálculo 82,8 %), e as maiores perdas são as do diodo (1,97 W) e do grampo (1,35 W), como previa o orçamento da seção 4.11.
 
-**Carga leve e VCC.** Com 5 % de carga o VCC mínimo simulado é 11,3 V em 90 V~ e 12,0 V em 264 V~; com 10 %, 13,4–13,8 V; em plena carga, 16,2–16,3 V. Todos ficam pelo menos 3 V acima do UVLO de desligamento (7,6 V), o que confirma a tabela 11. A figura 22 mostra a operação com 5 % de carga em 264 V~: pulsos curtos, COMP em ≈ 1,65 V e VCC de 12,4 V mantido pelo auxiliar.
+**Carga leve e VCC.** Com 5 % de carga o VCC mínimo simulado é 12,2 V em 90 V~ e 12,5 V em 264 V~; com 10 %, 13,8–14,0 V; em plena carga, 16,2–16,3 V. Todos ficam pelo menos 3 V acima do UVLO de desligamento (7,6 V), o que confirma a tabela 11. A figura 22 mostra a operação com 5 % de carga em 264 V~: pulsos curtos, COMP em ≈ 1,65 V e VCC de 12,5 V mantido pelo auxiliar.
 
 ![Figura 22 – 5 % de carga em 264 V~: pulsos curtos, COMP e VCC mantido pelo auxiliar [S].](assets/lt_08_carga_leve_264V.png)
 
 ### 5.4 Transitórios: partida e degraus de carga
 
-Na partida a frio em 264 V~ o dreno chega a 519 V, abaixo dos 552 V adotados para transitórios, e a saída não tem sobretensão. A figura 23 mostra a partida em 90 V~ a partir do instante em que o UVLO liga: a saída chega a 11,4 V em 5,3 ms (5,3 ms no lote principal), o VCC desce só até 8,35 V antes de o auxiliar assumir, o COMP satura e a corrente de pico fica no limite do CI (3,09 A). Nos degraus de carga aplicados nos dois sentidos o desvio é de 114 mV com o optoacoplador nominal e de 200 mV com CTR = 0,5, sem oscilação (tabela 23 e figura 13). A figura 24 mostra a malha em regime: o REF do TL431 em 2,5 V e o COMP em ≈ 3,22 V.
+Na partida a frio em 264 V~ o dreno chega a 517 V, abaixo dos 552 V adotados para transitórios, e a saída não tem sobretensão. A figura 23 mostra a partida em 90 V~ a partir do instante em que o UVLO liga: a saída chega a 11,4 V em 8,1 ms (8,7 ms no lote principal) e depois se aproxima de 12 V devagar, no ritmo do integrador do compensador (R18·C14 = 5,8 ms), chegando a 11,96 V no fim da janela de 25 ms, sem sobretensão; o VCC desce só até 8,35 V antes de o auxiliar assumir, o COMP satura e a corrente de pico fica no limite do CI (3,07 A). Nos degraus de carga aplicados nos dois sentidos o desvio é de 108 mV com o optoacoplador nominal e de 196 mV com CTR = 0,5, sem oscilação (tabela 23 e figura 13). A figura 24 mostra a malha em regime: o REF do TL431 em 2,5 V e o COMP em ≈ 3,22 V.
 
 **Tabela 23 – Transitórios [S].**
 
@@ -941,12 +972,12 @@ Na partida a frio em 264 V~ o dreno chega a 519 V, abaixo dos 552 V adotados par
 
 O curto é aplicado em 60 ms e mantido até 380 ms, em 220 V~ (tabela 24 e figura 10, na seção 4.9). O resultado é dividido em quatro janelas:
 
-- **Antes do curto**, em regime, a corrente de dreno chega a 2,09 A.
-- **Aplicação** (primeiros 2 ms, 130 pulsos de comando): a corrente do primário sobe em degraus, ciclo após ciclo, até 8,20 A — quase quatro vezes o regime —, I(D1) chega a 58 A e V<sub>ds</sub> a 570 V (abaixo do limite de 585 V adotado para falha, 90 % de 650 V). No modelo linear esse pico equivale a 0,67 T; o efeito é explicado no ponto de atenção da seção 4.9.
-- **Curto sustentado**: a limitação ciclo a ciclo segura a corrente de dreno em 3,50 A (0,29 T, abaixo de B<sub>sat</sub>), o comando passa a pular ciclos (frequência média de 47 kHz) e D1 conduz 15,7 A eficazes com 9,8 W. O VCC, que estava em 16,4 V, cai até 7,60 V e o CI **desliga por UVLO** 231 ms após o início do curto; fica desligado 127 ms enquanto R<sub>start</sub> recarrega C<sub>VCC</sub>. O cálculo previa 165 ms e 133 ms; a diferença vem da corrente do CI (11 mA no modelo; ≈ 14,2 mA no cálculo).
-- **Recuperação**: o curto foi removido em 380 ms com o CI ainda desligado; o CI religou em 418 ms e a saída voltou a 11,4 V 41,8 ms após a remoção, pela partida normal e sem sobretensão.
+- **Antes do curto**, em regime, a corrente de dreno chega a 2,10 A.
+- **Aplicação** (primeiros 2 ms, 130 pulsos de comando): a corrente do primário sobe em degraus, ciclo após ciclo, até 8,21 A — quase quatro vezes o regime —, I(D1) chega a 58 A e V<sub>ds</sub> a 570 V (abaixo do limite de 585 V adotado para falha, 90 % de 650 V). No modelo linear esse pico equivale a 0,67 T; o efeito é explicado no ponto de atenção da seção 4.9.
+- **Curto sustentado**: a limitação ciclo a ciclo segura a corrente de dreno em 3,49 A (0,29 T, abaixo de B<sub>sat</sub>), o comando passa a pular ciclos (frequência média de 46 kHz) e D1 conduz 15,7 A eficazes com 9,8 W. O VCC, que estava em 16,3 V, cai até 7,60 V e o CI **desliga por UVLO** 230 ms após o início do curto; fica desligado 127 ms enquanto R<sub>start</sub> recarrega C<sub>VCC</sub>. O cálculo previa 165 ms e 133 ms; a diferença vem da corrente do CI (11 mA no modelo; ≈ 14,2 mA no cálculo).
+- **Recuperação**: o curto foi removido em 380 ms com o CI ainda desligado; o CI religou em 417 ms e a saída voltou a 11,4 V 45,8 ms após a remoção, pela partida normal e sem sobretensão.
 
-Em 264 V~ o mesmo transitório leva o dreno a 643 V com o curto ideal de 10 mΩ, e a 509 V com um curto de 50 mΩ; a análise e a decisão sobre esse caso estão na seção 5.9.
+Em 264 V~ o mesmo transitório leva o dreno a 644 V com o curto ideal de 10 mΩ, e a 508 V com um curto de 50 mΩ; a análise e a decisão sobre esse caso estão na seção 5.9.
 
 **Tabela 24 – Curto-circuito em 220 V~ por janelas [S].**
 
@@ -954,7 +985,7 @@ Em 264 V~ o mesmo transitório leva o dreno a 643 V com o curto ideal de 10 mΩ,
 
 ### 5.6 Tolerâncias e casos sem proteção
 
-Três casos testam a sensibilidade do projeto (tabela 23): com C1 = 120 µF (−20 %) o vale do *bulk* fica em 99,6 V em 90 V~ e a saída continua regulada; com L<sub>lk</sub> = 3 % o dreno chega a 498 V, ainda abaixo de 520 V; **sem o grampo RCD** o dreno chegaria a 858 V (figura 8, seção 4.6), acima da classe do MOSFET, o que confirma a necessidade do *snubber* exigido no enunciado.
+Três casos testam a sensibilidade do projeto (tabela 23): com C1 = 120 µF (−20 %) o vale do *bulk* fica em 99,5 V em 90 V~ e a saída continua regulada; com L<sub>lk</sub> = 3 % o dreno chega a 498 V, ainda abaixo de 520 V; **sem o grampo RCD** o dreno chegaria a 856 V (figura 8, seção 4.6), acima da classe do MOSFET, o que confirma a necessidade do *snubber* exigido no enunciado.
 
 ### 5.7 Teoria × simulação × modelos dos fabricantes
 
@@ -964,30 +995,30 @@ A tabela 25 compara, em 220 V~ e plena carga, o cálculo, o lote principal (mode
 
 | Grandeza | Teoria | Modelos ajustados | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
-| V<sub>o</sub> média (V) | 12,044 | 12,060 | 12,046 | −0,1 % |  |
-| V<sub>o</sub> pico a pico, comutação (mV) | 2,6 | 4,2 | 3,5 | −17,2 % | pós-filtro L2–C13 |
-| V<sub>ds</sub> máxima (V) | 445 (grampo, L<sub>lk</sub> 2 %) | 423 | 418 | −1,3 % | UF4007 da Vishay com recuperação reversa: parte da energia volta ao dreno |
-| I<sub>p</sub> de pico (A) | 2,12 | 2,06 | 2,06 | −0,2 % |  |
-| I<sub>p</sub> eficaz (A) | 0,456 | 0,447 | 0,454 | +1,5 % |  |
+| V<sub>o</sub> média (V) | 12,044 | 12,068 | 12,049 | −0,2 % |  |
+| V<sub>o</sub> pico a pico, comutação (mV) | 2,6 | 5,2 | 3,2 | −38,8 % | pós-filtro L2–C13 |
+| V<sub>ds</sub> máxima (V) | 445 (grampo, L<sub>lk</sub> 2 %) | 423 | 418 | −1,2 % | UF4007 da Vishay com recuperação reversa: parte da energia volta ao dreno |
+| I<sub>p</sub> de pico (A) | 2,12 | 2,07 | 2,05 | −0,8 % |  |
+| I<sub>p</sub> eficaz (A) | 0,456 | 0,448 | 0,454 | +1,4 % |  |
 | I<sub>s</sub> de pico (A) | 12,7 | 13,7 | 16,0 | +17,0 % | pico curto no início da condução de D1 (C<sub>j</sub> do modelo ST com a dispersão) |
 | I<sub>s</sub> eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % |  |
 | Tensão reversa de D1 (V) | 63,2 (sem oscilação) | 73,6 | 74,8 | +1,7 % |  |
-| P<sub>in</sub> (W) | 43,50 | 42,97 | 43,23 | +0,6 % |  |
-| P<sub>o</sub> (W) | 36,00 | 36,36 | 36,28 | −0,2 % |  |
-| Rendimento (%) | 82,8 | 84,6 | 83,9 | −0,7 p.p. |  |
-| Perda no MOSFET (W) | 1,14 | 0,75 | 0,74 | −2,0 % |  |
+| P<sub>in</sub> (W) | 43,50 | 43,04 | 43,22 | +0,4 % |  |
+| P<sub>o</sub> (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
+| Rendimento (%) | 82,8 | 84,6 | 84,0 | −0,6 p.p. |  |
+| Perda no MOSFET (W) | 1,14 | 0,75 | 0,74 | −2,2 % |  |
 | Perda em D1 (W) | 2,04 | 1,97 | 2,06 | +4,3 % | V<sub>F</sub> do modelo ST, igual ao do cálculo |
-| Perda no grampo RCD (W) | 2,02 | 1,35 | 1,20 | −11,1 % | o cálculo fixa V<sub>c</sub> = 1,8·V<sub>r</sub> e L<sub>lk</sub> = 2 % |
+| Perda no grampo RCD (W) | 2,02 | 1,35 | 1,20 | −11,2 % | o cálculo fixa V<sub>c</sub> = 1,8·V<sub>r</sub> e L<sub>lk</sub> = 2 % |
 | V<sub>bulk</sub> mínima (V) | 300,3 | 298,7 | 298,3 | −0,1 % |  |
 
 **Tabela 26 – Demais casos: modelos ajustados / modelos dos fabricantes [S] (V<sub>ds</sub> com o cálculo à frente).**
 
 | Caso | V<sub>o</sub> (V) | V<sub>ds</sub> máx. (V): [C] / ajust. / fabr. | I<sub>s</sub> eficaz (A) | V reversa D1 (V) | VCC mín. (V) | η (%) |
 |---|---|---|---|---|---|---|
-| 90 V~, 100 % | 12,059 / 12,047 | 261 / 248 / 242 | 4,87 / 4,91 | 38 / 40 | 16,2 / 15,6 | 82,1 / 81,5 |
-| 220 V~, 100 % | 12,060 / 12,046 | 445 / 423 / 418 | 4,87 / 4,89 | 74 / 75 | 16,3 / 15,6 | 84,6 / 83,9 |
-| 264 V~, 100 % | 12,060 / 12,046 | 507 / 483 / 478 | 4,87 / 4,89 | 86 / 87 | 16,3 / 15,7 | 84,0 / 83,3 |
-| 264 V~, 5 % | 12,058 / 12,047 | 449 / 449 | 0,47 / 0,46 | 85 / 86 | 12,0 / 12,3 | 40,7 / 39,3 |
+| 90 V~, 100 % | 12,067 / 12,049 | 261 / 248 / 242 | 4,88 / 4,91 | 38 / 39 | 16,2 / 16,0 | 82,0 / 81,6 |
+| 220 V~, 100 % | 12,068 / 12,049 | 445 / 423 / 418 | 4,87 / 4,89 | 74 / 75 | 16,3 / 16,0 | 84,6 / 84,0 |
+| 264 V~, 100 % | 12,069 / 12,050 | 507 / 483 / 478 | 4,87 / 4,89 | 86 / 87 | 16,3 / 16,0 | 84,0 / 83,3 |
+| 264 V~, 5 % | 12,079 / 12,051 | 449 / 449 | 0,47 / 0,47 | 85 / 86 | 12,5 / 12,4 | 41,9 / 39,2 |
 
 ![Figura 25 – Comparação entre os modelos dos fabricantes (linha contínua) e os modelos ajustados (tracejado): tensão de dreno, corrente do primário e corrente do secundário refletida, em 220 e 264 V~ [S].](assets/lt_10_comparacao_modelos.png)
 
@@ -1012,8 +1043,8 @@ A verificação confronta cada componente de potência e de controle com o seu d
 | Q1 – V<sub>DS</sub> em regime, 264 V~ (L<sub>lk</sub> 2 % / 3 %) | 507 / 523 V | 483 / 498 V | 650 V; critério 80 % = 520 V | 77 % | **OK** |
 | Q1 – V<sub>DS</sub> na partida a frio, 264 V~ | 523 V (grampo a 3 %) | 519 V | transitório: 85 % = 552 V | 80 % | **OK** |
 | Q1 – V<sub>DS</sub> na aplicação do curto, 220 V~ | — | 570 V | falha: 90 % = 585 V | 88 % | **OK** |
-| Q1 – V<sub>DS</sub> na aplicação do curto, 264 V~ | — | 643 V (curto de 10 mΩ); 633 V com R21 = 1 Ω ∥ L2; 509 V (curto de 50 mΩ); 577 V (Schottky reverso no banco) | falha: 90 % = 585 V | 99 % / 97 % / 78 % / 89 % | **FALHA** com curto ideal (R21 não resolve); ensaio em 264 V~ condicionado à medição em 220 V~ |
-| Q1 – I<sub>D</sub> de pico (regime / curto 220 V~ / curto 264 V~ sem e com R21) | 2,12 A | 2,07 / 8,20 / 8,63 e 8,30 A | I<sub>DM</sub> 40 A | 22 % | **OK** |
+| Q1 – V<sub>DS</sub> na aplicação do curto, 264 V~ | — | 644 V (curto de 10 mΩ); 633 V com R21 = 1 Ω ∥ L2; 508 V (curto de 50 mΩ); 578 V (Schottky reverso no banco) | falha: 90 % = 585 V | 99 % / 97 % / 78 % / 89 % | **FALHA** com curto ideal (R21 não resolve); ensaio em 264 V~ condicionado à medição em 220 V~ |
+| Q1 – I<sub>D</sub> de pico (regime / curto 220 V~ / curto 264 V~ sem e com R21) | 2,12 A | 2,07 / 8,20 / 8,64 e 8,31 A | I<sub>DM</sub> 40 A | 22 % | **OK** |
 | Q1 – I<sub>D</sub> eficaz (90 V~, C1 −20 %) | 0,77 A | 0,71 A | 6,3 A a T<sub>C</sub> = 100 °C | 11 % | **OK** |
 | Q1 – V<sub>GS</sub> (máx. / mín.) | ≈ 14 V | +15,0 / -8,3 V | ±25 V | 60 % | **OK** |
 | Q1 – perdas e T<sub>j</sub> (T<sub>a</sub> = 40 °C; R<sub>θJC</sub> 5 + R<sub>θCS</sub> 1 + R<sub>θSA</sub> 18 °C/W) | 1,14 W → 67 °C | 0,94–1,00 W | T<sub>j</sub> 150 °C; meta 125 °C | 58 °C abaixo da meta | **OK** |
@@ -1032,18 +1063,18 @@ A verificação confronta cada componente de potência e de controle com o seu d
 | RT1 – energia na partida a frio (264 V~; C1 +20 %) | 10,5 / 12,5 J | — | 10 J (SL10 10002) | 105 %–125 % | **ATENÇÃO**: partir a frio até 240 V~ ou NTC ≥ 15 J |
 | C10–C12 – corrente eficaz por capacitor | 1,50 A | 1,28 A (1,44 A na partida) | 2,25 A (ZLH 10 × 23) | 67 % | **OK** |
 | L2 – corrente média (regime) | 3,0 A | 3,02 A | I<sub>DC</sub> 3,6 A (ΔT 20 °C) | 84 % | **OK** |
-| U1 – VCC mínimo com 5 % de carga (I<sub>CC</sub> 11 mA / 17 mA) | 9,4 V (I<sub>CC</sub> máx.) | 11,3 / 11,3 V | UVLO desliga em 7,0–8,2 V | 3,1 V acima de 8,2 V | **OK** |
+| U1 – VCC mínimo com 5 % de carga (I<sub>CC</sub> 11 mA / 17 mA) | 9,4 V (I<sub>CC</sub> máx.) | 11,3 / 11,4 V | UVLO desliga em 7,0–8,2 V | 3,2 V acima de 8,2 V | **OK** |
 | U1 – pico de borda no CS após o filtro × nível de corte (264 V~, 10 % / 5 %) | τ = 100 ns | 0,097 V × 0,130 / 0,087 V | pico < nível de corte | 75 % (10 %) | **OK** em 10 %; **ATENÇÃO** em 5 % (bancada) |
-| U3 – CTR do optoacoplador (margens da malha) | CTR 0,5–1,6: MG ≥ 9 dB | degraus sem oscilação | rank A: 0,8–1,6 (rank B: até 2,6) | MG com rank B: 5,0 dB | **OK** com rank A |
+| U3 – CTR do optoacoplador (margens da malha) | CTR 0,5–1,6: MG ≥ 9 dB | degraus sem oscilação | rank A: 0,8–1,6 (rank B: até 2,6) | MG com rank B: 4,9 dB | **OK** com rank A |
 
-**Conclusões.** Em regime permanente, em toda a faixa de 90–264 V~ e de 5 a 100 % de carga, todos os componentes ficam dentro dos limites do datasheet com folga: o dreno usa no máximo 77 % de 650 V, D1 usa 59 % de 150 V, o núcleo trabalha com 0,17–0,21 T (A<sub>e</sub>/A<sub>mín</sub>) e as junções ficam em 67 °C (Q1) e 82 °C (D1), com R<sub>θJC</sub> = 5 °C/W no STF13N65M2 em TO-220FP (datasheet) e R<sub>θCS</sub> ≈ 1,5 °C/W na mica de D1. Com o consumo máximo do UC3845 (17 mA) o VCC fica em 11,3 V em 90 V~ e 11,8 V em 264 V~ com 5 % de carga, e o afundamento na partida em 264 V~ vai a 8,28 V (contra 8,32 V com 11 mA), acima do UVLO.
+**Conclusões.** Em regime permanente, em toda a faixa de 90–264 V~ e de 5 a 100 % de carga, todos os componentes ficam dentro dos limites do datasheet com folga: o dreno usa no máximo 77 % de 650 V, D1 usa 59 % de 150 V, o núcleo trabalha com 0,17–0,21 T (A<sub>e</sub>/A<sub>mín</sub>) e as junções ficam em 67 °C (Q1) e 82 °C (D1), com R<sub>θJC</sub> = 5 °C/W no STF13N65M2 em TO-220FP (datasheet) e R<sub>θCS</sub> ≈ 1,5 °C/W na mica de D1. Com o consumo máximo do UC3845 (17 mA) o VCC fica em 11,4 V em 90 V~ e 11,9 V em 264 V~ com 5 % de carga, e o afundamento na partida em 264 V~ vai a 8,28 V (contra 8,32 V com 11 mA), acima do UVLO.
 
 **Ressalvas.**
 
-1. **Curto-circuito em 264 V~.** Com o curto ideal de 10 mΩ a corrente em degraus chega a 8,63 A e o dreno a <b>643 V (99 % de 650 V)</b>, acima do critério de falha. A causa é o banco C10–C12 descarregando pelo L2 no curto: a tensão do banco fica negativa (-2,47 V) e o núcleo não se desmagnetiza. Um resistor de 1 Ω em paralelo com L2 foi avaliado para amortecer esse laço e **não resolve** (633 V; banco em -2,32 V; figura 11), porque a impedância característica do laço, √(L2/C) ≈ 33 mΩ, é muito menor que 1 Ω; por isso não foi adotado. Com um curto de 50 mΩ, mais próximo da chave e dos fios da bancada, não há escada: 509 V e 3,32 A. Um Schottky reverso sobre o banco (anodo em SGND) limita o dreno a 577 V e fica como alternativa. Na bancada o curto é feito primeiro em 127 V~ e em 220 V~; o ensaio em 264 V~ só é liberado se o dreno medido na aplicação do curto em 220 V~ ficar ≤ 520 V.
+1. **Curto-circuito em 264 V~.** Com o curto ideal de 10 mΩ a corrente em degraus chega a 8,64 A e o dreno a <b>644 V (99 % de 650 V)</b>, acima do critério de falha. A causa é o banco C10–C12 descarregando pelo L2 no curto: a tensão do banco fica negativa (-2,47 V) e o núcleo não se desmagnetiza. Um resistor de 1 Ω em paralelo com L2 foi avaliado para amortecer esse laço e **não resolve** (633 V; banco em -2,33 V; figura 11), porque a impedância característica do laço, √(L2/C) ≈ 33 mΩ, é muito menor que 1 Ω; por isso não foi adotado. Com um curto de 50 mΩ, mais próximo da chave e dos fios da bancada, não há escada: 508 V e 3,31 A. Um Schottky reverso sobre o banco (anodo em SGND) limita o dreno a 578 V e fica como alternativa. Na bancada o curto é feito primeiro em 127 V~ e em 220 V~; o ensaio em 264 V~ só é liberado se o dreno medido na aplicação do curto em 220 V~ ficar ≤ 520 V.
 2. **Saturação no limite de corrente.** Com o E-30/15/14 (A<sub>mín</sub> ≈ 98 mm², estimada) B fica em 0,38 T no limite máximo de corrente, abaixo dos 0,39 T adotados a 100 °C, mas com pouca folga (figura 6). O transformador é ensaiado a quente com a rampa de corrente até ≥ 3,8 A; se ela curvar antes de 3,7 A, R9/R10 passam de 0,68 Ω para 0,75 Ω.
-3. **NTC de partida.** A partida a frio em 264 V~ exige 10,5 J (12,5 J com C1 +20 %), acima dos 10 J do SL10 10002. No protótipo a partida a frio fica limitada a 240 V~, ou o NTC é trocado por um de 10 Ω com E ≥ 15 J que caiba no mesmo *footprint* (Ø ≤ 10,5 mm, passo 5 mm).
-4. **Optoacoplador.** A malha foi projetada para CTR de 0,5 a 1,6. O LTV-817M é comprado no rank A (80–160 %): com o rank B (até 260 %) a margem de ganho cairia para 5,0 dB.
+3. **NTC de partida.** A partida a frio em 264 V~ exige 10,5 J (12,5 J com C1 +20 %), acima dos 10 J do SL10 10002, e a folha da Ametherm limita esse NTC a 135 µF em 240 V~ (C1 = 150 µF). Em 220 V~ (7,3 J) ele atende. No protótipo, ensaiado em 127 e 220 V~, a partida a frio fica limitada a ≈ 230 V~; para cobrir os 264 V~ usa-se o SL10 10003 (17 J), que tem passo de 7,8 mm e exige alterar o *footprint* do RT1 (apêndice A).
+4. **Optoacoplador.** A malha foi projetada para CTR de 0,5 a 1,6. O LTV-817M é comprado no rank A (80–160 %): com o rank B (até 260 %) a margem de ganho cairia para 4,9 dB. A corrente do LED foi revista na verificação por bloco (seção 4.10): R14, R19 e C8 mudaram para que o opto controle o COMP também com o CTR mínimo do rank A.
 5. **Carga leve.** Em 264 V~ com 5 % de carga o pico de borda no CS, depois do filtro, fica próximo do nível de corte; na bancada, se houver pulsos truncados, C3 passa de 100 pF para 220 pF. Com I<sub>CC</sub> = 17 mA, o sobressinal inicial pode deixar o CI sem pulsos por ≈ 40 ms e levar o VCC ao UVLO (a fonte reinicia sozinha); o ensaio de degrau 100 → 5 % em 90 V~ verifica esse caso. Se o VCC medido ficar abaixo de 9 V, R13 passa de 47 Ω para 33 Ω e o ensaio de curto é repetido.
 6. **Rendimento.** O rendimento simulado em 220 V~ é 84,6 %; somando as perdas que o modelo não tem (núcleo e resistência real do L2, ≈ 0,5 W) fica em ≈ 83,5 %, coerente com o cálculo (82,8 %). A meta interna de 85 % não é atingida; o enunciado não fixa rendimento.
 
@@ -1051,7 +1082,7 @@ A verificação confronta cada componente de potência e de controle com o seu d
 
 ### 6.1 Esquemático
 
-O esquemático (figura 26; `04_KiCad/fonte_flyback_12V3A.kicad_sch`) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação; ERC com 0 violações (`erc.json`, 2026-11-24). O *netlist*, a lista de materiais, a ficha do transformador e o esquemático LTspice da figura 15 saem do mesmo arquivo, e por isso descrevem a mesma ligação.
+O esquemático (figura 26; `04_KiCad/fonte_flyback_12V3A.kicad_sch`) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação; ERC com 0 violações (`erc.json`, 2026-11-27). O *netlist*, a lista de materiais, a ficha do transformador e o esquemático LTspice da figura 15 saem do mesmo arquivo, e por isso descrevem a mesma ligação.
 
 <div class="rot">
 
@@ -1200,11 +1231,11 @@ A instrumentação segue a Aula 05 (slides 59 a 72): transformador isolador com 
 
 O objetivo do trabalho — projetar uma fonte flyback de 12 V / 3 A com entrada universal, UC3845, proteções, filtro de EMI, grampo e malha fechada — foi atingido nas etapas de cálculo, simulação, esquemático, lista de materiais e layout; falta a etapa experimental.
 
-O transformador E-30/15/14 (30/5/7 espiras, L<sub>p</sub> = 299,4 µH, entreferro de 0,46 mm) foi dimensionado com B = 0,18 T e N<sub>p</sub> escolhido para ficar abaixo da saturação do ferrite quente mesmo no maior pico permitido pelo limite de corrente (0,27–0,31 T na A<sub>e</sub>, 0,38 T na seção mínima, &lt; 0,39 T), com ΔT = 18,6 °C e ocupação de 0,31. As margens de tensão, potência e temperatura foram verificadas componente a componente: diodo de saída de 150 V (57 % da nominal na simulação), resistores do grampo dimensionados para o limite de corrente, dissipadores FK 224 — necessário em D1, recomendado em Q1, dispensado na ponte — e capacitores escolhidos por tecnologia conforme a função. Na simulação, V<sub>o</sub> = 12,058–12,063 V em toda a faixa, ondulação ≤ 5,2 mV, V<sub>ds</sub> = 483 V em 264 V~ (74 % de 650 V), partida e degraus estáveis e rendimento de 84,6 % em 220 V~, coerente com o orçamento de perdas (81,7–82,8 %); as diferenças entre cálculo e simulação são explicadas pelas hipóteses conservadoras do cálculo. O esquemático com os modelos dos fabricantes, desenhado a partir da placa, confirmou esses números com diferenças de poucos por cento, exceto pelo MOSFET e pelo UC3845, cujos modelos oficiais não convergiram e foram mantidos os ajustados. No curto-circuito a proteção atua como previsto: o CI desliga por UVLO em 231 ms e religa sozinho após a remoção, enquanto R13 = 47 Ω mantém o VCC acima de 11,3 V com 5 % de carga. A verificação contra os datasheets (seção 5.9) deixou ressalvas tratadas por procedimento de bancada ou escolha de compra, sem mudança na placa: a tensão no dreno na aplicação do curto em 264 V~ com curto ideal, a folga pequena de saturação na seção mínima (estimada) do núcleo, a energia do NTC na partida a frio em 264 V~ e o rank do optoacoplador. A avaliação de simplificações manteve todos os blocos, com o pós-filtro LC como montagem opcional a decidir na bancada.
+O transformador E-30/15/14 (30/5/7 espiras, L<sub>p</sub> = 299,4 µH, entreferro de 0,46 mm) foi dimensionado com B = 0,18 T e N<sub>p</sub> escolhido para ficar abaixo da saturação do ferrite quente mesmo no maior pico permitido pelo limite de corrente (0,27–0,31 T na A<sub>e</sub>, 0,38 T na seção mínima, &lt; 0,39 T), com ΔT = 18,6 °C e ocupação de 0,31. As margens de tensão, potência e temperatura foram verificadas componente a componente: diodo de saída de 150 V (57 % da nominal na simulação), resistores do grampo dimensionados para o limite de corrente, dissipadores FK 224 — necessário em D1, recomendado em Q1, dispensado na ponte — e capacitores escolhidos por tecnologia conforme a função. Na simulação, V<sub>o</sub> = 12,067–12,079 V em toda a faixa, ondulação ≤ 6,8 mV, V<sub>ds</sub> = 483 V em 264 V~ (74 % de 650 V), partida e degraus estáveis e rendimento de 84,6 % em 220 V~, coerente com o orçamento de perdas (81,7–82,8 %); as diferenças entre cálculo e simulação são explicadas pelas hipóteses conservadoras do cálculo. O esquemático com os modelos dos fabricantes, desenhado a partir da placa, confirmou esses números com diferenças de poucos por cento, exceto pelo MOSFET e pelo UC3845, cujos modelos oficiais não convergiram e foram mantidos os ajustados. No curto-circuito a proteção atua como previsto: o CI desliga por UVLO em 230 ms e religa sozinho após a remoção, enquanto R13 = 47 Ω mantém o VCC acima de 12,2 V com 5 % de carga. A verificação contra os datasheets (seção 5.9) deixou ressalvas tratadas por procedimento de bancada ou escolha de compra, sem mudança na placa: a tensão no dreno na aplicação do curto em 264 V~ com curto ideal, a folga pequena de saturação na seção mínima (estimada) do núcleo, a energia do NTC na partida a frio em 264 V~ e o rank do optoacoplador. A verificação por bloco (seção 4.14 e apêndice A), feita depois contra os datasheets e as notas de aplicação, encontrou um erro de dimensionamento: com VFB aterrado o opto também precisa absorver a corrente de fonte do amplificador de erro do UC3845, e com o CTR mínimo do rank A a saída sairia de regulação em carga leve (12,61 V simulados). R14, R19 e C8 foram corrigidos sem mudar a malha nem a placa. A avaliação de simplificações manteve todos os blocos, com o pós-filtro LC como montagem opcional a decidir na bancada.
 
 A placa final é de face simples em fenolite, 110 × 100 mm, com as distâncias da IPC-2221B e a isolação reforçada da IEC 62368-1 escritas como regras do DRC (0 erros, 0 ligações não conectadas, 8 de 8 regras com cobertura ensaiada), 7,50 mm entre primário e secundário, retornos em estrela, cobre só sob o controle e a realimentação e 7 *jumpers* de fio em sinais de baixa tensão.
 
-Ficam como trabalho seguinte: medir o carretel do T1 e conferir a montagem dos FK 224; montar o protótipo; medir L<sub>lk</sub> e a saturação do transformador real, as temperaturas de Q1, D1 e C1, o VCC em carga leve, a ondulação com e sem o pós-filtro e as emissões conduzidas; e verificar na bancada, com sonda de corrente, a corrente em degraus na aplicação do curto (8,20 A no modelo linear) antes de qualquer ensaio de curto prolongado; o curto em 264 V~ só será ensaiado se o dreno na aplicação do curto em 220 V~ ficar ≤ 520 V.
+Ficam como trabalho seguinte: medir o carretel do T1 e conferir a montagem dos FK 224; montar o protótipo; medir L<sub>lk</sub> e a saturação do transformador real, as temperaturas de Q1, D1 e C1, o VCC em carga leve, a ondulação com e sem o pós-filtro e as emissões conduzidas; e verificar na bancada, com sonda de corrente, a corrente em degraus na aplicação do curto (8,21 A no modelo linear) antes de qualquer ensaio de curto prolongado; o curto em 264 V~ só será ensaiado se o dreno na aplicação do curto em 220 V~ ficar ≤ 520 V.
 
 ## Referências
 
@@ -1222,3 +1253,10 @@ Ficam como trabalho seguinte: medir o carretel do T1 e conferir a montagem dos F
 12. SCHAFFNER. *RN series common-mode chokes* (RN214); LITTELFUSE. *TR5 subminiature fuses* e *560 series holders*; NICHICON. *UCY series*; RUBYCON. *ZLH series*; WIMA. *MKS2* e *FKP2*; VISHAY. *PR02/PR03*, *GBU4J*, *UF4004/UF4007* (com modelos SPICE); LITE-ON. *LTV-8X7 series* (DS-70-96-0016, ranks de CTR); VISHAY/AMETHERM. *SL10 – NTC thermistors, inrush current limiters* (doc. 24503); FISCHER ELEKTRONIK. *FK 224 SA 220*.
 13. THORNTON ELETRÔNICA. *Núcleo de ferrite NEE-30/15/14* (A<sub>e</sub> = 122 mm², l<sub>e</sub> = 67 mm, V<sub>e</sub> = 8174 mm³; carretel CE-30/15/14, janela 85 mm²), https://www.thornton.com.br/pdf/nee_30_15_14.pdf, e *material IP12R*.
 14. ANALOG DEVICES. *LTspice – Help*; KICAD. *KiCad 10 documentation – kicad-cli, custom design rules*.
+15. ONSEMI (Fairchild). *AN-4147 – Design guidelines for RCD snubber of flyback converters*; *AN-4137 – Design guidelines for off-line flyback converters using FPS*; BASSO, C. *TND381 – The TL431 in the control of switching power supplies*.
+16. TODD, P. C. *Snubber circuits: theory, design and application*. Unitrode/Texas Instruments (SLUP100).
+17. LITTELFUSE. *383 Series TR5 time-lag fuses* (38312000000) e *Fuseology – fuse selection guide*; TDK. *SIOV metal oxide varistors S14K275*; VISHAY. *PR01/PR02/PR03* (doc. 28729) e *VY1 Y1 capacitors*; PHOENIX CONTACT. *MKDS 1,5/2-5,08* (1715721).
+
+## Apêndice A – Verificação dos componentes por bloco
+
+{{verificacao}}

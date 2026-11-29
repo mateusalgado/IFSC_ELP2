@@ -122,7 +122,7 @@ _d = ["RECTANGLE Normal -48 -48 48 48", "LINE Normal -64 -32 -24 -32", "LINE Nor
       "LINE Normal -36 8 -12 8", "LINE Normal -36 -8 -12 -8", "LINE Normal -36 -8 -24 8", "LINE Normal -12 -8 -24 8",
       "LINE Normal 16 -20 16 20", "LINE Normal 16 -8 64 -32", "LINE Normal 16 8 64 32", "LINE Normal -4 -4 8 0", "LINE Normal -4 4 8 0",
       _t(-56, -40, "1", "Left", 0), _t(-56, 24, "2", "Left", 0), _t(56, 24, "3", "Right", 0), _t(56, -40, "4", "Right", 0)]
-SIMBOLOS["LTV817"] = (_u3, _d, "LTV817M_B", "Optoacoplador LTV-817M (modelo PC817 do LTspice, CTR do rank B)", (-48, -80), (-48, 64))
+SIMBOLOS["LTV817"] = (_u3, _d, "LTV817M_A", "Optoacoplador LTV-817M (modelo PC817 do LTspice, CTR do rank A)", (-48, -80), (-48, 64))
 
 # RV1 - varistor
 _rv = [("1", 0, -48, "TOP", "1"), ("2", 0, 48, "BOTTOM", "2")]
@@ -193,8 +193,8 @@ P("C4", ["RC", "0"], "2.2n", "cap")
 P("C5", ["VCC", "0"], "220u", "polcap", "Rser=0.08")                    # Panasonic FR 220 uF/35 V
 P("C6", ["VCC", "0"], "100n", "cap")
 P("C7", ["VREF", "0"], "1u", "cap")
-P("R14", ["VREF", "COMP"], "4.7k", "res")
-P("C8", ["COMP", "0"], "1n", "cap")
+P("R14", ["VREF", "COMP"], "1.5k", "res")
+P("C8", ["COMP", "0"], "3.3n", "cap")
 P("D4", ["AUX", "D4_K"], "UF4004", "diode")
 P("R13", ["D4_K", "VCC"], "47", "res")
 # --- secundário
@@ -213,9 +213,9 @@ P("R17", ["U2_REF", "SGND"], "2.49k", "res")
 P("R18", ["U2_REF", "C14_2"], "21.5k", "res")
 P("C14", ["C14_2", "KA"], "270n", "cap")
 P("U2", ["KA", "SGND", "U2_REF"], "TL431", "TL431_TO92")
-P("R19", ["VO", "LEDA"], "2.74k", "res")
+P("R19", ["VO", "LEDA"], "866", "res")
 P("R20", ["LEDA", "KA"], "1k", "res")
-P("U3", ["LEDA", "KA", "0", "COMP"], "LTV817M_B", "LTV817")
+P("U3", ["LEDA", "KA", "0", "COMP"], "LTV817M_A", "LTV817")
 
 # mapeamento peça LTspice -> pinos do KiCad (para a conferência com 04_KiCad/netlist.net)
 KICAD_PINOS = {
@@ -376,9 +376,9 @@ FS = 64.7e3
 #   tensão do grampo (sqrt(Psnub x 9 k)) da simulação ajustada rev. B1 (03_Simulacao/runs/medidas.json, 23/11/2026);
 #   VCC, COMP, KA e LEDA (contra o SGND) do fim de uma primeira rodada deste esquemático. O KA importa: ele fixa a
 #   tensão inicial do C14 (integrador do compensador, R18·C14 = 5,8 ms); errado, a saída leva ~20 ms para acomodar.
-IC0 = {  # nome: (V(bulk), V(grampo) acima do bulk, V(vcc), V(comp), V(ka), V(leda))
-    "220V_100pct": (303.2, 109, 15.5, 3.22, 5.63, 6.64), "90V_100pct": (111.1, 117, 15.4, 3.38, 5.69, 6.70),
-    "264V_100pct": (366.0, 107, 15.5, 3.17, 5.61, 6.62), "264V_5pct": (370.5, 73, 12.1, 1.65, 5.09, 6.11)}
+IC0 = {  # nome: (V(bulk), V(grampo) acima do bulk, V(vcc), V(comp), V(ka), V(leda))  (rodada de 28/11, R19 866 Ω, opto rank A)
+    "220V_100pct": (303.2, 109, 15.9, 3.22, 8.31, 9.35), "90V_100pct": (111.1, 117, 15.9, 3.38, 8.39, 9.42),
+    "264V_100pct": (366.0, 107, 15.9, 3.17, 8.29, 9.32), "264V_5pct": (370.5, 73, 12.3, 1.68, 7.58, 8.62)}
 
 
 def caso(nome, vac, fl, carga, tstop, meas_from, partida=False, handoff=None, fase=0.0, rntc=1.9):

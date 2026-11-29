@@ -54,22 +54,22 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 
 | Grandeza | Teoria | Simulação ajustada | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
-| Vo média (V) | 12,044 | 12,060 | 12,046 | −0,1 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
-| Vo pico a pico, chaveamento (mV) | 2,6 | 4,2 | 3,5 | −17,2 % | depois do pós-filtro L2/C13 |
-| Vds máx. (V) | 444,6 (grampo, Llk 2 %) | 423,4 | 418,0 | −1,3 % | 64 % de 650 V; UF4007 da Vishay com recuperação reversa |
-| Ip pico (A) | 2,124 | 2,060 | 2,056 | −0,2 % |  |
-| Ip eficaz (A) | 0,456 | 0,447 | 0,454 | +1,5 % |  |
+| Vo média (V) | 12,044 | 12,068 | 12,049 | −0,2 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
+| Vo pico a pico, chaveamento (mV) | 2,6 | 5,2 | 3,2 | −38,8 % | depois do pós-filtro L2/C13 |
+| Vds máx. (V) | 444,6 (grampo, Llk 2 %) | 423,4 | 418,1 | −1,2 % | 64 % de 650 V; UF4007 da Vishay com recuperação reversa |
+| Ip pico (A) | 2,124 | 2,067 | 2,050 | −0,8 % |  |
+| Ip eficaz (A) | 0,456 | 0,448 | 0,454 | +1,4 % |  |
 | Is pico (A) | 12,7 | 13,7 | 16,0 | +17,0 % | pico curto no início da condução do D1: Cj do modelo ST com a dispersão do secundário |
 | Is eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % | a teoria integra o triângulo ideal no vale do bulk |
 | Tensão reversa do D1 (V) | 63,2 (sem oscilação) | 73,6 | 74,8 | +1,7 % | 50 % de 150 V |
-| VCC média (V) | 16,88 | 16,34 | 15,90 | −2,7 % |  |
-| VCOMP média (V) | não calculada | 3,21 | 3,22 | +0,5 % |  |
-| Pin (W) | 43,50 | 42,97 | 43,23 | +0,6 % |  |
-| Po (W) | 36,00 | 36,36 | 36,28 | −0,2 % |  |
-| Rendimento (%) | 82,8 | 84,6 | 83,9 | −0,7 p.p. |  |
-| P MOSFET (W) | 1,14 | 0,75 | 0,74 | −2,0 % | mesmo modelo do Q1 nas duas simulações |
+| VCC média (V) | 16,88 | 16,33 | 16,13 | −1,3 % |  |
+| VCOMP média (V) | não calculada | 3,21 | 3,22 | +0,4 % |  |
+| Pin (W) | 43,50 | 43,04 | 43,22 | +0,4 % |  |
+| Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
+| Rendimento (%) | 82,8 | 84,6 | 84,0 | −0,6 p.p. |  |
+| P MOSFET (W) | 1,14 | 0,75 | 0,74 | −2,2 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
-| P grampo RCD (W) | 2,02 (Vc fixo) | 1,35 | 1,20 | −11,1 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
+| P grampo RCD (W) | 2,02 (Vc fixo) | 1,35 | 1,20 | −11,2 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
 | f<sub>sw</sub> (kHz) | 64,72 | — | 64,72 | — | a simulação ajustada não mede f<sub>sw</sub> |
 | Vbulk mín. (V) | 300,3 | 298,7 | 298,3 | −0,1 % |  |
 | Vbulk máx. (V) | 307,5 | 307,3 | 307,1 | −0,1 % |  |
@@ -78,21 +78,21 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 
 | Grandeza | Teoria | Simulação ajustada | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
-| Vo média (V) | 12,044 | 12,060 | 12,046 | −0,1 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
-| Vo pico a pico, chaveamento (mV) | 2,6 | 5,2 | 3,1 | −39,8 % | depois do pós-filtro L2/C13 |
-| Vds máx. (V) | 506,8 (grampo, Llk 2 %) | 483,0 | 478,0 | −1,0 % | 74 % de 650 V; UF4007 da Vishay com recuperação reversa |
-| Ip pico (A) | 2,124 | 2,059 | 2,043 | −0,8 % |  |
-| Ip eficaz (A) | 0,414 | 0,409 | 0,416 | +1,6 % |  |
-| Is pico (A) | 12,7 | 13,6 | 15,8 | +15,9 % | pico curto no início da condução do D1: Cj do modelo ST com a dispersão do secundário |
+| Vo média (V) | 12,044 | 12,069 | 12,050 | −0,2 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
+| Vo pico a pico, chaveamento (mV) | 2,6 | 6,8 | 3,6 | −47,8 % | depois do pós-filtro L2/C13 |
+| Vds máx. (V) | 506,8 (grampo, Llk 2 %) | 483,2 | 478,1 | −1,1 % | 74 % de 650 V; UF4007 da Vishay com recuperação reversa |
+| Ip pico (A) | 2,124 | 2,062 | 2,047 | −0,7 % |  |
+| Ip eficaz (A) | 0,414 | 0,410 | 0,416 | +1,4 % |  |
+| Is pico (A) | 12,7 | 13,6 | 15,8 | +16,2 % | pico curto no início da condução do D1: Cj do modelo ST com a dispersão do secundário |
 | Is eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % | a teoria integra o triângulo ideal no vale do bulk |
-| Tensão reversa do D1 (V) | 73,6 (sem oscilação) | 86,0 | 87,3 | +1,5 % | 58 % de 150 V |
-| VCC média (V) | 16,88 | 16,37 | 15,92 | −2,7 % |  |
-| Pin (W) | 43,64 | 43,30 | 43,56 | +0,6 % |  |
-| Po (W) | 36,00 | 36,36 | 36,28 | −0,2 % |  |
-| Rendimento (%) | 82,5 | 84,0 | 83,3 | −0,7 p.p. |  |
-| P MOSFET (W) | 1,14 | 0,94 | 0,92 | −2,3 % | mesmo modelo do Q1 nas duas simulações |
+| Tensão reversa do D1 (V) | 73,6 (sem oscilação) | 85,9 | 87,3 | +1,6 % | 58 % de 150 V |
+| VCC média (V) | 16,88 | 16,36 | 16,14 | −1,3 % |  |
+| Pin (W) | 43,64 | 43,37 | 43,55 | +0,4 % |  |
+| Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
+| Rendimento (%) | 82,5 | 84,0 | 83,3 | −0,6 p.p. |  |
+| P MOSFET (W) | 1,14 | 0,94 | 0,92 | −2,5 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
-| P grampo RCD (W) | 2,02 (Vc fixo) | 1,30 | 1,16 | −10,9 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
+| P grampo RCD (W) | 2,02 (Vc fixo) | 1,30 | 1,16 | −11,0 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
 | Vbulk mín. (V) | 363,6 | 361,9 | 361,5 | −0,1 % |  |
 | Vbulk máx. (V) | 369,6 | 369,5 | 369,3 | −0,1 % |  |
 
@@ -100,45 +100,45 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 
 | Grandeza | Teoria | Simulação ajustada | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
-| Vo média (V) | 12,044 | 12,059 | 12,047 | −0,1 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
-| Vo pico a pico, chaveamento (mV) | 2,6 | 2,7 | 3,1 | +17,8 % | depois do pós-filtro L2/C13 |
-| Vds máx. (V) | 260,9 (grampo, Llk 2 %) | 247,6 | 242,1 | −2,2 % | 37 % de 650 V; UF4007 da Vishay com recuperação reversa |
-| Ip pico (A) | 2,124 | 2,052 | 2,125 | +3,6 % |  |
-| Ip eficaz (A) | 0,773 | 0,716 | 0,725 | +1,2 % |  |
-| Is pico (A) | 12,7 | 13,9 | 16,9 | +21,0 % | pico curto no início da condução do D1: Cj do modelo ST com a dispersão do secundário |
-| Is eficaz (A) | 5,42 | 4,87 | 4,91 | +0,7 % | a teoria integra o triângulo ideal no vale do bulk |
-| Tensão reversa do D1 (V) | 32,6 (sem oscilação) | 38,4 | 39,5 | +3,0 % | 26 % de 150 V |
-| VCC média (V) | 16,88 | 16,25 | 15,85 | −2,5 % |  |
-| Pin (W) | 44,04 | 44,30 | 44,53 | +0,5 % |  |
-| Po (W) | 36,00 | 36,36 | 36,28 | −0,2 % |  |
-| Rendimento (%) | 81,7 | 82,1 | 81,5 | −0,6 p.p. |  |
-| P MOSFET (W) | 0,98 | 0,48 | 0,48 | −0,7 % | mesmo modelo do Q1 nas duas simulações |
+| Vo média (V) | 12,044 | 12,067 | 12,049 | −0,1 % | TL431 da TI (2,4956 V); o ajustado tem transcondutância ideal |
+| Vo pico a pico, chaveamento (mV) | 2,6 | 3,0 | 3,4 | +14,9 % | depois do pós-filtro L2/C13 |
+| Vds máx. (V) | 260,9 (grampo, Llk 2 %) | 247,6 | 242,2 | −2,2 % | 37 % de 650 V; UF4007 da Vishay com recuperação reversa |
+| Ip pico (A) | 2,124 | 2,053 | 2,337 | +13,8 % |  |
+| Ip eficaz (A) | 0,773 | 0,717 | 0,725 | +1,0 % |  |
+| Is pico (A) | 12,7 | 13,9 | 16,9 | +20,9 % | pico curto no início da condução do D1: Cj do modelo ST com a dispersão do secundário |
+| Is eficaz (A) | 5,42 | 4,88 | 4,91 | +0,6 % | a teoria integra o triângulo ideal no vale do bulk |
+| Tensão reversa do D1 (V) | 32,6 (sem oscilação) | 38,4 | 39,5 | +2,9 % | 26 % de 150 V |
+| VCC média (V) | 16,88 | 16,25 | 16,11 | −0,8 % |  |
+| Pin (W) | 44,04 | 44,37 | 44,51 | +0,3 % |  |
+| Po (W) | 36,00 | 36,40 | 36,30 | −0,3 % |  |
+| Rendimento (%) | 81,7 | 82,0 | 81,6 | −0,5 p.p. |  |
+| P MOSFET (W) | 0,98 | 0,48 | 0,48 | −0,9 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,5 % | VF do modelo ST |
-| P grampo RCD (W) | 2,02 (Vc fixo) | 1,55 | 1,37 | −11,7 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
-| Vbulk mín. (V) | 104,1 | 103,8 | 103,4 | −0,4 % |  |
+| P grampo RCD (W) | 2,02 (Vc fixo) | 1,55 | 1,37 | −11,8 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
+| Vbulk mín. (V) | 104,1 | 103,7 | 103,4 | −0,4 % |  |
 | Vbulk máx. (V) | 124,0 | 124,2 | 123,9 | −0,2 % |  |
 
 ### 264 V~, carga leve 5 % (80 Ω)
 
 | Grandeza | Teoria | Simulação ajustada | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
-| Vo (V) | 12,044 | 12,058 | 12,047 | −0,1 % |  |
-| VCC média (V) | > 10,7 (UVLO desliga 7,6 V) | 12,46 | 12,38 | −0,7 % | o auxiliar mantém o VCC com 5 % de carga |
-| VCOMP (V) | não calculada | 1,648 | 1,649 | +0,0 % |  |
-| Ip pico (A) | 0,475 | 0,544 | 0,543 | −0,2 % | teoria: Ip ∝ √P |
-| Vds máx. (V) | — | 449,1 | 449,2 | +0,0 % |  |
-| Pin (W) | não calculado | 4,47 | 4,62 | +3,3 % | grampo e partida dominam as perdas |
-| Po (W) | 1,80 | 1,82 | 1,81 | −0,2 % |  |
-| P grampo (W) | não calculada | 0,62 | 0,61 | −1,0 % |  |
+| Vo (V) | 12,044 | 12,079 | 12,051 | −0,2 % |  |
+| VCC média (V) | > 10,7 (UVLO desliga 7,6 V) | 12,88 | 12,54 | −2,7 % | o auxiliar mantém o VCC com 5 % de carga |
+| VCOMP (V) | não calculada | 1,646 | 1,650 | +0,2 % |  |
+| Ip pico (A) | 0,475 | 0,529 | 0,546 | +3,2 % | teoria: Ip ∝ √P |
+| Vds máx. (V) | — | 449,2 | 449,2 | −0,0 % |  |
+| Pin (W) | não calculado | 4,35 | 4,63 | +6,4 % | grampo e partida dominam as perdas |
+| Po (W) | 1,80 | 1,82 | 1,82 | −0,5 % |  |
+| P grampo (W) | não calculada | 0,62 | 0,61 | −1,3 % |  |
 
 ### Partida a 90 V~ (carga plena; começa com o C1 carregado e VCC logo acima do UVLO)
 
 | Grandeza | Teoria | Simulação ajustada | Modelos dos fabricantes | Diferença | Comentário |
 |---|---|---|---|---|---|
 | VCC mínima na partida (V) | > 7,6 (UVLO desliga) | 8,31 | 8,35 | +0,5 % | o C5 segura o VCC até o auxiliar assumir (fig. 06) |
-| Tempo até Vo = 11,4 V (ms) | não calculado | 5,3 | 5,3 | +0,9 % | sem sobressinal; Vo máx. = 12,04 V |
-| Ip pico na partida (A) | 2,6 a 3,7 (limite 1 V / 0,34 Ω) | 3,06 | 3,09 | +1,1 % | limite de corrente do UC3845 |
-| Vds máx. na partida (V) | não calculada | 275,0 | 258,6 | −6,0 % |  |
+| Tempo até Vo = 11,4 V (ms) | não calculado | 8,7 | 8,1 | −7,1 % | sem sobressinal; Vo máx. = 11,96 V |
+| Ip pico na partida (A) | 2,6 a 3,7 (limite 1 V / 0,34 Ω) | 3,06 | 3,07 | +0,5 % | limite de corrente do UC3845 |
+| Vds máx. na partida (V) | não calculada | 265,8 | 252,0 | −5,2 % |  |
 
 ## 3. Correções que os modelos da TI precisaram
 
@@ -165,11 +165,11 @@ LTspice 26.1.1 em lote, com `.tran` de 5-10 ms de acomodação mais 1 ciclo da r
 
 | Caso | Tempo simulado | Tempo de execução |
 |---|---|---|
-| 220 V / 100 % | 21,7 ms | 4388 s |
-| 90 V / 100 % | 25,0 ms | 4404 s |
-| 264 V / 100 % | 21,7 ms | 4391 s |
-| 264 V / 5 % | 26,7 ms | 29 s |
-| partida 90 V | 25,0 ms | 48 s |
+| 220 V / 100 % | 21,7 ms | 575 s |
+| 90 V / 100 % | 25,0 ms | 603 s |
+| 264 V / 100 % | 21,7 ms | 582 s |
+| 264 V / 5 % | 26,7 ms | 562 s |
+| partida 90 V | 25,0 ms | 1263 s |
 
 Os três casos de plena carga rodaram em paralelo enquanto outra simulação do LTspice (interface gráfica) ocupava a CPU, por isso levaram mais de uma hora.
 O número de iterações foi o mesmo da rodada anterior (≈ 4,3 milhões), que levou 35-60 s por caso com a máquina livre.
@@ -206,18 +206,18 @@ As versões "tela de osciloscópio" dos mesmos sinais são `prints/a_*.png` a `p
 
 1. **Os modelos dos fabricantes confirmam a simulação ajustada.**
    - Tensões, correntes eficazes, perdas e rendimento ficam dentro de poucos por cento (tabelas da seção 2).
-   - A saída regula entre 12,046 e 12,047 V nos três extremos de rede e com 5 % de carga.
+   - A saída regula entre 12,049 e 12,051 V nos três extremos de rede e com 5 % de carga.
    - A f<sub>sw</sub> fica em 64,7 kHz, em MCD em todos os casos.
 2. **As diferenças vêm dos modelos dos diodos.**
    - O Schottky da ST tem C<sub>j</sub> maior: aparece um pico de corrente curto e oscilante no início da condução do D1 (Is pico +17,0 % a 220 V).
      A corrente eficaz e a perda praticamente não mudam: P(D1) = 2,06 W contra 2,04 W da teoria.
-   - O UF4007 da Vishay tem recuperação reversa de 185 ns: o pico de dreno fica 5 V abaixo e a perda no grampo −11,1 %.
-   - O TL431 da TI regula em 12,046 V, mais perto da teoria (12,044 V) que o modelo ajustado (12,060 V).
+   - O UF4007 da Vishay tem recuperação reversa de 185 ns: o pico de dreno fica 5 V abaixo e a perda no grampo −11,2 %.
+   - O TL431 da TI regula em 12,049 V, mais perto da teoria (12,044 V) que o modelo ajustado (12,068 V).
 3. **Nenhuma decisão de projeto muda.**
-   - O pior Vds fica em 478 V, 74 % dos 650 V do STF13N65M2. Na partida a 90 V o dreno chega a 259 V, longe do pior caso.
+   - O pior Vds fica em 478 V, 74 % dos 650 V do STF13N65M2. Na partida a 90 V o dreno chega a 252 V, longe do pior caso.
    - A tensão reversa do D1 fica em 87 V, 58 % de 150 V.
    - O R5//R6 dissipa menos do que o previsto: 1,2-1,4 W contra 2,02 W.
-   - O VCC fica em 12,4 V com carga leve e não cai abaixo de 8,35 V na partida.
+   - O VCC fica em 12,5 V com carga leve e não cai abaixo de 8,35 V na partida.
    - O dissipador do D1 (FK 224) foi dimensionado para 2,04 W; o modelo ST dá 2,06 W.
    - Na bancada, vale conferir a oscilação no início da condução do D1, que o RC R15/C9 amortece, com a ponta no TP10/anodo do D1.
 4. **Limitação**: o MOSFET e o UC3845 oficiais não convergiram no circuito completo do LTspice.

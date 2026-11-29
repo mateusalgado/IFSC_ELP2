@@ -152,7 +152,7 @@ def main():
 
     # ---- outros ----
     print("\n## Outros\n")
-    print("- VREF: 1 µF cerâmico ao GND junto ao pino (≥ 0,1 µF) ; VCC: 100 nF cerâmico + C_VCC ; VFB ao GND (amplificador de erro em saturação alta; o controle é feito pelo optoacoplador no pino COMP com pull-up de 4,7 kΩ ao VREF)")
+    print("- VREF: 1 µF cerâmico ao GND junto ao pino (≥ 0,1 µF) ; VCC: 100 nF cerâmico + C_VCC ; VFB ao GND (amplificador de erro em saturação alta; o controle é feito pelo optoacoplador no pino COMP com pull-up de 1,5 kΩ ao VREF; R14, R19 e C8 em compensador.py)")
     out["componentes"] = [
         dict(ref="U1", valor="UC3845", descricao="controlador PWM modo corrente, DIP-8", pn="TI UC3845AN / onsemi UC3845BNG", qtd=1),
         dict(ref="RT", valor=f"{RT/1e3:.2f} kΩ 1 %", descricao="resistor do oscilador", pn="", qtd=1),
@@ -169,7 +169,7 @@ def main():
         dict(ref="Rg", valor="10 Ω", descricao="resistor de gate", pn="", qtd=1),
         dict(ref="D_g", valor="1N4148", descricao="desligamento rápido do gate", pn="", qtd=1),
         dict(ref="R_gs", valor="10 kΩ", descricao="pull-down gate-source", pn="", qtd=1),
-        dict(ref="R_pu", valor="4,7 kΩ", descricao="pull-up COMP–VREF", pn="", qtd=1),
+        dict(ref="R_pu", valor="1,5 kΩ", descricao="pull-up COMP–VREF", pn="", qtd=1),
     ]
     save("uc3845", out)
 

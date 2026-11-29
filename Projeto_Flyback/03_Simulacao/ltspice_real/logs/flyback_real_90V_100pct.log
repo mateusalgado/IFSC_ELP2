@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
 Circuit: C:\Users\mateu\ELP2_sim_runs\REAL\flyback_real_90V_100pct.net
-Start Time: Mon Nov 23 22:43:29 2026
+Start Time: Sat Nov 28 01:48:59 2026
 Options:reltol=0.003 method=gear
 solver = Normal
 Maximum thread count: 20
@@ -9,8 +9,8 @@ temp = 27
 method = Gear
 reltol = 0.003
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 4393.370 seconds.
-Total iterations: 5413070
+Total elapsed time: 580.329 seconds.
+Total iterations: 5450833
 
 Files loaded:
 C:\Users\mateu\ELP2_sim_runs\REAL\flyback_real_90V_100pct.net
@@ -24,32 +24,32 @@ C:\Users\mateu\ELP2_sim_runs\REAL\modelos_proprios\ucc28c45_ltspice.lib
 C:\Users\mateu\ELP2_sim_runs\REAL\modelos_proprios\proprios.lib
 C:\Users\mateu\AppData\Local\LTspice\lib\sub\PC817.sub
 
-vo_avg: AVG(V(vo,sgnd))=12.0465892007 FROM 0.005 TO 0.025
-vo_pp: PP(V(vo,sgnd))=0.00314402580261 FROM 0.0237635 TO 0.025
-ripple_total: PP(V(vo,sgnd))=0.00422191619873 FROM 0.005 TO 0.025
-vo_min: MIN(V(vo,sgnd))=12.044500351 FROM 0.005 TO 0.025
-vo_max: MAX(V(vo,sgnd))=12.0487222672 FROM 0.005 TO 0.025
-vbulk_min: MIN(V(bulk))=103.36290741 FROM 0.005 TO 0.025
-vbulk_max: MAX(V(bulk))=123.862220764 FROM 0.005 TO 0.025
-ip_pk: MAX(Ix(T1:P1))=2.12505125999 FROM 0.005 TO 0.025
-ip_rms: RMS(Ix(T1:P1))=0.724924509313 FROM 0.005 TO 0.025
-is_pk: MAX(-Ix(D1:2))=16.857131958 FROM 0.005 TO 0.025
-is_rms: RMS(Ix(D1:2))=4.90833927116 FROM 0.005 TO 0.025
-is_avg: AVG(-Ix(D1:2))=3.01659584912 FROM 0.005 TO 0.025
-vds_max: MAX(V(drain,sw))=242.059830337 FROM 0.005 TO 0.025
-vd_min: MIN(V(t1_s2,d1_k))=-39.5461330414 FROM 0.005 TO 0.025
-vcc_avg: AVG(V(vcc))=15.8460463997 FROM 0.005 TO 0.025
-vcc_min: MIN(V(vcc))=15.5539340973 FROM 0.005 TO 0.025
-vcc_max: MAX(V(vcc))=16.0445175171 FROM 0.005 TO 0.025
-vcomp_avg: AVG(V(comp))=3.378622912 FROM 0.005 TO 0.025
-vgs_max: MAX(V(gate,sw))=14.4868459851 FROM 0.005 TO 0.025
-vcs_max: MAX(V(cs))=0.684300363064 FROM 0.005 TO 0.025
-iin_rms: RMS(I(VREDE))=0.811647018118 FROM 0.005 TO 0.025
-pin: AVG(-V(j1_1,j1_2)*I(VREDE))=44.5307477013 FROM 0.005 TO 0.025
-po: AVG(V(vo,sgnd)*I(RCARGA))=36.280078007 FROM 0.005 TO 0.025
-pmos: AVG(V(drain,sw)*Ix(Q1:drain))=0.478389190438 FROM 0.005 TO 0.025
-pdiode: AVG(-V(t1_s2,d1_k)*Ix(D1:2))=2.06081058914 FROM 0.005 TO 0.025
-psnub: AVG(V(bulk,d2_k)*(I(R5)+I(R6)))=1.36895111529 FROM 0.005 TO 0.025
-tsw10=0.000154511424084 FROM 0.0243862941711 TO 0.0245408055952
-fsw: 10/Tsw10=64720.1335389
-eff: Po/Pin=0.814719713451
+vo_avg: AVG(V(vo,sgnd))=12.0494864993 FROM 0.005 TO 0.025
+vo_pp: PP(V(vo,sgnd))=0.00340795516968 FROM 0.0237635 TO 0.025
+ripple_total: PP(V(vo,sgnd))=0.00569081306458 FROM 0.005 TO 0.025
+vo_min: MIN(V(vo,sgnd))=12.046759367 FROM 0.005 TO 0.025
+vo_max: MAX(V(vo,sgnd))=12.0524501801 FROM 0.005 TO 0.025
+vbulk_min: MIN(V(bulk))=103.377693176 FROM 0.005 TO 0.025
+vbulk_max: MAX(V(bulk))=123.867164612 FROM 0.005 TO 0.025
+ip_pk: MAX(Ix(T1:P1))=2.33708763123 FROM 0.005 TO 0.025
+ip_rms: RMS(Ix(T1:P1))=0.724670239029 FROM 0.005 TO 0.025
+is_pk: MAX(-Ix(D1:2))=16.8586711884 FROM 0.005 TO 0.025
+is_rms: RMS(Ix(D1:2))=4.91013831778 FROM 0.005 TO 0.025
+is_avg: AVG(-Ix(D1:2))=3.01784505453 FROM 0.005 TO 0.025
+vds_max: MAX(V(drain,sw))=242.178555798 FROM 0.005 TO 0.025
+vd_min: MIN(V(t1_s2,d1_k))=-39.4750003815 FROM 0.005 TO 0.025
+vcc_avg: AVG(V(vcc))=16.1115025714 FROM 0.005 TO 0.025
+vcc_min: MIN(V(vcc))=15.9551258087 FROM 0.005 TO 0.025
+vcc_max: MAX(V(vcc))=16.2091598511 FROM 0.005 TO 0.025
+vcomp_avg: AVG(V(comp))=3.37785953716 FROM 0.005 TO 0.025
+vgs_max: MAX(V(gate,sw))=14.65207469 FROM 0.005 TO 0.025
+vcs_max: MAX(V(cs))=0.684403300285 FROM 0.005 TO 0.025
+iin_rms: RMS(I(VREDE))=0.811278448448 FROM 0.005 TO 0.025
+pin: AVG(-V(j1_1,j1_2)*I(VREDE))=44.5065135332 FROM 0.005 TO 0.025
+po: AVG(V(vo,sgnd)*I(RCARGA))=36.297531535 FROM 0.005 TO 0.025
+pmos: AVG(V(drain,sw)*Ix(Q1:drain))=0.478091575189 FROM 0.005 TO 0.025
+pdiode: AVG(-V(t1_s2,d1_k)*Ix(D1:2))=2.06174689315 FROM 0.005 TO 0.025
+psnub: AVG(V(bulk,d2_k)*(I(R5)+I(R6)))=1.37073066576 FROM 0.005 TO 0.025
+tsw10=0.00015451087072 FROM 0.0243862944679 TO 0.0245408053386
+fsw: 10/Tsw10=64720.3653272
+eff: Po/Pin=0.815555491849

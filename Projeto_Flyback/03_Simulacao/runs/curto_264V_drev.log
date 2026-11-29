@@ -1,6 +1,6 @@
 LTspice 26.1.1 for Windows
-Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B1\curto_264V_drev.net
-Start Time: Mon Nov 23 22:14:09 2026
+Circuit: C:\Users\mateu\ELP2_sim_runs\REV_B\curto_264V_drev.net
+Start Time: Sat Nov 28 00:10:44 2026
 Options:reltol=0.005 abstol=1e-8 vntol=1e-5 method=gear itl4=50 gmin=1e-10
 solver = Normal
 Maximum thread count: 20
@@ -12,76 +12,76 @@ abstol = 1e-08
 reltol = 0.005
 volttol = 1e-05
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 100.069 seconds.
-Total iterations: 17961192
+Total elapsed time: 103.199 seconds.
+Total iterations: 17908778
 
 Files loaded:
-C:\Users\mateu\ELP2_sim_runs\REV_B1\curto_264V_drev.net
+C:\Users\mateu\ELP2_sim_runs\REV_B\curto_264V_drev.net
 
-vo_avg: AVG(V(vo,sgnd))=3.76978656741 FROM 0.06 TO 0.12
-vo_pp: PP(V(vo,sgnd))=0.00916313705966 FROM 0.11938195 TO 0.12
-vo_min: MIN(V(vo,sgnd))=0.0883565421973 FROM 0.06 TO 0.12
-vo_max: MAX(V(vo,sgnd))=12.0599746203 FROM 0.06 TO 0.12
-vbulk_min: MIN(V(bulk))=359.367767334 FROM 0.06 TO 0.12
-vbulk_max: MAX(V(bulk))=370.483276367 FROM 0.06 TO 0.12
-ip_pk: MAX(I(L_p))=6.46123743057 FROM 0.06 TO 0.12
-ip_rms: RMS(I(L_p))=0.533975460722 FROM 0.06 TO 0.12
-is_pk: MAX(I(D_out))=45.4286766052 FROM 0.06 TO 0.12
-is_rms: RMS(I(D_out))=16.6978202322 FROM 0.06 TO 0.12
-is_avg: AVG(I(D_out))=14.5734438047 FROM 0.06 TO 0.12
-ic1_rms: RMS(I(C_o1))=11.4879526551 FROM 0.06 TO 0.12
-vds_max: MAX(V(drain,sw))=577.2343131 FROM 0.06 TO 0.12
-vd_min: MIN(V(secn,vout))=-85.6177816391 FROM 0.06 TO 0.12
-vcc_avg: AVG(V(vcc))=15.4075032457 FROM 0.06 TO 0.12
-vcc_min: MIN(V(vcc))=14.6546087265 FROM 0.06 TO 0.12
-vcc_ini: V(vcc)=16.3957386017 at 0.06
-vcc_fim: V(vcc)=15.4634485245 at 0.12
-vcomp_avg: AVG(V(comp))=4.50935261103 FROM 0.06 TO 0.12
-iin_rms: RMS(I(V_ac))=0.347873031333 FROM 0.06 TO 0.12
-iin_pk: MAX(-I(V_ac))=1.9702218771 FROM 0.06 TO 0.12
-pin: AVG(-V(L,N)*I(V_ac))=36.9146539197 FROM 0.06 TO 0.12
-po: AVG(V(vo,sgnd)*I(Rload))=10.3669637569 FROM 0.06 TO 0.12
-pmos: AVG(V(drain,sw)*Id(M1))=1.69358188688 FROM 0.06 TO 0.12
-pdiode: AVG(V(secn,vout)*I(D_out))=10.9010030391 FROM 0.06 TO 0.12
-psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.64040889771 FROM 0.06 TO 0.12
-pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.166924072149 FROM 0.06 TO 0.12
-ic_bulk_rms: RMS(I(C_bulk))=0.59198169403 FROM 0.06 TO 0.12
-vdrv_avg: AVG(V(drv))=0.707866434953 FROM 0.06 TO 0.12
-ripple_total: PP(V(vo,sgnd))=11.9716180781 FROM 0.06 TO 0.12
-iq_falha: MAX(Id(M1))=6.46121883392 FROM 0.06 TO 0.1
-id_falha: MAX(I(D_out))=45.4286766052 FROM 0.06 TO 0.1
-vds_falha: MAX(V(drain,sw))=577.2343131 FROM 0.06 TO 0.1
-vcc_falha: MIN(V(vcc))=14.7917890549 FROM 0.06 TO 0.1
-iq_aplic: MAX(Id(M1))=6.46121883392 FROM 0.06 TO 0.062
-ip_aplic: MAX(I(L_p))=6.46123743057 FROM 0.06 TO 0.062
-id1_aplic: MAX(I(D_out))=45.4286766052 FROM 0.06 TO 0.062
-id1rms_aplic: RMS(I(D_out))=21.6511464324 FROM 0.06 TO 0.062
-vds_aplic: MAX(V(drain,sw))=577.2343131 FROM 0.06 TO 0.062
-vccmin_aplic: MIN(V(vcc))=16.3186130524 FROM 0.06 TO 0.062
-vomax_aplic: MAX(V(vo,sgnd))=12.0599746203 FROM 0.06 TO 0.062
-pd1_aplic: AVG(V(secn,vout)*I(D_out))=15.9496968976 FROM 0.06 TO 0.062
-vbanco_min_aplic: MIN(V(vout,sgnd))=-1.42598010715 FROM 0.06 TO 0.062
-il2max_aplic: MAX(I(L_pos))=225.120483398 FROM 0.06 TO 0.062
-psnub_aplic: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=2.14906045032 FROM 0.06 TO 0.062
-iq_sust: MAX(Id(M1))=3.77208948135 FROM 0.062 TO 0.1
-ip_sust: MAX(I(L_p))=3.77209496498 FROM 0.062 TO 0.1
-id1_sust: MAX(I(D_out))=27.0656299591 FROM 0.062 TO 0.1
-id1rms_sust: RMS(I(D_out))=19.6932578391 FROM 0.062 TO 0.1
-vds_sust: MAX(V(drain,sw))=501.733025042 FROM 0.062 TO 0.1
-vccmin_sust: MIN(V(vcc))=14.7917890549 FROM 0.062 TO 0.1
-vomax_sust: MAX(V(vo,sgnd))=0.195629223206 FROM 0.062 TO 0.1
-pd1_sust: AVG(V(secn,vout)*I(D_out))=14.6685962942 FROM 0.062 TO 0.1
-vbanco_min_sust: MIN(V(vout,sgnd))=0.240066436225 FROM 0.062 TO 0.1
-il2max_sust: MAX(I(L_pos))=19.6141281128 FROM 0.062 TO 0.1
-psnub_sust: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.72672989686 FROM 0.062 TO 0.1
-iq_rec: MAX(Id(M1))=3.7208507061 FROM 0.1 TO 0.12
-ip_rec: MAX(I(L_p))=3.72084498405 FROM 0.1 TO 0.12
-id1_rec: MAX(I(D_out))=26.6141719818 FROM 0.1 TO 0.12
-id1rms_rec: RMS(I(D_out))=7.26002886723 FROM 0.1 TO 0.12
-vds_rec: MAX(V(drain,sw))=519.639355345 FROM 0.1 TO 0.12
-vccmin_rec: MIN(V(vcc))=14.6546087265 FROM 0.1 TO 0.12
-vomax_rec: MAX(V(vo,sgnd))=11.9918459982 FROM 0.1 TO 0.12
-pd1_rec: AVG(V(secn,vout)*I(D_out))=3.23770646919 FROM 0.1 TO 0.12
-vbanco_min_rec: MIN(V(vout,sgnd))=0.249087203632 FROM 0.1 TO 0.12
-il2max_rec: MAX(I(L_pos))=19.3368625641 FROM 0.1 TO 0.12
-psnub_rec: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.42553384418 FROM 0.1 TO 0.12
+vo_avg: AVG(V(vo,sgnd))=3.69360193243 FROM 0.06 TO 0.12
+vo_pp: PP(V(vo,sgnd))=0.0145478422928 FROM 0.11938195 TO 0.12
+vo_min: MIN(V(vo,sgnd))=0.0888753749314 FROM 0.06 TO 0.12
+vo_max: MAX(V(vo,sgnd))=12.067887062 FROM 0.06 TO 0.12
+vbulk_min: MIN(V(bulk))=359.352386475 FROM 0.06 TO 0.12
+vbulk_max: MAX(V(bulk))=370.474121094 FROM 0.06 TO 0.12
+ip_pk: MAX(I(L_p))=6.47169542313 FROM 0.06 TO 0.12
+ip_rms: RMS(I(L_p))=0.529747928376 FROM 0.06 TO 0.12
+is_pk: MAX(I(D_out))=45.1182670593 FROM 0.06 TO 0.12
+is_rms: RMS(I(D_out))=16.6778442366 FROM 0.06 TO 0.12
+is_avg: AVG(I(D_out))=14.5449968073 FROM 0.06 TO 0.12
+ic1_rms: RMS(I(C_o1))=11.4806375192 FROM 0.06 TO 0.12
+vds_max: MAX(V(drain,sw))=577.904181705 FROM 0.06 TO 0.12
+vd_min: MIN(V(secn,vout))=-85.4839715958 FROM 0.06 TO 0.12
+vcc_avg: AVG(V(vcc))=15.3369394646 FROM 0.06 TO 0.12
+vcc_min: MIN(V(vcc))=14.6237516403 FROM 0.06 TO 0.12
+vcc_ini: V(vcc)=16.3651161194 at 0.06
+vcc_fim: V(vcc)=15.2642774582 at 0.12
+vcomp_avg: AVG(V(comp))=4.49415528415 FROM 0.06 TO 0.12
+iin_rms: RMS(I(V_ac))=0.342218824851 FROM 0.06 TO 0.12
+iin_pk: MAX(-I(V_ac))=1.87777471542 FROM 0.06 TO 0.12
+pin: AVG(-V(L,N)*I(V_ac))=36.3611762297 FROM 0.06 TO 0.12
+po: AVG(V(vo,sgnd)*I(Rload))=9.92567033441 FROM 0.06 TO 0.12
+pmos: AVG(V(drain,sw)*Id(M1))=1.68221477453 FROM 0.06 TO 0.12
+pdiode: AVG(V(secn,vout)*I(D_out))=10.8786163306 FROM 0.06 TO 0.12
+psnub: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.62043883408 FROM 0.06 TO 0.12
+pbr: AVG(V(L2,bulk)*I(D_br1)+V(N,bulk)*I(D_br2)+-V(L2)*I(D_br3)-V(N)*I(D_br4))=0.16415823966 FROM 0.06 TO 0.12
+ic_bulk_rms: RMS(I(C_bulk))=0.58821306448 FROM 0.06 TO 0.12
+vdrv_avg: AVG(V(drv))=0.694583884821 FROM 0.06 TO 0.12
+ripple_total: PP(V(vo,sgnd))=11.9790116871 FROM 0.06 TO 0.12
+iq_falha: MAX(Id(M1))=6.4716963768 FROM 0.06 TO 0.1
+id_falha: MAX(I(D_out))=45.1182670593 FROM 0.06 TO 0.1
+vds_falha: MAX(V(drain,sw))=577.904181705 FROM 0.06 TO 0.1
+vcc_falha: MIN(V(vcc))=14.7610588074 FROM 0.06 TO 0.1
+iq_aplic: MAX(Id(M1))=6.4716963768 FROM 0.06 TO 0.062
+ip_aplic: MAX(I(L_p))=6.47169542313 FROM 0.06 TO 0.062
+id1_aplic: MAX(I(D_out))=45.1182670593 FROM 0.06 TO 0.062
+id1rms_aplic: RMS(I(D_out))=21.6767997028 FROM 0.06 TO 0.062
+vds_aplic: MAX(V(drain,sw))=577.904181705 FROM 0.06 TO 0.062
+vccmin_aplic: MIN(V(vcc))=16.2880344391 FROM 0.06 TO 0.062
+vomax_aplic: MAX(V(vo,sgnd))=12.067887062 FROM 0.06 TO 0.062
+pd1_aplic: AVG(V(secn,vout)*I(D_out))=15.9674941657 FROM 0.06 TO 0.062
+vbanco_min_aplic: MIN(V(vout,sgnd))=-1.42545495342 FROM 0.06 TO 0.062
+il2max_aplic: MAX(I(L_pos))=225.236801147 FROM 0.06 TO 0.062
+psnub_aplic: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=2.15199970899 FROM 0.06 TO 0.062
+iq_sust: MAX(Id(M1))=3.77102160454 FROM 0.062 TO 0.1
+ip_sust: MAX(I(L_p))=3.77104020119 FROM 0.062 TO 0.1
+id1_sust: MAX(I(D_out))=27.0017662048 FROM 0.062 TO 0.1
+id1rms_sust: RMS(I(D_out))=19.685391632 FROM 0.062 TO 0.1
+vds_sust: MAX(V(drain,sw))=501.243184179 FROM 0.062 TO 0.1
+vccmin_sust: MIN(V(vcc))=14.7610588074 FROM 0.062 TO 0.1
+vomax_sust: MAX(V(vo,sgnd))=0.195456898364 FROM 0.062 TO 0.1
+pd1_sust: AVG(V(secn,vout)*I(D_out))=14.6616428393 FROM 0.062 TO 0.1
+vbanco_min_sust: MIN(V(vout,sgnd))=0.241739991601 FROM 0.062 TO 0.1
+il2max_sust: MAX(I(L_pos))=19.5968608856 FROM 0.062 TO 0.1
+psnub_sust: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.72418390283 FROM 0.062 TO 0.1
+iq_rec: MAX(Id(M1))=3.74641299248 FROM 0.1 TO 0.12
+ip_rec: MAX(I(L_p))=3.74640774727 FROM 0.1 TO 0.12
+id1_rec: MAX(I(D_out))=26.7155056 FROM 0.1 TO 0.12
+id1rms_rec: RMS(I(D_out))=7.15438869444 FROM 0.1 TO 0.12
+vds_rec: MAX(V(drain,sw))=515.743447917 FROM 0.1 TO 0.12
+vccmin_rec: MIN(V(vcc))=14.6237516403 FROM 0.1 TO 0.12
+vomax_rec: MAX(V(vo,sgnd))=11.8998215595 FROM 0.1 TO 0.12
+pd1_rec: AVG(V(secn,vout)*I(D_out))=3.18197818146 FROM 0.1 TO 0.12
+vbanco_min_rec: MIN(V(vout,sgnd))=0.249309990613 FROM 0.1 TO 0.12
+il2max_rec: MAX(I(L_pos))=19.4180240631 FROM 0.1 TO 0.12
+psnub_rec: AVG(V(snub,bulk)*V(snub,bulk)/9000.0)=1.3701671161 FROM 0.1 TO 0.12

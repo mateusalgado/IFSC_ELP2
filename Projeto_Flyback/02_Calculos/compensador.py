@@ -21,8 +21,18 @@ VREF_431 = 2.495
 CTR = 1.0            # LTV-817M rank A (CTR 0,8-1,6, Lite-On DS-70-96-0016); projeto no valor central, verificado em 0,5 e 1,6
 CTR_RANK_B_MAX = 2.6 # rank B (1,3-2,6): verificado so para justificar a escolha do rank A
 RZ_ADOTADO = 21.5e3  # R18: valor E96 usado no esquematico/BOM; o calculo da ~21 k
-RPU = 4.7e3          # pull-up COMP-VREF (Ohm)
-CP = 1.0e-9          # capacitor no COMP (polo de alta frequencia junto com Cce do opto ~ 1 nF)
+# Rev. B1 (27/11/2026, verificacao por bloco): com VFB aterrado o amplificador de erro do UC3845 fica saturado em
+# nivel alto e FORNECE ~1 mA ao COMP (onsemi/ST: -0,5 min / -1,0 tip. mA, sem maximo). O opto precisa absorver essa
+# corrente mais a do pull-up. Com 4,7 k / 2,74 k o LED recebia no maximo 1,85 mA e, com o CTR minimo do rank A, a saida
+# saia de regulacao em carga leve (LTspice com modelos dos fabricantes: 12,61 V a 264 V~/5 %). Os tres valores foram
+# escalados juntos (R14 e R19 por 0,32, C8 por 3,3): o ganho CTR*Rpu/Rled e o polo Rpu*Cp ficam iguais, a malha e a
+# mesma e a corrente disponivel no LED passa a ~8 mA.
+RPU = 1.5e3          # pull-up COMP-VREF (Ohm), R14
+CP = 3.3e-9          # capacitor no COMP (polo de alta frequencia), C8
+GANHO_OPTO = 4.7 / 2.74   # Rpu/Rled do projeto original (margens de estabilidade ja verificadas): mantido
+I_EA_SRC = 1.0e-3    # corrente de fonte do amplificador de erro com VFB aterrado (tipica onsemi/ST; TI 0,8 mA)
+VCOMP_MIN = 1.4      # COMP no limiar de razao ciclica zero (2 diodos), carga minima
+CTR_MIN_EF = 0.8 * 0.85 * 0.8   # rank A minimo x CTR relativo a IF ~2 mA (modelo PC817) x envelhecimento/temperatura
 VF_LED = 1.2
 I_DIV = 1.0e-3       # corrente no divisor
 FC_ALVO = 800.0     # Hz
@@ -79,12 +89,17 @@ def main():
     Rb = e96(VREF_431 / I_DIV); Ra = e96((VO - VREF_431) / (VREF_431 / Rb))
     vo_real = VREF_431 * (1 + Ra / Rb)
     print(f"## Divisor de realimentação\n\n- Rb = **{Rb/1e3:.2f} kΩ**, Ra = **{Ra/1e3:.2f} kΩ** (1 %) → Vo = 2,495·(1 + Ra/Rb) = **{vo_real:.2f} V**")
-    # LED: corrente maxima quando TL431 satura em Vka = 2,5 V
-    i_led_max = 3.0e-3
-    Rled = e96((VO - VF_LED - 2.5) / i_led_max)
+    # LED: R_LED pelo ganho do opto mantido (CTR*Rpu/Rled) e conferencia da corrente disponivel x necessaria
+    Rled = e96(RPU / GANHO_OPTO)
     i_bias = VF_LED / R_BIAS
-    print(f"- R_LED = **{Rled:.0f} Ω** → I_LED máx = {(VO-VF_LED-2.5)/Rled*1e3:.1f} mA (Vka = 2,5 V) ; R_bias = {R_BIAS/1e3:.0f} kΩ em paralelo com o LED → I_ka ≥ {i_bias*1e3:.1f} mA (TL431 exige ≥ 1 mA)")
-    print(f"- COMP: pull-up R_pu = {RPU/1e3:.1f} kΩ ao VREF ; C_p = {CP*1e9:.0f} nF (polo em {1/(2*math.pi*RPU*CP)/1e3:.1f} kHz) ; LTV-817M CTR = {CTR} (rank A, 0,8–1,6)\n")
+    i_disp = (vo_real - VREF_431 - VF_LED) / Rled - VF_LED / R_BIAS
+    i_nec = ((5.0 - VCOMP_MIN) / RPU + I_EA_SRC) / CTR_MIN_EF
+    print(f"- R_LED = **{Rled:.0f} Ω** (R19) e R_pu = **{RPU/1e3:.1f} kΩ** (R14): Rpu/Rled = {RPU/Rled:.3f} (mesmo ganho do opto do projeto anterior, 4,7 k/2,74 k = {GANHO_OPTO:.3f})")
+    print(f"- Corrente que R19 entrega ao LED (TL431 em Vka = 2,5 V, R_bias em paralelo): I_LED = (Vo − 2,495 − VF)/R_LED − VF/R_bias = {i_disp*1e3:.2f} mA ; "
+          f"corrente que o opto precisa absorver com COMP = {VCOMP_MIN} V: (5 − {VCOMP_MIN})/R_pu + I_AE = {((5-VCOMP_MIN)/RPU + I_EA_SRC)*1e3:.2f} mA → com CTR mínimo efetivo {CTR_MIN_EF:.2f}: "
+          f"I_LED necessária = {i_nec*1e3:.2f} mA → folga {i_disp/i_nec:.2f}")
+    print(f"- R_bias = {R_BIAS/1e3:.0f} kΩ em paralelo com o LED → I_ka ≥ {i_bias*1e3:.1f} mA (TL431A: I_mín ≤ 0,6 mA; recomendado ≥ 1 mA)")
+    print(f"- COMP: pull-up R_pu = {RPU/1e3:.1f} kΩ ao VREF ; C_p = {CP*1e9:.1f} nF (polo em {1/(2*math.pi*RPU*CP)/1e3:.1f} kHz) ; LTV-817M CTR = {CTR} (rank A, 0,8–1,6)\n")
 
     # planta em plena carga e em 10 %
     f = np.logspace(0, 5, 2000)
@@ -146,6 +161,7 @@ def main():
     print("- Observação: em 90 VAC/plena carga o conversor entra levemente em MCC (D ≈ 0,44 < 0,5): o ganho da planta cai e surge o zero no semiplano direito em alta frequência (> 10 kHz, fora da banda); a simulação em LTspice verifica o degrau de carga nessa condição.")
     save("compensador", dict(Ra=Ra, Rb=Rb, Rled=Rled, R_bias=R_BIAS, Rz=Rz, Cz=Cz, Rpu=RPU, Cp=CP, CTR=CTR, fc_alvo=FC_ALVO, vo_real=vo_real, margens=res,
                              Rz_calc=Rz_calc, fz=1 / (2 * math.pi * Rz * Cz), margens_rank_B_ctr2_6=rank_b,
+                             opto=dict(i_disp=i_disp, i_nec=i_nec, folga=i_disp / i_nec, I_EA=I_EA_SRC, CTR_min_ef=CTR_MIN_EF, Vcomp_min=VCOMP_MIN),
                              componentes=[
                                  dict(ref="U2", valor="TL431", descricao="referência ajustável 2,495 V, TO-92", pn="TI TL431ACLP / onsemi TL431BCLPG", qtd=1),
                                  dict(ref="U3", valor="LTV-817M rank A", descricao="optoacoplador CTR 80–160 % (rank A), terminais 10,16 mm", pn="Lite-On LTV-817M (rank A)", qtd=1),

@@ -372,7 +372,7 @@ val.update({
     "real_ip_220": f(r220.get("ip_pk")), "real_vd1_220": f(-r220.get("vd_min", 0), 0), "real_vd1_264": f(-g(real, "264V_100pct", "vd_min", default=0), 0),
     "real_vo_220": f(r220.get("vo_avg"), 3), "real_vopp_220": f(1e3 * r220.get("vo_pp", 0), 1), "real_rip_220": f(1e3 * r220.get("ripple_total", 0), 1),
     "real_vb90_min": f(g(real, "90V_100pct", "vbulk_min"), 1), "real_vb90_rip": f(g(real, "90V_100pct", "vbulk_max", default=0) - g(real, "90V_100pct", "vbulk_min", default=0), 1),
-    "real_t_vo11": f(1e3 * rp.get("t_vo11", 0), 1), "real_vcc_part": f(rp.get("vcc_min_partida"), 2), "real_ip_part": f(rp.get("ip_partida")), "real_vds_part": f(rp.get("vds_partida"), 0),
+    "real_t_vo11": f(1e3 * rp.get("t_vo11", 0), 1), "real_vo_part_fim": f(rp.get("vo_max"), 2),"real_vcc_part": f(rp.get("vcc_min_partida"), 2), "real_ip_part": f(rp.get("ip_partida")), "real_vds_part": f(rp.get("vds_partida"), 0),
     "real_vcomp5": f(g(real, "264V_5pct", "vcomp_avg"), 2), "real_vcc5": f(g(real, "264V_5pct", "vcc_avg"), 1), "real_vcomp_220": f(r220.get("vcomp_avg"), 2),
     "real_eta_220": f(100 * r220["po"] / r220["pin"], 1) if "pin" in r220 else "-", "real_fsw": f(r220.get("fsw", 0) / 1e3, 1),
     "aj_t_vo11": f(tp.get("t_vo_11v4_ms"), 1), "aj_vcc_part": f(tp.get("vcc_min"), 2), "aj_ip_part": f(tp.get("ip_max")),
@@ -392,6 +392,22 @@ val.update({
     "pcb_dist_hvmv": dist("HV x MV"), "pcb_dist_mvlv": dist("MV x LV"), "pcb_dist_lvlv": dist("LV x LV"),
     "pcb_l_drain": f(g(ml, "comprimento_mm", "/DRAIN"), 1), "pcb_l_cs": f(g(ml, "comprimento_mm", "/CS"), 1), "pcb_l_gate": f(g(ml, "comprimento_mm", "/GATE"), 1),
     "pcb_qd_t1": f(g(ml, "distancias_mm", "Q1.D (dreno) -> T1.3, linha reta"), 1),
+})
+# ---- verificacao por bloco (02_Calculos/verificacao_blocos.py, 27/11/2026)
+ve = J_opc(R / "verificacao.json", {})
+op = ve.get("opto", {})
+import math as _m
+_vpk = 264 * _m.sqrt(2)
+_tau = 940e3 * (em["C_X"] + em["C_X2"])
+_ilf = en["pontos"]["90V_50Hz"]["i_cap_rms"]
+_p = fb["pontos"]["90V_100%"]
+_ihf = _m.sqrt(_p["Ip_rms"] ** 2 - _p["Ip_avg"] ** 2)
+val.update({
+    "rled_ohm": f"{cp['Rled']:.0f}", "ctr_min_ef": f(op.get("ctr_ef"), 2), "i_led_nec": f(1e3 * op["i_nec"]) if op else "-",
+    "i_led_disp": f(1e3 * op["i_disp"]) if op else "-", "folga_opto": f(op.get("folga")), "folga_opto_ant": f(op.get("folga_ant")),
+    "i_led_disp_ant": f(1e3 * op["i_disp_ant"]) if op else "-", "i_led_nec_ant": f(1e3 * op["i_nec_ant"]) if op else "-",
+    "y_fuga": f(2 * _m.pi * 60 * 2.2e-9 * 1.1 * 264 * 1e3, 2), "t_desc_x": f(_tau * _m.log(_vpk / 60), 2),
+    "c1_uso": f"{100 * _m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03:.0f}",
 })
 # esquematicos largos: copia girada 90 graus (pagina inteira em retrato, para ficarem legiveis no PDF A4)
 try:

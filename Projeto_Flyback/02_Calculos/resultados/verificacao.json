@@ -1,0 +1,266 @@
+{
+  "itens": [
+    {
+      "bloco": "1. Entrada e proteções",
+      "refs": "J1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "1. Entrada e proteções",
+      "refs": "F1",
+      "situacao": "⚠ ajustar",
+      "acao": "F1 = Littelfuse 383 (38312000000); soquete só até 250 V~"
+    },
+    {
+      "bloco": "1. Entrada e proteções",
+      "refs": "RT1",
+      "situacao": "⚠ ajustar",
+      "acao": "decidir: SL10 10003 (muda footprint) ou limitar a 230 V~"
+    },
+    {
+      "bloco": "1. Entrada e proteções",
+      "refs": "RV1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "2. Filtro de EMI",
+      "refs": "CX1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "2. Filtro de EMI",
+      "refs": "L1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "2. Filtro de EMI",
+      "refs": "CX2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "2. Filtro de EMI",
+      "refs": "R1, R2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "2. Filtro de EMI",
+      "refs": "CY1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "3. Retificador e barramento",
+      "refs": "BR1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "3. Retificador e barramento",
+      "refs": "C1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "R3, R4",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "C5",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "C6",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "D4",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "R13",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "4. Partida e alimentação do UC3845",
+      "refs": "T1 (auxiliar)",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "5. Oscilador e referência",
+      "refs": "R12, C4",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "5. Oscilador e referência",
+      "refs": "C7",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "6. Chave e acionamento",
+      "refs": "Q1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "6. Chave e acionamento",
+      "refs": "HS1",
+      "situacao": "⚠ ajustar",
+      "acao": "conferir variante e fixação do FK 224"
+    },
+    {
+      "bloco": "6. Chave e acionamento",
+      "refs": "R7",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "6. Chave e acionamento",
+      "refs": "D3",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "6. Chave e acionamento",
+      "refs": "R8",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "7. Sensor de corrente",
+      "refs": "R9, R10",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "7. Sensor de corrente",
+      "refs": "R11, C3",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "8. Grampeamento RCD",
+      "refs": "R5, R6",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "8. Grampeamento RCD",
+      "refs": "C2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "8. Grampeamento RCD",
+      "refs": "D2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "9. Transformador T1",
+      "refs": "T1",
+      "situacao": "✓ atende",
+      "acao": "medir carretel e Lp"
+    },
+    {
+      "bloco": "10. Retificador de saída",
+      "refs": "D1",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "10. Retificador de saída",
+      "refs": "HS2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "10. Retificador de saída",
+      "refs": "R15, C9",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "11. Filtro de saída",
+      "refs": "C10, C11, C12",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "11. Filtro de saída",
+      "refs": "L2, C13",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "11. Filtro de saída",
+      "refs": "J2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "R16, R17",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "R19, R14, C8",
+      "situacao": "✓ atende",
+      "acao": "corrigido: R14 4,7k→1,5k, R19 2,74k→866, C8 1n→3,3n"
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "R20",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "R18, C14",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "U2",
+      "situacao": "✓ atende",
+      "acao": ""
+    },
+    {
+      "bloco": "12. Realimentação isolada",
+      "refs": "U3",
+      "situacao": "✓ atende",
+      "acao": ""
+    }
+  ],
+  "opto": {
+    "i_disp": 0.008441035272730645,
+    "i_nec": 0.006400602409638555,
+    "folga": 1.3187876284925053,
+    "i_disp_ant": 0.0018471301263447949,
+    "i_nec_ant": 0.003324468085106383,
+    "folga_ant": 0.5556167420045143,
+    "vo_pior_ant": 16.09204255319149,
+    "ctr_ef": 0.5312
+  }
+}

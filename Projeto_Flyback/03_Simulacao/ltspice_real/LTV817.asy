@@ -19,9 +19,9 @@ TEXT 56 24 Right 0 3
 TEXT 56 -40 Right 0 4
 WINDOW 0 -48 -80 Left 2
 WINDOW 3 -48 64 Left 2
-SYMATTR Value LTV817M_B
+SYMATTR Value LTV817M_A
 SYMATTR Prefix X
-SYMATTR Description Optoacoplador LTV-817M (modelo PC817 do LTspice, CTR do rank B)
+SYMATTR Description Optoacoplador LTV-817M (modelo PC817 do LTspice, CTR do rank A)
 PIN -64 -32 LEFT 8
 PINATTR PinName A
 PINATTR SpiceOrder 1

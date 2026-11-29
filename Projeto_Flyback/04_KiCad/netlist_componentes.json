@@ -223,13 +223,13 @@
  },
  {
   "ref": "R14",
-  "value": "4.7k",
+  "value": "1.5k",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "C8",
-  "value": "1nF",
+  "value": "3.3nF",
   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
   "lib_id": "Device:C"
  },
@@ -307,7 +307,7 @@
  },
  {
   "ref": "R19",
-  "value": "2.74k",
+  "value": "866",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },

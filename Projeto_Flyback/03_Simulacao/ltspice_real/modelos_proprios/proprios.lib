@@ -65,6 +65,15 @@ XPC A K C E PC817 Igain={IGAIN}
 .ends LTV817M_B
 
 * -------------------------------------------------------------------------------------
+* U3 - LTV-817M rank A (CTR 80-160 % a IF = 5 mA), o que a BOM pede (rev. B1, 27/11/2026).
+* Calibrado com .dc no próprio PC817.sub (VCE = 5 V): IGAIN = 1.0m -> CTR 1,23 a 5 mA e 1,05 a 2 mA
+* (meio do rank A); IGAIN = 0.7m -> 0,82 a 5 mA e 0,68 a 2 mA (mínimo do rank A).
+* -------------------------------------------------------------------------------------
+.subckt LTV817M_A A K E C params: IGAIN=1.0m
+XPC A K C E PC817 Igain={IGAIN}
+.ends LTV817M_A
+
+* -------------------------------------------------------------------------------------
 * U1 - UC3845BN (ST/onsemi, bipolar). Não há modelo oficial do UC3845B.
 * A TI publica (página do UC3845, SLUM533) o modelo do UCC28C45/UCC38C45, que é o
 * equivalente BiCMOS pino a pino com o mesmo UVLO (8,4/7,6 V) e Dmax < 50 %.
