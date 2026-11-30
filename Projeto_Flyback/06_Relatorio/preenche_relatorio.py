@@ -234,7 +234,7 @@ val = {
     "start_tab": start_tab, "r_g": f(uc["driver"]["R_G"], 0), "r_gs": f(uc["driver"]["R_gs"] / 1e3, 0), "m2": f(uc["rampa"]["m2"] / 1e3, 1), "m_osc": f(uc["rampa"]["m_osc"] / 1e3, 0), "r_slope": f(uc["rampa"]["R_slope"] / 1e3, 1),
     "hic220_uvlo": uc["partida"]["hiccup"][2][1], "hic220_rec": uc["partida"]["hiccup"][2][2], "hic220_on": uc["partida"]["hiccup"][2][3], "hic220_duty": uc["partida"]["hiccup"][2][4],
     # ---- compensador
-    "ra": f(cp["Ra"] / 1e3), "rb": f(cp["Rb"] / 1e3), "vo_real": f(cp["vo_real"]), "rled": f(cp["Rled"] / 1e3), "rbias": f(cp["R_bias"] / 1e3, 0), "rz": f(cp["Rz"] / 1e3, 1), "cz": f(1e9 * cp["Cz"], 0), "rpu": f(cp["Rpu"] / 1e3, 1), "cp_nf": f(1e9 * cp["Cp"], 0),
+    "ra": f(cp["Ra"] / 1e3), "rb": f(cp["Rb"] / 1e3), "vo_real": f(cp["vo_real"]), "rled": f(cp["Rled"] / 1e3), "rbias": f(cp["R_bias"] / 1e3, 0), "rz": f(cp["Rz"] / 1e3, 1), "cz": f(1e9 * cp["Cz"], 0), "rpu": f(cp["Rpu"] / 1e3, 1), "cp_nf": f(1e9 * cp["Cp"], 1),
     "fc_alvo": f(cp["fc_alvo"] / 1e3, 1), "fc_khz": f(mg["carga100_ctr1.0"]["fc"] / 1e3), "pm": f(mg["carga100_ctr1.0"]["pm"], 0), "gm": f(mg["carga100_ctr1.0"]["gm"], 0) if mg["carga100_ctr1.0"].get("gm") else "∞",
     "pm_min": f(min(v["pm"] for v in mg.values()), 0), "fp_cp": f(1 / (2 * 3.14159265 * cp["Rpu"] * cp["Cp"]) / 1e3, 1), "fz_cz": f(1 / (2 * 3.14159265 * cp["Rz"] * cp["Cz"]), 0),
     # ---- EMI
@@ -403,11 +403,25 @@ _ilf = en["pontos"]["90V_50Hz"]["i_cap_rms"]
 _p = fb["pontos"]["90V_100%"]
 _ihf = _m.sqrt(_p["Ip_rms"] ** 2 - _p["Ip_avg"] ** 2)
 val.update({
-    "rled_ohm": f"{cp['Rled']:.0f}", "ctr_min_ef": f(op.get("ctr_ef"), 2), "i_led_nec": f(1e3 * op["i_nec"]) if op else "-",
+    "rled_ohm": f"{cp['Rled']:.0f}", "ctr_min_ef": f(op.get("ctr_ef"), 3), "i_led_nec": f(1e3 * op["i_nec"]) if op else "-",
     "i_led_disp": f(1e3 * op["i_disp"]) if op else "-", "folga_opto": f(op.get("folga")), "folga_opto_ant": f(op.get("folga_ant")),
     "i_led_disp_ant": f(1e3 * op["i_disp_ant"]) if op else "-", "i_led_nec_ant": f(1e3 * op["i_nec_ant"]) if op else "-",
     "y_fuga": f(2 * _m.pi * 60 * 2.2e-9 * 1.1 * 264 * 1e3, 2), "t_desc_x": f(_tau * _m.log(_vpk / 60), 2),
     "c1_uso": f"{100 * _m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03:.0f}",
+})
+# valores acrescentados na revisão de 30/11 (texto reescrito por seção)
+_e60, _e50 = en["pontos"]["90V_60Hz"], en["pontos"]["90V_50Hz"]
+_i60 = _e60["i_rms_in"]
+val.update({
+    "novo_iin_rms_60": f(_i60, 3), "novo_iin_rms_50": f(_e50["i_rms_in"], 3), "novo_pin_rede_60": f(_e60["p_in"], 1),
+    "novo_fp_60": f(_e60["fp"], 3), "novo_iin_conf": f(_e60["p_in"] / (90 * _e60["fp"]), 2),
+    "novo_ifus_min": f(2 * _i60, 2), "novo_ifus_max": f(3 * _i60, 2), "novo_fus_fator": f(2.0 / _i60, 1),
+    "novo_f_cm": f(1 / (2 * _m.pi * _m.sqrt(em["L_CM"] * em["C_Y"])) / 1e3, 0), "novo_att_lc1": f(-sd["att_dB"], 1),
+    "novo_rs_calc": f(0.9 / (1.25 * fb["Ip_max"]), 3),
+    "novo_real_ip_90": f(g(real, "90V_100pct", "ip_pk")), "novo_aj_ip_90": f(med["regime_90V_100pct"]["ip_pk"]),
+    "novo_cs_borda": f(VC["CS_pico_borda_isns"]["valor"], 3), "novo_vth_10": f(VC["Vth_264V_10pct"], 3), "novo_vth_5": f(VC["Vth_264V_5pct"], 3),
+    "novo_po_220": f(m220["po"]), "novo_pin_220": f(m220["pin"]), "novo_eta_220_corr": f(100 * m220["po"] / (m220["pin"] + 0.5), 1),
+    "novo_custo_pecas": f"{sum(v['itens'] for v in custo['blocos'].values()):.0f}",
 })
 # esquematicos largos: copia girada 90 graus (pagina inteira em retrato, para ficarem legiveis no PDF A4)
 try:

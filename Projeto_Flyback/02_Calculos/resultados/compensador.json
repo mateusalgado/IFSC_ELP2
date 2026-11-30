@@ -41,10 +41,10 @@
   },
   "opto": {
     "i_disp": 0.008441035272730645,
-    "i_nec": 0.00625,
-    "folga": 1.3505656436369031,
+    "i_nec": 0.006400602409638555,
+    "folga": 1.3187876284925053,
     "I_EA": 0.001,
-    "CTR_min_ef": 0.544,
+    "CTR_min_ef": 0.5312,
     "Vcomp_min": 1.4
   },
   "componentes": [
@@ -106,7 +106,7 @@
     },
     {
       "ref": "C_p",
-      "valor": "3 nF",
+      "valor": "3,3 nF",
       "descricao": "polo no COMP",
       "pn": "",
       "qtd": 1

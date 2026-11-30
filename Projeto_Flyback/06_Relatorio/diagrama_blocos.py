@@ -33,10 +33,10 @@ def arrow(x1, y1, x2, y2, color=INK, dash=""):
 y, h = 60, 100
 blocos = [
     (20, 118, "Rede", ["90–264 V~", "50/60 Hz", "J1 (L, N)"]),
-    (150, 140, "Proteções", ["F1 T2A 250 V (TR5)", "RV1 S14K275", "RT1 NTC 10 Ω"]),
+    (150, 140, "Proteções", ["F1 T2A 300 V (TR5)", "RV1 S14K275", "RT1 NTC 10 Ω (17 J)"]),
     (302, 150, "Filtro de EMI", ["CX1 220 nF X2", "L1 2 × 10 mH", "CX2 100 nF, CY1 2,2 nF"]),
     (464, 150, "Retificador + bulk", ["BR1 GBU4J", "C1 150 µF / 400 V", "V_bulk 104–370 V"]),
-    (626, 160, "Flyback 65 kHz", ["T1 E-30/14 30:5:7, 299 µH", "Q1 STF13N65M2 + FK 224", "RCD 2 × 18 kΩ 3 W / 22 nF"]),
+    (626, 160, "Flyback 65 kHz", ["T1 E-30/15/14 30:5:7, 299 µH", "Q1 STF13N65M2 + FK 224", "RCD 2 × 18 kΩ 3 W / 22 nF"]),
 ]
 for x, w, t, ln in blocos:
     box(x, y, w, h, t, ln, PRIM)
@@ -56,7 +56,7 @@ text(920, 46, "SECUNDÁRIO (SGND)", 11.5, "bold", "#333333")
 y2, h2 = 230, 100
 box(464, y2, 150, h2, "Partida e auxiliar", ["R3/R4 2 × 82 kΩ", "N_aux 7 esp. → 17 V", "D4 UF4004 + R13 47 Ω"], PRIM)
 box(626, y2, 160, h2, "UC3845B (corrente)", ["R_T 6,04 kΩ / C_T 2,2 nF", "R_sense 2 × 0,68 Ω", "filtro CS 1 kΩ / 100 pF"], PRIM)
-box(820, y2, 200, h2, "Realimentação", ["TL431 (9,53 k / 2,49 k)", "R_z 21 kΩ / C_z 270 nF filme", "LTV-817M → COMP"], SEC)
+box(820, y2, 200, h2, "Realimentação", ["TL431 (9,53 k / 2,49 k)", "R_z 21,5 kΩ / C_z 270 nF filme", "LTV-817M → COMP"], SEC)
 # ligacoes do comando
 arrow(614 + 2, y2 + h2 / 2, 626 - 3, y2 + h2 / 2)                       # aux -> VCC
 arrow(706, y2 - 2, 706, y + h + 3, ACC)                                  # gate -> flyback

@@ -32,7 +32,7 @@ CP = 3.3e-9          # capacitor no COMP (polo de alta frequencia), C8
 GANHO_OPTO = 4.7 / 2.74   # Rpu/Rled do projeto original (margens de estabilidade ja verificadas): mantido
 I_EA_SRC = 1.0e-3    # corrente de fonte do amplificador de erro com VFB aterrado (tipica onsemi/ST; TI 0,8 mA)
 VCOMP_MIN = 1.4      # COMP no limiar de razao ciclica zero (2 diodos), carga minima
-CTR_MIN_EF = 0.8 * 0.85 * 0.8   # rank A minimo x CTR relativo a IF ~2 mA (modelo PC817) x envelhecimento/temperatura
+CTR_MIN_EF = 0.8 * 0.83 * 0.8   # rank A minimo x CTR relativo a IF ~2 mA (modelo PC817: 0,68/0,82 = 0,83) x envelhecimento/temperatura
 VF_LED = 1.2
 I_DIV = 1.0e-3       # corrente no divisor
 FC_ALVO = 800.0     # Hz
@@ -171,7 +171,7 @@ def main():
                                  dict(ref="R_bias", valor=f"{R_BIAS/1e3:.0f} kΩ", descricao="polarização mínima do TL431", pn="", qtd=1),
                                  dict(ref="Rz", valor=f"{Rz/1e3:.1f} kΩ 1 %", descricao="compensador tipo 2 (R18)", pn="", qtd=1),
                                  dict(ref="Cz", valor=f"{Cz*1e9:.0f} nF", descricao="compensador tipo 2", pn="", qtd=1),
-                                 dict(ref="C_p", valor=f"{CP*1e9:.0f} nF", descricao="polo no COMP", pn="", qtd=1)]))
+                                 dict(ref="C_p", valor=f"{CP*1e9:.1f} nF".replace(".", ","), descricao="polo no COMP", pn="", qtd=1)]))
     print("\nFigura: assets/compensador_bode.png")
 
 

@@ -19,7 +19,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "06_Relatorio"))
-from build import CSS, CHROME      # mesmo estilo do relatório   # noqa: E402
+from build import CSS, CHROME, PANDOC, pos_processa      # mesmo estilo do relatório   # noqa: E402
 sys.path.insert(0, str(HERE))
 from especificacoes import SPEC    # noqa: E402
 
@@ -121,13 +121,13 @@ def situacao_html(s):
 
 
 def item_html(it, bom, k):
-    h = [f'<h3 id="c{k}">{md(it["refs"])} — {md(it["valor"])}</h3>']
+    h = [f'<h4 id="c{k}" class="comp">{md(it["refs"])} — {md(it["valor"])}</h4>']
     h.append(f'<p><b>Função e necessidade.</b> {md(it["funcao"])}</p>')
     if it["calculo"]:
         passos = [p for c in it["calculo"] for p in quebra(c)]
         h.append('<div class="calc"><div class="t">Cálculo <span>fórmula = substituição = resultado</span></div>')
         for i, p in enumerate(passos, 1):
-            h.append(f'<div class="step"><span class="n">{i}</span><span>{md(p)}</span></div>')
+            h.append(f'<div class="step"><span class="n">{i}</span><span class="eqx">{md(p)}</span></div>')
         h.append("</div>")
     crit = quebra(it["criterio"])
     if len(crit) == 1:
@@ -157,6 +157,28 @@ def item_html(it, bom, k):
     return "\n".join(h)
 
 
+def secao4_html():
+    """seção 4 do relatório (Projeto e dimensionamento: memórias de cálculo com as equações) -> HTML com MathML e imagens embutidas"""
+    import base64
+    rel = ROOT / "06_Relatorio"
+    txt = (rel / "RELATORIO.md").read_text(encoding="utf-8")
+    ini, fim = txt.index("\n## 4. "), txt.index("\n## 5. ")
+    md4 = txt[ini:fim]
+    md4 = re.sub(r"\{\{(\w+)\}\}", lambda m: (rel / "tabelas" / (m.group(1) + ".md")).read_text(encoding="utf-8")
+                 if (rel / "tabelas" / (m.group(1) + ".md")).exists() else m.group(0), md4)
+    md4 = md4.replace("## 4. Projeto e dimensionamento", "## Parte A – Memória de cálculo do projeto", 1)
+    tmp = Path(tempfile.mkdtemp(prefix="memorial4_"))
+    (tmp / "s4.md").write_text(md4, encoding="utf-8")
+    subprocess.run([str(PANDOC), str(tmp / "s4.md"), "-f", "markdown+pipe_tables+implicit_figures+raw_html+table_captions", "-t", "html5",
+                    "--math-method=mathml", "-o", str(tmp / "s4.html")], check=True, cwd=str(rel))
+    h = pos_processa((tmp / "s4.html").read_text(encoding="utf-8"))
+    def embute(m):
+        arq = rel / m.group(1)
+        mime = "image/svg+xml" if arq.suffix == ".svg" else "image/png"
+        return f'src="data:{mime};base64,' + base64.b64encode(arq.read_bytes()).decode() + '"'
+    return re.sub(r'src="(assets/[^"]+\.(?:png|svg))"', embute, h)
+
+
 def main():
     if "--sem-imagens" not in sys.argv:
         renderiza_esquema()
@@ -183,7 +205,12 @@ def main():
              "<li><b>Critério e fonte:</b> a regra usada (aula, datasheet, nota de aplicação ou norma). Os números entre colchetes "
              "apontam para a lista de referências no fim.</li>"
              "<li><b>Escolha:</b> fabricante e part number da lista de materiais.</li>"
-             "<li><b>Situação:</b> se o componente atende o critério com folga, ou o que ainda falta conferir.</li></ol>")
+             "<li><b>Situação:</b> se o componente atende o critério com folga, ou o que ainda falta conferir.</li></ol>"
+             "<p>O memorial tem duas partes:</p><ul>"
+             "<li><b>Parte A – Memória de cálculo do projeto:</b> o dimensionamento de cada estágio com as equações (fórmula = substituição = "
+             "resultado), as tabelas e os gráficos, igual à seção 4 do relatório (a numeração 4.1, 4.2... é a do relatório).</li>"
+             "<li><b>Parte B – Verificação componente por componente:</b> cada peça do esquemático, bloco a bloco, com o recorte do "
+             "esquemático, a especificação mínima e os substitutos.</li></ul>")
     o.append("<p><b>Premissas de pior caso usadas nas contas:</b></p><ul>"
              "<li>Corrente: 90 V~ com plena carga (3 A). É onde a corrente de entrada e a do primário são maiores.</li>"
              "<li>Tensão: 264 V~. É onde a tensão no barramento, no MOSFET e nos diodos é maior.</li>"
@@ -231,9 +258,13 @@ def main():
     o.append("</tbody></table>")
     o.append('<div class="rot"><figure><img src="assets/esquema_completo_rot.png" alt="Esquemático completo">'
              "<figcaption>Esquemático completo (KiCad), com os blocos usados neste memorial.</figcaption></figure></div>")
+    o.append(secao4_html())
+    o.append('<h2 class="pb">Parte B – Verificação componente por componente</h2>')
+    o.append('<p>Nesta parte cada componente do esquemático é conferido de novo, bloco a bloco, com o recorte do esquemático, '
+             'a função e a necessidade, as contas, o critério com a fonte, a especificação mínima, os substitutos aceitáveis e o part number.</p>')
     k = 0
     for b in d["blocos"]:
-        o.append(f'<h2 class="pb">{b["n"]}. {md(b["titulo"])}</h2>')
+        o.append(f'<h3 class="pb" style="font-size:1.2em;border-top:0">B.{b["n"]} {md(b["titulo"])}</h3>')
         o.append(f'<figure><img src="assets/bloco_{b["n"]:02d}.png" alt="bloco {b["n"]}"><figcaption>Bloco {b["n"]} no esquemático. '
                  f'{NOTA_QUADRO.get(b["n"], "")}</figcaption></figure>')
         o.append(f"<p>{md(b['texto'])}</p>")
@@ -247,7 +278,7 @@ def main():
     css = css.replace("h3 { font-size: 1.08em; font-weight: 650; margin: 18px 0 6px 0;",
                       "h3 { font-size: 1.08em; font-weight: 650; margin: 18px 0 6px 0; padding-top: 6px; border-top: 1px solid var(--line);")
     doc = (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Memorial de cálculo – fonte flyback 12 V / 3 A</title>{css}'
-           '<style>.calc .step span:last-child{line-height:1.5} h3{break-after:avoid} .calc{break-inside:auto}</style></head>'
+           '<style>.calc .step span:last-child{line-height:1.5} h3,h4{break-after:avoid} .calc{break-inside:auto} .eqx{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.04em} h4.comp{font-size:1.02em;margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}</style></head>'
            f'<body><div class="container">{"".join(o)}</div></body></html>')
     import base64
     doc = re.sub(r'src="(assets/[^"]+\.png)"', lambda m: 'src="data:image/png;base64,' + base64.b64encode((HERE / m.group(1)).read_bytes()).decode() + '"', doc)

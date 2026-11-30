@@ -101,7 +101,7 @@ def main():
     r_ntc_frio = 10.0
     i_inrush = vpk_max / (r_ntc_frio + R_SERIE)
     prot = dict(
-        i_in_rms_90V=i_in_rms_max, fusivel_calc_A=fusivel_calc, fusivel_escolhido="T 2 A / 500 V (5x20 mm, ação lenta)",
+        i_in_rms_90V=i_in_rms_max, fusivel_calc_A=fusivel_calc, fusivel_escolhido="T 2 A / 300 V (TR5, Littelfuse 383)",
         ntc="NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)", r_ntc_frio=r_ntc_frio, i_inrush_pico_264V=i_inrush,
         i_inrush_sem_ntc=vpk_max / R_SERIE,
         varistor="MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A",

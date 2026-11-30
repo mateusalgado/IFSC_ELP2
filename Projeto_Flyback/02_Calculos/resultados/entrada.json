@@ -144,7 +144,7 @@
   "protecoes": {
     "i_in_rms_90V": 0.8872174377880844,
     "fusivel_calc_A": 2.218043594470211,
-    "fusivel_escolhido": "T 2 A / 500 V (5x20 mm, ação lenta)",
+    "fusivel_escolhido": "T 2 A / 300 V (TR5, Littelfuse 383)",
     "ntc": "NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)",
     "r_ntc_frio": 10.0,
     "i_inrush_pico_264V": 31.11269837220809,

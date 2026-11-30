@@ -34,7 +34,7 @@ Pin = Po/eta = 36/0.82 = 43.90 W ; Rs = 2.0 ohm
 
 ## Proteções e componentes de entrada
 
-- Corrente eficaz de entrada máxima (90 VAC): 0.89 A → fusível 2,5× = 2.22 A → **T 2 A / 500 V (5x20 mm, ação lenta)**
+- Corrente eficaz de entrada máxima (90 VAC): 0.89 A → fusível 2,5× = 2.22 A → **T 2 A / 300 V (TR5, Littelfuse 383)**
 - Inrush sem NTC (264 VAC): 187 A ; com NTC 10 Ω frio: 31.1 A → **NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)**
 - Varistor: **MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A**
 - Ponte: I_med = 0.192 A, I_rms = 0.63 A, I_pico = 2.7 A, VRRM ≥ 560 V → **GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)**
@@ -336,7 +336,7 @@ Figura: assets/perdas_semicondutores.png
 
 - Rb = **2.49 kΩ**, Ra = **9.53 kΩ** (1 %) → Vo = 2,495·(1 + Ra/Rb) = **12.04 V**
 - R_LED = **866 Ω** (R19) e R_pu = **1.5 kΩ** (R14): Rpu/Rled = 1.732 (mesmo ganho do opto do projeto anterior, 4,7 k/2,74 k = 1.715)
-- Corrente que R19 entrega ao LED (TL431 em Vka = 2,5 V, R_bias em paralelo): I_LED = (Vo − 2,495 − VF)/R_LED − VF/R_bias = 8.44 mA ; corrente que o opto precisa absorver com COMP = 1.4 V: (5 − 1.4)/R_pu + I_AE = 3.40 mA → com CTR mínimo efetivo 0.54: I_LED necessária = 6.25 mA → folga 1.35
+- Corrente que R19 entrega ao LED (TL431 em Vka = 2,5 V, R_bias em paralelo): I_LED = (Vo − 2,495 − VF)/R_LED − VF/R_bias = 8.44 mA ; corrente que o opto precisa absorver com COMP = 1.4 V: (5 − 1.4)/R_pu + I_AE = 3.40 mA → com CTR mínimo efetivo 0.53: I_LED necessária = 6.40 mA → folga 1.32
 - R_bias = 1 kΩ em paralelo com o LED → I_ka ≥ 1.2 mA (TL431A: I_mín ≤ 0,6 mA; recomendado ≥ 1 mA)
 - COMP: pull-up R_pu = 1.5 kΩ ao VREF ; C_p = 3.3 nF (polo em 32.2 kHz) ; LTV-817M CTR = 1.0 (rank A, 0,8–1,6)
 
