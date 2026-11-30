@@ -1,6 +1,6 @@
 # Comparação: teoria × simulação ajustada × simulação "como o real" (modelos dos fabricantes)
 
-Fonte flyback 12 V / 3 A com UC3845BN, rev. B1. Simulações rodadas em 23/11/2026 no LTspice 26.1.1.
+Fonte flyback 12 V / 3 A com UC3845BN, rev. B1. Simulações rodadas em 28/11/2026 no LTspice 26.1.1.
 
 - **Teoria**: cálculos de `02_Calculos/resultados/*.json`: `flyback.json`, `entrada.json`, `saida.json`, `snubber.json`, `semicondutores.json` (orçamento de perdas) e `uc3845.json`.
 - **Simulação ajustada**: `03_Simulacao/gera_netlist.py`, com modelos comportamentais ajustados aos datasheets.
@@ -64,11 +64,11 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Tensão reversa do D1 (V) | 63,2 (sem oscilação) | 73,6 | 74,8 | +1,7 % | 50 % de 150 V |
 | VCC média (V) | 16,88 | 16,33 | 16,13 | −1,3 % |  |
 | VCOMP média (V) | não calculada | 3,21 | 3,22 | +0,4 % |  |
-| Pin (W) | 43,50 | 43,04 | 43,22 | +0,4 % |  |
+| Pin (W) | 43,44 | 43,04 | 43,22 | +0,4 % |  |
 | Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 82,8 | 84,6 | 84,0 | −0,6 p.p. |  |
-| P MOSFET (W) | 1,14 | 0,75 | 0,74 | −2,2 % | mesmo modelo do Q1 nas duas simulações |
-| P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
+| Rendimento (%) | 82,9 | 84,6 | 84,0 | −0,6 p.p. |  |
+| P MOSFET (W) | 1,03 | 0,75 | 0,74 | −2,2 % | mesmo modelo do Q1 nas duas simulações |
+| P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,35 | 1,20 | −11,2 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
 | f<sub>sw</sub> (kHz) | 64,72 | — | 64,72 | — | a simulação ajustada não mede f<sub>sw</sub> |
 | Vbulk mín. (V) | 300,3 | 298,7 | 298,3 | −0,1 % |  |
@@ -87,11 +87,11 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Is eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % | a teoria integra o triângulo ideal no vale do bulk |
 | Tensão reversa do D1 (V) | 73,6 (sem oscilação) | 85,9 | 87,3 | +1,6 % | 58 % de 150 V |
 | VCC média (V) | 16,88 | 16,36 | 16,14 | −1,3 % |  |
-| Pin (W) | 43,64 | 43,37 | 43,55 | +0,4 % |  |
+| Pin (W) | 43,69 | 43,37 | 43,55 | +0,4 % |  |
 | Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 82,5 | 84,0 | 83,3 | −0,6 p.p. |  |
+| Rendimento (%) | 82,4 | 84,0 | 83,3 | −0,6 p.p. |  |
 | P MOSFET (W) | 1,14 | 0,94 | 0,92 | −2,5 % | mesmo modelo do Q1 nas duas simulações |
-| P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
+| P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,30 | 1,16 | −11,0 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
 | Vbulk mín. (V) | 363,6 | 361,9 | 361,5 | −0,1 % |  |
 | Vbulk máx. (V) | 369,6 | 369,5 | 369,3 | −0,1 % |  |
@@ -109,11 +109,11 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Is eficaz (A) | 5,42 | 4,88 | 4,91 | +0,6 % | a teoria integra o triângulo ideal no vale do bulk |
 | Tensão reversa do D1 (V) | 32,6 (sem oscilação) | 38,4 | 39,5 | +2,9 % | 26 % de 150 V |
 | VCC média (V) | 16,88 | 16,25 | 16,11 | −0,8 % |  |
-| Pin (W) | 44,04 | 44,37 | 44,51 | +0,3 % |  |
+| Pin (W) | 44,10 | 44,37 | 44,51 | +0,3 % |  |
 | Po (W) | 36,00 | 36,40 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 81,7 | 82,0 | 81,6 | −0,5 p.p. |  |
+| Rendimento (%) | 81,6 | 82,0 | 81,6 | −0,5 p.p. |  |
 | P MOSFET (W) | 0,98 | 0,48 | 0,48 | −0,9 % | mesmo modelo do Q1 nas duas simulações |
-| P diodo D1 (W) | 2,04 | 1,97 | 2,06 | +4,5 % | VF do modelo ST |
+| P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,5 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,55 | 1,37 | −11,8 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
 | Vbulk mín. (V) | 104,1 | 103,7 | 103,4 | −0,4 % |  |
 | Vbulk máx. (V) | 124,0 | 124,2 | 123,9 | −0,2 % |  |
@@ -210,7 +210,7 @@ As versões "tela de osciloscópio" dos mesmos sinais são `prints/a_*.png` a `p
    - A f<sub>sw</sub> fica em 64,7 kHz, em MCD em todos os casos.
 2. **As diferenças vêm dos modelos dos diodos.**
    - O Schottky da ST tem C<sub>j</sub> maior: aparece um pico de corrente curto e oscilante no início da condução do D1 (Is pico +17,0 % a 220 V).
-     A corrente eficaz e a perda praticamente não mudam: P(D1) = 2,06 W contra 2,04 W da teoria.
+     A corrente eficaz e a perda praticamente não mudam: P(D1) = 2,06 W contra 2,08 W da teoria.
    - O UF4007 da Vishay tem recuperação reversa de 185 ns: o pico de dreno fica 5 V abaixo e a perda no grampo −11,2 %.
    - O TL431 da TI regula em 12,049 V, mais perto da teoria (12,044 V) que o modelo ajustado (12,068 V).
 3. **Nenhuma decisão de projeto muda.**
@@ -218,7 +218,7 @@ As versões "tela de osciloscópio" dos mesmos sinais são `prints/a_*.png` a `p
    - A tensão reversa do D1 fica em 87 V, 58 % de 150 V.
    - O R5//R6 dissipa menos do que o previsto: 1,2-1,4 W contra 2,02 W.
    - O VCC fica em 12,5 V com carga leve e não cai abaixo de 8,35 V na partida.
-   - O dissipador do D1 (FK 224) foi dimensionado para 2,04 W; o modelo ST dá 2,06 W.
+   - O dissipador do D1 (FK 224) foi dimensionado para 2,08 W; o modelo ST dá 2,06 W.
    - Na bancada, vale conferir a oscilação no início da condução do D1, que o RC R15/C9 amortece, com a ponta no TP10/anodo do D1.
 4. **Limitação**: o MOSFET e o UC3845 oficiais não convergiram no circuito completo do LTspice.
    Por isso essas duas peças continuam com os modelos ajustados do datasheet, e essa parte do resultado não é uma verificação independente.

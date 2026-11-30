@@ -31,7 +31,7 @@ Fonte de alimentação CA-CC compacta de **36 W (12 V / 3 A)**, entrada universa
 | Proteções | fusível de entrada T2A (rev. B1: TR5 T2A/250 V em soquete no protótipo; produto: cerâmico de alta capacidade de ruptura), NTC de inrush, varistor 275 V (surtos), limitação de corrente ciclo a ciclo (Rsense), curto na saída com desligamento por UVLO e religamento automático (hiccup, rev. B), grampeamento RCD do MOSFET | Enunciado + Aula 07 + parecer da rev. A |
 | EMI | filtro de modo comum e diferencial (X2, choke de modo comum, Y) | Enunciado + Aula 08 |
 | Isolação | transformador com isolação primário–secundário; realimentação por optoacoplador; distâncias de isolação na PCI ≥ 6,4 mm (IEC 62368-1, reforçada, 250 V) | Aula 08 / IPC-2221 |
-| Temperatura | ambiente 0 a 40 °C; Tj de projeto 125 °C; dissipadores calculados para Ta = 40 °C | Mesmas hipóteses das Tarefas 1 e 2 |
+| Temperatura | ambiente 0 a 40 °C; Tj ≤ 0,8·Tj,máx (120 °C no Q1 e na ponte, 140 °C no D1; Aula 02, slide 71); dissipadores calculados para Ta = 40 °C | Mesmas hipóteses das Tarefas 1 e 2 |
 | Conectores | entrada: borne/terminal para cabo CA (ou IEC C8); saída: borne de 2 vias (ou plug P4 5,5 × 2,1 mm) | Enunciado (conexão entrada/saída) |
 | Construção | rev. B1: PCI **face simples**, fenolite FR-2 1,6 mm, 110 × 100 mm, cobre só embaixo, sem máscara (estanhada ou envernizada), componentes PTH, jumpers de fio, fendas de isolação sob Y1 + T1 e sob o opto — fabricável no laboratório; placa preparada para gabinete (conectores em bordas opostas, MOSFET em encapsulamento isolado TO-220FP, Q1 e D1 em dissipadores parafusados) | Enunciado Obs. 1, Aula 08 (DFM) |
 
