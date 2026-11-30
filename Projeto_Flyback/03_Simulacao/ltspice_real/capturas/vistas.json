@@ -1,0 +1,897 @@
+[
+ {
+  "arquivo": "C01_entrada_90V.png",
+  "caso": "90V_100pct",
+  "titulo": "Entrada a 90 V~ / 50 Hz, 3 A: tensão no C1 (TP1) e corrente da rede",
+  "componentes": "C1, BR1, F1, RT1, L1",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_90V_100pct.raw",
+  "x": [
+   0.004,
+   0.026000000000000002
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {34603010,0,\"I(VREDE)\"}\n      X: ('m',3,0.004,0.002,0.026)\n      Y[0]: (' ',1,-3,0.5,3)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-3,0.5,3)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524292,0,\"V(bulk)\"}\n      X: ('m',3,0.004,0.002,0.026)\n      Y[0]: (' ',0,90,5,130)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,90,5,130)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Vbulk mínimo (vale)",
+    "sim": "103,4 V",
+    "teoria": "104,1 V",
+    "onde": "TP1–TP9"
+   },
+   {
+    "grandeza": "Ondulação do C1",
+    "sim": "20,5 V",
+    "teoria": "19,9 V",
+    "onde": "TP1–TP9"
+   },
+   {
+    "grandeza": "Corrente de rede, pico",
+    "sim": "2,32 A",
+    "teoria": "2,66 A",
+    "onde": "ponteira de corrente em J1"
+   },
+   {
+    "grandeza": "Corrente de rede, eficaz",
+    "sim": "0,811 A",
+    "teoria": "0,887 A",
+    "onde": "wattímetro"
+   },
+   {
+    "grandeza": "Fator de potência",
+    "sim": "0,61",
+    "teoria": "0,58",
+    "onde": "wattímetro"
+   }
+  ],
+  "faixa": [
+   "Vbulk mínimo (vale):  simulação 103,4 V   |   teoria 104,1 V",
+   "Ondulação do C1:  simulação 20,5 V   |   teoria 19,9 V",
+   "Corrente de rede, pico:  simulação 2,32 A   |   teoria 2,66 A",
+   "Corrente de rede, eficaz:  simulação 0,811 A   |   teoria 0,887 A",
+   "Fator de potência:  simulação 0,61   |   teoria 0,58"
+  ]
+ },
+ {
+  "arquivo": "C02_entrada_264V.png",
+  "caso": "264V_100pct",
+  "titulo": "Entrada a 264 V~ / 60 Hz, 3 A: tensão máxima no C1 (TP1) e corrente da rede",
+  "componentes": "C1 (400 V), BR1, RV1",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_264V_100pct.raw",
+  "x": [
+   0.004,
+   0.022
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {34603010,0,\"I(VREDE)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',1,-2,0.5,2)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-2,0.5,2)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524292,0,\"V(bulk)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',0,350,5,380)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,350,5,380)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Vbulk máximo",
+    "sim": "369,3 V",
+    "teoria": "369,6 V",
+    "onde": "TP1–TP9"
+   },
+   {
+    "grandeza": "Vbulk mínimo",
+    "sim": "361,5 V",
+    "teoria": "363,6 V",
+    "onde": "TP1–TP9"
+   },
+   {
+    "grandeza": "Corrente de rede, eficaz",
+    "sim": "0,386 A",
+    "teoria": "0,427 A",
+    "onde": "wattímetro"
+   },
+   {
+    "grandeza": "Potência de entrada",
+    "sim": "43,6 W",
+    "teoria": "44,5 W",
+    "onde": "wattímetro"
+   }
+  ],
+  "faixa": [
+   "Vbulk máximo:  simulação 369,3 V   |   teoria 369,6 V",
+   "Vbulk mínimo:  simulação 361,5 V   |   teoria 363,6 V",
+   "Corrente de rede, eficaz:  simulação 0,386 A   |   teoria 0,427 A",
+   "Potência de entrada:  simulação 43,6 W   |   teoria 44,5 W"
+  ]
+ },
+ {
+  "arquivo": "C03_T1_primario_90V.png",
+  "caso": "90V_100pct",
+  "titulo": "T1 a 90 V~ no vale do C1: corrente do primário e tensão de dreno (maior razão cíclica)",
+  "componentes": "T1 (Lp, Np), R9/R10",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_90V_100pct.raw",
+  "x": [
+   0.013165000000000001,
+   0.01322
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {524290,0,\"V(drain)\"}\n      X: ('m',3,0.013165,5e-06,0.01322)\n      Y[0]: (' ',0,0,30,300)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,30,300)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {34603012,0,\"Ix(T1:P1)\"}\n      X: ('m',3,0.013165,5e-06,0.01322)\n      Y[0]: (' ',1,-0.3,0.3,2.4)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-0.3,0.3,2.4)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Corrente no fim da rampa (pico que o TP3 mostra)",
+    "sim": "2,05 A",
+    "teoria": "2,12 A",
+    "onde": "TP3 ÷ 0,34 Ω"
+   },
+   {
+    "grandeza": "Corrente máxima, com o pico estreito do desligamento",
+    "sim": "2,34 A",
+    "teoria": "não calculada",
+    "onde": "ponteira de corrente"
+   },
+   {
+    "grandeza": "Tempo de condução no vale",
+    "sim": "6,04 µs",
+    "teoria": "6,11 µs",
+    "onde": "TP4 (gate)"
+   },
+   {
+    "grandeza": "Razão cíclica máxima",
+    "sim": "0,391",
+    "teoria": "0,397",
+    "onde": "TP4 (gate)"
+   },
+   {
+    "grandeza": "Lp pela inclinação da rampa (Vbulk ÷ di/dt)",
+    "sim": "301 µH",
+    "teoria": "299 µH",
+    "onde": "TP3 e TP1"
+   },
+   {
+    "grandeza": "Corrente eficaz do primário",
+    "sim": "0,725 A",
+    "teoria": "0,773 A",
+    "onde": "ponteira de corrente"
+   }
+  ],
+  "faixa": [
+   "Corrente no fim da rampa (pico que o TP3 mostra):  simulação 2,05 A   |   teoria 2,12 A",
+   "Corrente máxima, com o pico estreito do desligamento:  simulação 2,34 A   |   teoria não calculada",
+   "Tempo de condução no vale:  simulação 6,04 µs   |   teoria 6,11 µs",
+   "Razão cíclica máxima:  simulação 0,391   |   teoria 0,397",
+   "Lp pela inclinação da rampa (Vbulk ÷ di/dt):  simulação 301 µH   |   teoria 299 µH",
+   "Corrente eficaz do primário:  simulação 0,725 A   |   teoria 0,773 A"
+  ]
+ },
+ {
+  "arquivo": "C04_Q1_dreno_264V.png",
+  "caso": "264V_100pct",
+  "titulo": "Q1 a 264 V~, 3 A: tensão de dreno (TP2), tensão do grampo e corrente do primário",
+  "componentes": "Q1 (650 V), T1 (n = 6), grampo RCD",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_264V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {34603010,0,\"Ix(T1:P1)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',1,-0.3,0.3,2.4)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-0.3,0.3,2.4)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524292,0,\"V(drain)\"} {524293,0,\"V(d2_k)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,0,55,550)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,55,550)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Vds máximo",
+    "sim": "478 V (74 % de 650 V)",
+    "teoria": "507 V",
+    "onde": "TP2–TP9, ponteira ×100"
+   },
+   {
+    "grandeza": "Platô de dreno (Vbulk + Vr)",
+    "sim": "444 V",
+    "teoria": "443 V",
+    "onde": "TP2–TP9"
+   },
+   {
+    "grandeza": "Tensão refletida Vr = n·(Vo + VF)",
+    "sim": "75,9 V",
+    "teoria": "76,2 V",
+    "onde": "platô − Vbulk"
+   },
+   {
+    "grandeza": "Corrente de pico do primário",
+    "sim": "2,05 A",
+    "teoria": "2,12 A",
+    "onde": "TP3 ÷ 0,34 Ω"
+   },
+   {
+    "grandeza": "Tempo de condução (Lp·Ip/Vbulk)",
+    "sim": "1,66 µs",
+    "teoria": "1,73 µs",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Frequência de chaveamento",
+    "sim": "64,72 kHz",
+    "teoria": "64,72 kHz",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Oscilação em MCD (Lp com a capacitância do dreno)",
+    "sim": "861 kHz (C ≈ 114 pF)",
+    "teoria": "não calculada",
+    "onde": "TP2"
+   }
+  ],
+  "faixa": [
+   "Vds máximo:  simulação 478 V (74 % de 650 V)   |   teoria 507 V",
+   "Platô de dreno (Vbulk + Vr):  simulação 444 V   |   teoria 443 V",
+   "Tensão refletida Vr = n·(Vo + VF):  simulação 75,9 V   |   teoria 76,2 V",
+   "Corrente de pico do primário:  simulação 2,05 A   |   teoria 2,12 A",
+   "Tempo de condução (Lp·Ip/Vbulk):  simulação 1,66 µs   |   teoria 1,73 µs",
+   "Frequência de chaveamento:  simulação 64,72 kHz   |   teoria 64,72 kHz",
+   "Oscilação em MCD (Lp com a capacitância do dreno):  simulação 861 kHz (C ≈ 114 pF)   |   teoria não calculada"
+  ]
+ },
+ {
+  "arquivo": "C05_Q1_dreno_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Q1 a 220 V~, 3 A: tensão de dreno (TP2), tensão do grampo e corrente do primário",
+  "componentes": "Q1 (650 V), T1 (n = 6), grampo RCD",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {34603010,0,\"Ix(T1:P1)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',1,-0.3,0.3,2.4)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-0.3,0.3,2.4)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524292,0,\"V(drain)\"} {524293,0,\"V(d2_k)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,0,50,500)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,50,500)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Vds máximo",
+    "sim": "418 V (64 % de 650 V)",
+    "teoria": "445 V",
+    "onde": "TP2–TP9, ponteira ×100"
+   },
+   {
+    "grandeza": "Platô de dreno (Vbulk + Vr)",
+    "sim": "382 V",
+    "teoria": "381 V",
+    "onde": "TP2–TP9"
+   },
+   {
+    "grandeza": "Tensão refletida Vr = n·(Vo + VF)",
+    "sim": "75,9 V",
+    "teoria": "76,2 V",
+    "onde": "platô − Vbulk"
+   },
+   {
+    "grandeza": "Corrente de pico do primário",
+    "sim": "2,05 A",
+    "teoria": "2,12 A",
+    "onde": "TP3 ÷ 0,34 Ω"
+   },
+   {
+    "grandeza": "Tempo de condução (Lp·Ip/Vbulk)",
+    "sim": "2,00 µs",
+    "teoria": "2,09 µs",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Frequência de chaveamento",
+    "sim": "64,72 kHz",
+    "teoria": "64,72 kHz",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Oscilação em MCD (Lp com a capacitância do dreno)",
+    "sim": "856 kHz (C ≈ 115 pF)",
+    "teoria": "não calculada",
+    "onde": "TP2"
+   }
+  ],
+  "faixa": [
+   "Vds máximo:  simulação 418 V (64 % de 650 V)   |   teoria 445 V",
+   "Platô de dreno (Vbulk + Vr):  simulação 382 V   |   teoria 381 V",
+   "Tensão refletida Vr = n·(Vo + VF):  simulação 75,9 V   |   teoria 76,2 V",
+   "Corrente de pico do primário:  simulação 2,05 A   |   teoria 2,12 A",
+   "Tempo de condução (Lp·Ip/Vbulk):  simulação 2,00 µs   |   teoria 2,09 µs",
+   "Frequência de chaveamento:  simulação 64,72 kHz   |   teoria 64,72 kHz",
+   "Oscilação em MCD (Lp com a capacitância do dreno):  simulação 856 kHz (C ≈ 115 pF)   |   teoria não calculada"
+  ]
+ },
+ {
+  "arquivo": "C06_grampo_RCD_264V.png",
+  "caso": "264V_100pct",
+  "titulo": "Grampo RCD a 264 V~: desligamento do Q1, tensão no C2 e corrente no D2",
+  "componentes": "R5/R6, C2, D2",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_264V_100pct.raw",
+  "x": [
+   0.021606399999999998,
+   0.0216086
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 2 {34603010,0,\"I(D2)\"} {34603012,0,\"Ix(T1:P1)\"}\n      X: ('m',4,0.0216064,2e-07,0.0216086)\n      Y[0]: (' ',1,-1,0.5,2.5)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-1,0.5,2.5)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524293,0,\"V(drain)\"} {524294,0,\"V(d2_k)\"}\n      X: ('m',4,0.0216064,2e-07,0.0216086)\n      Y[0]: (' ',0,0,55,550)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,55,550)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão do grampo acima do Vbulk, média",
+    "sim": "102 V",
+    "teoria": "135 V (Llk 2 %)",
+    "onde": "sobre C2 (ponteira diferencial)"
+   },
+   {
+    "grandeza": "Tensão do grampo, pico",
+    "sim": "108 V",
+    "teoria": "153 V (Llk 3 %)",
+    "onde": "sobre C2"
+   },
+   {
+    "grandeza": "Potência no grampo (R5 + R6)",
+    "sim": "1,16 W",
+    "teoria": "2,02 W",
+    "onde": "tensão em C2: P = Vc²/9 kΩ"
+   },
+   {
+    "grandeza": "Vds máximo",
+    "sim": "478 V",
+    "teoria": "507 V",
+    "onde": "TP2–TP9"
+   }
+  ],
+  "faixa": [
+   "Tensão do grampo acima do Vbulk, média:  simulação 102 V   |   teoria 135 V (Llk 2 %)",
+   "Tensão do grampo, pico:  simulação 108 V   |   teoria 153 V (Llk 3 %)",
+   "Potência no grampo (R5 + R6):  simulação 1,16 W   |   teoria 2,02 W",
+   "Vds máximo:  simulação 478 V   |   teoria 507 V"
+  ]
+ },
+ {
+  "arquivo": "C07_sensor_corrente_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Sensor de corrente a 220 V~: tensão em R9//R10 (TP3), no pino CS (TP8) e COMP (TP7)",
+  "componentes": "R9/R10, R11, C3",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {524290,0,\"V(comp)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',2,3,0.05,3.5)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,2,3,0.05,3.5)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524292,0,\"V(sw)\"} {524293,0,\"V(cs)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',1,-0.2,0.1,0.8)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,1,-0.2,0.1,0.8)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão de pico em R9//R10 (Ip·0,34 Ω)",
+    "sim": "0,685 V",
+    "teoria": "0,722 V",
+    "onde": "TP3–TP9"
+   },
+   {
+    "grandeza": "Tensão de pico no pino CS",
+    "sim": "0,651 V",
+    "teoria": "(COMP − 1,4)/3 = 0,608 V + atraso",
+    "onde": "TP8–TP9"
+   },
+   {
+    "grandeza": "COMP",
+    "sim": "3,22 V",
+    "teoria": "3,31 V (estimado)",
+    "onde": "TP7–TP9"
+   },
+   {
+    "grandeza": "Potência em R9//R10",
+    "sim": "0,063 W",
+    "teoria": "0,071 W",
+    "onde": "—"
+   },
+   {
+    "grandeza": "Limite de corrente (CS = 1 V)",
+    "sim": "—",
+    "teoria": "2,94 A típ.",
+    "onde": "TP3 na partida"
+   }
+  ],
+  "faixa": [
+   "Tensão de pico em R9//R10 (Ip·0,34 Ω):  simulação 0,685 V   |   teoria 0,722 V",
+   "Tensão de pico no pino CS:  simulação 0,651 V   |   teoria (COMP − 1,4)/3 = 0,608 V + atraso",
+   "COMP:  simulação 3,22 V   |   teoria 3,31 V (estimado)",
+   "Potência em R9//R10:  simulação 0,063 W   |   teoria 0,071 W",
+   "Limite de corrente (CS = 1 V):  simulação —   |   teoria 2,94 A típ."
+  ]
+ },
+ {
+  "arquivo": "C08_gate_entrada_conducao_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Entrada em condução a 220 V~: gate (TP4), pico de borda em TP3 e depois do filtro R11/C3 (TP8)",
+  "componentes": "R7, R11, C3",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.0216048,
+   0.021605899999999997
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 1 {524290,0,\"V(drain)\"}\n      X: ('m',4,0.0216048,1e-07,0.0216059)\n      Y[0]: (' ',0,0,50,400)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,50,400)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524292,0,\"V(sw)\"} {524293,0,\"V(cs)\"}\n      X: ('m',4,0.0216048,1e-07,0.0216059)\n      Y[0]: (' ',1,-0.3,0.1,0.7)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,1,-0.3,0.1,0.7)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524294,0,\"V(drv)\"} {524295,0,\"V(gate)\"}\n      X: ('m',4,0.0216048,1e-07,0.0216059)\n      Y[0]: (' ',0,-2,2,18)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,-2,2,18)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão de gate em condução",
+    "sim": "14,7 V",
+    "teoria": "VCC − queda do driver ≈ 14,6 V",
+    "onde": "TP4–TP9"
+   },
+   {
+    "grandeza": "Tempo de subida do gate (10–90 %)",
+    "sim": "48 ns",
+    "teoria": "não calculado",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Pico de borda em TP3",
+    "sim": "0,25 V",
+    "teoria": "—",
+    "onde": "TP3"
+   },
+   {
+    "grandeza": "Pico de borda no CS, depois do filtro",
+    "sim": "0,09 V (limiar 0,61 V)",
+    "teoria": "τ = R11·C3 = 100 ns",
+    "onde": "TP8"
+   }
+  ],
+  "faixa": [
+   "Tensão de gate em condução:  simulação 14,7 V   |   teoria VCC − queda do driver ≈ 14,6 V",
+   "Tempo de subida do gate (10–90 %):  simulação 48 ns   |   teoria não calculado",
+   "Pico de borda em TP3:  simulação 0,25 V   |   teoria —",
+   "Pico de borda no CS, depois do filtro:  simulação 0,09 V (limiar 0,61 V)   |   teoria τ = R11·C3 = 100 ns"
+  ]
+ },
+ {
+  "arquivo": "C09_gate_desligamento_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Desligamento a 220 V~: gate (TP4), subida do dreno (TP2) e corrente do primário",
+  "componentes": "R7, D3, R8, Q1",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.0216068,
+   0.0216079
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 2 {34603010,0,\"Ix(T1:P1)\"} {34603012,0,\"Ix(Q1:drain)\"}\n      X: ('m',4,0.0216068,1e-07,0.0216079)\n      Y[0]: (' ',1,-1,0.5,2.5)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-1,0.5,2.5)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524293,0,\"V(drain)\"}\n      X: ('m',4,0.0216068,1e-07,0.0216079)\n      Y[0]: (' ',0,0,50,500)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,50,500)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524294,0,\"V(drv)\"} {524295,0,\"V(gate)\"}\n      X: ('m',4,0.0216068,1e-07,0.0216079)\n      Y[0]: (' ',0,-2,2,18)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,-2,2,18)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tempo de descida do gate (90–10 %)",
+    "sim": "63 ns",
+    "teoria": "não calculado",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Vgs máximo",
+    "sim": "14,6 V",
+    "teoria": "≤ 25 V (limite do Q1)",
+    "onde": "TP4–TP3"
+   },
+   {
+    "grandeza": "Vds máximo no desligamento",
+    "sim": "417 V",
+    "teoria": "445 V",
+    "onde": "TP2"
+   },
+   {
+    "grandeza": "Perda no Q1",
+    "sim": "0,74 W",
+    "teoria": "1,03 W",
+    "onde": "temperatura do dissipador"
+   }
+  ],
+  "faixa": [
+   "Tempo de descida do gate (90–10 %):  simulação 63 ns   |   teoria não calculado",
+   "Vgs máximo:  simulação 14,6 V   |   teoria ≤ 25 V (limite do Q1)",
+   "Vds máximo no desligamento:  simulação 417 V   |   teoria 445 V",
+   "Perda no Q1:  simulação 0,74 W   |   teoria 1,03 W"
+  ]
+ },
+ {
+  "arquivo": "C10_D1_secundario_264V.png",
+  "caso": "264V_100pct",
+  "titulo": "D1 a 264 V~, 3 A: corrente do secundário e tensão sobre o diodo (anodo − catodo)",
+  "componentes": "D1 (150 V), R15, C9",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_264V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {524290,0,\"V(t1_s2,d1_k)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-100,10,10)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,-100,10,10)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {34603012,0,\"-Ix(D1:2)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-2,2,18)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,0,-2,2,18)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão reversa máxima no D1",
+    "sim": "87,3 V (58 % de 150 V)",
+    "teoria": "73,6 V (sem oscilação)",
+    "onde": "sobre D1"
+   },
+   {
+    "grandeza": "Platô reverso (Vbulk/n + Vo)",
+    "sim": "72,4 V",
+    "teoria": "73,2 V",
+    "onde": "sobre D1"
+   },
+   {
+    "grandeza": "Corrente de pico do secundário",
+    "sim": "15,8 A (10,7 A após 1 µs)",
+    "teoria": "12,7 A",
+    "onde": "ponteira de corrente"
+   },
+   {
+    "grandeza": "Corrente eficaz do secundário",
+    "sim": "4,89 A",
+    "teoria": "5,42 A",
+    "onde": "ponteira de corrente"
+   },
+   {
+    "grandeza": "Tempo de desmagnetização",
+    "sim": "7,93 µs (D2 = 0,51)",
+    "teoria": "8,38 µs",
+    "onde": "TP2"
+   },
+   {
+    "grandeza": "Perda no D1",
+    "sim": "2,06 W",
+    "teoria": "2,08 W",
+    "onde": "temperatura do dissipador"
+   }
+  ],
+  "faixa": [
+   "Tensão reversa máxima no D1:  simulação 87,3 V (58 % de 150 V)   |   teoria 73,6 V (sem oscilação)",
+   "Platô reverso (Vbulk/n + Vo):  simulação 72,4 V   |   teoria 73,2 V",
+   "Corrente de pico do secundário:  simulação 15,8 A (10,7 A após 1 µs)   |   teoria 12,7 A",
+   "Corrente eficaz do secundário:  simulação 4,89 A   |   teoria 5,42 A",
+   "Tempo de desmagnetização:  simulação 7,93 µs (D2 = 0,51)   |   teoria 8,38 µs",
+   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W"
+  ]
+ },
+ {
+  "arquivo": "C10b_D1_secundario_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "D1 a 220 V~, 3 A: corrente do secundário e tensão sobre o diodo (anodo − catodo)",
+  "componentes": "D1 (150 V), R15, C9",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {524290,0,\"V(t1_s2,d1_k)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-100,10,10)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,-100,10,10)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {34603012,0,\"-Ix(D1:2)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-2,2,18)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,0,-2,2,18)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão reversa máxima no D1",
+    "sim": "74,8 V (50 % de 150 V)",
+    "teoria": "63,2 V (sem oscilação)",
+    "onde": "sobre D1"
+   },
+   {
+    "grandeza": "Platô reverso (Vbulk/n + Vo)",
+    "sim": "62,2 V",
+    "teoria": "62,8 V",
+    "onde": "sobre D1"
+   },
+   {
+    "grandeza": "Corrente de pico do secundário",
+    "sim": "16,0 A (11,1 A após 1 µs)",
+    "teoria": "12,7 A",
+    "onde": "ponteira de corrente"
+   },
+   {
+    "grandeza": "Corrente eficaz do secundário",
+    "sim": "4,89 A",
+    "teoria": "5,42 A",
+    "onde": "ponteira de corrente"
+   },
+   {
+    "grandeza": "Tempo de desmagnetização",
+    "sim": "7,93 µs (D2 = 0,51)",
+    "teoria": "8,38 µs",
+    "onde": "TP2"
+   },
+   {
+    "grandeza": "Perda no D1",
+    "sim": "2,06 W",
+    "teoria": "2,08 W",
+    "onde": "temperatura do dissipador"
+   }
+  ],
+  "faixa": [
+   "Tensão reversa máxima no D1:  simulação 74,8 V (50 % de 150 V)   |   teoria 63,2 V (sem oscilação)",
+   "Platô reverso (Vbulk/n + Vo):  simulação 62,2 V   |   teoria 62,8 V",
+   "Corrente de pico do secundário:  simulação 16,0 A (11,1 A após 1 µs)   |   teoria 12,7 A",
+   "Corrente eficaz do secundário:  simulação 4,89 A   |   teoria 5,42 A",
+   "Tempo de desmagnetização:  simulação 7,93 µs (D2 = 0,51)   |   teoria 8,38 µs",
+   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W"
+  ]
+ },
+ {
+  "arquivo": "C11_saida_ondulacao_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Saída a 220 V~, 3 A: ondulação em C10–C12, na saída depois de L2/C13 (TP10) e corrente nos capacitores",
+  "componentes": "C10–C12, L2, C13",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 1 {34603010,0,\"-Ix(D1:2)-I(L2)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-4,2,14)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,0,-4,2,14)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524292,0,\"V(vo,sgnd)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',3,12.045,0.001,12.053)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,3,12.045,0.001,12.053)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524293,0,\"V(d1_k,sgnd)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',2,11.99,0.02,12.19)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,2,11.99,0.02,12.19)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Ondulação em C10–C12 (antes do L2)",
+    "sim": "118 mV",
+    "teoria": "88 mV",
+    "onde": "sobre C12"
+   },
+   {
+    "grandeza": "Ondulação de chaveamento na saída",
+    "sim": "3,2 mV",
+    "teoria": "2,6 mV (limite 120 mV)",
+    "onde": "TP10–TP11, ponteira curta"
+   },
+   {
+    "grandeza": "Corrente eficaz em C10–C12",
+    "sim": "3,86 A",
+    "teoria": "4,51 A (3 × 2,25 A)",
+    "onde": "—"
+   },
+   {
+    "grandeza": "Tensão de saída média",
+    "sim": "12,049 V",
+    "teoria": "12,044 V",
+    "onde": "TP10–TP11"
+   }
+  ],
+  "faixa": [
+   "Ondulação em C10–C12 (antes do L2):  simulação 118 mV   |   teoria 88 mV",
+   "Ondulação de chaveamento na saída:  simulação 3,2 mV   |   teoria 2,6 mV (limite 120 mV)",
+   "Corrente eficaz em C10–C12:  simulação 3,86 A   |   teoria 4,51 A (3 × 2,25 A)",
+   "Tensão de saída média:  simulação 12,049 V   |   teoria 12,044 V"
+  ]
+ },
+ {
+  "arquivo": "C12_vcc_auxiliar_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Alimentação do U1 a 220 V~: enrolamento auxiliar e VCC (TP5)",
+  "componentes": "D4, R13, C5, C6",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.021585000000000003,
+   0.021640000000000003
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 2\n   {\n      traces: 1 {524290,0,\"V(vcc)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',1,15.5,0.1,16.5)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,1,15.5,0.1,16.5)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524292,0,\"V(aux)\"}\n      X: ('m',3,0.021585,5e-06,0.02164)\n      Y[0]: (' ',0,-80,10,30)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,-80,10,30)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Platô do auxiliar na desmagnetização",
+    "sim": "17,7 V",
+    "teoria": "17,8 V",
+    "onde": "anodo do D4"
+   },
+   {
+    "grandeza": "VCC média",
+    "sim": "16,13 V",
+    "teoria": "16,88 V",
+    "onde": "TP5–TP9"
+   },
+   {
+    "grandeza": "Ondulação de VCC",
+    "sim": "266 mV",
+    "teoria": "não calculada",
+    "onde": "TP5"
+   },
+   {
+    "grandeza": "Corrente de alimentação do U1",
+    "sim": "12 mA",
+    "teoria": "11 a 17 mA (datasheet)",
+    "onde": "queda em R13"
+   }
+  ],
+  "faixa": [
+   "Platô do auxiliar na desmagnetização:  simulação 17,7 V   |   teoria 17,8 V",
+   "VCC média:  simulação 16,13 V   |   teoria 16,88 V",
+   "Ondulação de VCC:  simulação 266 mV   |   teoria não calculada",
+   "Corrente de alimentação do U1:  simulação 12 mA   |   teoria 11 a 17 mA (datasheet)"
+  ]
+ },
+ {
+  "arquivo": "C13_malha_tensao_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Malha de tensão a 220 V~ em um ciclo da rede: COMP (TP7), TL431 e LED do opto",
+  "componentes": "R16/R17, U2, R18/C14, R19, R20, U3, R14, C8",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.004,
+   0.022
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 2 {524290,0,\"V(ka,sgnd)\"} {524292,0,\"V(leda,sgnd)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',1,7,0.5,11)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,1,7,0.5,11)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524293,0,\"V(u2_ref,sgnd)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',3,2.49,0.002,2.5)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,3,2.49,0.002,2.5)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524294,0,\"V(comp)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',2,3.1,0.05,3.4)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,2,3.1,0.05,3.4)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Referência do TL431 (divisor R16/R17)",
+    "sim": "2,496 V",
+    "teoria": "2,495 V",
+    "onde": "nó R16/R17–TP11"
+   },
+   {
+    "grandeza": "Tensão de saída",
+    "sim": "12,049 V",
+    "teoria": "12,044 V",
+    "onde": "TP10–TP11"
+   },
+   {
+    "grandeza": "Catodo do TL431",
+    "sim": "8,31 V",
+    "teoria": "≥ 2,5 V",
+    "onde": "catodo de U2–TP11"
+   },
+   {
+    "grandeza": "Corrente no LED do opto",
+    "sim": "2,09 mA",
+    "teoria": "(Vo − VLED − VKA)/R19",
+    "onde": "queda em R19"
+   },
+   {
+    "grandeza": "Corrente no transistor do opto",
+    "sim": "2,18 mA",
+    "teoria": "(5 − COMP)/R14 + 1 mA = 2,18 mA",
+    "onde": "queda em R14"
+   },
+   {
+    "grandeza": "COMP: excursão no ciclo da rede",
+    "sim": "15 mV",
+    "teoria": "—",
+    "onde": "TP7"
+   }
+  ],
+  "faixa": [
+   "Referência do TL431 (divisor R16/R17):  simulação 2,496 V   |   teoria 2,495 V",
+   "Tensão de saída:  simulação 12,049 V   |   teoria 12,044 V",
+   "Catodo do TL431:  simulação 8,31 V   |   teoria ≥ 2,5 V",
+   "Corrente no LED do opto:  simulação 2,09 mA   |   teoria (Vo − VLED − VKA)/R19",
+   "Corrente no transistor do opto:  simulação 2,18 mA   |   teoria (5 − COMP)/R14 + 1 mA = 2,18 mA",
+   "COMP: excursão no ciclo da rede:  simulação 15 mV   |   teoria —"
+  ]
+ },
+ {
+  "arquivo": "C14_ciclo_rede_220V.png",
+  "caso": "220V_100pct",
+  "titulo": "Um ciclo da rede a 220 V~, 3 A: C1 (TP1), corrente de rede, saída (TP10) e VCC (TP5)",
+  "componentes": "conjunto",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_220V_100pct.raw",
+  "x": [
+   0.004,
+   0.022
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 4\n   {\n      traces: 1 {524290,0,\"V(vcc)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',1,15,0.5,17)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,1,15,0.5,17)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524292,0,\"V(vo,sgnd)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',3,12.03,0.005,12.07)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,3,12.03,0.005,12.07)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {34603013,0,\"I(VREDE)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',1,-2,0.5,2)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-2,0.5,2)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524294,0,\"V(bulk)\"}\n      X: ('m',3,0.004,0.002,0.022)\n      Y[0]: (' ',0,290,5,315)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,290,5,315)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Vbulk mín. / máx.",
+    "sim": "298,3 / 307,1 V",
+    "teoria": "300,3 / 307,5 V",
+    "onde": "TP1–TP9"
+   },
+   {
+    "grandeza": "Excursão de Vo no ciclo da rede",
+    "sim": "4,2 mV",
+    "teoria": "limite 120 mV",
+    "onde": "TP10–TP11"
+   },
+   {
+    "grandeza": "Potência de entrada",
+    "sim": "43,2 W",
+    "teoria": "44,7 W",
+    "onde": "wattímetro"
+   },
+   {
+    "grandeza": "Potência de saída",
+    "sim": "36,3 W",
+    "teoria": "36,0 W",
+    "onde": "Vo × Io"
+   },
+   {
+    "grandeza": "Rendimento",
+    "sim": "84,0 %",
+    "teoria": "82,9 %",
+    "onde": "wattímetro"
+   }
+  ],
+  "faixa": [
+   "Vbulk mín. / máx.:  simulação 298,3 / 307,1 V   |   teoria 300,3 / 307,5 V",
+   "Excursão de Vo no ciclo da rede:  simulação 4,2 mV   |   teoria limite 120 mV",
+   "Potência de entrada:  simulação 43,2 W   |   teoria 44,7 W",
+   "Potência de saída:  simulação 36,3 W   |   teoria 36,0 W",
+   "Rendimento:  simulação 84,0 %   |   teoria 82,9 %"
+  ]
+ },
+ {
+  "arquivo": "C15_carga_leve_264V.png",
+  "caso": "264V_5pct",
+  "titulo": "Carga leve (5 %, 0,15 A) a 264 V~: dreno, corrente do primário, COMP e VCC",
+  "componentes": "R13, C5, R14, U3",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_264V_5pct.raw",
+  "x": [
+   0.026590000000000003,
+   0.026645000000000002
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 2 {524290,0,\"V(comp)\"} {524292,0,\"V(vcc)\"}\n      X: ('m',3,0.02659,5e-06,0.026645)\n      Y[0]: (' ',0,0,2,14)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,2,14)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {34603013,0,\"Ix(T1:P1)\"}\n      X: ('m',3,0.02659,5e-06,0.026645)\n      Y[0]: (' ',1,-0.2,0.1,0.8)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-0.2,0.1,0.8)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524294,0,\"V(drain)\"}\n      X: ('m',3,0.02659,5e-06,0.026645)\n      Y[0]: (' ',0,0,55,550)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,55,550)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tensão de saída",
+    "sim": "12,051 V",
+    "teoria": "12,044 V",
+    "onde": "TP10–TP11"
+   },
+   {
+    "grandeza": "VCC (não pode cair abaixo de 7,6 V)",
+    "sim": "12,5 V",
+    "teoria": "> 7,6 V",
+    "onde": "TP5–TP9"
+   },
+   {
+    "grandeza": "COMP (mínimo com o opto: 1,4 V)",
+    "sim": "1,65 V",
+    "teoria": "> 1,4 V",
+    "onde": "TP7–TP9"
+   },
+   {
+    "grandeza": "Corrente de pico do primário",
+    "sim": "0,55 A",
+    "teoria": "≥ 0,43 A (√(2·Po/(Lp·fs)), sem perdas)",
+    "onde": "TP3 ÷ 0,34 Ω"
+   },
+   {
+    "grandeza": "Tempo de condução",
+    "sim": "411 ns",
+    "teoria": "> 250 ns (atraso + filtro)",
+    "onde": "TP4"
+   },
+   {
+    "grandeza": "Vds máximo",
+    "sim": "449 V",
+    "teoria": "≤ 507 V",
+    "onde": "TP2"
+   }
+  ],
+  "faixa": [
+   "Tensão de saída:  simulação 12,051 V   |   teoria 12,044 V",
+   "VCC (não pode cair abaixo de 7,6 V):  simulação 12,5 V   |   teoria > 7,6 V",
+   "COMP (mínimo com o opto: 1,4 V):  simulação 1,65 V   |   teoria > 1,4 V",
+   "Corrente de pico do primário:  simulação 0,55 A   |   teoria ≥ 0,43 A (√(2·Po/(Lp·fs)), sem perdas)",
+   "Tempo de condução:  simulação 411 ns   |   teoria > 250 ns (atraso + filtro)",
+   "Vds máximo:  simulação 449 V   |   teoria ≤ 507 V"
+  ]
+ },
+ {
+  "arquivo": "C16_partida_90V.png",
+  "caso": "partida_90V",
+  "titulo": "Partida a 90 V~ com 3 A, a partir do instante em que o UVLO libera o U1",
+  "componentes": "R3/R4, C5, D4, R13, R9/R10",
+  "raw": "C:\\Users\\mateu\\ELP2_sim_runs\\REAL\\flyback_real_partida_90V.raw",
+  "x": [
+   0.0,
+   0.025
+  ],
+  "plt": "[Transient Analysis]\n{\n   Npanes: 3\n   {\n      traces: 1 {34603010,0,\"Ix(T1:P1)\"}\n      X: ('m',3,0,0.0025,0.025)\n      Y[0]: (' ',1,-0.4,0.4,3.6)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Amps: (' ',0,0,1,-0.4,0.4,3.6)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 2 {524292,0,\"V(vcc)\"} {524293,0,\"V(comp)\"}\n      X: ('m',3,0,0.0025,0.025)\n      Y[0]: (' ',0,0,2,12)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,2,12)\n      Log: 0 0 0\n      GridStyle: 1\n   },\n   {\n      traces: 1 {524294,0,\"V(vo,sgnd)\"}\n      X: ('m',3,0,0.0025,0.025)\n      Y[0]: (' ',0,0,2,14)\n      Y[1]: ('m',1,1e+308,0.0001,-1e+308)\n      Volts: (' ',0,0,0,0,2,14)\n      Log: 0 0 0\n      GridStyle: 1\n   }\n}\n",
+  "medidas": [
+   {
+    "grandeza": "Tempo até Vo = 11,4 V",
+    "sim": "8,1 ms",
+    "teoria": "< 50 ms",
+    "onde": "TP10, disparo em TP5"
+   },
+   {
+    "grandeza": "Vo máximo na partida",
+    "sim": "11,96 V",
+    "teoria": "≤ 12,6 V",
+    "onde": "TP10"
+   },
+   {
+    "grandeza": "VCC mínimo depois do UVLO",
+    "sim": "8,35 V",
+    "teoria": "> 7,6 V",
+    "onde": "TP5"
+   },
+   {
+    "grandeza": "Corrente de pico limitada pelo U1",
+    "sim": "3,07 A",
+    "teoria": "2,94 a 3,25 A",
+    "onde": "TP3 ÷ 0,34 Ω"
+   },
+   {
+    "grandeza": "Tempo com COMP saturado",
+    "sim": "4,8 ms",
+    "teoria": "—",
+    "onde": "TP7"
+   },
+   {
+    "grandeza": "Vds máximo na partida",
+    "sim": "252 V",
+    "teoria": "≤ 552 V (85 %)",
+    "onde": "TP2"
+   }
+  ],
+  "faixa": [
+   "Tempo até Vo = 11,4 V:  simulação 8,1 ms   |   teoria < 50 ms",
+   "Vo máximo na partida:  simulação 11,96 V   |   teoria ≤ 12,6 V",
+   "VCC mínimo depois do UVLO:  simulação 8,35 V   |   teoria > 7,6 V",
+   "Corrente de pico limitada pelo U1:  simulação 3,07 A   |   teoria 2,94 a 3,25 A",
+   "Tempo com COMP saturado:  simulação 4,8 ms   |   teoria —",
+   "Vds máximo na partida:  simulação 252 V   |   teoria ≤ 552 V (85 %)"
+  ]
+ }
+]

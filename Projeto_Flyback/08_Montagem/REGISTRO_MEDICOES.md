@@ -4,6 +4,8 @@ Preencher **durante** os ensaios, na ordem do `GUIA_MONTAGEM.md`. Cada linha tem
 
 > Valores da revisão B1: T1 no **E-30/15/14 com 30/5/7 espiras** e entreferro total de 0,46 mm (um T1 enrolado num E-30/15/7 deve ser refeito antes de qualquer medição), PCI de **face simples** (os Gerbers de 2 camadas estão superados), D1 STPS20150CT, R13 = 47 Ω, dissipadores Fischer FK 224.
 
+> **Valores esperados e curvas de referência (30/11/2026):** `03_Simulacao/ltspice_real/CADERNO_MEDICOES.md` traz, por componente, a captura da curva no LTspice (modelos dos fabricantes), o valor de cálculo, o simulado e o ponto de teste onde medir, com a coluna da bancada em branco. A última tabela do caderno dá os valores esperados nos 14 pontos de regime da seção 3 deste registro. Na bancada, salvar a tela do osciloscópio com a mesma escala de tempo da captura correspondente (5 µs/div nas formas de onda de chaveamento, 2 ms/div no ciclo da rede).
+
 Identificação: data ____/____/2026 · bancada ____________ · responsável ____________ · instrumentos (modelo/série): osciloscópio ________ sonda diferencial ________ multímetro ________ wattímetro ________ LCR ________ carga ________
 
 ## 0. Divergências de montagem em relação à BOM B1

@@ -269,7 +269,7 @@ Cada etapa lê os resultados da anterior, então relatório, esquemático, lista
 | Semicondutores | Aulas 02 e 03 | `semicondutores.py` (contraprova no Power Stage Designer 5) | MOSFET, diodo, ponte, T<sub>j</sub> | [C] |
 | CI, driver e malha | Aula 05 | `uc3845.py`, `compensador.py` | R<sub>T</sub>/C<sub>T</sub>, R<sub>s</sub>, partida, hiccup, compensador | [C] |
 | Simulação em lote | LTspice ({{n_casos}} casos) | `03_Simulacao/gera_netlist.py`, `executa_b.py`, `analisa_*.py` | medidas, transitórios | [S] |
-| Simulação com modelos dos fabricantes | LTspice, modelos ST, TI e Vishay | `03_Simulacao/ltspice_real/gera_asc_real.py`, `prints_ltspice.py` | esquemático e formas de onda | [S] |
+| Simulação com modelos dos fabricantes | LTspice, modelos ST, TI e Vishay | `03_Simulacao/ltspice_real/gera_asc_real.py`, `caderno_medicoes.py`, `captura_ltspice.ps1` | esquemático, medições e capturas das curvas | [S] |
 | Esquemático e placa | Aula 08, IPC-2221B, IEC 62368-1 | KiCad 10, `04_KiCad/gera_sch.py`, `placement.py`, `router_1f.py`, `exporta_fab.py` | ERC, DRC, Gerbers, 3D | [CAD] |
 | Lista de materiais | distribuidores (out./nov. 2026) | `05_BOM_Custo/bom.py` | `BOM.xlsx`, `custo.xlsx` | — |
 
@@ -571,20 +571,19 @@ $$S_s=\frac{I_{s,\text{rms}}}{J}=\frac{ {{is_rms}} }{450}={{s_s}}\cdot 10^{-3}\ 
 
 O 23 AWG tem 2,58·10⁻³ cm² de cobre: o secundário pede {{nfs_calc}} fios → {{nf_s}}. Pela fórmula da aula (passo 9), que usa (1 − D<sub>máx</sub>) no lugar do D<sub>2</sub> real da MCD, o resultado é o mesmo:
 
-$$I_{s,	ext{rms}}=I_{p,	ext{proj}}\,rac{N_p}{N_s}\sqrt{rac{1-D_{	ext{máx}}}{3}}={{ip_calc}}	imes 6	imes\sqrt{rac{1-0{,}43}{3}}={{novo3_is_aula}}\ 	ext{A}\ \Rightarrow\ rac{ {{novo3_is_aula}}/450}{2{,}58\cdot 10^{-3}}={{novo3_nfs_aula}}\ \Rightarrow\ {{nf_s}}\ 	ext{fios}$$
+$$I_{s,\text{rms}}=I_{p,\text{proj}}\,\frac{N_p}{N_s}\sqrt{\frac{1-D_{\text{máx}}}{3}}={{ip_calc}}\times 6\times\sqrt{\frac{1-0{,}43}{3}}={{novo3_is_aula}}\ \text{A}\ \Rightarrow\ \frac{ {{novo3_is_aula}}/450}{2{,}58\cdot 10^{-3}}={{novo3_nfs_aula}}\ \Rightarrow\ {{nf_s}}\ \text{fios}$$
 
 Auxiliar: 1 × {{awg_a}} AWG.
 
 Perdas no núcleo (passo 6), com K<sub>H</sub> = 4·10⁻⁵ e K<sub>E</sub> = 4·10⁻¹⁰ da aula e o B em regime:
 
-$$P_{	ext{núcleo}}=B^{2,4}\,(K_H\,f_s+K_E\,f_s^2)\,V_e={{b_real}}^{2,4}	imes(4\cdot 10^{-5}	imes 65\,000+4\cdot 10^{-10}	imes 65\,000^2)	imes 8{,}17=\mathbf{ {{p_nuc}} }\ 	ext{W}$$
+$$P_{\text{núcleo}}=B^{2,4}\,(K_H\,f_s+K_E\,f_s^2)\,V_e={{b_real}}^{2,4}\times(4\cdot 10^{-5}\times 65\,000+4\cdot 10^{-10}\times 65\,000^2)\times 8{,}17=\mathbf{ {{p_nuc}} }\ \text{W}$$
 
 Resistência dos enrolamentos (passo 10), com ρ<sub>23 AWG</sub> = 6,68·10⁻⁴ Ω/cm a 20 °C, l<sub>t</sub> = 6,7 cm e o fator 1,336 para 100 °C (a aula usa ρ a 20 °C; a correção deixa a conta conservadora), e perdas no cobre (passo 11):
 
-$$R_{cu,p}=rac{N_p\,
-ho\,l_t}{n_f}	imes 1{,}336=rac{ {{np}}	imes 6{,}68\cdot 10^{-4}	imes 6{,}7}{ {{nf_p}} }	imes 1{,}336={{rp}}\ 	ext{mΩ}\qquad R_{cu,s}=rac{ {{ns}}	imes 6{,}68\cdot 10^{-4}	imes 6{,}7}{ {{nf_s}} }	imes 1{,}336={{rs_tr}}\ 	ext{mΩ}$$
+$$R_{cu,p}=\frac{N_p\,\rho\,l_t}{n_f}\times 1{,}336=\frac{ {{np}}\times 6{,}68\cdot 10^{-4}\times 6{,}7}{ {{nf_p}} }\times 1{,}336={{rp}}\ \text{mΩ}\qquad R_{cu,s}=\frac{ {{ns}}\times 6{,}68\cdot 10^{-4}\times 6{,}7}{ {{nf_s}} }\times 1{,}336={{rs_tr}}\ \text{mΩ}$$
 
-$$P_{	ext{cobre}}pprox R_{cu,p}\,I_{p,	ext{rms}}^2+R_{cu,s}\,I_{s,	ext{rms}}^2={{rp}}\cdot 10^{-3}	imes {{ip_rms_tr}}^2+{{rs_tr}}\cdot 10^{-3}	imes {{is_rms}}^2=\mathbf{ {{p_cu}} }\ 	ext{W}\ \ (	ext{com o auxiliar})$$
+$$P_{\text{cobre}}\approx R_{cu,p}\,I_{p,\text{rms}}^2+R_{cu,s}\,I_{s,\text{rms}}^2={{rp}}\cdot 10^{-3}\times {{ip_rms_tr}}^2+{{rs_tr}}\cdot 10^{-3}\times {{is_rms}}^2=\mathbf{ {{p_cu}} }\ \text{W}\ \ (\text{com o auxiliar})$$
 
 Elevação de temperatura (passos 12 e 13) e ocupação (passo 14):
 
@@ -1161,23 +1160,49 @@ As tabelas 21 e 22 comparam o cálculo (tabelas 6 e 16) com o lote principal: es
 
 {{perdas}}
 
+As figuras 16 a 24 são capturas da janela de curvas do LTspice, abertas sobre os resultados da simulação com os modelos dos fabricantes. A faixa embaixo de cada captura traz os valores medidos na simulação e os de cálculo; as demais capturas, por componente, estão na seção 5.10.
+
 **Primário** (figuras 16 e 17, plena carga, modelos dos fabricantes). A corrente do primário sobe em rampa até ≈ {{real_ip_220}} A em 220 V~ (cálculo: I<sub>p</sub> = {{ip_max}} A, igual em qualquer rede na MCD). O dreno fica em V<sub>bulk</sub> + V<sub>r</sub> enquanto o secundário conduz, com o pico da dispersão cortado pelo grampo, e oscila após a desmagnetização (MCD). Em 264 V~ o dreno chega a {{real_vds_264}} V ({{real_vds_264_pct}} % de 650 V), contra {{vds_264}} V no lote principal e {{vds_clamp}} V no cálculo (grampo em 1,8·V<sub>r</sub>).
 
-![Figura 16 – 220 V~, plena carga: tensão de dreno (TP2), grampo e bulk (TP1); corrente do primário e de dreno [S].](assets/lt_01_vds_ip_220V.png)
+<div class="wide">
 
-![Figura 17 – 264 V~, plena carga: os mesmos sinais; dreno máximo de {{real_vds_264}} V [S].](assets/lt_02_vds_ip_264V.png)
+![Figura 16 – Captura do LTspice, 220 V~ e 3 A: tensão de dreno (TP2), tensão do grampo e corrente do primário, com os valores medidos e os de cálculo [S].](assets/cap_C05_Q1_dreno_220V.png)
+
+</div>
+
+<div class="wide">
+
+![Figura 17 – Captura do LTspice, 264 V~ e 3 A: os mesmos sinais; dreno máximo de {{real_vds_264}} V [S].](assets/cap_C04_Q1_dreno_264V.png)
+
+</div>
 
 **Comando e diodo de saída** (plena carga, modelos dos fabricantes). O pico de borda da entrada em condução, visível em SW (TP3, sobre R<sub>sense</sub>), chega atenuado em CS (TP8, após o filtro R11/C3) e não encerra o pulso antes da hora (figura 18). A corrente de D1 zera antes do novo ciclo (MCD, figura 19). A tensão reversa em D1 chega a {{real_vd1_220}} V em 220 V~ e a {{real_vd1_264}} V em 264 V~, com a oscilação amortecida pelo RC R15/C9.
 
-![Figura 18 – Gate (TP4) e saída do U1; tensão no R<sub>sense</sub> antes (SW, TP3) e depois (CS, TP8) do filtro, 220 V~ [S].](assets/lt_03_gate_cs_220V.png)
+<div class="wide">
 
-![Figura 19 – Corrente e tensão no diodo de saída D1 (modelo ST), 220 V~: MCD e tensão reversa de {{real_vd1_220}} V (V<sub>RRM</sub> = 150 V) [S].](assets/lt_04_diodo_d1_220V.png)
+![Figura 18 – Captura do LTspice, entrada em condução em 220 V~: saída do U1 e gate (TP4); tensão no R<sub>sense</sub> antes (SW, TP3) e depois (CS, TP8) do filtro; dreno [S].](assets/cap_C08_gate_entrada_conducao_220V.png)
+
+</div>
+
+<div class="wide">
+
+![Figura 19 – Captura do LTspice, 220 V~: corrente e tensão no diodo de saída D1 (modelo ST): MCD e tensão reversa de {{real_vd1_220}} V (V<sub>RRM</sub> = 150 V) [S].](assets/cap_C10b_D1_secundario_220V.png)
+
+</div>
 
 **Saída e entrada** (plena carga, modelos dos fabricantes). Em 220 V~, V<sub>o</sub> = {{real_vo_220}} V com {{real_vopp_220}} mV de ondulação de comutação (figura 20). Em 90 V~ / 50 Hz, C1 tem vale de {{real_vb90_min}} V e ondulação de {{real_vb90_rip}} V, contra {{vb_min}} V e {{vb_rip}} V no cálculo da seção 4.3 (figura 21).
 
-![Figura 20 – Saída (TP10–TP11), tensão sobre C10–C12 e corrente na carga, 220 V~ [S].](assets/lt_05_vo_ripple_220V.png)
+<div class="wide">
 
-![Figura 21 – Tensão em C1 (TP1) e corrente da rede em 90 V~ / 50 Hz, plena carga [S].](assets/lt_07_bulk_90V.png)
+![Figura 20 – Captura do LTspice, 220 V~: ondulação sobre C10–C12, na saída (TP10–TP11) e corrente nos capacitores [S].](assets/cap_C11_saida_ondulacao_220V.png)
+
+</div>
+
+<div class="wide">
+
+![Figura 21 – Captura do LTspice: tensão em C1 (TP1) e corrente da rede em 90 V~ / 50 Hz, plena carga [S].](assets/cap_C01_entrada_90V.png)
+
+</div>
 
 **Análise.** {{analise_regime}}
 
@@ -1187,7 +1212,11 @@ Em 220 V~ com plena carga, o rendimento simulado é {{eta_220}} % (cálculo {{et
 
 **Carga leve e VCC.** O VCC mínimo simulado por carga está na tabela 11. O pior caso é 5 % de carga, com {{vcc5_90}} V em 90 V~ e {{vcc5_264}} V em 264 V~, ainda com folga ≥ 1 V sobre o UVLO de 7,6 V (tabela 27). Na figura 22 (264 V~, 5 % de carga) os pulsos são curtos, o COMP fica em ≈ {{real_vcomp5}} V e o auxiliar mantém o VCC médio em {{real_vcc5}} V.
 
-![Figura 22 – 5 % de carga em 264 V~: pulsos curtos, COMP e VCC mantido pelo auxiliar [S].](assets/lt_08_carga_leve_264V.png)
+<div class="wide">
+
+![Figura 22 – Captura do LTspice, 5 % de carga em 264 V~: pulsos curtos, COMP e VCC mantido pelo auxiliar [S].](assets/cap_C15_carga_leve_264V.png)
+
+</div>
 
 ### 5.4 Transitórios: partida e degraus de carga
 
@@ -1205,9 +1234,17 @@ Em 220 V~ com plena carga, o rendimento simulado é {{eta_220}} % (cálculo {{et
 
 {{transitorios}}
 
-![Figura 23 – Partida em 90 V~, plena carga, a partir do UVLO: saída, VCC e VREF, COMP e corrente do primário [S].](assets/lt_06_partida_90V.png)
+<div class="wide">
 
-![Figura 24 – Malha de realimentação em 220 V~: COMP (TP7), REF do TL431 e catodo do TL431 / anodo do LED, contra SGND [S].](assets/lt_09_malha_220V.png)
+![Figura 23 – Captura do LTspice: partida em 90 V~, plena carga, a partir do UVLO: saída, VCC, COMP e corrente do primário [S].](assets/cap_C16_partida_90V.png)
+
+</div>
+
+<div class="wide">
+
+![Figura 24 – Captura do LTspice: malha de realimentação em 220 V~: COMP (TP7), REF do TL431 e catodo do TL431 / anodo do LED, contra SGND [S].](assets/cap_C13_malha_tensao_220V.png)
+
+</div>
 
 ### 5.5 Curto-circuito na saída
 
@@ -1302,6 +1339,29 @@ Cada componente de potência e de controle é confrontado com o datasheet pelas 
    - *Problema:* o rendimento simulado em 220 V~ com plena carga (seção 5.3) não inclui as perdas no núcleo nem a resistência real do L2, estimadas em ≈ 0,5 W.
    - *Número:* η ≈ P<sub>o</sub>/(P<sub>in</sub> + 0,5 W) = {{novo_po_220}}/({{novo_pin_220}} + 0,5) = {{novo_eta_220_corr}} %, coerente com o cálculo em 220 V~ ({{eta_calc_220}} %).
    - *Situação:* a meta interna de 85 % não é atingida. O enunciado não fixa rendimento.
+### 5.10 Capturas do LTspice e medições por componente
+
+Esta seção reúne as capturas que faltam para cobrir cada bloco calculado na seção 4, sempre com os modelos dos fabricantes. Com as figuras 16 a 24, cada componente dimensionado tem uma curva e os valores que justificam a escolha. As mesmas grandezas serão medidas na bancada, nos mesmos pontos de teste.
+
+- **Arquivos:** as capturas e as tabelas completas (teoria, simulação, coluna da bancada em branco e ponto de medição) estão em `03_Simulacao/ltspice_real/CADERNO_MEDICOES.md`.
+- **Como foram feitas:** `caderno_medicoes.py` mede as grandezas nos `.raw` do LTspice e `captura_ltspice.ps1` abre cada resultado no LTspice e salva a janela.
+- **Limite dos modelos:** o modelo do U1 não reproduz o dente de serra do pino 4, então a frequência é medida no gate. Na bancada, o dente de serra é conferido pelo datasheet (≈ 1,2 a 2,8 V, 2·f<sub>s</sub>).
+
+{{caderno_capturas}}
+
+**Leitura das capturas.**
+
+- **Entrada (figuras 21 e 25a):** o vale de C1 em 90 V~ e o máximo em 264 V~ ficam a menos de 1 % do cálculo. A corrente de rede simulada tem pico e valor eficaz menores que os do cálculo (fator de potência 0,61 contra 0,58 em 90 V~), o que deixa o fusível, a ponte e o choke com mais folga.
+- **T1 (figura 25b):** a inclinação da rampa devolve a indutância do primário, e o tempo de condução no vale de 90 V~ confirma a razão cíclica máxima.
+- **Q1 e grampo (figuras 16, 17 e 25c):** o platô de dreno é V<sub>bulk</sub> + V<sub>r</sub>, e o pico fica abaixo do cálculo porque a tensão do grampo simulada é menor que a de projeto.
+- **Sensor de corrente e gate (figuras 18, 25d e 25e):** a tensão de pico em R9//R10 é I<sub>p</sub>·0,34 Ω, e o pico de borda chega ao pino CS abaixo do nível de corte.
+- **D1 e saída (figuras 19, 20 e 25f):** a tensão reversa com a oscilação fica abaixo de 60 % de 150 V, e a ondulação depois de L2/C13 fica em poucos milivolts.
+- **VCC e malha (figuras 24 e 25g):** o auxiliar mantém o VCC acima do UVLO com folga, e a corrente no transistor do opto bate com (5 − COMP)/R14 + 1 mA.
+
+**Tabela 28a – Valores esperados nos pontos de regime da bancada [S] (entre parênteses, modelos dos fabricantes).**
+
+{{pontos_bancada}}
+
 ## 6. Esquemático e placa de circuito impresso
 
 ### 6.1 Esquemático

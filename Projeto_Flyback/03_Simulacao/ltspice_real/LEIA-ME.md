@@ -8,6 +8,8 @@ Os rótulos de rede têm os nomes da placa, para "medir" no LTspice nos mesmos p
 
 A comparação com a teoria e com a simulação ajustada (`03_Simulacao/gera_netlist.py`) está em [COMPARACAO.md](COMPARACAO.md).
 As figuras estão em [prints/](prints/LEGENDAS.md).
+As medições por ponto de teste e as capturas de tela das curvas no LTspice, por componente, estão em [CADERNO_MEDICOES.md](CADERNO_MEDICOES.md).
+Para refazer: `caderno_medicoes.py` (Python do KiCad) mede nos `.raw` e escreve as vistas; `captura_ltspice.ps1` abre cada `.raw` no LTspice e salva a janela em `capturas/`.
 
 ## Arquivos
 

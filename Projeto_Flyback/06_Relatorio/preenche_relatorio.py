@@ -455,6 +455,10 @@ try:
             Image.open(src).rotate(90, expand=True).save(dst)
 except ImportError:
     print("aviso: PIL ausente; esquematicos girados nao atualizados")
+# capturas do LTspice (03_Simulacao/ltspice_real/capturas) -> assets/cap_*.png
+import shutil
+for _png in sorted((P / "03_Simulacao/ltspice_real/capturas").glob("C*.png")):
+    shutil.copy2(_png, HERE / "assets" / ("cap_" + _png.name))
 txt = (HERE / "RELATORIO.template.md").read_text(encoding="utf-8")
 out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(val.get(m.group(1), m.group(0))), txt)
 (HERE / "RELATORIO.md").write_text(out, encoding="utf-8")
