@@ -196,7 +196,7 @@ val = {
     "pin_w": f(pin_w, 1), "c_bulk": f(1e6 * en["C"], 0), "vb_min": f(e90["vbulk_min"], 1), "vb_max": f(en["vbulk_max"], 1), "vb_rip": f(e90["ripple"], 1),
     "iin_rms": f(pr["i_in_rms_90V"]), "ic_bulk": f(g(pr, "capacitor_bulk", "i_rms_req"), 2), "fus_calc": f(pr["fusivel_calc_A"]), "inrush": f(pr["i_inrush_pico_264V"], 0), "inrush_sem": f(pr["i_inrush_sem_ntc"], 0),
     "pon_imed": f(g(pr, "ponte", "i_med_max"), 3), "pon_irms": f(g(pr, "ponte", "i_rms_max")), "pon_ipk": f(g(pr, "ponte", "i_pico_max")), "vrrm_min": f(g(pr, "ponte", "vrrm_min"), 0),
-    "fp_90": f(e90.get("fp"), 2) if e90.get("fp") else "0,58", "thd_90": f(e90.get("thd"), 0) if e90.get("thd") else "132", "cond_90": f(e90.get("ang_cond", e90.get("angulo_conducao")), 0),
+    "fp_90": f(e90.get("fp"), 2) if e90.get("fp") else "0,58", "thd_90": f(100 * e90.get("thd"), 0) if e90.get("thd") else "132", "cond_90": f(e90.get("ang_cond", e90.get("angulo_conducao")), 0),
     "iin_pk_90": f(e90.get("i_pk")),
     # ---- flyback
     "vb_proj": f(fb["vbulk_min"], 1), "dmax_proj": "0,43", "vr_calc": f(fb["Vr"] if fb.get("n_calc") is None else fb["vbulk_min"] * 0.43 / 0.57, 1), "n_calc": f(fb["n_calc"]), "ip_calc": f(fb["Ip_calc"], 3),

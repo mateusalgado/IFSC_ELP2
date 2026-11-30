@@ -21,8 +21,9 @@ Gerado por `02_Calculos/verificacao_blocos.py`. Para cada circuito do esquemáti
 | 4. Partida e alimentação do UC3845 | D4 | ✓ atende | — |
 | 4. Partida e alimentação do UC3845 | R13 | ✓ atende | — |
 | 4. Partida e alimentação do UC3845 | T1 (auxiliar) | ✓ atende | — |
-| 5. Oscilador e referência | R12, C4 | ✓ atende | — |
-| 5. Oscilador e referência | C7 | ✓ atende | — |
+| 5. Controlador, oscilador e referência | U1 | ✓ atende | UC3845BN |
+| 5. Controlador, oscilador e referência | R12, C4 | ✓ atende | — |
+| 5. Controlador, oscilador e referência | C7 | ✓ atende | — |
 | 6. Chave e acionamento | Q1 | ✓ atende | — |
 | 6. Chave e acionamento | HS1 | ⚠ ajustar | conferir variante e fixação do FK 224 |
 | 6. Chave e acionamento | R7 | ✓ atende | — |
@@ -47,7 +48,7 @@ Gerado por `02_Calculos/verificacao_blocos.py`. Para cada circuito do esquemáti
 | 12. Realimentação isolada | U2 | ✓ atende | — |
 | 12. Realimentação isolada | U3 | ✓ atende | — |
 
-42 itens verificados; 2 com ajuste.
+43 itens verificados; 2 com ajuste.
 
 ### A.1 Entrada e proteções (J1, F1, RT1, RV1)
 
@@ -58,7 +59,7 @@ Recebe a rede (90–264 V~), interrompe sobrecorrente (F1), limita o pico de car
 - **Função e necessidade:** conexão da rede; sem ele a placa seria soldada direto no cabo.
 - **Cálculo:**
   - I = I<sub>in,rms</sub>(90 V~) = 0,887 A ; V = 264 V~
-- **Critério e referência:** corrente e tensão nominais do borne: 17.5 A / 400 V [35]
+- **Critério e referência:** corrente e tensão nominais do borne: 17,5 A / 400 V [35]
 - **Situação:** ✓ atende. 5 % da corrente nominal.
 
 #### F1 — T 2 A, TR5, ≥ 300 V~
@@ -160,7 +161,7 @@ Converte a rede em tensão contínua (104–370 V) para o flyback. Sem C1 o barr
 
 - **Função e necessidade:** reservatório do barramento: mantém a tensão entre os picos da rede. Necessário.
 - **Cálculo:**
-  - C ≥ P<sub>in</sub>/[f<sub>rede</sub>·(V<sub>pk</sub>² − V<sub>mín</sub>²)] = 43,9/[50·(125,3² − 94,6²)] = **130 µF** → 150 µF (4.2 µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) [30]
+  - C ≥ P<sub>in</sub>/[f<sub>rede</sub>·(V<sub>pk</sub>² − V<sub>mín</sub>²)] = 43,9/[50·(125,3² − 94,6²)] = **130 µF** → 150 µF (4,2 µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) [30]
   - Tensão: V<sub>pk</sub> = 373 V ≤ 400 V (93 % do nominal) ; vida (Aula 03): L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = 12000 h·2<sup>(105 − 55)/10</sup> = 384 kh com o capacitor a 55 °C
   - Corrente eficaz: da rede I<sub>LF</sub> = 0,80 A ; do chaveamento I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,med</sub>²) = √(0,773² − 0,422²) = 0,65 A
   - Equivalente em 120 Hz: I<sub>eq</sub> = √(I<sub>LF</sub>² + (I<sub>HF</sub>/k<sub>f</sub>)²) = √(0,80² + (0,65/1,80)²) = **0,88 A** ≤ I<sub>R</sub> = 1,03 A
@@ -186,7 +187,7 @@ Na ligação o UC3845 é alimentado pelo barramento através de R3 + R4, que car
 
 - **Função e necessidade:** segura o VCC desde o liga do CI até o auxiliar assumir (o CI passa a consumir I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub> e o R<sub>start</sub> não dá conta). Também define o período do hiccup em curto. Necessário.
 - **Cálculo:**
-  - Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·(8,4 − 7,6)/(17 m + 17 n·64.7 k) = **9,7 ms**
+  - Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·(8,4 − 7,6)/(17 m + 17 n·64,7 k) = **9,7 ms**
   - Simulação da partida a 90 V~ com carga plena: o VCC cai de 8,4 V a 8,31 V antes do auxiliar assumir (queda de 90 mV, 1,1 ms de consumo): sobra 0,71 V até o UVLO
   - Tensão: VCC ≤ 16,4 V em regime → 35 V (47 %)
 - **Critério e referência:** capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> [7]; tensão ≤ 80 % [1]
@@ -205,7 +206,7 @@ Na ligação o UC3845 é alimentado pelo barramento através de R3 + R4, que car
 - **Função e necessidade:** retifica o enrolamento auxiliar (conduz junto com o secundário, durante a desmagnetização). Necessário.
 - **Cálculo:**
   - V<sub>R</sub> = V<sub>bulk,máx</sub>·N<sub>aux</sub>/N<sub>p</sub> + V<sub>CC</sub> = 370·7/30 + 16,4 = **103 V** → 400 V (26 %)
-  - t<sub>rr</sub> = 50 ns ≪ T<sub>s</sub> = 15.5 µs (diodo de 50/60 Hz, como o 1N4004, não serve)
+  - t<sub>rr</sub> = 50 ns ≪ T<sub>s</sub> = 15,5 µs (diodo de 50/60 Hz, como o 1N4004, não serve)
 - **Critério e referência:** 80 % da tensão [1]; recuperação rápida [15]
 - **Situação:** ✓ atende.
 
@@ -228,9 +229,23 @@ Na ligação o UC3845 é alimentado pelo barramento através de R3 + R4, que car
 - **Critério e referência:** [9][12]
 - **Situação:** ✓ atende.
 
-### A.5 Oscilador e referência (R12, C4, C7)
+### A.5 Controlador, oscilador e referência (U1, R12, C4, C7)
 
 R12 (R<sub>T</sub>) e C4 (C<sub>T</sub>) fixam a frequência do oscilador; no UC3845 um flip-flop interno divide por 2 (f<sub>s</sub> = f<sub>osc</sub>/2) e limita a razão cíclica a < 50 %. C7 estabiliza a referência de 5 V [7][9].
+
+#### U1 — UC3845BN (DIP-8), controlador PWM modo corrente
+
+- **Função e necessidade:** gera o PWM, lê a corrente do primário (CS), recebe o erro pelo COMP e aciona o gate do Q1. Necessário: o enunciado exige um dos CIs UC3845, FAN7554, UCC28712 ou NCP12400 [6].
+- **Cálculo:**
+  - Por que o UC3845 e não o UC3842/43/44: UVLO de 8,4 V liga / 7,6 V desliga (o 3842/3844 usa 16/10 V), compatível com a partida por resistor e com o auxiliar de ≈ 17,8 V
+  - Razão cíclica limitada a < 50 % pelo flip-flop interno (3844/3845): D do projeto = 43,7 % no pior caso, o que garante a desmagnetização do T1 a cada ciclo
+  - Alimentação: V<sub>CC</sub> simulado em regime = 16,4 V ≤ 30 V (máximo absoluto)
+  - Driver: I<sub>pk</sub> ≈ V<sub>CC</sub>/(R<sub>7</sub> + R<sub>saída</sub>) = 16,4/(10 + 20) = 0,55 A ≤ 1,0 A
+  - Potência do gate: P = Q<sub>g</sub>·V<sub>CC</sub>·f<sub>s</sub> = 17 n·16,4·64,7 k = 18 mW
+  - Consumo: P ≈ V<sub>CC</sub>·I<sub>CC</sub> + P<sub>gate</sub> = 16,4·12 m + 18 m = 214 mW (DIP-8 sem dissipador)
+  - Versão B: corrente de partida ≤ 0,5 mA, o que permite R3 + R4 = 164 kΩ (bloco 4)
+- **Critério e referência:** datasheets [7][9][8]; Aula 07 (controle por corrente de pico) [4]
+- **Situação:** ✓ atende. Componente pedido no enunciado; os blocos 4 a 7 e 12 dimensionam o que fica em volta dele.
 
 #### R12, C4 — 6,04 kΩ 1 % e 2,2 nF C0G
 
@@ -247,7 +262,7 @@ R12 (R<sub>T</sub>) e C4 (C<sub>T</sub>) fixam a frequência do oscilador; no UC
 
 - **Função e necessidade:** estabiliza a referência de 5 V (que alimenta o pull-up do COMP e o oscilador) e absorve o ruído de comutação. Necessário (o fabricante exige).
 - **Cálculo:**
-  - C ≥ 0,1 µF recomendado; 1 µF como no circuito de referência da TI ; carga no VREF: R14 + oscilador ≈ 3.1 mA ≤ 20 mA
+  - C ≥ 0,1 µF recomendado; 1 µF como no circuito de referência da TI ; carga no VREF: R14 + oscilador ≈ 5,3 mA (R14 = 1,5 kΩ) ≤ 20 mA
 - **Critério e referência:** [7][9]
 - **Situação:** ✓ atende.
 
@@ -267,7 +282,7 @@ O UC3845 aciona o MOSFET diretamente pela saída totem-pole (±1 A), sem driver 
 
 #### HS1 — dissipador Fischer FK 224 SA 220
 
-- **Função e necessidade:** sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62.5 = 111 °C, acima do limite de projeto (100 °C). Necessário.
+- **Função e necessidade:** sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62,5 = 111 °C, acima do limite de projeto (100 °C). Necessário.
 - **Cálculo:**
   - T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub> + R<sub>θCS</sub> + R<sub>θSA</sub>) = 40 + 1,14·(5,0 + 1,0 + 18) = **67 °C**
 - **Critério e referência:** Aula 02 (cálculo térmico) e R<sub>θSA</sub> do FK 224 [25]
@@ -287,7 +302,7 @@ O UC3845 aciona o MOSFET diretamente pela saída totem-pole (±1 A), sem driver 
 - **Função e necessidade:** desvia R7 no desligamento (desliga mais rápido que liga, como os Rg1/Rg2 independentes da Aula 05): reduz a perda de desligamento, que é a maior do Q1. Não é obrigatório (o circuito funciona sem ele), mas reduz P<sub>off</sub>.
 - **Cálculo:**
   - t<sub>f</sub> efetivo com D3 = 24 ns ; P<sub>off</sub> = 0,85 W (sem D3 o caminho de descarga incluiria os 10 Ω e P<sub>off</sub> subiria ~40 %)
-  - Pulso de descarga: I<sub>pk</sub> ≈ (V<sub>GS</sub> − V<sub>F</sub>)/(R<sub>sink</sub> + R<sub>g,int</sub>) = (14,9 − 0,7)/(10 + 6,5) = 0,86 A por ~20 ns (0,13 % do período) ; acima do pico repetitivo de 400 mA do datasheet, mas abaixo do I<sub>FSM</sub>(1 µs) = 4 A, com corrente média de ~1.1 mA
+  - Pulso de descarga: I<sub>pk</sub> ≈ (V<sub>GS</sub> − V<sub>F</sub>)/(R<sub>sink</sub> + R<sub>g,int</sub>) = (14,9 − 0,7)/(10 + 6,5) = 0,86 A por ~20 ns (0,13 % do período) ; acima do pico repetitivo de 400 mA do datasheet, mas abaixo do I<sub>FSM</sub>(1 µs) = 4 A, com corrente média de ~1,1 mA
 - **Critério e referência:** [3][16]
 - **Situação:** ✓ atende. Uso comum em drivers de gate; se quiser margem formal no pico repetitivo, trocar por um Schottky de 1 A (1N5819, DO-41: exige footprint de 10 mm).
 
@@ -333,7 +348,7 @@ Quando o Q1 desliga, a energia da indutância de dispersão do T1 não passa ao 
 - **Cálculo:**
   - V<sub>c</sub> = 1,8·V<sub>r</sub> = 1,8·76,2 = 137 V
   - P = ½·L<sub>lk</sub>·I<sub>p</sub>²·f<sub>s</sub>·V<sub>c</sub>/(V<sub>c</sub> − V<sub>r</sub>) = ½·6,0 µ·2,12²·64,7 k·137/(137 − 76,2) = **1,97 W** (L<sub>lk</sub> = 2 %)
-  - R = V<sub>c</sub>²/P = 137²/1,97 = **9.6 kΩ** → 9 kΩ (2 × 18 kΩ)
+  - R = V<sub>c</sub>²/P = 137²/1,97 = **9,6 kΩ** → 9 kΩ (2 × 18 kΩ)
   - Por resistor: 1,01 W (L<sub>lk</sub> 2 %) a 1,31 W (3 %) em regime; 3,02 W no pior caso de sobrecarga no limite de corrente → 3 W
 - **Critério e referência:** [29][4]
 - **Situação:** ✓ atende. No pior caso de sobrecarga contínua cada resistor chega a 101 % de 3 W (montar afastado da placa).
@@ -433,7 +448,7 @@ O banco C10–C12 absorve a corrente pulsada do secundário; o pós-filtro L2–
 
 - **Função e necessidade:** conexão da carga.
 - **Cálculo:**
-  - I = 3 A ≤ 17.5 A
+  - I = 3 A ≤ 17,5 A
 - **Critério e referência:** [35]
 - **Situação:** ✓ atende.
 
@@ -477,7 +492,7 @@ O TL431 compara a saída dividida com 2,495 V e controla a corrente do LED do op
 - **Função e necessidade:** compensador tipo 2 no TL431: integrador (erro estático nulo) com zero sobre o polo da carga. Necessários para a estabilidade.
 - **Cálculo:**
   - f<sub>z</sub> = 1/(2π·R18·C14) = 1/(2π·21,5 k·270 n) = **27,4 Hz** ≈ polo da carga plena (26,5 Hz)
-  - Margens (compensador.py): 100 %, CTR 1.0: f<sub>c</sub> 0,81 kHz, MF 88°, MG 13 dB; 10 %, CTR 1.0: f<sub>c</sub> 0,25 kHz, MF 86°, MG 23 dB; 100 %, CTR 1.6: f<sub>c</sub> 1,39 kHz, MF 85°, MG 9 dB; 100 %, CTR 0.5: f<sub>c</sub> 0,39 kHz, MF 90°, MG 19 dB
+  - Margens (compensador.py): 100 %, CTR 1,0: f<sub>c</sub> 0,81 kHz, MF 88°, MG 13 dB ; 10 %, CTR 1,0: f<sub>c</sub> 0,25 kHz, MF 86°, MG 23 dB ; 100 %, CTR 1,6: f<sub>c</sub> 1,39 kHz, MF 85°, MG 9 dB ; 100 %, CTR 0,5: f<sub>c</sub> 0,39 kHz, MF 90°, MG 19 dB
   - Filme (e não X7R): a capacitância não cai com tensão e temperatura, então f<sub>z</sub> não se desloca
 - **Critério e referência:** MF ≥ 45° e MG ≥ 6 dB [10][1]
 - **Situação:** ✓ atende.

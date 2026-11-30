@@ -103,13 +103,19 @@
       "acao": ""
     },
     {
-      "bloco": "5. Oscilador e referência",
+      "bloco": "5. Controlador, oscilador e referência",
+      "refs": "U1",
+      "situacao": "✓ atende",
+      "acao": "UC3845BN"
+    },
+    {
+      "bloco": "5. Controlador, oscilador e referência",
       "refs": "R12, C4",
       "situacao": "✓ atende",
       "acao": ""
     },
     {
-      "bloco": "5. Oscilador e referência",
+      "bloco": "5. Controlador, oscilador e referência",
       "refs": "C7",
       "situacao": "✓ atende",
       "acao": ""

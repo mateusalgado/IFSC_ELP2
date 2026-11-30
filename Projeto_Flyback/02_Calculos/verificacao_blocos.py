@@ -142,13 +142,16 @@ def item(refs, valor, funcao, calculo, criterio, situacao, nota_resumo=""):
     P(f"- **Situação:** {situacao}")
     P("")
     SUM.append((BLOCO[0], refs, situacao.split(".")[0], nota_resumo))
+    MEM[-1]["itens"].append(dict(refs=refs, valor=valor, funcao=funcao, calculo=list(calculo or []), criterio=criterio, situacao=situacao))
 
 
 BLOCO = [""]
+MEM = []          # estrutura para o memorial de cálculo (09_Memorial)
 
 
 def bloco(n, titulo, texto):
     BLOCO[0] = f"{n}. {titulo.split(' (')[0]}"
+    MEM.append(dict(n=n, titulo=titulo, texto=texto, itens=[]))
     P(f"## {n}. {titulo}")
     P("")
     P(texto)
@@ -198,7 +201,7 @@ def bloco_entrada():
     item("J1", "borne MKDS 1,5/2-5,08",
          "conexão da rede; sem ele a placa seria soldada direto no cabo.",
          [f"I = I<sub>in,rms</sub>(90 V~) = {f(I_IN, 3)} A ; V = {VAC_MAX:.0f} V~"],
-         f"corrente e tensão nominais do borne: {DS['phx_i']:.1f} A / {DS['phx_v']:.0f} V {R('PHX')}",
+         f"corrente e tensão nominais do borne: {f(DS['phx_i'], 1)} A / {DS['phx_v']:.0f} V {R('PHX')}",
          OK + f". {I_IN/DS['phx_i']*100:.0f} % da corrente nominal.")
     i_pk_ntc = VPK_MAX / (10 + ent["R_SERIE"]); tau = (10 + ent["R_SERIE"]) * C1; i2t = i_pk_ntc ** 2 * tau / 2
     i2t_req = i2t / DS["lf_pulse"]
@@ -296,7 +299,7 @@ def bloco_barramento():
     item("C1", "150 µF / 400 V, 105 °C (Nichicon UCY)",
          "reservatório do barramento: mantém a tensão entre os picos da rede. Necessário.",
          [f"C ≥ P<sub>in</sub>/[f<sub>rede</sub>·(V<sub>pk</sub>² − V<sub>mín</sub>²)] = {f(PIN, 1)}/[50·({f(VPK_MIN, 1)}² − {f(vmin_c, 1)}²)] = **{c_min*1e6:.0f} µF** → 150 µF "
-          f"({C1*1e6/PO:.1f} µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) {R('AN4137')}",
+          f"({f(C1*1e6/PO, 1)} µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) {R('AN4137')}",
           f"Tensão: V<sub>pk</sub> = {f(VPK_MAX, 0)} V ≤ 400 V ({VPK_MAX/400*100:.0f} % do nominal) ; vida (Aula 03): L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = {DS['ucy_life']:.0f} h·2<sup>(105 − 55)/10</sup> = {DS['ucy_life']*2**5/1e3:.0f} kh com o capacitor a 55 °C",
           f"Corrente eficaz: da rede I<sub>LF</sub> = {f(i_lf)} A ; do chaveamento I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,med</sub>²) = √({f(ipr, 3)}² − {f(ipa, 3)}²) = {f(i_hf)} A",
           f"Equivalente em 120 Hz: I<sub>eq</sub> = √(I<sub>LF</sub>² + (I<sub>HF</sub>/k<sub>f</sub>)²) = √({f(i_lf)}² + ({f(i_hf)}/{f(DS['ucy_kf'])})²) = **{f(i_eq)} A** ≤ I<sub>R</sub> = {f(DS['ucy_ir'])} A"],
@@ -331,7 +334,7 @@ def bloco_partida():
     c_min = (DS["uc_icc_max"] + 17e-9 * FSW) * t_aux / (DS["uc_on"] - DS["uc_off_max"]) if "uc_off_max" in DS else None
     item("C5", "220 µF / 35 V eletrolítico",
          "segura o VCC desde o liga do CI até o auxiliar assumir (o CI passa a consumir I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub> e o R<sub>start</sub> não dá conta). Também define o período do hiccup em curto. Necessário.",
-         [f"Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·({f(DS['uc_on'], 1)} − {f(DS['uc_off'], 1)})/({DS['uc_icc_max']*1e3:.0f} m + 17 n·{FSW/1e3:.1f} k) = **{f(pa['C_vcc']*(DS['uc_on']-DS['uc_off'])/(DS['uc_icc_max']+17e-9*FSW)*1e3, 1)} ms**",
+         [f"Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·({f(DS['uc_on'], 1)} − {f(DS['uc_off'], 1)})/({DS['uc_icc_max']*1e3:.0f} m + 17 n·{f(FSW/1e3, 1)} k) = **{f(pa['C_vcc']*(DS['uc_on']-DS['uc_off'])/(DS['uc_icc_max']+17e-9*FSW)*1e3, 1)} ms**",
           f"Simulação da partida a 90 V~ com carga plena: o VCC cai de {f(DS['uc_on'], 1)} V a {f(vccmin)} V antes do auxiliar assumir (queda de {f((DS['uc_on']-vccmin)*1e3, 0)} mV, {f(t_aux*1e3, 1)} ms de consumo): sobra {f(vccmin-DS['uc_off'])} V até o UVLO",
           f"Tensão: VCC ≤ {f(SIM['regime_264V_100pct']['vcc_avg'], 1)} V em regime → 35 V ({SIM['regime_264V_100pct']['vcc_avg']/35*100:.0f} %)"],
          f"capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> {R('TI_UC')}; tensão ≤ 80 % {R('A03')}",
@@ -344,7 +347,7 @@ def bloco_partida():
     item("D4", "UF4004 (400 V, ultrarrápido)",
          "retifica o enrolamento auxiliar (conduz junto com o secundário, durante a desmagnetização). Necessário.",
          [f"V<sub>R</sub> = V<sub>bulk,máx</sub>·N<sub>aux</sub>/N<sub>p</sub> + V<sub>CC</sub> = {f(fb['vbulk_max'], 0)}·{tr['Naux']}/{tr['Np']} + {f(SIM['regime_264V_100pct']['vcc_avg'], 1)} = **{f(v_d4, 0)} V** → 400 V ({v_d4/DS['uf4004_vrrm']*100:.0f} %)",
-          f"t<sub>rr</sub> = {DS['uf_trr']*1e9:.0f} ns ≪ T<sub>s</sub> = {1e6/FSW:.1f} µs (diodo de 50/60 Hz, como o 1N4004, não serve)"],
+          f"t<sub>rr</sub> = {DS['uf_trr']*1e9:.0f} ns ≪ T<sub>s</sub> = {f(1e6/FSW, 1)} µs (diodo de 50/60 Hz, como o 1N4004, não serve)"],
          f"80 % da tensão {R('A03')}; recuperação rápida {R('VIS_UF')}", OK + ".")
     rows = pa["vcc_carga"]
     item("R13", "47 Ω",
@@ -363,9 +366,25 @@ def bloco_partida():
 # ================================================================================================
 def bloco_oscilador():
     o = uc["oscilador"]
-    bloco(5, "Oscilador e referência (R12, C4, C7)",
+    bloco(5, "Controlador, oscilador e referência (U1, R12, C4, C7)",
           "R12 (R<sub>T</sub>) e C4 (C<sub>T</sub>) fixam a frequência do oscilador; no UC3845 um flip-flop interno divide por 2 (f<sub>s</sub> = f<sub>osc</sub>/2) e limita a razão cíclica a < 50 %. "
           f"C7 estabiliza a referência de 5 V {R('TI_UC', 'ON_UC')}.")
+    qg = sc["mosfet"]["dados"]["qg"]
+    vcc_r = SIM["regime_264V_100pct"]["vcc_avg"]
+    i_drv_pk = vcc_r / (uc["driver"]["R_G"] + uc["driver"]["R_drv_src"])
+    item("U1", "UC3845BN (DIP-8), controlador PWM modo corrente",
+         f"gera o PWM, lê a corrente do primário (CS), recebe o erro pelo COMP e aciona o gate do Q1. Necessário: o enunciado exige um dos CIs UC3845, FAN7554, UCC28712 ou NCP12400 {R('ENUN')}.",
+         [f"Por que o UC3845 e não o UC3842/43/44: UVLO de {f(DS['uc_on'], 1)} V liga / {f(DS['uc_off'], 1)} V desliga (o 3842/3844 usa 16/10 V), "
+          f"compatível com a partida por resistor e com o auxiliar de ≈ {f(uc['partida']['V_aux_plato'], 1)} V",
+          f"Razão cíclica limitada a < 50 % pelo flip-flop interno (3844/3845): D do projeto = {f(tr['D']*100, 1)} % no pior caso, o que garante a desmagnetização do T1 a cada ciclo",
+          f"Alimentação: V<sub>CC</sub> simulado em regime = {f(vcc_r, 1)} V ≤ {f(DS['uc_vcc_max'], 0)} V (máximo absoluto)",
+          f"Driver: I<sub>pk</sub> ≈ V<sub>CC</sub>/(R<sub>7</sub> + R<sub>saída</sub>) = {f(vcc_r, 1)}/({f(uc['driver']['R_G'], 0)} + {f(uc['driver']['R_drv_src'], 0)}) = {f(i_drv_pk, 2)} A ≤ {f(DS['uc_iout_pk'], 1)} A",
+          f"Potência do gate: P = Q<sub>g</sub>·V<sub>CC</sub>·f<sub>s</sub> = {f(qg*1e9, 0)} n·{f(vcc_r, 1)}·{f(FSW/1e3, 1)} k = {f(qg*vcc_r*FSW*1e3, 0)} mW",
+          f"Consumo: P ≈ V<sub>CC</sub>·I<sub>CC</sub> + P<sub>gate</sub> = {f(vcc_r, 1)}·{f(DS['uc_icc_typ']*1e3, 0)} m + {f(qg*vcc_r*FSW*1e3, 0)} m = {f((vcc_r*DS['uc_icc_typ']+qg*vcc_r*FSW)*1e3, 0)} mW (DIP-8 sem dissipador)",
+          f"Versão B: corrente de partida ≤ {f(DS['uc_istart_max']*1e3, 1)} mA, o que permite R3 + R4 = 164 kΩ (bloco 4)"],
+         f"datasheets {R('TI_UC', 'ON_UC', 'ST_UC')}; Aula 07 (controle por corrente de pico) {R('A07')}",
+         OK + ". Componente pedido no enunciado; os blocos 4 a 7 e 12 dimensionam o que fica em volta dele.",
+         "UC3845BN")
     dmax = 0.5 * (1 - o["t_dead_ns"] * 1e-9 * o["f_osc"])
     item("R12, C4", "6,04 kΩ 1 % e 2,2 nF C0G",
          "definem f<sub>s</sub>. Necessários (sem eles o CI não oscila).",
@@ -376,7 +395,7 @@ def bloco_oscilador():
          f"equação do oscilador {R('TI_UC')}; descarga e D<sub>máx</sub> {R('ON_UC')}", OK + ".")
     item("C7", "1 µF X7R no VREF",
          "estabiliza a referência de 5 V (que alimenta o pull-up do COMP e o oscilador) e absorve o ruído de comutação. Necessário (o fabricante exige).",
-         [f"C ≥ 0,1 µF recomendado; 1 µF como no circuito de referência da TI ; carga no VREF: R14 + oscilador ≈ {5/4.7e3*1e3+2:.1f} mA ≤ {DS['uc_vref_iload']*1e3:.0f} mA"],
+         [f"C ≥ 0,1 µF recomendado; 1 µF como no circuito de referência da TI ; carga no VREF: R14 + oscilador ≈ {f(5/cp['Rpu']*1e3+2, 1)} mA (R14 = {f(cp['Rpu']/1e3, 1)} kΩ) ≤ {DS['uc_vref_iload']*1e3:.0f} mA"],
          f"{R('TI_UC', 'ON_UC')}", OK + ".")
 
 
@@ -394,7 +413,7 @@ def bloco_chave():
     tj = 40 + m["pior"]["P_total"] * (DS["q1_rthjc"] + 1.0 + DS["fk_rth"])
     tj_sem = 40 + m["pior"]["P_total"] * DS["q1_rthja"]
     item("HS1", "dissipador Fischer FK 224 SA 220",
-         f"sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + {f(m['pior']['P_total'])}·{DS['q1_rthja']:.1f} = {tj_sem:.0f} °C, acima do limite de projeto (100 °C). Necessário.",
+         f"sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + {f(m['pior']['P_total'])}·{f(DS['q1_rthja'], 1)} = {tj_sem:.0f} °C, acima do limite de projeto (100 °C). Necessário.",
          [f"T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub> + R<sub>θCS</sub> + R<sub>θSA</sub>) = 40 + {f(m['pior']['P_total'])}·({f(DS['q1_rthjc'], 1)} + 1,0 + {f(DS['fk_rth'], 0)}) = **{tj:.0f} °C**"],
          f"Aula 02 (cálculo térmico) e R<sub>θSA</sub> do FK 224 {R('FIS')}",
          AJ + ". A temperatura atende, mas o catálogo da Fischer (pág. C 11) mostra o FK 224 como dissipador de encaixe em chapa, preso por lingueta de mola, sem furo M3 desenhado, "
@@ -411,7 +430,7 @@ def bloco_chave():
          "desvia R7 no desligamento (desliga mais rápido que liga, como os Rg1/Rg2 independentes da Aula 05): reduz a perda de desligamento, que é a maior do Q1. Não é obrigatório (o circuito funciona sem ele), mas reduz P<sub>off</sub>.",
          [f"t<sub>f</sub> efetivo com D3 = {m['pior']['tf_eff_ns']:.0f} ns ; P<sub>off</sub> = {f(m['pior']['P_off'])} W (sem D3 o caminho de descarga incluiria os 10 Ω e P<sub>off</sub> subiria ~40 %)",
           f"Pulso de descarga: I<sub>pk</sub> ≈ (V<sub>GS</sub> − V<sub>F</sub>)/(R<sub>sink</sub> + R<sub>g,int</sub>) = ({f(vgs, 1)} − 0,7)/(10 + {f(DS['q1_rgint'], 1)}) = {f((vgs-0.7)/(10+DS['q1_rgint']))} A por ~20 ns (0,13 % do período) ; "
-          f"acima do pico repetitivo de {DS['d4148_ifrm']*1e3:.0f} mA do datasheet, mas abaixo do I<sub>FSM</sub>(1 µs) = {DS['d4148_ifsm_1us']:.0f} A, com corrente média de ~{(vgs-0.7)/(10+DS['q1_rgint'])*20e-9*FSW*1e3:.1f} mA"],
+          f"acima do pico repetitivo de {DS['d4148_ifrm']*1e3:.0f} mA do datasheet, mas abaixo do I<sub>FSM</sub>(1 µs) = {DS['d4148_ifsm_1us']:.0f} A, com corrente média de ~{f((vgs-0.7)/(10+DS['q1_rgint'])*20e-9*FSW*1e3, 1)} mA"],
          f"{R('A05', 'ON_4148')}", OK + ". Uso comum em drivers de gate; se quiser margem formal no pico repetitivo, trocar por um Schottky de 1 A (1N5819, DO-41: exige footprint de 10 mm).")
     item("R8", "10 kΩ gate–fonte",
          "mantém o gate descarregado quando o UC3845 está desligado (partida, UVLO): sem ele o gate flutuaria e o dv/dt do dreno (via C<sub>gd</sub>) poderia ligar o Q1. Necessário por segurança.",
@@ -450,7 +469,7 @@ def bloco_grampo():
          f"dissipam a energia da dispersão. Sem o grampo o pico passaria de {SIM['sem_snubber_264V']['vds_max']:.0f} V (simulado sem snubber, 264 V~) e destruiria o Q1. Necessários.",
          [f"V<sub>c</sub> = 1,8·V<sub>r</sub> = 1,8·{f(tr['Vr'], 1)} = {f(vc, 0)} V",
           f"P = ½·L<sub>lk</sub>·I<sub>p</sub>²·f<sub>s</sub>·V<sub>c</sub>/(V<sub>c</sub> − V<sub>r</sub>) = ½·{f(llk*1e6, 1)} µ·{f(tr['Ip_real'])}²·{f(FSW/1e3, 1)} k·{f(vc, 0)}/({f(vc, 0)} − {f(tr['Vr'], 1)}) = **{f(p_sn)} W** (L<sub>lk</sub> = 2 %)",
-          f"R = V<sub>c</sub>²/P = {f(vc, 0)}²/{f(p_sn)} = **{r_sn/1e3:.1f} kΩ** → 9 kΩ (2 × 18 kΩ)",
+          f"R = V<sub>c</sub>²/P = {f(vc, 0)}²/{f(p_sn)} = **{f(r_sn/1e3, 1)} kΩ** → 9 kΩ (2 × 18 kΩ)",
           f"Por resistor: {f(sn['P_2pct']/2)} W (L<sub>lk</sub> 2 %) a {f(sn['P_3pct']/2)} W (3 %) em regime; {f(sn['P_lim']/2)} W no pior caso de sobrecarga no limite de corrente → 3 W"],
          f"{R('AN4147', 'A07')}", OK + f". No pior caso de sobrecarga contínua cada resistor chega a {sn['P_lim']/2/3*100:.0f} % de 3 W (montar afastado da placa).")
     item("C2", "22 nF / 630 V polipropileno",
@@ -526,7 +545,7 @@ def bloco_filtro_saida():
           f"L2: I<sub>rms</sub> = 3 A ≤ {f(DS['rlb_irms'], 1)} A ; I<sub>sat</sub> = {f(DS['rlb_isat'], 1)} A ; P = I²·DCR = 3²·{f(DS['rlb_dcr']*1e3, 0)} m = {f(9*DS['rlb_dcr'])} W"],
          f"{R('A03', 'BOU', 'RUB')}", OK + ". Medir o ripple com e sem L2/C13 na bancada.")
     item("J2", "borne MKDS 1,5/2-5,08", "conexão da carga.",
-         [f"I = 3 A ≤ {DS['phx_i']:.1f} A"], f"{R('PHX')}", OK + ".")
+         [f"I = 3 A ≤ {f(DS['phx_i'], 1)} A"], f"{R('PHX')}", OK + ".")
 
 
 # ================================================================================================
@@ -587,7 +606,7 @@ def bloco_realimentacao():
     item("R18, C14", "21,5 kΩ e 270 nF (filme)",
          "compensador tipo 2 no TL431: integrador (erro estático nulo) com zero sobre o polo da carga. Necessários para a estabilidade.",
          [f"f<sub>z</sub> = 1/(2π·R18·C14) = 1/(2π·21,5 k·270 n) = **{f(cp['fz'], 1)} Hz** ≈ polo da carga plena (26,5 Hz)",
-          "Margens (compensador.py): " + "; ".join(f"{k.replace('carga', '').replace('_ctr', ' %, CTR ')}: f<sub>c</sub> {f(v['fc']/1e3, 2)} kHz, MF {v['pm']:.0f}°, MG {v['gm']:.0f} dB" for k, v in cp["margens"].items()),
+          "Margens (compensador.py): " + " ; ".join(f"{k.replace('carga', '').replace('_ctr', ' %, CTR ').replace('.', ',')}: f<sub>c</sub> {f(v['fc']/1e3, 2)} kHz, MF {v['pm']:.0f}°, MG {v['gm']:.0f} dB" for k, v in cp["margens"].items()),
           "Filme (e não X7R): a capacitância não cai com tensão e temperatura, então f<sub>z</sub> não se desloca"],
          f"MF ≥ 45° e MG ≥ 6 dB {R('TI_431', 'A03')}", OK + ".")
     item("U2", "TL431ACLP (±1 %)", "referência e amplificador de erro do secundário. Necessário.",
@@ -629,6 +648,7 @@ def fecha():
     rel = rel.replace("## Resumo", "### A.0 Resumo").replace("## Referências", "### Referências deste apêndice")
     rel = re.sub(r"^## (\d+)\. ", r"### A.\1 ", rel, flags=re.M)
     (ROOT / "06_Relatorio/tabelas/verificacao.md").write_text(rel, encoding="utf-8")
+    save("memorial", dict(blocos=MEM, referencias=[dict(n=n, texto=t) for n, t in sorted(REF.values())]))
     save("verificacao", dict(itens=[dict(bloco=b, refs=r, situacao=s, acao=n) for b, r, s, n in SUM], **VERIF))
     print(txt[:3000])
     print(f"... {len(txt)} caracteres -> resultados/VERIFICACAO_POR_BLOCO.md")
