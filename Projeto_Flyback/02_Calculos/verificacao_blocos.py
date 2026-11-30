@@ -30,7 +30,7 @@ def ref(key, texto):
     REF[key] = (len(REF) + 1, texto)
 
 
-ref("A03", "MOIA, J. Aula 03 – Metodologia de projeto de conversores estáticos. IFSC, 2026 (pré-escolha de semicondutores, critério de 80 % da tensão, dimensionamento e vida útil de capacitores, p. 6 e 37–49).")
+ref("A03", "MOIA, J. Aula 03 – Metodologia de projeto de conversores estáticos. IFSC, 2026 (pré-escolha de semicondutores pela tensão e corrente, p. 6 e 12; dimensionamento e vida útil de capacitores, p. 6 e 37–49).")
 ref("A04C", "MOIA, J. Aula 04C – Projeto de transformadores de alta frequência (flyback). IFSC, 2026.")
 ref("A05", "MOIA, J. Aula 05 – Circuitos de comando. IFSC, 2026 (circuito básico não isolado com Rg de ligar/desligar e resistor gate–fonte, p. 11–12).")
 ref("A07", "MOIA, J. Aula 07 – Fontes de alimentação chaveadas. IFSC, 2026 (fusível 2–3 × a corrente nominal, p. 18; NTC e varistor, p. 14 e 19; estágio UCx84x, p. 23; grampeamento RCD, p. 36–38).")
@@ -289,7 +289,7 @@ def bloco_barramento():
          [f"V<sub>RRM</sub> ≥ V<sub>pk</sub>/0,8 = {f(VPK_MAX, 0)}/0,8 = {VPK_MAX/0.8:.0f} V → **600 V** ({VPK_MAX/DS['br_vrrm']*100:.0f} % do nominal)",
           f"I<sub>med</sub> por diodo = {f(ent['protecoes']['ponte']['i_med_max'], 3)} A ; I<sub>pk</sub> = {f(ent['protecoes']['ponte']['i_pico_max'])} A ; pico de ligação {f(i_pk_ntc, 1)} A ≤ I<sub>FSM</sub> = {DS['br_ifsm']:.0f} A",
           f"P = 4·(V<sub>0</sub>·I<sub>med</sub> + r<sub>d</sub>·I<sub>rms</sub>²) = {f(pt['P'])} W → T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + {f(pt['P'])}·{DS['br_rthja']:.0f} = **{40+pt['P']*DS['br_rthja']:.0f} °C** (sem dissipador)"],
-         f"80 % da tensão de bloqueio e I<sub>FSM</sub> acima do pico de ligação {R('A03', 'VIS_GBU')}", OK + ".")
+         f"pré-escolha pela tensão de bloqueio {R('A03')} com tensão ≤ 80 % (critério do projeto); I<sub>FSM</sub> acima do pico de ligação {R('VIS_GBU')}", OK + ".")
     vmin_c = 94.6
     c_min = PIN / (50 * (VPK_MIN ** 2 - vmin_c ** 2))
     i_lf = ent["pontos"]["90V_60Hz"]["i_cap_rms"]      # pior corrente de baixa frequência (90 V~, 60 Hz)
@@ -300,7 +300,8 @@ def bloco_barramento():
          "reservatório do barramento: mantém a tensão entre os picos da rede. Necessário.",
          [f"C ≥ P<sub>in</sub>/[f<sub>rede</sub>·(V<sub>pk</sub>² − V<sub>mín</sub>²)] = {f(PIN, 1)}/[50·({f(VPK_MIN, 1)}² − {f(vmin_c, 1)}²)] = **{c_min*1e6:.0f} µF** → 150 µF "
           f"({f(C1*1e6/PO, 1)} µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) {R('AN4137')}",
-          f"Tensão: V<sub>pk</sub> = {f(VPK_MAX, 0)} V ≤ 400 V ({VPK_MAX/400*100:.0f} % do nominal) ; vida (Aula 03): L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = {DS['ucy_life']:.0f} h·2<sup>(105 − 55)/10</sup> = {DS['ucy_life']*2**5/1e3:.0f} kh com o capacitor a 55 °C",
+          f"Tensão: V<sub>pk</sub> = {f(VPK_MAX, 0)} V ≤ 400 V ({VPK_MAX/400*100:.0f} % do nominal; operação contínua até V<sub>R</sub>, Aula 03, slide 43)",
+          f"vida (Aula 03, slide 39): com I/I<sub>R</sub> = {f(i_eq/DS['ucy_ir'])} e T<sub>A</sub> = 40 °C o ponto fica abaixo da curva de 200 000 h (L<sub>0</sub> do UCY = {DS['ucy_life']:.0f} h a 105 °C)",
           f"Corrente eficaz: da rede I<sub>LF</sub> = {f(i_lf)} A ; do chaveamento I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,med</sub>²) = √({f(ipr, 3)}² − {f(ipa, 3)}²) = {f(i_hf)} A",
           f"Equivalente em 120 Hz: I<sub>eq</sub> = √(I<sub>LF</sub>² + (I<sub>HF</sub>/k<sub>f</sub>)²) = √({f(i_lf)}² + ({f(i_hf)}/{f(DS['ucy_kf'])})²) = **{f(i_eq)} A** ≤ I<sub>R</sub> = {f(DS['ucy_ir'])} A"],
          f"capacitância pelo vale adotado no projeto do T1; tensão nominal ≥ pico; corrente eficaz ≤ nominal com o multiplicador de frequência {R('A03', 'NCH')}",
@@ -337,7 +338,7 @@ def bloco_partida():
          [f"Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·({f(DS['uc_on'], 1)} − {f(DS['uc_off'], 1)})/({DS['uc_icc_max']*1e3:.0f} m + 17 n·{f(FSW/1e3, 1)} k) = **{f(pa['C_vcc']*(DS['uc_on']-DS['uc_off'])/(DS['uc_icc_max']+17e-9*FSW)*1e3, 1)} ms**",
           f"Simulação da partida a 90 V~ com carga plena: o VCC cai de {f(DS['uc_on'], 1)} V a {f(vccmin)} V antes do auxiliar assumir (queda de {f((DS['uc_on']-vccmin)*1e3, 0)} mV, {f(t_aux*1e3, 1)} ms de consumo): sobra {f(vccmin-DS['uc_off'])} V até o UVLO",
           f"Tensão: VCC ≤ {f(SIM['regime_264V_100pct']['vcc_avg'], 1)} V em regime → 35 V ({SIM['regime_264V_100pct']['vcc_avg']/35*100:.0f} %)"],
-         f"capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> {R('TI_UC')}; tensão ≤ 80 % {R('A03')}",
+         f"capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> {R('TI_UC')}; tensão ≤ 80 % (critério do projeto)",
          OK + ". Atende com folga; um valor menor (47–100 µF) partiria mais rápido, mas foi mantido pela margem no ensaio (ver avaliação de simplificações).")
     item("C6", "100 nF X7R junto aos pinos 7 e 5",
          "desacoplamento de alta frequência do VCC: fornece os picos de 1 A do driver de gate, que o eletrolítico (indutância e RSE) não entrega. Necessário.",
@@ -348,7 +349,7 @@ def bloco_partida():
          "retifica o enrolamento auxiliar (conduz junto com o secundário, durante a desmagnetização). Necessário.",
          [f"V<sub>R</sub> = V<sub>bulk,máx</sub>·N<sub>aux</sub>/N<sub>p</sub> + V<sub>CC</sub> = {f(fb['vbulk_max'], 0)}·{tr['Naux']}/{tr['Np']} + {f(SIM['regime_264V_100pct']['vcc_avg'], 1)} = **{f(v_d4, 0)} V** → 400 V ({v_d4/DS['uf4004_vrrm']*100:.0f} %)",
           f"t<sub>rr</sub> = {DS['uf_trr']*1e9:.0f} ns ≪ T<sub>s</sub> = {f(1e6/FSW, 1)} µs (diodo de 50/60 Hz, como o 1N4004, não serve)"],
-         f"80 % da tensão {R('A03')}; recuperação rápida {R('VIS_UF')}", OK + ".")
+         f"tensão ≤ 80 % (critério do projeto); recuperação rápida {R('VIS_UF')}", OK + ".")
     rows = pa["vcc_carga"]
     item("R13", "47 Ω",
          "limita o pico de dispersão que o auxiliar entrega ao C5. Com a saída em curto o auxiliar cai a ~1 V e, sem o pico, não sustenta o VCC: o CI desliga por UVLO e entra em hiccup. Sem R13 o pico de dispersão poderia manter o VCC e o curto ficaria permanente. Necessário.",
@@ -409,11 +410,11 @@ def bloco_chave():
          [f"V<sub>DS,máx</sub> calculado = V<sub>bulk,máx</sub> + V<sub>grampo</sub> = {f(sn['Vds_max_3pct'], 0)} V ({sn['Vds_max_3pct']/DS['q1_vdss']*100:.0f} % de 650 V) ; simulado {f(SIMR['264V_100pct']['vds_max'], 0)} V ({SIMR['264V_100pct']['vds_max']/DS['q1_vdss']*100:.0f} %)",
           f"I<sub>p</sub> = {f(fb['Ip_max'])} A ; I<sub>p,rms</sub> = {f(fb['Ip_rms_max'], 3)} A ≪ I<sub>D</sub> = {DS['q1_id']:.0f} A",
           f"P = P<sub>cond</sub> + P<sub>on</sub> + P<sub>off</sub> = {f(m['pior']['P_cond'])} + {f(m['pior']['P_on'])} + {f(m['pior']['P_off'])} = {f(m['pior']['P_total'])} W (264 V~)"],
-         f"≤ 80 % da tensão em regime {R('A03')}; dados {R('ST_Q1')}", OK + ".")
+         f"≤ 80 % da tensão em regime (critério do projeto; pré-escolha da Aula 03 {R('A03')}); dados {R('ST_Q1')}", OK + ".")
     tj = 40 + m["pior"]["P_total"] * (DS["q1_rthjc"] + 1.0 + DS["fk_rth"])
     tj_sem = 40 + m["pior"]["P_total"] * DS["q1_rthja"]
     item("HS1", "dissipador Fischer FK 224 SA 220",
-         f"sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + {f(m['pior']['P_total'])}·{f(DS['q1_rthja'], 1)} = {tj_sem:.0f} °C, acima do limite de projeto (100 °C). Necessário.",
+         f"sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + {f(m['pior']['P_total'])}·{f(DS['q1_rthja'], 1)} = {tj_sem:.0f} °C, abaixo do limite de 0,8·T<sub>j,máx</sub> = 120 °C da Aula 02 (slide 71), mas com folga de só {120 - tj_sem:.0f} °C, que depende do t<sub>f</sub> estimado; com T<sub>a</sub> = 50 °C (gabinete) passaria do limite. Mantido por margem.",
          [f"T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub> + R<sub>θCS</sub> + R<sub>θSA</sub>) = 40 + {f(m['pior']['P_total'])}·({f(DS['q1_rthjc'], 1)} + 1,0 + {f(DS['fk_rth'], 0)}) = **{tj:.0f} °C**"],
          f"Aula 02 (cálculo térmico) e R<sub>θSA</sub> do FK 224 {R('FIS')}",
          AJ + ". A temperatura atende, mas o catálogo da Fischer (pág. C 11) mostra o FK 224 como dissipador de encaixe em chapa, preso por lingueta de mola, sem furo M3 desenhado, "
@@ -509,12 +510,12 @@ def bloco_retificador_saida():
          [f"V<sub>R</sub> = V<sub>bulk,máx</sub>/n + V<sub>o</sub> = {f(fb['vbulk_max'], 0)}/6 + 12 = {f(fb['Vd_rev_max'], 1)} V ; simulado com a oscilação: {f(-SIMR['264V_100pct']['vd_min'], 0)} V → **{-SIMR['264V_100pct']['vd_min']/DS['d1_vrrm']*100:.0f} % de 150 V**",
           f"I<sub>F,med</sub> = 3 A ; I<sub>s,rms</sub> = {f(fb['Is_rms_max'])} A ; I<sub>s,pk</sub> = {f(fb['Is_pk_max'], 1)} A ≤ {DS['d1_ifav']:.0f} A (2 × 10 A)",
           f"P = V<sub>TO</sub>·I<sub>F</sub> + r<sub>d</sub>·I<sub>rms</sub>² = {f(DS['d1_vto'])}·3 + {f(DS['d1_rd'], 4)}·{f(fb['Is_rms_max'])}² = **{f(DS['d1_vto']*3 + DS['d1_rd']*fb['Is_rms_max']**2)} W**"],
-         f"80 % da tensão {R('A03')}; modelo de perdas do fabricante {R('ST_D1')}", OK + ".")
+         f"tensão ≤ 80 % (critério do projeto); modelo de perdas do fabricante {R('ST_D1')}", OK + ".")
     pd = DS["d1_vto"] * 3 + DS["d1_rd"] * fb["Is_rms_max"] ** 2
     tj = 40 + pd * (DS["d1_rthjc"] + 1.5 + DS["fk_rth"])
     item("HS2", "dissipador FK 224 com mica (aba = +12 V)",
          f"sem dissipador T<sub>j</sub> = 40 + {f(pd)}·{DS['d1_rthja']:.0f} = {40+pd*DS['d1_rthja']:.0f} °C. Necessário.",
-         [f"T<sub>j</sub> = 40 + {f(pd)}·({f(DS['d1_rthjc'], 1)} + 1,5 + {f(DS['fk_rth'], 0)}) = **{tj:.0f} °C** ≤ 125 °C"],
+         [f"T<sub>j</sub> = 40 + {f(pd)}·({f(DS['d1_rthjc'], 1)} + 1,5 + {f(DS['fk_rth'], 0)}) = **{tj:.0f} °C** ≤ 0,8·175 = 140 °C (Aula 02, slide 71)"],
          f"{R('ST_D1', 'FIS')}", OK + ". Mesma ressalva de fixação do FK 224 (ver HS1); a aba do D1 é o catodo: mica e bucha.")
     rc = sn["rc_diodo"]
     item("R15, C9", "15 Ω / 2 W e 2,2 nF / 250 V PP",
@@ -537,7 +538,7 @@ def bloco_filtro_saida():
          [f"C ≥ I<sub>o</sub>·(1 − D<sub>2</sub>)·T<sub>s</sub>/ΔV = {f(sd['c_min']*1e6, 0)} µF ≤ 3000 µF",
           f"RSE ≤ ΔV/I<sub>s,pk</sub> → {f(sd['esr_max']*1e3, 1)} mΩ ; banco: {f(DS['zlh1000_z']*1e3, 0)}/3 = {f(DS['zlh1000_z']/3*1e3, 1)} mΩ → ΔV<sub>1</sub> = {f(sd['dv1']*1e3, 0)} mV",
           f"I<sub>C,rms</sub> = {f(ic)} A ≤ 3·{f(DS['zlh1000_ir'])} = {f(3*DS['zlh1000_ir'])} A ({ic/(3*DS['zlh1000_ir'])*100:.0f} %)",
-          f"Tensão 25 V ≥ 2·V<sub>o</sub> ; vida: L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = {DS['zlh_life']:.0f} h·2<sup>(105 − 50)/10</sup> = {DS['zlh_life']*2**5.5/1e3:.0f} kh a 50 °C no capacitor"],
+          f"Tensão 25 V ≥ 2·V<sub>o</sub> ; vida (Aula 03, slide 39): com I/I<sub>R</sub> = {f(ic/(3*DS['zlh1000_ir']))} e T<sub>A</sub> = 40 °C o ponto fica abaixo da curva de 200 000 h (L<sub>0</sub> do ZLH = {DS['zlh_life']:.0f} h a 105 °C)"],
          f"{R('A03', 'RUB')}", OK + ".")
     item("L2, C13", "3,3 µH (RLB0914) e 470 µF / 25 V (ZLH)",
          f"pós-filtro LC. Pela conta de RSE o banco sozinho dá {f(sd['dv1']*1e3, 0)} mV, já abaixo da meta de 120 mV; o LC reduz para {f(sd['dv_out']*1e3, 1)} mV e corta os picos de comutação (que a conta não mostra). Opcional: placa prevê montar ou jumpear (avaliação de simplificações).",

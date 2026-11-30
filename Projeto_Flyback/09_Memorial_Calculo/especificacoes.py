@@ -1,7 +1,7 @@
 """Especificação mínima de cada componente (para separar peças do estoque e aceitar substitutos).
 
 Os números saem das contas de 02_Calculos/verificacao_blocos.py (pior caso: 90 V~ para corrente, 264 V~ para tensão, Ta = 40 °C)
-e do critério de 80 % da tensão nominal (Aula 03). Chave: referência como na BOM (05_BOM_Custo/BOM.csv).
+e do critério de projeto de tensão ≤ 80 % da nominal (a Aula 03 manda pré-escolher pela tensão e corrente; o limite de T_j é o da Aula 02, slide 71). Chave: referência como na BOM (05_BOM_Custo/BOM.csv).
 Cada entrada: (bloco, o que o circuito exige, alternativas aceitáveis / cuidados).
 """
 
@@ -47,8 +47,8 @@ SPEC = {
     # 6. Chave
     "Q1": (6, "MOSFET canal N · V<sub>DSS</sub> ≥ 650 V · R<sub>DS(on)</sub> ≤ 0,6 Ω · I<sub>D</sub> ≥ 5 A · Q<sub>g</sub> ≤ 40 nC · V<sub>GS,máx</sub> ≥ 20 V · TO-220",
            "Outro MOSFET de 650–800 V nessa faixa. Se for TO-220 com aba metálica (não isolado), usar mica e bucha (aba = dreno, até 480 V). MOSFET de 600 V não tem a margem de 80 %."),
-    "HS1": (6, "Dissipador TO-220 · R<sub>θSA</sub> ≤ 45 K/W (Q1 dissipa 1,1 W) · cabe no footprint de 25 × 8,3 mm",
-            "Qualquer dissipador TO-220 de 10–45 K/W que caiba na área e prenda o Q1."),
+    "HS1": (6, "Dissipador TO-220 · R<sub>θSA</sub> ≤ 64 K/W (Q1 dissipa 1,1 W; T<sub>j</sub> ≤ 0,8·150 = 120 °C, Aula 02) · cabe no footprint de 25 × 8,3 mm",
+            "Qualquer dissipador TO-220 de até 64 K/W que caiba na área e prenda o Q1 (quanto menor, mais folga; sem dissipador o Q1 fica a 111 °C, só 9 °C abaixo do limite, por isso o dissipador é mantido)."),
     "ISO1": (6, "Mica/pad isolante TO-220 + bucha", "Só se o Q1 não for de encapsulamento isolado (FP)."),
     "R7": (6, "10 Ω · ¼ W", "4,7–22 Ω."),
     "D3": (6, "1N4148 (sinal, rápido)", "1N4148/1N914 ou Schottky de 1 A (1N5819, exige footprint maior)."),
@@ -66,7 +66,7 @@ SPEC = {
     # 10. Retificador de saída
     "D1": (10, "Schottky · V<sub>RRM</sub> ≥ 110 V · I<sub>F(AV)</sub> ≥ 10 A (total) · TO-220 duplo catodo comum",
            "Schottky de 100–200 V e 10–30 A, TO-220 (ex.: família xx20100CT, xx20150CT, xx30150CT). Conferir pinagem: anodos nos pinos 1 e 3, catodo no 2 e na aba."),
-    "HS2": (10, "Dissipador TO-220 · R<sub>θSA</sub> ≤ 25 K/W (D1 dissipa 2,1 W) · footprint 25 × 8,3 mm", "Qualquer dissipador TO-220 de 10–25 K/W."),
+    "HS2": (10, "Dissipador TO-220 · R<sub>θSA</sub> ≤ 45 K/W (D1 dissipa 2,1 W; T<sub>j</sub> ≤ 0,8·175 = 140 °C, Aula 02) · footprint 25 × 8,3 mm", "Qualquer dissipador TO-220 de até 45 K/W (com mica)."),
     "ISO2": (10, "Mica/pad isolante TO-220 + bucha (aba do D1 = +12 V)", "Obrigatório se o dissipador encostar em outra parte do circuito."),
     "R15": (10, "15 Ω · 2 W", "10–33 Ω / 2 W."),
     "C9": (10, "2,2 nF · ≥ 200 V · filme ou cerâmico C0G", "1–3,3 nF / ≥ 200 V."),

@@ -220,7 +220,7 @@ def main():
              "e datasheets dos fabricantes.</li></ul>")
     o.append('<h2 class="pb">Especificações mínimas para separar os componentes</h2>')
     o.append('<p>Esta tabela serve para conferir com o estoque do laboratório. A coluna <b>Especificação mínima</b> é o que o circuito exige no pior caso '
-             '(saída das contas deste memorial, com a margem de 80 % da tensão da Aula 03). A coluna <b>Substitutos e cuidados</b> diz o que pode ser '
+             '(saída das contas deste memorial, com tensão ≤ 80 % da nominal, critério do projeto, e T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> da Aula 02). A coluna <b>Substitutos e cuidados</b> diz o que pode ser '
              'trocado sem refazer o projeto. A peça da lista de materiais (BOM) é a escolhida no projeto, a partir de catálogos de distribuidores.</p>')
     nomes = {b['n']: b['titulo'].split(' (')[0] for b in d['blocos']}
     porb = {}

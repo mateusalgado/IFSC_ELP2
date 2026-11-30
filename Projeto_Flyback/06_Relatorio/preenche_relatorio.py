@@ -225,7 +225,7 @@ val = {
     "p_gate": f(mos["hi"]["P_gate"], 3), "tf_eff": f(mos["hi"]["tf_eff_ns"], 0), "p_mos_lo": f(mos["lo"]["P_total"]), "p_mos_hi": f(mos["hi"]["P_total"]), "rthjc": f(g(mos, "dados", "rthjc", default=3.5), 2),
     "rthsa_max": f(mos["rthsa_max"], 0), "rthcs_mos": "1,0", "rthcs_dio": "1,5", "hs_nome": "Fischer FK 224 SA 220 1", "rthsa": f(mos["rthsa"], 0), "tj_mos": f(mos["tj"], 0), "tj_mos_sem": f(40 + mos["hi"]["P_total"] * 62.5, 0),
     "dio_nome": str(dio.get("nome", "STPS20150CT")).split(" (")[0], "dio_v0": f(g(dio, "dados", "v0", default=0.62)), "dio_rd": f(1e3 * g(dio, "dados", "rd", default=0.006), 1), "dio_p": f(dio.get("P")), "dio_rthjc": f(g(dio, "dados", "rthjc", default=1.3), 1),
-    "dio_vrrm": f(g(dio, "dados", "vrrm", default=150), 0), "dio_tjmax": f(g(dio, "dados", "tj", default=175), 0), "tj_dio_sem": f(40 + dio["P"] * 62.0, 0),
+    "dio_vrrm": f(g(dio, "dados", "vrrm", default=150), 0), "dio_tjmax": f(g(dio, "dados", "tj", default=175), 0), "tj_dio_sem": f(40 + dio["P"] * 60.0, 0),
     "vd1_sim": f(vd1_reg, 0), "vd1_sim_min": f(vd1_reg_min, 0), "vd1_pct": f(100 * vd1_reg / g(dio, "dados", "vrrm", default=150), 0), "vd1_pct100": f(vd1_reg, 0), "vd1_llk3": f(-med["llk3pct_264V"]["vd_min"], 0),
     "dio_rthsa_max": f(dio.get("rthsa_max"), 1), "dio_tj": f(dio.get("tj"), 0), "pon_p": f(pon.get("P", g(sm, "orcamento", "90V", "itens", "ponte", default=0.67))), "pon_tj": f(pon.get("tj"), 0), "pon_rthja": f(pon.get("rthja", 26), 0),
     "eta_calc_min": f(min(eta_c.values()), 1), "eta_calc_max": f(max(eta_c.values()), 1), "eta_calc_220": f(eta_c["220V"], 1),
@@ -411,6 +411,8 @@ val.update({
     "i_led_disp_ant": f(1e3 * op["i_disp_ant"]) if op else "-", "i_led_nec_ant": f(1e3 * op["i_nec_ant"]) if op else "-",
     "y_fuga": f(2 * _m.pi * 60 * 2.2e-9 * 1.1 * 264 * 1e3, 2), "t_desc_x": f(_tau * _m.log(_vpk / 60), 2),
     "c1_uso": f"{100 * _m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03:.0f}",
+    "novo3_banco_rel": f(fb["Ic_rms_max"] / sd["Irip1"]), "novo3_ihf": f(_ihf), "novo3_ieq": f(_m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2)),
+    "novo3_c1_rel": f(_m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03),
 })
 # valores acrescentados na revisão de 30/11 (texto reescrito por seção)
 _e60, _e50 = en["pontos"]["90V_60Hz"], en["pontos"]["90V_50Hz"]
@@ -429,6 +431,15 @@ val.update({
 # segunda revisão (30/11): valores com a precisão usada nas contas do texto
 val.update({
     "novo2_vcc_reg": f(med["regime_264V_100pct"]["vcc_avg"], 1),
+    "novo3_istart_proj": f((94.6 - 8.4) / uc["partida"]["R_start"] * 1e3, 3),
+    "novo3_istart_tol": f((94.6 - 8.4) / (1.05 * uc["partida"]["R_start"]) * 1e3, 3),
+    "novo3_idmed": f((36 / 0.82) / en["pontos"]["90V_50Hz"]["vbulk_min"]),
+    "novo3_folga_q1": f(120 - (40 + mos["hi"]["P_total"] * 62.5), 0),
+    "novo3_tj_q1_50": f(50 + mos["hi"]["P_total"] * 62.5, 0),
+    "novo3_dio_lim": f(0.8 * g(dio, "dados", "tj", default=175), 0),
+    "novo3_poff_aula": f(0.5 * 65e3 * 12e-9 * p264["Ip"] * v_off_impl),
+    "novo3_is_aula": f(fb["Ip_calc"] * fb["n"] * _m.sqrt((1 - 0.43) / 3)),
+    "novo3_nfs_aula": f(fb["Ip_calc"] * fb["n"] * _m.sqrt((1 - 0.43) / 3) / 450 / 2.58e-3),
     "novo2_vaux_plato": f(uc["partida"]["V_aux_plato"], 1),
     "novo2_tf_eff1": f(mos["hi"]["tf_eff_ns"], 1), "novo2_vd_rev1": f(fb["Vd_rev_max"], 1),
     "novo2_rc_p264": f(sn["rc_diodo"]["C"] * fb["Vd_rev_max"] ** 2 * 65e3),

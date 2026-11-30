@@ -71,12 +71,12 @@ A tabela 1 reúne os requisitos (do enunciado e nossos) e mostra como cada um fo
 | Ondulação de saída | ≤ 120 mV p-p (1 % de V<sub>o</sub>) | prática para fontes de mesa | simulação (comutação e ciclos de rede) | ≤ {{vopp}} mV na comutação · ≤ {{ripple_tot}} mV com os ciclos de rede [S] |
 | Frequência de comutação | 65 kHz (nominal, usada nas contas) | compromisso tamanho × perdas | R<sub>T</sub>/C<sub>T</sub> do UC3845 (f<sub>s</sub> = f<sub>osc</sub>/2, D ≤ 0,5) | {{fsw}} kHz no oscilador montado [C] |
 | Rendimento | meta 85 % em 220 V | boa prática para 36 W | simulação em plena carga | {{eta_220}} % em 220 V, um pouco abaixo da meta · {{eta_min}}–{{eta_max}} % na faixa [S] |
-| Tensão no MOSFET | ≤ 80 % de 650 V (520 V) em regime<br>≤ 85 % (552 V) na partida<br>≤ 90 % (585 V) em falha | Aula 03 (margem de tensão) | simulação em 264 V, L<sub>lk</sub> 2 e 3 %, partida, curto | {{vds_264}} V em regime · {{vds_part_264}} V na partida · {{vds_aplic}} V na aplicação do curto em 220 V [S]<br>Em 264 V o curto ideal leva a {{vds_c264}} V, acima do limite: ensaio condicionado (seção 5.9) |
-| Tensão no diodo de saída | ≤ 80 % de V<sub>RRM</sub> | Aula 03 | simulação em 264 V | {{vd1_sim}} V = {{vd1_pct}} % de {{dio_vrrm}} V [S] |
+| Tensão no MOSFET | ≤ 80 % de 650 V (520 V) em regime<br>≤ 85 % (552 V) na partida<br>≤ 90 % (585 V) em falha | critério do projeto (a Aula 03, slide 6, manda pré-escolher pela tensão de bloqueio, sem fixar a margem) | simulação em 264 V, L<sub>lk</sub> 2 e 3 %, partida, curto | {{vds_264}} V em regime · {{vds_part_264}} V na partida · {{vds_aplic}} V na aplicação do curto em 220 V [S]<br>Em 264 V o curto ideal leva a {{vds_c264}} V, acima do limite: ensaio condicionado (seção 5.9) |
+| Tensão no diodo de saída | ≤ 80 % de V<sub>RRM</sub> | critério do projeto | simulação em 264 V | {{vd1_sim}} V = {{vd1_pct}} % de {{dio_vrrm}} V [S] |
 | Proteções | fusível, NTC, varistor, limite ciclo a ciclo, hiccup no curto, grampo RCD | enunciado (surtos, snubber) · Aula 07 (curto) | cálculo + simulação do curto | F1 Littelfuse 383 (T 2 A, 300 V) e RT1 SL10 10003 (17 J) (seção 4.1) [C] · desligamento por UVLO em {{hic_uvlo_s}} ms e religamento após a remoção [S] |
 | Filtro de EMI | X2 + choke de modo comum + X2 + Y1 | enunciado | cálculo (curva ideal) | f<sub>DM</sub> {{f_dm}} kHz, f<sub>CM</sub> {{f_cm}} kHz [C] · medição com LISN pendente |
 | Isolação | transformador + opto + 6,4 mm na PCI | IEC 62368-1 (reforçada, 250 V) | construção do T1, opto de 400 mil, regras do DRC | T1 com 3 camadas de fita de poliéster e fita de margem de 3 mm · LTV-817M · {{pcb_dist_pp}} mm medidos na placa [CAD] |
-| Estabilidade | margem de fase ≥ 45° | Aula 05 | modelo de pequenos sinais + degraus simulados | MF {{pm}}° em plena carga (mín. {{pm_min}}° com 10–100 % de carga e CTR 0,5–1,6) [C] · degraus sem oscilação [S] |
+| Estabilidade | margem de fase ≥ 45° | TND381 (onsemi); diagrama de blocos da Aula 05, slide 44 | modelo de pequenos sinais + degraus simulados | MF {{pm}}° em plena carga (mín. {{pm_min}}° com 10–100 % de carga e CTR 0,5–1,6) [C] · degraus sem oscilação [S] |
 | Construção | PTH, face simples | Aula 08 · Possibilidade II | DRC e ERC no KiCad | fenolite FR-2, {{pcb_w}} × {{pcb_h}} mm · DRC: {{drc_err}} erros · ERC: {{erc_status}} [CAD] |
 
 ### 1.3 Itens do enunciado e onde são atendidos
@@ -208,7 +208,7 @@ $$P_{\text{diodo}}=V_0\,I_{\text{méd}}+R_d\,I_{\text{rms}}^2$$
 
 $$T_j=T_a+P\,R_{\theta JA}\ \text{(sem dissipador)}\qquad R_{\theta SA}\leq\frac{T_j-T_a}{P}-R_{\theta JC}-R_{\theta CS}$$
 
-O circuito térmico e o dissipador seguem a Aula 02 (slides 27 e 59 a 62), com T<sub>a</sub> = 40 °C e T<sub>j</sub> ≤ 125 °C (tabela 4). **Um componente dispensa dissipador só se T<sub>j</sub> sem ele ficar abaixo de 100 °C**, folga para a incerteza de R<sub>θJA</sub>. Como a aba metálica tem o potencial do dreno ou do catodo, o dissipador leva mica e bucha isolante quando não puder ter esse potencial (slides 35 e 36).
+O circuito térmico e o dissipador seguem a Aula 02 (slides 27 e 59 a 62). As regras práticas do slide 71 são: **T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub>** (120 °C para Q1 e para a ponte, 140 °C para D1) e **T<sub>a</sub> = 40 °C** em ambiente ventilado (tabela 4). Um componente dispensa dissipador quando T<sub>j</sub> sem ele fica abaixo desse limite. Como a aba metálica tem o potencial do dreno ou do catodo, o dissipador leva mica e bucha isolante quando não puder ter esse potencial (slides 35 e 36).
 
 ### 2.7 Capacitores
 
@@ -231,7 +231,7 @@ Cada tecnologia tem seu uso (Aula 03, slide 46):
 
 A comutação gera ruído conduzido em **modo diferencial** (entre fase e neutro) e em **modo comum** (entre os condutores e o terra, principalmente pela capacitância entre os enrolamentos do transformador), e o filtro de entrada é previsto na Aula 03 (slide 52) e na Aula 08 (slide 49). O choke tem alta indutância em modo comum, e só a sua dispersão age em modo diferencial, formando com os X2 um filtro π. O Y1 devolve a corrente de modo comum ao primário. Acima da frequência de corte, cada LC atenua cerca de 40 dB por década:
 
-$$f_{DM}=\frac{1}{2\pi\sqrt{L_{lk,\text{choke}}\,C_{X,eq}}},\ \ C_{X,eq}=\frac{C_{X1}C_{X2}}{C_{X1}+C_{X2}}\qquad f_{CM}=\frac{1}{2\pi\sqrt{L_{CM}\cdot 2C_Y}}$$
+$$f_{DM}=\frac{1}{2\pi\sqrt{L_{lk,\text{choke}}\,C_{X,eq}}},\ \ C_{X,eq}=\frac{C_{X1}C_{X2}}{C_{X1}+C_{X2}}\qquad f_{CM}=\frac{1}{2\pi\sqrt{L_{CM}\,C_Y}}$$
 
 A corrente de fuga pelo capacitor Y limita o seu valor por segurança:
 
@@ -287,11 +287,35 @@ Cada etapa lê os resultados da anterior, então relatório, esquemático, lista
 | Densidade de corrente J, fatores k<sub>w</sub> e k<sub>p</sub> | 450 A/cm² · 0,4 · 0,3 | valores da Aula 04C para flyback |
 | Dispersão, L<sub>lk</sub> | 2 % de L<sub>p</sub> (verificação a 3 %) | enrolamento intercalado, a medir no transformador real |
 | Grampo RCD | V<sub>c</sub> = 1,8·V<sub>r</sub> | compromisso perda × V<sub>ds</sub> (seção 4.6) |
-| Temperaturas | T<sub>a</sub> = 40 °C<br>T<sub>j</sub> ≤ 125 °C<br>sem dissipador só se T<sub>j</sub> ≤ 100 °C | interior do gabinete (Aula 03, slide 4) e Aula 02, com folga para a incerteza de R<sub>θJA</sub> |
+| Temperaturas | T<sub>a</sub> = 40 °C<br>T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> | Aula 02, slide 71: 40 °C para ambiente ventilado (protótipo de bancada, sem gabinete) e T<sub>j</sub> até 80 % do máximo do datasheet |
 
 ### 3.4 Origem dos números e apresentação das contas
 
 Cada valor traz uma etiqueta de origem: **[C]** cálculo (scripts de `02_Calculos`), **[S]** simulação LTspice (`03_Simulacao`), **[CAD]** verificação no KiCad (ERC/DRC) e **[M]** medição física. Valores de catálogo são indicados como "datasheet". Na seção 4, cada equação traz fórmula, substituição e resultado com unidade, com os números gravados pelos scripts nos JSON. Quando a grandeza varia com a rede ou a carga, a condição aparece no índice ou no texto, por exemplo I<sub>p,rms</sub>(90 V~).
+
+### 3.5 Método de cada cálculo
+
+Onde a aula tem um método de cálculo, ele é seguido. Onde a aula só apresenta o circuito, usa-se a fonte indicada (datasheet, nota de aplicação ou norma), e a tabela diz isso.
+
+**Tabela 4a – Método e fonte de cada cálculo.**
+
+| Cálculo | Método | Fonte |
+|---|---|---|
+| Potência, corrente da rede, FP e THD (4.1, 4.3) | P<sub>in</sub> = P<sub>o</sub>/η · simulação numérica do retificador · FP e THD pelas definições | Aula 01, slide 3 · Aula 06, slides 17 e 32 |
+| Fusível (4.1) | 2 a 3 × I<sub>in,rms</sub>, ação lenta | Aula 07, slide 18 |
+| NTC e varistor (4.1) | energia ½·C·V² · tensão acima da máxima da rede | Ametherm e datasheet TDK (a Aula 07, slides 14 e 19, só apresenta os componentes) |
+| Filtro de EMI (4.2) | f = 1/(2π√(LC)) · fuga do Y1 | a Aula 03 (slide 52) e a Aula 08 (slide 49) pedem o filtro, sem método · CISPR 32 e IEC 62368-1 |
+| Capacitor de *bulk* (4.3) | balanço de energia | AN-4137 (a Aula 06 só mostra as formas de onda) |
+| Capacitores: corrente, RSE e vida (4.3, 4.8) | I<sub>ef</sub> ≤ I<sub>R</sub> com o multiplicador de frequência · ΔV = I·Δt/C · ΔV ≈ RSE·ΔI · curva de vida | Aula 03, slides 38–43, 49, 50 e 66–68 |
+| Pré-escolha dos semicondutores (4.3, 4.5, 4.7) | tensão de bloqueio e correntes média, de pico e eficaz | Aula 03, slides 6, 8 e 12 · margem de 80 % da tensão: critério do projeto |
+| Perdas no MOSFET e nos diodos (4.5, 4.7) | P<sub>cond</sub> = R<sub>DS(on)</sub>·I<sub>ef</sub>² · P<sub>com</sub> = (f<sub>s</sub>/2)·t<sub>f</sub>·I·V · P = V<sub>0</sub>·I<sub>méd</sub> + R<sub>d</sub>·I<sub>ef</sub>² | Aula 02, slides 7, 15, 18 e 23 |
+| Dissipadores (4.11) | circuito térmico · T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> com T<sub>a</sub> = 40 °C | Aula 02, slides 27, 59–62 e 71 |
+| Transformador (4.4) | roteiro de 14 passos: A<sub>e</sub>A<sub>w</sub>, entreferro, espiras, fios, perdas, ΔT e ocupação | Aula 04C, slides 19–30 · recálculo do entreferro: Aula 04B, slide 12 · verificação de saturação no limite de corrente: datasheets |
+| Grampo RCD (4.6) | potência, R e C do grampo | AN-4147 (a Aula 07, slides 36–39, mostra o circuito e a origem da sobretensão) |
+| UC3845: oscilador, R<sub>sense</sub>, partida e *hiccup* (4.9) | equações do datasheet | SLUS223 (a Aula 07, slide 23, traz o projeto de referência da TI com o mesmo divisor, R<sub>g</sub> e filtros) |
+| *Driver* (4.9) | R<sub>g</sub>, diodo de desligamento e resistor *gate*–*source* | Aula 05, slides 9–12 |
+| Realimentação e compensador (4.10) | TL431 + opto, compensador tipo 2, MF ≥ 45° e MG ≥ 6 dB | TND381 (onsemi) · circuito: Aula 07, slides 13 e 23 · diagrama de blocos: Aula 05, slide 44 |
+| Layout (6) | distâncias e larguras pela IPC-2221 · disposição, retornos e DFM | Aula 08, slides 16–26, 49 e 60–74 |
 
 ## 4. Projeto e dimensionamento
 
@@ -417,11 +441,13 @@ A ponte só conduz parte do semiciclo (≈ {{cond_90}}°, seção 4.1), então a
 
 - V<sub>b,mín</sub> = **{{vb_min}} V** e ondulação de {{vb_rip}} V (90 V~ / 50 Hz)
 - I<sub>C,rms</sub> = {{ic_bulk}} A de baixa frequência (90 V~ / 60 Hz, enquanto a tabela 5 é de 50 Hz)
+- corrente eficaz total, somando a parcela de 65 kHz que o flyback puxa do C1 (I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,méd</sub>²) = {{novo3_ihf}} A) e convertendo-a para 120 Hz pelo multiplicador de frequência do catálogo (×1,8; Aula 03, slide 38): I<sub>eq</sub> = √({{ic_bulk}}² + ({{novo3_ihf}}/1,8)²) = **{{novo3_ieq}} A** ≤ I<sub>R</sub> = 1,03 A ({{c1_uso}} %). É essa a verificação de aquecimento do capacitor: a corrente nominal do catálogo já corresponde à perda na RSE que ele suporta a 105 °C
+- vida útil (Aula 03, slides 39–42): com I/I<sub>R</sub> = {{novo3_c1_rel}} e T<sub>A</sub> = 40 °C, o ponto fica abaixo da curva de 200 000 h do slide 39 (curva de um capacitor de 3 000 h; o UCY é de 12 000 h a 105 °C)
 - V<sub>b,máx</sub> = {{vb_max}} V em 264 V~ ({{vb_pct}} % de 400 V), abaixo de V<sub>pk,máx</sub> pelas quedas na ponte e em R<sub>s</sub>.
 
-Ponte com margem de 50 % sobre o pico da rede (Aula 03):
+Ponte pela tensão de bloqueio (Aula 03, slide 6), com o mesmo critério de 80 % usado nos outros semicondutores:
 
-$$V_{RRM}\geq 1{,}5\,V_{pk,\text{máx}}=1{,}5\times {{vpk_264}}={{vrrm_min}}\ \text{V}\ \Rightarrow\ \textbf{GBU4J (4 A / 600 V)}$$
+$$V_{RRM}\geq\frac{V_{pk,\text{máx}}}{0{,}8}=\frac{ {{vpk_264}} }{0{,}8}={{vrrm_min}}\ \text{V}\ \Rightarrow\ \textbf{GBU4J (4 A / 600 V)}$$
 
 Por diodo, em 90 V~ / 60 Hz: I<sub>méd</sub> = {{pon_imed}} A, I<sub>rms</sub> = {{pon_irms}} A e I<sub>pico</sub> = {{pon_ipk}} A. O surto de energização pede I<sub>FSM</sub> ≥ 100 A, e o GBU4J tem 150 A.
 :::
@@ -501,7 +527,7 @@ V<sub>D,rev</sub> não inclui a oscilação da dispersão (seção 4.7). Em MCD 
 ::: calc
 Memória de cálculo 5 – transformador E-30/15/14, {{np}}/{{ns}}/{{naux}} espiras (`transformador.py`, `uc3845.py`; Aula 04C, slides 21–30)
 
-Produto de áreas (passo 2) com k<sub>w</sub> = 0,4, k<sub>p</sub> = 0,3, J = 450 A/cm² e densidade de fluxo de projeto B<sub>máx</sub> = {{b_max}} T:
+Produto de áreas (passo 3) com k<sub>w</sub> = 0,4, k<sub>p</sub> = 0,3 e J = 450 A/cm² da aula. A densidade de fluxo é B<sub>máx</sub> = {{b_max}} T, e não os 0,3 T do exemplo da aula (20 kHz): com 0,3 T a conta pediria só 0,38 cm⁴ e levaria ao E-30/15/7, que satura no limite de corrente do UC3845 (≈ 0,52 T > {{b_sat}} T).
 
 $$A_eA_w\geq\frac{1{,}1\,P_o\cdot 10^4}{k_w\,k_p\,J\,f_s\,B_{\text{máx}}}=\frac{1{,}1\times 36\times 10^4}{0{,}4\times 0{,}3\times 450\times 65\,000\times {{b_max}}}=\mathbf{ {{aeaw_min}} }\ \text{cm⁴}$$
 
@@ -523,7 +549,7 @@ $$N_s=\frac{N_p}{n}=\frac{ {{np}} }{ {{n_calc}} }={{ns_calc}}\Rightarrow\mathbf{
 
 $$N_{aux}=N_s\,\frac{V_{CC}+V_D}{V_o+V_F}=5\times\frac{16+0{,}9}{12{,}7}={{naux_calc}}\Rightarrow\mathbf{ {{naux}}}$$
 
-Com N<sub>p</sub> inteiro, o entreferro é recalculado para manter L<sub>p</sub>. B em regime (I<sub>p</sub>, na A<sub>e</sub>) e no limite máximo (I<sub>lim,máx</sub>, na A<sub>mín</sub>):
+Com N<sub>p</sub> inteiro, o entreferro é recalculado para manter L<sub>p</sub> (como no passo 4 da Aula 04B, slide 12). B em regime (I<sub>p</sub>, na A<sub>e</sub>) e no limite máximo (I<sub>lim,máx</sub>, na A<sub>mín</sub>):
 
 $$l_g=\frac{\mu_0\,N_p^2\,A_e}{L_p}=\frac{4\pi\cdot 10^{-7}\times {{np}}^2\times {{ae}}\cdot 10^{-4}}{ {{lp_real}}\cdot 10^{-6}}=\mathbf{ {{lg}} }\ \text{mm}$$
 
@@ -543,9 +569,24 @@ $$S_p=\frac{I_{p,\text{rms}}}{J}=\frac{ {{ip_rms_tr}} }{450}={{s_p}}\cdot 10^{-3
 
 $$S_s=\frac{I_{s,\text{rms}}}{J}=\frac{ {{is_rms}} }{450}={{s_s}}\cdot 10^{-3}\ \text{cm}^2\Rightarrow\mathbf{ {{nf_s}} }\times\mathbf{ {{awg_s}} }\ \text{AWG}$$
 
-O 23 AWG tem 2,58·10⁻³ cm² de cobre: o secundário pede {{nfs_calc}} fios → {{nf_s}}. Auxiliar: 1 × {{awg_a}} AWG.
+O 23 AWG tem 2,58·10⁻³ cm² de cobre: o secundário pede {{nfs_calc}} fios → {{nf_s}}. Pela fórmula da aula (passo 9), que usa (1 − D<sub>máx</sub>) no lugar do D<sub>2</sub> real da MCD, o resultado é o mesmo:
 
-A 100 °C, R<sub>cu,p</sub> = {{rp}} mΩ e R<sub>cu,s</sub> = {{rs_tr}} mΩ. Perdas: P<sub>núcleo</sub> = {{p_nuc}} W e P<sub>cobre</sub> = {{p_cu}} W. Elevação de temperatura (passos 12 e 13) e ocupação (passo 14):
+$$I_{s,	ext{rms}}=I_{p,	ext{proj}}\,rac{N_p}{N_s}\sqrt{rac{1-D_{	ext{máx}}}{3}}={{ip_calc}}	imes 6	imes\sqrt{rac{1-0{,}43}{3}}={{novo3_is_aula}}\ 	ext{A}\ \Rightarrow\ rac{ {{novo3_is_aula}}/450}{2{,}58\cdot 10^{-3}}={{novo3_nfs_aula}}\ \Rightarrow\ {{nf_s}}\ 	ext{fios}$$
+
+Auxiliar: 1 × {{awg_a}} AWG.
+
+Perdas no núcleo (passo 6), com K<sub>H</sub> = 4·10⁻⁵ e K<sub>E</sub> = 4·10⁻¹⁰ da aula e o B em regime:
+
+$$P_{	ext{núcleo}}=B^{2,4}\,(K_H\,f_s+K_E\,f_s^2)\,V_e={{b_real}}^{2,4}	imes(4\cdot 10^{-5}	imes 65\,000+4\cdot 10^{-10}	imes 65\,000^2)	imes 8{,}17=\mathbf{ {{p_nuc}} }\ 	ext{W}$$
+
+Resistência dos enrolamentos (passo 10), com ρ<sub>23 AWG</sub> = 6,68·10⁻⁴ Ω/cm a 20 °C, l<sub>t</sub> = 6,7 cm e o fator 1,336 para 100 °C (a aula usa ρ a 20 °C; a correção deixa a conta conservadora), e perdas no cobre (passo 11):
+
+$$R_{cu,p}=rac{N_p\,
+ho\,l_t}{n_f}	imes 1{,}336=rac{ {{np}}	imes 6{,}68\cdot 10^{-4}	imes 6{,}7}{ {{nf_p}} }	imes 1{,}336={{rp}}\ 	ext{mΩ}\qquad R_{cu,s}=rac{ {{ns}}	imes 6{,}68\cdot 10^{-4}	imes 6{,}7}{ {{nf_s}} }	imes 1{,}336={{rs_tr}}\ 	ext{mΩ}$$
+
+$$P_{	ext{cobre}}pprox R_{cu,p}\,I_{p,	ext{rms}}^2+R_{cu,s}\,I_{s,	ext{rms}}^2={{rp}}\cdot 10^{-3}	imes {{ip_rms_tr}}^2+{{rs_tr}}\cdot 10^{-3}	imes {{is_rms}}^2=\mathbf{ {{p_cu}} }\ 	ext{W}\ \ (	ext{com o auxiliar})$$
+
+Elevação de temperatura (passos 12 e 13) e ocupação (passo 14):
 
 $$\Delta T=(P_{\text{núcleo}}+P_{\text{cobre}})\cdot 23\,(A_eA_w)^{-0{,}37}=({{p_nuc}}+{{p_cu}})\times {{rt_tr}}=\mathbf{ {{dt}} }\ \text{°C}\leq 40\ {}^\circ\text{C}$$
 
@@ -582,7 +623,7 @@ A ficha de fabricação (pinagem, camadas, ensaios de L<sub>p</sub>, L<sub>lk</s
 
 **Função.** Chavear o primário.
 
-**Critério.** Pré-escolha por tensão (≤ 80 % da nominal) e corrente no pior caso (Aula 03, slide 6). Depois, perdas e temperatura (Aula 02, slides 18 e 59–62), com contraprova no Power Stage Designer 5.
+**Critério.** Pré-escolha pela tensão máxima de bloqueio e pelas correntes média, de pico e eficaz (Aula 03, slides 6 e 12), com tensão ≤ 80 % da nominal (critério do projeto). Depois, perdas e temperatura (Aula 02, slides 18 e 59–62), com contraprova no Power Stage Designer 5.
 
 ::: calc
 Memória de cálculo 6 – MOSFET {{mos_nome}} (`semicondutores.py`; Aulas 02 e 03)
@@ -590,7 +631,7 @@ Memória de cálculo 6 – MOSFET {{mos_nome}} (`semicondutores.py`; Aulas 02 e 
 Pré-escolha:
 
 - **tensão:** V<sub>ds,máx</sub> = V<sub>b,máx</sub> + 1,8·V<sub>r</sub> = {{vds_clamp}} V (264 V~, grampo de projeto, seção 4.4.1) → classe de 650 V ({{vds_pct}} % ≤ 80 %)
-- **corrente:** I<sub>p</sub> = {{ip_max}} A (pico) e I<sub>p,rms</sub> = {{ip_rms}} A (eficaz, 90 V~). I<sub>D</sub> ≥ 4 A porque no limite de corrente o pico chega a {{i_lim_max}} A
+- **corrente:** I<sub>p</sub> = {{ip_max}} A (pico) e I<sub>p,rms</sub> = {{ip_rms}} A (eficaz, 90 V~). corrente média I<sub>D,méd</sub> = P<sub>in</sub>/V<sub>b,mín</sub> = {{novo3_idmed}} A (90 V~). I<sub>D</sub> ≥ 4 A porque no limite de corrente o pico chega a {{i_lim_max}} A
 - **encapsulamento:** TO-220FP (isolado).
 
 Em MCD o pico não depende da rede (I<sub>p</sub> = √(2·P<sub>in</sub>/(L<sub>p</sub>·f<sub>s</sub>))), mas o eficaz cai com D (I<sub>p,rms</sub> = I<sub>p</sub>·√(D/3)): {{ip_rms}} A em 90 V~ e {{ip_rms_264}} A em 264 V~. Condução com R<sub>DS(on)</sub> a 125 °C ({{rds125}} mΩ, 2 × o de 25 °C, datasheet; Aula 02, slide 18):
@@ -603,6 +644,8 @@ A tensão bloqueada é a do grampo montado (R = {{r_sn}} kΩ, L<sub>lk</sub> = 2
 
 $$P_{\text{off}}=\frac{1}{2}V_{ds}\,I_p\,t_{f,\text{ef}}\,f_s=\frac{1}{2}\times {{v_off}}\times {{ip_264}}\times {{novo2_tf_eff1}}\cdot 10^{-9}\times 65\,000=\mathbf{ {{p_off_hi}} }\ \text{W}$$
 
+A Aula 02 (slides 18 e 23) calcula a mesma perda com o t<sub>f</sub> do datasheet (12 ns, medido com *driver* forte), o que dá metade: $P_{\text{off}}=\frac{f_s}{2}\,t_f\,I_p\,V_{ds}=\frac{65\,000}{2}\times 12\cdot 10^{-9}\times {{ip_264}}\times {{v_off}}={{novo3_poff_aula}}\ \text{W}$. Usamos o t<sub>f,ef</sub> = Q<sub>gd</sub>/I<sub>g,off</sub> porque a saída do UC3845 descarrega o *gate* com menos corrente que o circuito de ensaio do datasheet: a perda fica do lado seguro.
+
 Em MCD a entrada em condução é com corrente nula. Restam:
 
 - descarga de C<sub>oss</sub>: P<sub>on</sub> = ½·C<sub>o(er)</sub>·V<sub>b,máx</sub>²·f<sub>s</sub> = ½ × 27,5 pF × {{vb_max}}² × 65 000 = {{p_on_hi}} W (datasheet)
@@ -614,7 +657,7 @@ $$P_{\text{total}}={{p_cond_hi}}+{{p_off_hi}}+{{p_on_hi}}+{{p_gate}}\approx\math
 
 $$T_j=T_a+P_{\text{total}}\,R_{\theta JA}=40+{{p_mos_hi}}\times 62{,}5=\mathbf{ {{tj_mos_sem}} }\ \text{°C}$$
 
-Abaixo dos 150 °C do datasheet, mas acima dos 100 °C para dispensar dissipador (seção 3.3): dissipador **recomendado** (seção 4.11). Em 90 V~ o total é {{p_mos_lo}} W, dominado pela condução.
+Pela regra da Aula 02 (slide 71) o limite é 0,8 × 150 = 120 °C: sem dissipador o Q1 ficaria {{novo3_folga_q1}} °C abaixo dele. O dissipador é **mantido** porque a folga é pequena e depende do t<sub>f,ef</sub>, que é uma estimativa (abaixo), e porque com T<sub>a</sub> = 50 °C (dentro de um gabinete) T<sub>j</sub> chegaria a {{novo3_tj_q1_50}} °C (seção 4.11). Em 90 V~ o total é {{p_mos_lo}} W, dominado pela condução.
 :::
 
 **Tabela 8 – MOSFETs candidatos (650 V) [C].**
@@ -629,10 +672,10 @@ Abaixo dos 150 °C do datasheet, mas acima dos 100 °C para dispensar dissipador
 
 **Função.** Absorver a energia da dispersão no bloqueio e limitar a tensão no dreno.
 
-**Critério** (Aula 07, slides 36–39). V<sub>ds</sub> ≤ 520 V (80 % de 650 V) em 264 V~. Resistores para a potência no **limite de corrente**, porque a energia de dispersão cresce com I<sub>p</sub>².
+**Critério.** A Aula 07 (slides 36–39) mostra a origem da sobretensão e o circuito RCD, sem fórmulas: o dimensionamento segue a nota de aplicação AN-4147 (onsemi). V<sub>ds</sub> ≤ 520 V (80 % de 650 V, critério do projeto) em 264 V~. A AN-4147 sugere V<sub>c</sub> entre 2 e 2,5·V<sub>r</sub>; aqui se usa 1,8·V<sub>r</sub> porque com 2·V<sub>r</sub> o V<sub>ds</sub> passaria de 520 V. Resistores para a potência no **limite de corrente**, porque a energia de dispersão cresce com I<sub>p</sub>².
 
 ::: calc
-Memória de cálculo 7 – snubber RCD (`snubber.py`; Aula 07)
+Memória de cálculo 7 – snubber RCD (`snubber.py`; AN-4147; Aula 07, slides 36–39)
 
 **Projeto:** V<sub>c</sub> = 1,8·V<sub>r</sub> (compromisso da figura 7), dispersão de 2 % de L<sub>p</sub> (L<sub>lk</sub> = {{llk2}} µH) e I<sub>p</sub> = {{ip_max}} A:
 
@@ -683,7 +726,7 @@ Diodo **UF4007** (1 A, 1000 V, t<sub>rr</sub> 75 ns, datasheet), conduzindo ≈ 
 
 **Função.** Retificar a corrente do secundário.
 
-**Critério** (Aula 03; Aula 02, slides 7 e 15). Tensão reversa simulada ≤ 80 % de V<sub>RRM</sub>, correntes, perdas e temperatura.
+**Critério** (Aula 03, slide 8; Aula 02, slides 7 e 15). Tensão reversa simulada ≤ 80 % de V<sub>RRM</sub> (critério do projeto), correntes, perdas e temperatura.
 
 ::: calc
 Memória de cálculo 8 – diodo de saída e amortecimento (`semicondutores.py`, `snubber.py`)
@@ -722,11 +765,11 @@ $$P_{RC}\approx C\,V_{D,\text{rev}}^2\,f_s={{rc_c}}\cdot 10^{-9}\times {{novo2_v
 ::: calc
 Memória de cálculo 9 – banco de saída e pós-filtro (`saida.py`; Aula 03)
 
-Em plena carga o diodo conduz D<sub>2</sub> = {{d2_90}} do período em qualquer rede (em MCD só depende da carga). No resto, o banco fornece I<sub>o</sub> sozinho. Reservando ΔV<sub>C</sub> = 50 mV para a parcela capacitiva:
+Em plena carga o diodo conduz D<sub>2</sub> = {{d2_90}} do período em qualquer rede (em MCD só depende da carga). No resto, o banco fornece I<sub>o</sub> sozinho (ΔV = I·Δt/C, Aula 03, slides 66–68). Reservando ΔV<sub>C</sub> = 50 mV para a parcela capacitiva:
 
 $$C_{\text{mín}}=\frac{I_o\,(1-D_2)}{f_s\,\Delta V_C}=\frac{3\times(1-{{d2_90}})}{65\,000\times 0{,}05}=\mathbf{ {{c_min}} }\ \text{µF}$$
 
-Os 70 mV restantes ficam para a RSE, percorrida pelo degrau I<sub>s,pk</sub> na entrada em condução do diodo:
+Os 70 mV restantes ficam para a RSE (ΔV ≈ RSE·ΔI, Aula 03, slide 50), percorrida pelo degrau I<sub>s,pk</sub> na entrada em condução do diodo:
 
 $$RSE_{\text{máx}}=\frac{\Delta V_o-\Delta V_C}{I_{s,pk}}=\frac{0{,}12-0{,}05}{ {{is_pk}} }=\mathbf{ {{esr_max}} }\ \text{mΩ}$$
 
@@ -734,7 +777,7 @@ Impraticável com um só eletrolítico: usa-se banco em paralelo e pós-filtro L
 
 - corrente eficaz I<sub>C,rms</sub> = {{ic_rms}} A (catálogo a 105 °C / 100 kHz)
 - tensão nominal de 25 V (≥ 1,5–2·V<sub>o</sub>)
-- vida ≥ 5 000 h a 105 °C.
+- vida: a série ZLH é de 10 000 h a 105 °C. Com I/I<sub>R</sub> = {{ic_rms}}/{{irip}} = {{novo3_banco_rel}} e T<sub>A</sub> = 40 °C, o ponto fica abaixo da curva de 200 000 h do slide 39 da Aula 03.
 
 Com **{{n_par}} × {{escolha_saida}}** (tabela 10): RSE<sub>eq</sub> = 19 mΩ / 3 = {{esr_eq}} mΩ (catálogo) e I<sub>ripple</sub> = {{irip}} A ≥ {{ic_rms}} A. Ondulação no banco, antes do pós-filtro (RSE + capacitiva):
 
@@ -771,7 +814,7 @@ A ressonância do LC entra no modelo da malha (seção 4.10).
 **Função.** Gerar o PWM, limitar a corrente, comandar o MOSFET e proteger a fonte contra curto. **Critério.** Datasheet do UC3845 (SLUS223) e Aula 05 (slides 9–12 e 41).
 
 ::: calc
-Memória de cálculo 10 – oscilador, sensor de corrente, partida e driver (`uc3845.py`; Aula 05)
+Memória de cálculo 10 – oscilador, sensor de corrente, partida e driver (`uc3845.py`; datasheet SLUS223; Aula 05, slides 9–12; Aula 07, slide 23)
 
 **Oscilador.** A saída do UC3845 comuta na metade da frequência do oscilador (D ≤ 50 %). Para f<sub>s</sub> = 65 kHz, o alvo é f<sub>osc</sub> = 2·f<sub>s</sub> = 130 kHz. Com C<sub>T</sub> = 2,2 nF (C0G):
 
@@ -805,7 +848,7 @@ $$\tau=R_{11}\,C_3=1000\times 100\cdot 10^{-12}=\mathbf{ {{tau}} }\ \text{ns}<\f
 
 $$I_{\text{start}}=\frac{V_{b,\text{mín}}-V_{CC,on}}{R_{\text{start}}}=\frac{ {{vb_min}}-8{,}4}{164\,000}=\mathbf{ {{i_start_min}} }\ \text{mA}\geq 0{,}5\ \text{mA}$$
 
-Sem o sufixo B (até 1 mA) o CI não partiria em 90 V~. Depois, C<sub>VCC</sub> = {{c_vcc}} µF sustenta o CI até o auxiliar assumir, com 17 mA máximos (datasheet) mais o *gate* (34 nC por ciclo, o dobro do Q<sub>g</sub>):
+No vale de projeto do T1 ({{vb_proj}} V) a corrente cai para {{novo3_istart_proj}} mA, e com R<sub>start</sub> 5 % acima do nominal para {{novo3_istart_tol}} mA: a partida em 90 V~ fica no limite nesse pior caso. Sem o sufixo B (até 1 mA) o CI não partiria em 90 V~. Depois, C<sub>VCC</sub> = {{c_vcc}} µF sustenta o CI até o auxiliar assumir, com 17 mA máximos (datasheet) mais o *gate* (34 nC por ciclo, o dobro do Q<sub>g</sub>):
 
 $$I_{CC,\text{máx}}=17\ \text{mA}+Q_{g,\text{ef}}\,f_s=17\ \text{mA}+34\ \text{nC}\times 65\ \text{kHz}=\mathbf{ {{icc_hold}} }\ \text{mA}$$
 
@@ -885,10 +928,10 @@ No curto prolongado a corrente eficaz de D1 cai com a raiz desse ciclo de trabal
 
 ### 4.10 Realimentação e compensação
 
-**Função.** Manter V<sub>o</sub> = 12 V com isolação entre primário e secundário. **Critério.** Margem de fase ≥ 45° e margem de ganho ≥ 6 dB em toda a faixa de carga e de CTR do optoacoplador (Aula 05).
+**Função.** Manter V<sub>o</sub> = 12 V com isolação entre primário e secundário. **Critério.** Margem de fase ≥ 45° e margem de ganho ≥ 6 dB em toda a faixa de carga e de CTR do optoacoplador (TND381 da onsemi; a Aula 05, slide 44, dá o diagrama de blocos e a Aula 07, slides 13 e 23, o circuito TL431 + opto com os mesmos valores de divisor).
 
 ::: calc
-Memória de cálculo 12 – divisor, planta e compensador (`compensador.py`; Aula 05)
+Memória de cálculo 12 – divisor, planta e compensador (`compensador.py`; TND381; Aula 07, slides 13 e 23)
 
 **Divisor.** Com resistores de 1 % no divisor do TL431:
 
@@ -949,7 +992,7 @@ $$f_z=\frac{1}{2\pi R_zC_z}=\frac{1}{2\pi\times {{rz}}\cdot 10^{3}\times {{cz}}\
 
 ### 4.11 Dissipadores e orçamento de perdas
 
-**Critério.** Se T<sub>j</sub> sem dissipador fica abaixo de 100 °C, o dissipador é dispensado. Senão, R<sub>θSA</sub> ≤ (125 − 40)/P − R<sub>θJC</sub> − R<sub>θCS</sub>, com T<sub>j</sub> de projeto de 125 °C e T<sub>a</sub> = 40 °C (Aula 02, slides 59–62).
+**Critério** (Aula 02, slides 59–62 e 71). T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> com T<sub>a</sub> = 40 °C. Se T<sub>j</sub> sem dissipador fica abaixo do limite, o dissipador é dispensável. Senão, R<sub>θSA</sub> ≤ (0,8·T<sub>j,máx</sub> − T<sub>a</sub>)/P − R<sub>θJC</sub> − R<sub>θCS</sub>.
 
 ::: calc
 Memória de cálculo 13 – dissipadores (`semicondutores.py`; Aula 02)
@@ -958,13 +1001,13 @@ Cada semicondutor usa a perda em plena carga no seu pior ponto de rede, indicado
 
 **Q1 – 264 V~** ({{p_mos_hi}} W, a comutação domina; em 90 V~ são {{p_mos_lo}} W, seção 4.5). TO-220FP isolado, R<sub>θJC</sub> = {{rthjc}} °C/W, parafuso M3 e pasta, sem mica: R<sub>θCS</sub> = {{rthcs_mos}} °C/W (a confirmar, ver abaixo). Com o **{{hs_nome}}** ({{rthsa}} °C/W, catálogo):
 
-$$R_{\theta SA}\leq\frac{125-40}{ {{p_mos_hi}} }-{{rthjc}}-{{rthcs_mos}}=\mathbf{ {{rthsa_max}} }\ \text{°C/W}$$
+$$R_{\theta SA}\leq\frac{0{,}8\times 150-40}{ {{p_mos_hi}} }-{{rthjc}}-{{rthcs_mos}}=\mathbf{ {{rthsa_max}} }\ \text{°C/W}$$
 
 $$T_j=40+{{p_mos_hi}}\times({{rthjc}}+{{rthcs_mos}}+{{rthsa}})=\mathbf{ {{tj_mos}} }\ \text{°C}$$
 
 **D1 – qualquer rede** ({{dio_p}} W: em MCD I<sub>s,rms</sub> não depende da rede, seção 4.7). A aba é o catodo (+12 V): mica e bucha isolante (Aula 02, slides 35–36), R<sub>θCS</sub> = {{rthcs_dio}} °C/W com pasta. Com o mesmo FK 224:
 
-$$R_{\theta SA}\leq\frac{125-40}{ {{dio_p}} }-{{dio_rthjc}}-{{rthcs_dio}}=\mathbf{ {{dio_rthsa_max}} }\ \text{°C/W}$$
+$$R_{\theta SA}\leq\frac{0{,}8\times {{dio_tjmax}}-40}{ {{dio_p}} }-{{dio_rthjc}}-{{rthcs_dio}}=\mathbf{ {{dio_rthsa_max}} }\ \text{°C/W}$$
 
 $$T_j=40+{{dio_p}}\times({{dio_rthjc}}+{{rthcs_dio}}+{{rthsa}})=\mathbf{ {{dio_tj}} }\ \text{°C}$$
 
@@ -972,16 +1015,16 @@ $$T_j=40+{{dio_p}}\times({{dio_rthjc}}+{{rthcs_dio}}+{{rthsa}})=\mathbf{ {{dio_t
 
 $$P=4\left(V_0\,I_{\text{méd}}+R_d\,I_{\text{rms}}^2\right)=4\times\left({{pon_v0}}\times {{pon_imed}}+{{pon_rd}}\times {{pon_irms}}^2\right)={{pon_p}}\ \text{W}$$
 
-$$T_j=40+{{pon_p}}\times {{pon_rthja}}=\mathbf{ {{pon_tj}} }\ \text{°C}\ \Rightarrow\ \text{dispensa dissipador}$$
+$$T_j=40+{{pon_p}}\times {{pon_rthja}}=\mathbf{ {{pon_tj}} }\ \text{°C}<0{,}8\times 150=120\ \text{°C}\ \Rightarrow\ \text{dispensa dissipador}$$
 :::
 
 **Tabela 15 – Necessidade de dissipador (T<sub>a</sub> = 40 °C, plena carga; Q1 em 264 V~, D1 em qualquer rede, BR1 em 90 V~ / 60 Hz) [C].**
 
-| Componente | Encapsulamento | P (W) | T<sub>j</sub> sem dissipador | T<sub>j,máx</sub> (datasheet) | T<sub>j</sub> com FK 224 ({{rthsa}} °C/W) | Decisão |
+| Componente | Encapsulamento | P (W) | T<sub>j</sub> sem dissipador | limite 0,8·T<sub>j,máx</sub> | T<sub>j</sub> com FK 224 ({{rthsa}} °C/W) | Decisão |
 |---|---|---|---|---|---|---|
-| Q1 {{mos_nome}} | TO-220FP (isolado) | {{p_mos_hi}} | {{tj_mos_sem}} °C | 150 °C | {{tj_mos}} °C | **recomendado**: abaixo do máximo, mas acima de 100 °C |
-| D1 {{dio_nome}} | TO-220 (aba = catodo) | {{dio_p}} | ≈ {{tj_dio_sem}} °C | {{dio_tjmax}} °C | {{dio_tj}} °C | **obrigatório**: quase no limite sem dissipador |
-| BR1 GBU4J | GBU (SIP) | {{pon_p}} | {{pon_tj}} °C | 150 °C | — | **dispensa**: abaixo de 100 °C |
+| Q1 {{mos_nome}} | TO-220FP (isolado) | {{p_mos_hi}} | {{tj_mos_sem}} °C | 120 °C | {{tj_mos}} °C | **mantido**: dispensável pela regra, mas com folga de só {{novo3_folga_q1}} °C (seção 4.5) |
+| D1 {{dio_nome}} | TO-220 (aba = catodo) | {{dio_p}} | ≈ {{tj_dio_sem}} °C | {{novo3_dio_lim}} °C | {{dio_tj}} °C | **obrigatório**: acima do limite sem dissipador |
+| BR1 GBU4J | GBU (SIP) | {{pon_p}} | {{pon_tj}} °C | 120 °C | — | **dispensa**: abaixo do limite |
 
 **Escolha do dissipador.** Q1 e D1 usam o **Fischer FK 224 SA 220**: chapa de alumínio em U, 25 × 25,4 × 8,3 mm, {{rthsa}} K/W (catálogo Fischer, pág. C 11, sem condição de ensaio), soldado à placa pelas próprias patas.
 
@@ -1228,10 +1271,10 @@ A tabela 27 confronta cada critério da seção 1.2 com o resultado. Os itens qu
 
 Cada componente de potência e de controle é confrontado com o datasheet pelas grandezas simuladas (tensão de pico, correntes de pico, média e eficaz, potência e T<sub>j</sub>), relidas dos `.raw` do lote principal por `03_Simulacao/verificacao/verifica_b1.py` e `resumo_b1.py`, com A<sub>e</sub> e A<sub>mín</sub> do transformador final. Os pontos em aberto foram simulados de novo (tabela 20, "Verificação de componentes"). Critérios de margem:
 
-- tensão ≤ 80 % da nominal em regime: 520 V no MOSFET (Aula 03);
-- tensão ≤ 85 % em transitórios, como a partida: 552 V no MOSFET (Aula 03);
-- tensão ≤ 90 % em falha: 585 V no MOSFET (Aula 03);
-- T<sub>j</sub> ≤ 125 °C com T<sub>a</sub> = 40 °C (Aula 02).
+- tensão ≤ 80 % da nominal em regime: 520 V no MOSFET (critério do projeto);
+- tensão ≤ 85 % em transitórios, como a partida: 552 V no MOSFET (critério do projeto);
+- tensão ≤ 90 % em falha: 585 V no MOSFET (critério do projeto);
+- T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> com T<sub>a</sub> = 40 °C (Aula 02, slide 71).
 
 **Tabela 28 – Verificação de componentes: cálculo [C] × simulação [S] × datasheet.**
 
@@ -1311,7 +1354,7 @@ Larguras mínimas pela IPC-2221B (camada externa, 35 µm, elevação ≤ 20 °C,
 
 - 1,2 mm no dreno, no SW e na entrada da rede
 - 1,5 mm no *bulk* e no retorno de potência do primário
-- 2,0–3,0 mm no secundário de potência (1,4 mm só nos pescoços de poucos milímetros junto aos pinos de D1)
+- 2,0–3,0 mm no secundário de potência. Pelo gráfico do slide 61, I<sub>s,rms</sub> = {{is_rms}} A em 35 µm pede ≈ 2,0 mm para elevação de 20 °C (≈ 1,6 mm para 30 °C). Os pescoços de 1,4 mm junto aos pinos de D1 têm poucos milímetros e ficam encostados na ilha e no dissipador, que espalham o calor
 - 0,8 mm no *gate* e no VCC
 - 0,5 mm nos sinais.
 
@@ -1366,6 +1409,9 @@ O DRC com as regras da tabela 29 terminou com **{{drc_err}} erros e {{drc_unc}} 
 | Face simples | nenhuma trilha, zona ou via na face superior · cruzamentos por {{n_jumpers}} *jumpers* | regra `face_simples` |
 | Fenolite | ilhas ≥ 2,0 mm · anel ≥ 0,3 mm (limitado pelo passo do TO-220 e do TL431) | regra `anel_fenolite` |
 | Térmico (slide 16) | Q1 e D1 com FK 224 parafusado · R5/R6 em pé, afastados de C1 | lista de materiais, `placement.py` |
+| Magnéticos e sensíveis afastados (slides 18 e 20) | potência na metade de cima da placa (C1, Q1, T1, D1, a até 38 mm da borda superior) · controle e realimentação na metade de baixo (U1, U2, U3, a partir de 62 mm) · T1 a ≈ 39 mm do U1 | `placement.py` |
+| *Driver* perto do MOSFET (slide 26) | trilha de *gate* de {{pcb_l_gate}} mm entre o pino 6 do U1 e Q1 | `mede_layout.py` |
+| DFM (slides 62–74) | só PTH, montagem e solda manual de protótipo (sem solda por onda) · ilhas grandes para fenolite · componentes com o mesmo sentido por bloco · serigrafia com referências e polaridade | inspeção da placa |
 | Pontos de medida no protótipo (slide 49) | 11 TPs com nome: BULK, DRAIN, SW, GATE, VCC, VREF, COMP, CS, PGND, VO, SGND | esquemático |
 | Resultado | DRC: {{drc_status}}<br>ensaio de cobertura: 8 de 8 regras | `kicad-cli`, `testa_regras.py` |
 

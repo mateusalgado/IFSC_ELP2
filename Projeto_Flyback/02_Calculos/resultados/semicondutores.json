@@ -30,7 +30,7 @@
     },
     "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
     "rthsa": 18.0,
-    "rthsa_max": 68.50409806477523,
+    "rthsa_max": 64.12150406096492,
     "tj": 67.3810441705688,
     "dados": {
       "vds": 650,
@@ -81,7 +81,7 @@
       },
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 56.99114534960217,
+      "rthsa_max": 53.34460738786087,
       "tj": 71.53676204842932,
       "dados": {
         "vds": 650,
@@ -131,7 +131,7 @@
       },
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 72.86409806477523,
+      "rthsa_max": 68.48150406096492,
       "tj": 62.4068211462488,
       "dados": {
         "vds": 650,
@@ -181,7 +181,7 @@
       },
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 68.50409806477523,
+      "rthsa_max": 64.12150406096492,
       "tj": 67.3810441705688,
       "dados": {
         "vds": 650,
@@ -231,7 +231,7 @@
       },
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 56.549478978865075,
+      "rthsa_max": 52.958333156578895,
       "tj": 71.32704868230071,
       "dados": {
         "vds": 650,
@@ -257,7 +257,7 @@
     "P": 2.081541590285127,
     "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
     "rthsa": 18.0,
-    "rthsa_max": 38.035119700085744,
+    "rthsa_max": 45.241317294218526,
     "tj": 83.29606507793065,
     "dados": {
       "v0": 0.64,
@@ -273,7 +273,7 @@
       "P": 2.081541590285127,
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 38.035119700085744,
+      "rthsa_max": 45.241317294218526,
       "tj": 83.29606507793065,
       "dados": {
         "v0": 0.64,
@@ -288,7 +288,7 @@
       "P": 1.7821703920514678,
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 44.89465387771141,
+      "rthsa_max": 53.311357503189896,
       "tj": 77.06914415467054,
       "dados": {
         "v0": 0.55,
@@ -303,7 +303,7 @@
       "P": 1.9143407841029356,
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 42.00170773451457,
+      "rthsa_max": 49.83730321707596,
       "tj": 79.05255199569989,
       "dados": {
         "v0": 0.55,
@@ -318,7 +318,7 @@
       "P": 2.0362271894019566,
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 39.24386848501156,
+      "rthsa_max": 36.78834680942264,
       "tj": 81.7426573827401,
       "dados": {
         "v0": 0.62,
@@ -333,7 +333,7 @@
       "P": 2.302454378803914,
       "dissipador": "Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)",
       "rthsa": 18.0,
-      "rthsa_max": 33.4171266898917,
+      "rthsa_max": 31.245531002251013,
       "tj": 89.50276914428414,
       "dados": {
         "v0": 0.65,

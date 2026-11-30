@@ -66,12 +66,15 @@ def perdas_mosfet(m, p, vds_on, vds_clamp, r_g_ext=10.0, r_drv_sink=10.0):
 R_THCS_MICA = 1.5   # C/W: mica + pasta (TO-220 com aba no potencial do catodo); faixa usual 1,0-1,5 C/W, adota-se o pior valor
 
 
-def dissipador(P, rthjc, rthja, isolado, rthcs=None):
+def dissipador(P, rthjc, rthja, isolado, rthcs=None, tjmax=150.0, manter=False):
+    """Aula 02, slide 71 (regras práticas): T_j <= 0,8*T_j,max e T_a = 40 C (ambiente ventilado).
+    manter=True: o dissipador fica mesmo que a regra o dispense (decisão de projeto, justificada no relatório)."""
     if rthcs is None:
         rthcs = 1.0 if isolado else R_THCS      # FullPAK parafusado com pasta ~1 C/W; TO-220 com pasta direto no dissipador 0,5 C/W
-    rthsa_max = (TJ_PROJ - TA) / P - rthjc - rthcs
+    tj_lim = 0.8 * tjmax
+    rthsa_max = (tj_lim - TA) / P - rthjc - rthcs
     tj_sem = TA + P * rthja
-    if tj_sem <= 100.0:            # sem dissipador so se Tj ficar abaixo de 100 C (margem sobre a meta de 125 C)
+    if tj_sem <= tj_lim and not manter:
         return "sem dissipador", None, rthsa_max, tj_sem
     for nome, rsa in DISSIPADORES.items():
         if rsa is not None and rsa <= rthsa_max:
@@ -89,7 +92,7 @@ def main():
     print("## Pré-escolha (Aula 03: tensão de bloqueio, corrente de pico e média, pior caso)\n")
     print(f"- MOSFET: Vds máx (264 VAC + grampo) = {vds_clamp:.0f} V → classe **650 V** ({100*vds_clamp/650:.0f} %); Ip = {fb['Ip_max']:.2f} A, Ip,rms = {fb['Ip_rms_max']:.3f} A → ID ≥ 4 A ; TO-220 (dissipador possível)")
     print(f"- Diodo de saída: Vrev = {fb['Vd_rev_max']:.0f} V calculado (89 V simulado com a oscilação) → Schottky **150 V** ({100*fb['Vd_rev_max']/150:.0f} % calc.); Is,pk = {fb['Is_pk_max']:.1f} A, Is,med = {IO:.0f} A, Is,rms = {fb['Is_rms_max']:.2f} A → ≥ 10 A ; Schottky (sem recuperação reversa, Aula 02)")
-    print(f"- Ponte: VRRM ≥ 1,5·{fb['vbulk_max']:.0f} = {1.5*fb['vbulk_max']:.0f} V → **600 V** ; I_med/diodo = {ent['protecoes']['ponte']['i_med_max']:.2f} A, I_pico = {ent['protecoes']['ponte']['i_pico_max']:.1f} A, surto de inrush {ent['protecoes']['i_inrush_pico_264V']:.0f} A → 2–4 A (IFSM ≥ 100 A)")
+    print(f"- Ponte: VRRM ≥ V_pk/0,8 = {fb['vbulk_max']:.0f}/0,8 = {fb['vbulk_max']/0.8:.0f} V (tensão ≤ 80 % da nominal, critério do projeto) → **600 V** ; I_med/diodo = {ent['protecoes']['ponte']['i_med_max']:.2f} A, I_pico = {ent['protecoes']['ponte']['i_pico_max']:.1f} A, surto de inrush {ent['protecoes']['i_inrush_pico_264V']:.0f} A → 2–4 A (IFSM ≥ 100 A)")
 
     # ---- MOSFETs ----
     print("\n## MOSFET – perdas (90 VAC: pior condução; 264 VAC: pior comutação)\n")
@@ -98,7 +101,7 @@ def main():
         r_lo = perdas_mosfet(m, p_lo, p_lo["vbulk"], ent["pontos"]["90V_60Hz"]["vbulk_max"] + sn["Vc_2pct"], uc["driver"]["R_g_off"], uc["driver"]["R_drv_sink"])
         r_hi = perdas_mosfet(m, p_hi, p_hi["vbulk_pico"], vds_clamp, uc["driver"]["R_g_off"], uc["driver"]["R_drv_sink"])
         pior = max(r_lo, r_hi, key=lambda r: r["P_total"])
-        dis, rsa, rsa_max, tj = dissipador(pior["P_total"], m["rthjc"], m["rthja"], m["isolado"])
+        dis, rsa, rsa_max, tj = dissipador(pior["P_total"], m["rthjc"], m["rthja"], m["isolado"], tjmax=m["tj"], manter=True)
         res_m[nome] = dict(lo=r_lo, hi=r_hi, pior=pior, dissipador=dis, rthsa=rsa, rthsa_max=rsa_max, tj=tj, dados=m)
         rows.append([nome, fmt(m["rds25"] * 1e3, 0), fmt(m["qg"] * 1e9, 0), fmt(pior["P_cond"], 2), fmt(r_hi["P_on"], 2), fmt(pior["P_off"], 2), fmt(pior["P_gate"], 3),
                      fmt(r_lo["P_total"], 2), fmt(r_hi["P_total"], 2), fmt(m["rthjc"], 2), fmt(rsa_max, 0), dis, fmt(tj, 0), m["preco"]])
@@ -109,7 +112,7 @@ def main():
     escolhido_m = min(res_m, key=lambda k: (round(res_m[k]["pior"]["P_total"], 1), not res_m[k]["dados"]["isolado"]))
     m = res_m[escolhido_m]
     print(f"\n**Escolhido: {escolhido_m}** – menor perda total ({m['pior']['P_total']:.2f} W), RθJC = {m['dados']['rthjc']} °C/W, "
-          f"{'encapsulamento isolado TO-220FP (sem mica; dissipador parafusado sem potencial do dreno)' if m['dados']['isolado'] else 'TO-220 padrão (mica + pasta; dissipador no potencial do dreno)'} ; dissipador: **{m['dissipador']}** → Tj ≈ {m['tj']:.0f} °C (meta ≤ {TJ_PROJ:.0f} °C)")
+          f"{'encapsulamento isolado TO-220FP (sem mica; dissipador parafusado sem potencial do dreno)' if m['dados']['isolado'] else 'TO-220 padrão (mica + pasta; dissipador no potencial do dreno)'} ; dissipador: **{m['dissipador']}** → Tj ≈ {m['tj']:.0f} °C (limite 0,8·T_j,máx = {0.8 * m['dados']['tj']:.0f} °C, Aula 02 slide 71)")
     print(f"- tf efetivo (carga de gate, Ig,off = Vpl/(Rg+Rg,int+Rdrv)) = {m['pior']['tf_eff_ns']:.0f} ns ; sem dissipador Tj seria {TA + m['pior']['P_total']*m['dados']['rthja']:.0f} °C")
 
     # ---- diodo de saida ----
@@ -117,7 +120,7 @@ def main():
     rows = []; res_d = {}
     for nome, d in DIODOS.items():
         P = d["v0"] * IO + d["rd"] * fb["Is_rms_max"] ** 2
-        dis, rsa, rsa_max, tj = dissipador(P, d["rthjc"], 62.0, False, R_THCS_MICA)   # aba do D1 no catodo (VOUT): mica + pasta
+        dis, rsa, rsa_max, tj = dissipador(P, d["rthjc"], 60.0, False, R_THCS_MICA, tjmax=d["tj"])   # aba do D1 no catodo (VOUT): mica + pasta; RthJA 60 C/W (DS2252)
         res_d[nome] = dict(P=P, dissipador=dis, rthsa=rsa, rthsa_max=rsa_max, tj=tj, dados=d)
         rows.append([nome, fmt(d["v0"], 2), fmt(d["rd"] * 1e3, 1), fmt(P, 2), fmt(d["rthjc"], 2), fmt(rsa_max, 1), dis, fmt(tj, 0)])
     print(md_table(["Diodo", "V0 (V)", "Rd (mΩ)", "P (W)", "RθJC", "RθSA máx", "dissipador", "Tj (°C)"], rows))

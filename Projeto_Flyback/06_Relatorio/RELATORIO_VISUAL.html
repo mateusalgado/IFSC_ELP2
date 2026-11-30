@@ -436,7 +436,8 @@ f<sub>osc</sub>/2, D ≤ 0,5)</td>
 <td>Tensão no MOSFET</td>
 <td>≤ 80 % de 650 V (520 V) em regime<br>≤ 85 % (552 V) na partida<br>≤
 90 % (585 V) em falha</td>
-<td>Aula 03 (margem de tensão)</td>
+<td>critério do projeto (a Aula 03, slide 6, manda pré-escolher pela
+tensão de bloqueio, sem fixar a margem)</td>
 <td>simulação em 264 V, L<sub>lk</sub> 2 e 3 %, partida, curto</td>
 <td>483 V em regime · 517 V na partida · 570 V na aplicação do curto em
 220 V <span class="badge b-S">S</span><br>Em 264 V o curto ideal leva a 644 V, acima do limite:
@@ -445,7 +446,7 @@ ensaio condicionado (seção 5.9)</td>
 <tr>
 <td>Tensão no diodo de saída</td>
 <td>≤ 80 % de V<sub>RRM</sub></td>
-<td>Aula 03</td>
+<td>critério do projeto</td>
 <td>simulação em 264 V</td>
 <td>86 V = 57 % de 150 V <span class="badge b-S">S</span></td>
 </tr>
@@ -478,7 +479,7 @@ LTV-817M · 7,50 mm medidos na placa <span class="badge b-CAD">CAD</span></td>
 <tr>
 <td>Estabilidade</td>
 <td>margem de fase ≥ 45°</td>
-<td>Aula 05</td>
+<td>TND381 (onsemi); diagrama de blocos da Aula 05, slide 44</td>
 <td>modelo de pequenos sinais + degraus simulados</td>
 <td>MF 88° em plena carga (mín. 85° com 10–100 % de carga e CTR 0,5–1,6)
 <span class="badge b-C">C</span> · degraus sem oscilação <span class="badge b-S">S</span></td>
@@ -738,12 +739,13 @@ modelo V<sub>0</sub> + R<sub>d</sub> (slides 7 e 15):</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">diodo</mtext></msub><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mtext mathvariant="normal">méd</mtext></msub><mo>+</mo><msub><mi>R</mi><mi>d</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>I</mi><mtext mathvariant="normal">rms</mtext><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">P_{\text{diodo}}=V_0\,I_{\text{méd}}+R_d\,I_{\text{rms}}^2</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>a</mi></msub><mo>+</mo><mi>P</mi><mspace width="0.167em"></mspace><msub><mi>R</mi><mrow><mi>θ</mi><mi>J</mi><mi>A</mi></mrow></msub><mspace width="0.222em"></mspace><mtext mathvariant="normal">(sem dissipador)</mtext><mspace width="2.0em"></mspace><msub><mi>R</mi><mrow><mi>θ</mi><mi>S</mi><mi>A</mi></mrow></msub><mo>≤</mo><mfrac><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>−</mo><msub><mi>T</mi><mi>a</mi></msub></mrow><mi>P</mi></mfrac><mo>−</mo><msub><mi>R</mi><mrow><mi>θ</mi><mi>J</mi><mi>C</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi>θ</mi><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_j=T_a+P\,R_{\theta JA}\ \text{(sem dissipador)}\qquad R_{\theta SA}\leq\frac{T_j-T_a}{P}-R_{\theta JC}-R_{\theta CS}</annotation></semantics></math></p>
 <p>O circuito térmico e o dissipador seguem a Aula 02 (slides 27 e 59 a
-62), com T<sub>a</sub> = 40 °C e T<sub>j</sub> ≤ 125 °C (tabela 4).
-<strong>Um componente dispensa dissipador só se T<sub>j</sub> sem ele
-ficar abaixo de 100 °C</strong>, folga para a incerteza de
-R<sub>θJA</sub>. Como a aba metálica tem o potencial do dreno ou do
-catodo, o dissipador leva mica e bucha isolante quando não puder ter
-esse potencial (slides 35 e 36).</p>
+62). As regras práticas do slide 71 são: <strong>T<sub>j</sub> ≤
+0,8·T<sub>j,máx</sub></strong> (120 °C para Q1 e para a ponte, 140 °C
+para D1) e <strong>T<sub>a</sub> = 40 °C</strong> em ambiente ventilado
+(tabela 4). Um componente dispensa dissipador quando T<sub>j</sub> sem
+ele fica abaixo desse limite. Como a aba metálica tem o potencial do
+dreno ou do catodo, o dissipador leva mica e bucha isolante quando não
+puder ter esse potencial (slides 35 e 36).</p>
 <h3 id="capacitores">2.7 Capacitores</h3>
 <p>A RSE do capacitor causa ondulação e perdas, P<sub>RSE</sub> =
 RSE·I<sub>ef</sub>² (Aula 03, slide 27), e a vida do eletrolítico cai
@@ -779,7 +781,7 @@ modo comum, e só a sua dispersão age em modo diferencial, formando com
 os X2 um filtro π. O Y1 devolve a corrente de modo comum ao primário.
 Acima da frequência de corte, cada LC atenua cerca de 40 dB por
 década:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>D</mi><mi>M</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><msub><mi>L</mi><mrow><mi>l</mi><mi>k</mi><mo>,</mo><mtext mathvariant="normal">choke</mtext></mrow></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mrow><mi>X</mi><mo>,</mo><mi>e</mi><mi>q</mi></mrow></msub></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi>X</mi><mo>,</mo><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>X</mi><mn>1</mn></mrow></msub><msub><mi>C</mi><mrow><mi>X</mi><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>C</mi><mrow><mi>X</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mi>X</mi><mn>2</mn></mrow></msub></mrow></mfrac><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mi>C</mi><mi>M</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><msub><mi>L</mi><mrow><mi>C</mi><mi>M</mi></mrow></msub><mo>⋅</mo><mn>2</mn><msub><mi>C</mi><mi>Y</mi></msub></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_{DM}=\frac{1}{2\pi\sqrt{L_{lk,\text{choke}}\,C_{X,eq}}},\ \ C_{X,eq}=\frac{C_{X1}C_{X2}}{C_{X1}+C_{X2}}\qquad f_{CM}=\frac{1}{2\pi\sqrt{L_{CM}\cdot 2C_Y}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>D</mi><mi>M</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><msub><mi>L</mi><mrow><mi>l</mi><mi>k</mi><mo>,</mo><mtext mathvariant="normal">choke</mtext></mrow></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mrow><mi>X</mi><mo>,</mo><mi>e</mi><mi>q</mi></mrow></msub></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi>X</mi><mo>,</mo><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>X</mi><mn>1</mn></mrow></msub><msub><mi>C</mi><mrow><mi>X</mi><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>C</mi><mrow><mi>X</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mi>X</mi><mn>2</mn></mrow></msub></mrow></mfrac><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mi>C</mi><mi>M</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><msub><mi>L</mi><mrow><mi>C</mi><mi>M</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mi>Y</mi></msub></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_{DM}=\frac{1}{2\pi\sqrt{L_{lk,\text{choke}}\,C_{X,eq}}},\ \ C_{X,eq}=\frac{C_{X1}C_{X2}}{C_{X1}+C_{X2}}\qquad f_{CM}=\frac{1}{2\pi\sqrt{L_{CM}\,C_Y}}</annotation></semantics></math></p>
 <p>A corrente de fuga pelo capacitor Y limita o seu valor por
 segurança:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">fuga</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mspace width="0.167em"></mspace><msub><mi>C</mi><mi>Y</mi></msub><mspace width="0.167em"></mspace><mi>V</mi></mrow><annotation encoding="application/x-tex">I_{\text{fuga}}=2\pi f\,C_Y\,V</annotation></semantics></math></p>
@@ -975,10 +977,10 @@ B<sub>sat</sub> ≈ 0,39 T a 100 °C (seção 4.4)</td>
 </tr>
 <tr>
 <td>Temperaturas</td>
-<td>T<sub>a</sub> = 40 °C<br>T<sub>j</sub> ≤ 125 °C<br>sem dissipador só
-se T<sub>j</sub> ≤ 100 °C</td>
-<td>interior do gabinete (Aula 03, slide 4) e Aula 02, com folga para a
-incerteza de R<sub>θJA</sub></td>
+<td>T<sub>a</sub> = 40 °C<br>T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub></td>
+<td>Aula 02, slide 71: 40 °C para ambiente ventilado (protótipo de
+bancada, sem gabinete) e T<sub>j</sub> até 80 % do máximo do
+datasheet</td>
 </tr>
 </tbody>
 </table>
@@ -993,6 +995,118 @@ fórmula, substituição e resultado com unidade, com os números gravados
 pelos scripts nos JSON. Quando a grandeza varia com a rede ou a carga, a
 condição aparece no índice ou no texto, por exemplo I<sub>p,rms</sub>(90
 V~).</p>
+<h3 id="método-de-cada-cálculo">3.5 Método de cada cálculo</h3>
+<p>Onde a aula tem um método de cálculo, ele é seguido. Onde a aula só
+apresenta o circuito, usa-se a fonte indicada (datasheet, nota de
+aplicação ou norma), e a tabela diz isso.</p>
+<p><strong>Tabela 4a – Método e fonte de cada cálculo.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cálculo</th>
+<th>Método</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potência, corrente da rede, FP e THD (4.1, 4.3)</td>
+<td>P<sub>in</sub> = P<sub>o</sub>/η · simulação numérica do retificador
+· FP e THD pelas definições</td>
+<td>Aula 01, slide 3 · Aula 06, slides 17 e 32</td>
+</tr>
+<tr>
+<td>Fusível (4.1)</td>
+<td>2 a 3 × I<sub>in,rms</sub>, ação lenta</td>
+<td>Aula 07, slide 18</td>
+</tr>
+<tr>
+<td>NTC e varistor (4.1)</td>
+<td>energia ½·C·V² · tensão acima da máxima da rede</td>
+<td>Ametherm e datasheet TDK (a Aula 07, slides 14 e 19, só apresenta os
+componentes)</td>
+</tr>
+<tr>
+<td>Filtro de EMI (4.2)</td>
+<td>f = 1/(2π√(LC)) · fuga do Y1</td>
+<td>a Aula 03 (slide 52) e a Aula 08 (slide 49) pedem o filtro, sem
+método · CISPR 32 e IEC 62368-1</td>
+</tr>
+<tr>
+<td>Capacitor de <em>bulk</em> (4.3)</td>
+<td>balanço de energia</td>
+<td>AN-4137 (a Aula 06 só mostra as formas de onda)</td>
+</tr>
+<tr>
+<td>Capacitores: corrente, RSE e vida (4.3, 4.8)</td>
+<td>I<sub>ef</sub> ≤ I<sub>R</sub> com o multiplicador de frequência ·
+ΔV = I·Δt/C · ΔV ≈ RSE·ΔI · curva de vida</td>
+<td>Aula 03, slides 38–43, 49, 50 e 66–68</td>
+</tr>
+<tr>
+<td>Pré-escolha dos semicondutores (4.3, 4.5, 4.7)</td>
+<td>tensão de bloqueio e correntes média, de pico e eficaz</td>
+<td>Aula 03, slides 6, 8 e 12 · margem de 80 % da tensão: critério do
+projeto</td>
+</tr>
+<tr>
+<td>Perdas no MOSFET e nos diodos (4.5, 4.7)</td>
+<td>P<sub>cond</sub> = R<sub>DS(on)</sub>·I<sub>ef</sub>² ·
+P<sub>com</sub> = (f<sub>s</sub>/2)·t<sub>f</sub>·I·V · P =
+V<sub>0</sub>·I<sub>méd</sub> + R<sub>d</sub>·I<sub>ef</sub>²</td>
+<td>Aula 02, slides 7, 15, 18 e 23</td>
+</tr>
+<tr>
+<td>Dissipadores (4.11)</td>
+<td>circuito térmico · T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> com
+T<sub>a</sub> = 40 °C</td>
+<td>Aula 02, slides 27, 59–62 e 71</td>
+</tr>
+<tr>
+<td>Transformador (4.4)</td>
+<td>roteiro de 14 passos: A<sub>e</sub>A<sub>w</sub>, entreferro,
+espiras, fios, perdas, ΔT e ocupação</td>
+<td>Aula 04C, slides 19–30 · recálculo do entreferro: Aula 04B, slide 12
+· verificação de saturação no limite de corrente: datasheets</td>
+</tr>
+<tr>
+<td>Grampo RCD (4.6)</td>
+<td>potência, R e C do grampo</td>
+<td>AN-4147 (a Aula 07, slides 36–39, mostra o circuito e a origem da
+sobretensão)</td>
+</tr>
+<tr>
+<td>UC3845: oscilador, R<sub>sense</sub>, partida e <em>hiccup</em>
+(4.9)</td>
+<td>equações do datasheet</td>
+<td>SLUS223 (a Aula 07, slide 23, traz o projeto de referência da TI com
+o mesmo divisor, R<sub>g</sub> e filtros)</td>
+</tr>
+<tr>
+<td><em>Driver</em> (4.9)</td>
+<td>R<sub>g</sub>, diodo de desligamento e resistor
+<em>gate</em>–<em>source</em></td>
+<td>Aula 05, slides 9–12</td>
+</tr>
+<tr>
+<td>Realimentação e compensador (4.10)</td>
+<td>TL431 + opto, compensador tipo 2, MF ≥ 45° e MG ≥ 6 dB</td>
+<td>TND381 (onsemi) · circuito: Aula 07, slides 13 e 23 · diagrama de
+blocos: Aula 05, slide 44</td>
+</tr>
+<tr>
+<td>Layout (6)</td>
+<td>distâncias e larguras pela IPC-2221 · disposição, retornos e
+DFM</td>
+<td>Aula 08, slides 16–26, 49 e 60–74</td>
+</tr>
+</tbody>
+</table>
 <h2 id="projeto-e-dimensionamento" class="pb">4. Projeto e dimensionamento</h2>
 <p>Os blocos seguem o caminho da energia, porque cada um usa números do
 anterior:</p>
@@ -1146,13 +1260,25 @@ valores comerciais da tabela 5: <strong>C1 = 150 µF / 400 V, 105
 <ul>
 <li>V<sub>b,mín</sub> = <strong>104,1 V</strong> e ondulação de 19,9 V
 (90 V~ / 50 Hz)</li>
-<li>I<sub>C,rms</sub> = 0,80 A de baixa frequência (90 V~ / 60 Hz,
+<li>I<sub>C,rms</sub> = 0,81 A de baixa frequência (90 V~ / 60 Hz,
 enquanto a tabela 5 é de 50 Hz)</li>
+<li>corrente eficaz total, somando a parcela de 65 kHz que o flyback
+puxa do C1 (I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,méd</sub>²)
+= 0,65 A) e convertendo-a para 120 Hz pelo multiplicador de frequência
+do catálogo (×1,8; Aula 03, slide 38): I<sub>eq</sub> = √(0,81² +
+(0,65/1,8)²) = <strong>0,89 A</strong> ≤ I<sub>R</sub> = 1,03 A (86 %).
+É essa a verificação de aquecimento do capacitor: a corrente nominal do
+catálogo já corresponde à perda na RSE que ele suporta a 105 °C</li>
+<li>vida útil (Aula 03, slides 39–42): com I/I<sub>R</sub> = 0,86 e
+T<sub>A</sub> = 40 °C, o ponto fica abaixo da curva de 200 000 h do
+slide 39 (curva de um capacitor de 3 000 h; o UCY é de 12 000 h a 105
+°C)</li>
 <li>V<sub>b,máx</sub> = 369,6 V em 264 V~ (92 % de 400 V), abaixo de
 V<sub>pk,máx</sub> pelas quedas na ponte e em R<sub>s</sub>.</li>
 </ul>
-<p>Ponte com margem de 50 % sobre o pico da rede (Aula 03):</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>R</mi><mi>R</mi><mi>M</mi></mrow></msub><mo>≥</mo><mn>1,5</mn><mspace width="0.167em"></mspace><msub><mi>V</mi><mrow><mi>p</mi><mi>k</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub><mo>=</mo><mn>1,5</mn><mo>×</mo><mn>373,4</mn><mo>=</mo><mn>560</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">V</mtext><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="bold">𝐆𝐁𝐔𝟒𝐉 (𝟒 𝐀 / 𝟔𝟎𝟎 𝐕)</mtext></mrow><annotation encoding="application/x-tex">V_{RRM}\geq 1{,}5\,V_{pk,\text{máx}}=1{,}5\times 373,4=560\ \text{V}\ \Rightarrow\ \textbf{GBU4J (4 A / 600 V)}</annotation></semantics></math></p>
+<p>Ponte pela tensão de bloqueio (Aula 03, slide 6), com o mesmo
+critério de 80 % usado nos outros semicondutores:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>R</mi><mi>R</mi><mi>M</mi></mrow></msub><mo>≥</mo><mfrac><msub><mi>V</mi><mrow><mi>p</mi><mi>k</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub><mrow><mn>0,8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>373,4</mn></mrow><mrow><mn>0,8</mn></mrow></mfrac><mo>=</mo><mn>467</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">V</mtext><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="bold">𝐆𝐁𝐔𝟒𝐉 (𝟒 𝐀 / 𝟔𝟎𝟎 𝐕)</mtext></mrow><annotation encoding="application/x-tex">V_{RRM}\geq\frac{V_{pk,\text{máx}}}{0{,}8}=\frac{ 373,4 }{0{,}8}=467\ \text{V}\ \Rightarrow\ \textbf{GBU4J (4 A / 600 V)}</annotation></semantics></math></p>
 <p>Por diodo, em 90 V~ / 60 Hz: I<sub>méd</sub> = 0,190 A,
 I<sub>rms</sub> = 0,63 A e I<sub>pico</sub> = 2,72 A. O surto de
 energização pede I<sub>FSM</sub> ≥ 100 A, e o GBU4J tem 150 A.</p>
@@ -1400,9 +1526,11 @@ de corrente na seção mínima, que decide N<sub>p</sub>.</p>
 <p>Memória de cálculo 5 – transformador E-30/15/14, 30/5/7 espiras
 (<code>transformador.py</code>, <code>uc3845.py</code>; Aula 04C, slides
 21–30)</p>
-<p>Produto de áreas (passo 2) com k<sub>w</sub> = 0,4, k<sub>p</sub> =
-0,3, J = 450 A/cm² e densidade de fluxo de projeto B<sub>máx</sub> =
-0,18 T:</p>
+<p>Produto de áreas (passo 3) com k<sub>w</sub> = 0,4, k<sub>p</sub> =
+0,3 e J = 450 A/cm² da aula. A densidade de fluxo é B<sub>máx</sub> =
+0,18 T, e não os 0,3 T do exemplo da aula (20 kHz): com 0,3 T a conta
+pediria só 0,38 cm⁴ e levaria ao E-30/15/7, que satura no limite de
+corrente do UC3845 (≈ 0,52 T &gt; 0,39 T).</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>e</mi></msub><msub><mi>A</mi><mi>w</mi></msub><mo>≥</mo><mfrac><mrow><mn>1,1</mn><mspace width="0.167em"></mspace><msub><mi>P</mi><mi>o</mi></msub><mo>⋅</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><mrow><msub><mi>k</mi><mi>w</mi></msub><mspace width="0.167em"></mspace><msub><mi>k</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><mi>J</mi><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><msub><mi>B</mi><mtext mathvariant="normal">máx</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,1</mn><mo>×</mo><mn>36</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup></mrow><mrow><mn>0,4</mn><mo>×</mo><mn>0,3</mn><mo>×</mo><mn>450</mn><mo>×</mo><mn>65</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>×</mo><mn>0,18</mn></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟔𝟐𝟕</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">cm⁴</mtext></mrow><annotation encoding="application/x-tex">A_eA_w\geq\frac{1{,}1\,P_o\cdot 10^4}{k_w\,k_p\,J\,f_s\,B_{\text{máx}}}=\frac{1{,}1\times 36\times 10^4}{0{,}4\times 0{,}3\times 450\times 65\,000\times 0,18}=\mathbf{ 0,627 }\ \text{cm⁴}</annotation></semantics></math></p>
 <p>O E-30/15/14 tem A<sub>e</sub> = 1,22 cm², A<sub>w</sub> = 0,85 cm² e
 A<sub>e</sub>A<sub>w</sub> = 1,04 cm⁴ (catálogo Thornton: l<sub>e</sub>
@@ -1421,8 +1549,9 @@ V depois do diodo D4:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><msub><mi>N</mi><mi>p</mi></msub><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>30</mn><mrow><mn>5,62</mn></mrow></mfrac><mo>=</mo><mn>5,34</mn><mo>⇒</mo><mn mathvariant="bold">𝟓</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>=</mo><mn>6,00</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_s=\frac{N_p}{n}=\frac{ 30 }{ 5,62 }=5,34\Rightarrow\mathbf{ 5}\ (n=6,00)</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>N</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mi>D</mi></msub></mrow><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>+</mo><msub><mi>V</mi><mi>F</mi></msub></mrow></mfrac><mo>=</mo><mn>5</mn><mo>×</mo><mfrac><mrow><mn>16</mn><mo>+</mo><mn>0,9</mn></mrow><mrow><mn>12,7</mn></mrow></mfrac><mo>=</mo><mn>6,65</mn><mo>⇒</mo><mn mathvariant="bold">𝟕</mn></mrow><annotation encoding="application/x-tex">N_{aux}=N_s\,\frac{V_{CC}+V_D}{V_o+V_F}=5\times\frac{16+0{,}9}{12{,}7}=6,65\Rightarrow\mathbf{ 7}</annotation></semantics></math></p>
 <p>Com N<sub>p</sub> inteiro, o entreferro é recalculado para manter
-L<sub>p</sub>. B em regime (I<sub>p</sub>, na A<sub>e</sub>) e no limite
-máximo (I<sub>lim,máx</sub>, na A<sub>mín</sub>):</p>
+L<sub>p</sub> (como no passo 4 da Aula 04B, slide 12). B em regime
+(I<sub>p</sub>, na A<sub>e</sub>) e no limite máximo
+(I<sub>lim,máx</sub>, na A<sub>mín</sub>):</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mi>g</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msubsup><mi>N</mi><mi>p</mi><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msub><mi>A</mi><mi>e</mi></msub></mrow><msub><mi>L</mi><mi>p</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><mo>×</mo><msup><mn>30</mn><mn>2</mn></msup><mo>×</mo><mn>1,22</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><mrow><mn>299,4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟒𝟔</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">mm</mtext></mrow><annotation encoding="application/x-tex">l_g=\frac{\mu_0\,N_p^2\,A_e}{L_p}=\frac{4\pi\cdot 10^{-7}\times 30^2\times 1,22\cdot 10^{-4}}{ 299,4\cdot 10^{-6}}=\mathbf{ 0,46 }\ \text{mm}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mtext mathvariant="normal">nom</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mi>p</mi></msub></mrow><mrow><msub><mi>N</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>A</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>299,4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><mo>×</mo><mn>2,124</mn></mrow><mrow><mn>30</mn><mo>×</mo><mn>1,22</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟏𝟕</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">T</mtext></mrow><annotation encoding="application/x-tex">B_{\text{nom}}=\frac{L_p\,I_p}{N_p\,A_e}=\frac{ 299,4\cdot 10^{-6}\times 2,124}{ 30\times 1,22\cdot 10^{-4}}=\mathbf{ 0,17 }\ \text{T}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mtext mathvariant="normal">lim</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mtext mathvariant="normal">lim,máx</mtext></msub></mrow><mrow><msub><mi>N</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>A</mi><mtext mathvariant="normal">mín</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>299,4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><mo>×</mo><mn>3,73</mn></mrow><mrow><mn>30</mn><mo>×</mo><mn>98</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟑𝟖</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">T</mtext><mo>&lt;</mo><msub><mi>B</mi><mtext mathvariant="normal">sat</mtext></msub><mo>=</mo><mn>0,39</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">T</mtext></mrow><annotation encoding="application/x-tex">B_{\text{lim}}=\frac{L_p\,I_{\text{lim,máx}}}{N_p\,A_{\text{mín}}}=\frac{ 299,4\cdot 10^{-6}\times 3,73}{ 30\times 98\cdot 10^{-6}}=\mathbf{ 0,38 }\ \text{T}&lt;B_{\text{sat}}=0,39\ \text{T}</annotation></semantics></math></p>
@@ -1439,10 +1568,24 @@ isso I<sub>p,rms</sub> = 0,811 A, acima dos 0,773 A de 90 V~ da tabela
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>p</mi></msub><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>p</mi><mo>,</mo><mtext mathvariant="normal">rms</mtext></mrow></msub><mi>J</mi></mfrac><mo>=</mo><mfrac><mrow><mn>0,811</mn></mrow><mn>450</mn></mfrac><mo>=</mo><mn>1,80</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">cm</mtext><mn>2</mn></msup><mo>⇒</mo><mn mathvariant="bold">𝟏</mn><mo>×</mo><mn mathvariant="bold">𝟐𝟑</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">AWG</mtext></mrow><annotation encoding="application/x-tex">S_p=\frac{I_{p,\text{rms}}}{J}=\frac{ 0,811 }{450}=1,80\cdot 10^{-3}\ \text{cm}^2\Rightarrow\mathbf{ 1 }\times\mathbf{ 23 }\ \text{AWG}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>s</mi></msub><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>s</mi><mo>,</mo><mtext mathvariant="normal">rms</mtext></mrow></msub><mi>J</mi></mfrac><mo>=</mo><mfrac><mrow><mn>5,42</mn></mrow><mn>450</mn></mfrac><mo>=</mo><mn>12,04</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">cm</mtext><mn>2</mn></msup><mo>⇒</mo><mn mathvariant="bold">𝟓</mn><mo>×</mo><mn mathvariant="bold">𝟐𝟑</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">AWG</mtext></mrow><annotation encoding="application/x-tex">S_s=\frac{I_{s,\text{rms}}}{J}=\frac{ 5,42 }{450}=12,04\cdot 10^{-3}\ \text{cm}^2\Rightarrow\mathbf{ 5 }\times\mathbf{ 23 }\ \text{AWG}</annotation></semantics></math></p>
 <p>O 23 AWG tem 2,58·10⁻³ cm² de cobre: o secundário pede 4,66 fios → 5.
-Auxiliar: 1 × 28 AWG.</p>
-<p>A 100 °C, R<sub>cu,p</sub> = 179 mΩ e R<sub>cu,s</sub> = 6,0 mΩ.
-Perdas: P<sub>núcleo</sub> = 0,53 W e P<sub>cobre</sub> = 0,29 W.
-Elevação de temperatura (passos 12 e 13) e ocupação (passo 14):</p>
+Pela fórmula da aula (passo 9), que usa (1 − D<sub>máx</sub>) no lugar
+do D<sub>2</sub> real da MCD, o resultado é o mesmo:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>s</mi><mo>,</mo><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mo>,</mo><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>j</mi></mrow></mrow></msub><mspace width="0.167em"></mspace><mi>r</mi><mi>a</mi><mi>c</mi><msub><mi>N</mi><mi>p</mi></msub><msub><mi>N</mi><mi>s</mi></msub><msqrt><mrow><mi>r</mi><mi>a</mi><mi>c</mi><mrow><mn>1</mn><mo>−</mo><msub><mi>D</mi><mrow><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>m</mi><mi>á</mi><mi>x</mi></mrow></mrow></msub></mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>2,159</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>6</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><msqrt><mrow><mi>r</mi><mi>a</mi><mi>c</mi><mrow><mn>1</mn><mo>−</mo><mn>0,43</mn></mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>5,65</mn><mspace width="0.222em"></mspace><mi>e</mi><mi>x</mi><mi>t</mi><mi>A</mi><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>r</mi><mi>a</mi><mi>c</mi><mrow><mn>5,65</mn><mi>/</mi><mn>450</mn></mrow><mrow><mn>2,58</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><mo>=</mo><mn>4,86</mn><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mn>5</mn><mspace width="0.222em"></mspace><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>f</mi><mi>i</mi><mi>o</mi><mi>s</mi></mrow></mrow><annotation encoding="application/x-tex">I_{s, ext{rms}}=I_{p, ext{proj}}\,rac{N_p}{N_s}\sqrt{rac{1-D_{  ext{máx}}}{3}}=2,159    imes 6  imes\sqrt{rac{1-0{,}43}{3}}=5,65\  ext{A}\ \Rightarrow\ rac{ 5,65/450}{2{,}58\cdot 10^{-3}}=4,86\ \Rightarrow\ 5\     ext{fios}</annotation></semantics></math></p>
+<p>Auxiliar: 1 × 28 AWG.</p>
+<p>Perdas no núcleo (passo 6), com K<sub>H</sub> = 4·10⁻⁵ e
+K<sub>E</sub> = 4·10⁻¹⁰ da aula e o B em regime:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>n</mi><mi>ú</mi><mi>c</mi><mi>l</mi><mi>e</mi><mi>o</mi></mrow></mrow></msub><mo>=</mo><msup><mi>B</mi><mrow><mn>2,4</mn></mrow></msup><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mi>H</mi></msub><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>s</mi></msub><mo>+</mo><msub><mi>K</mi><mi>E</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>f</mi><mi>s</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>V</mi><mi>e</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><msup><mn>17</mn><mrow><mn>2,4</mn></mrow></msup><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>65</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>65</mn><mspace width="0.167em"></mspace><msup><mn>000</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>8,17</mn><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟓𝟑</mn></mrow><mspace width="0.222em"></mspace><mi>e</mi><mi>x</mi><mi>t</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">P_{   ext{núcleo}}=B^{2,4}\,(K_H\,f_s+K_E\,f_s^2)\,V_e=0,17^{2,4} imes(4\cdot 10^{-5} imes 65\,000+4\cdot 10^{-10}    imes 65\,000^2) imes 8{,}17=\mathbf{ 0,53 }\    ext{W}</annotation></semantics></math></p>
+<p>Resistência dos enrolamentos (passo 10), com ρ<sub>23 AWG</sub> =
+6,68·10⁻⁴ Ω/cm a 20 °C, l<sub>t</sub> = 6,7 cm e o fator 1,336 para 100
+°C (a aula usa ρ a 20 °C; a correção deixa a conta conservadora), e
+perdas no cobre (passo 11):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>c</mi><mi>u</mi><mo>,</mo><mi>p</mi></mrow></msub><mo>=</mo><mi>r</mi><mi>a</mi><mi>c</mi><mrow><msub><mi>N</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><mi>h</mi><mi>o</mi><mspace width="0.167em"></mspace><msub><mi>l</mi><mi>t</mi></msub></mrow><msub><mi>n</mi><mi>f</mi></msub><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>1,336</mn><mo>=</mo><mi>r</mi><mi>a</mi><mi>c</mi><mrow><mn>30</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>6,68</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>6,7</mn></mrow><mn>1</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>1,336</mn><mo>=</mo><mn>179</mn><mspace width="0.222em"></mspace><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>m</mi><mi mathvariant="normal">Ω</mi></mrow><mspace width="2.0em"></mspace><msub><mi>R</mi><mrow><mi>c</mi><mi>u</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mi>r</mi><mi>a</mi><mi>c</mi><mrow><mn>5</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>6,68</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>6,7</mn></mrow><mn>5</mn><mi>i</mi><mi>m</mi><mi>e</mi><mi>s</mi><mn>1,336</mn><mo>=</mo><mn>6,0</mn><mspace width="0.222em"></mspace><mi>e</mi><mi>x</mi><mi>t</mi><mrow><mi>m</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_{cu,p}=rac{N_p\,
+ho\,l_t}{n_f}   imes 1{,}336=rac{ 30   imes 6{,}68\cdot 10^{-4}    imes 6{,}7}{ 1 }    imes 1{,}336=179\   ext{mΩ}\qquad R_{cu,s}=rac{ 5  imes 6{,}68\cdot 10^{-4}    imes 6{,}7}{ 5 }    imes 1{,}336=6,0\   ext{mΩ}</annotation></semantics></math></p>
+<p><span class="math display">$$P_{   ext{cobre}}pprox
+R_{cu,p}\,I_{p,   ext{rms}}^2+R_{cu,s}\,I_{s, ext{rms}}^2=179\cdot
+10^{-3}    imes 0,811^2+6,0\cdot 10^{-3}   imes 5,42^2=\mathbf{ 0,29
+}\    ext{W}\ \ ( ext{com o auxiliar})$$</span></p>
+<p>Elevação de temperatura (passos 12 e 13) e ocupação (passo 14):</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mtext mathvariant="normal">núcleo</mtext></msub><mo>+</mo><msub><mi>P</mi><mtext mathvariant="normal">cobre</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>23</mn><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>e</mi></msub><msub><mi>A</mi><mi>w</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>0,37</mn></mrow></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0,53</mn><mo>+</mo><mn>0,29</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mn>22,7</mn><mo>=</mo><mrow><mn mathvariant="bold">𝟏𝟖</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟔</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mo>≤</mo><mn>40</mn><mspace width="0.222em"></mspace><msup><mrow></mrow><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">\Delta T=(P_{\text{núcleo}}+P_{\text{cobre}})\cdot 23\,(A_eA_w)^{-0{,}37}=(0,53+0,29)\times 22,7=\mathbf{ 18,6 }\ \text{°C}\leq 40\ {}^\circ\text{C}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mtext mathvariant="normal">ocup</mtext></msub><mo>=</mo><mfrac><msub><mi>A</mi><mrow><mi>w</mi><mo>,</mo><mtext mathvariant="normal">nec</mtext></mrow></msub><msub><mi>A</mi><mi>w</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mn>0,264</mn></mrow><mrow><mn>0,85</mn></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟑𝟏</mn></mrow><mo>≤</mo><mn>0,7</mn></mrow><annotation encoding="application/x-tex">K_{\text{ocup}}=\frac{A_{w,\text{nec}}}{A_w}=\frac{ 0,264 }{ 0,85 }=\mathbf{ 0,31}\leq 0{,}7</annotation></semantics></math></p>
 <p>Dispersão estimada no pior caso: 3 % de L<sub>p</sub> = 9,0 µH. O
@@ -1561,10 +1704,11 @@ pela A<sub>e</sub> e pela seção mínima A<sub>mín</sub> ≈ 98 mm²
 </figure>
 <h3 id="interruptor-e-perdas">4.5 Interruptor e perdas</h3>
 <p><strong>Função.</strong> Chavear o primário.</p>
-<p><strong>Critério.</strong> Pré-escolha por tensão (≤ 80 % da nominal)
-e corrente no pior caso (Aula 03, slide 6). Depois, perdas e temperatura
-(Aula 02, slides 18 e 59–62), com contraprova no Power Stage Designer
-5.</p>
+<p><strong>Critério.</strong> Pré-escolha pela tensão máxima de bloqueio
+e pelas correntes média, de pico e eficaz (Aula 03, slides 6 e 12), com
+tensão ≤ 80 % da nominal (critério do projeto). Depois, perdas e
+temperatura (Aula 02, slides 18 e 59–62), com contraprova no Power Stage
+Designer 5.</p>
 <div class="calc">
 <p>Memória de cálculo 6 – MOSFET STF13N65M2
 (<code>semicondutores.py</code>; Aulas 02 e 03)</p>
@@ -1574,8 +1718,10 @@ e corrente no pior caso (Aula 03, slide 6). Depois, perdas e temperatura
 1,8·V<sub>r</sub> = 507 V (264 V~, grampo de projeto, seção 4.4.1) →
 classe de 650 V (78 % ≤ 80 %)</li>
 <li><strong>corrente:</strong> I<sub>p</sub> = 2,12 A (pico) e
-I<sub>p,rms</sub> = 0,773 A (eficaz, 90 V~). I<sub>D</sub> ≥ 4 A porque
-no limite de corrente o pico chega a 3,73 A</li>
+I<sub>p,rms</sub> = 0,773 A (eficaz, 90 V~). corrente média
+I<sub>D,méd</sub> = P<sub>in</sub>/V<sub>b,mín</sub> = 0,42 A (90 V~).
+I<sub>D</sub> ≥ 4 A porque no limite de corrente o pico chega a 3,73
+A</li>
 <li><strong>encapsulamento:</strong> TO-220FP (isolado).</li>
 </ul>
 <p>Em MCD o pico não depende da rede (I<sub>p</sub> =
@@ -1595,6 +1741,12 @@ V<sub>pl</sub>/(R<sub>g,off</sub> + R<sub>g,int</sub> + R<sub>drv</sub>)
 V. Difere dos 507 V da pré-escolha, que usam 1,8·V<sub>r</sub>. Com
 dispersão de 3 % seriam 523 V.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">off</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>V</mi><mrow><mi>d</mi><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>t</mi><mrow><mi>f</mi><mo>,</mo><mtext mathvariant="normal">ef</mtext></mrow></msub><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>504</mn><mo>×</mo><mn>2,124</mn><mo>×</mo><mn>24,5</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><mo>×</mo><mn>65</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟖𝟓</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">W</mtext></mrow><annotation encoding="application/x-tex">P_{\text{off}}=\frac{1}{2}V_{ds}\,I_p\,t_{f,\text{ef}}\,f_s=\frac{1}{2}\times 504\times 2,124\times 24,5\cdot 10^{-9}\times 65\,000=\mathbf{ 0,85 }\ \text{W}</annotation></semantics></math></p>
+<p>A Aula 02 (slides 18 e 23) calcula a mesma perda com o t<sub>f</sub>
+do datasheet (12 ns, medido com <em>driver</em> forte), o que dá metade:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">off</mtext></msub><mo>=</mo><mfrac><msub><mi>f</mi><mi>s</mi></msub><mn>2</mn></mfrac><mspace width="0.167em"></mspace><msub><mi>t</mi><mi>f</mi></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><msub><mi>V</mi><mrow><mi>d</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>65</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><mn>2</mn></mfrac><mo>×</mo><mn>12</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><mo>×</mo><mn>2,124</mn><mo>×</mo><mn>504</mn><mo>=</mo><mn>0,42</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">W</mtext></mrow><annotation encoding="application/x-tex">P_{\text{off}}=\frac{f_s}{2}\,t_f\,I_p\,V_{ds}=\frac{65\,000}{2}\times 12\cdot 10^{-9}\times 2,124\times 504=0,42\ \text{W}</annotation></semantics></math>.
+Usamos o t<sub>f,ef</sub> = Q<sub>gd</sub>/I<sub>g,off</sub> porque a
+saída do UC3845 descarrega o <em>gate</em> com menos corrente que o
+circuito de ensaio do datasheet: a perda fica do lado seguro.</p>
 <p>Em MCD a entrada em condução é com corrente nula. Restam:</p>
 <ul>
 <li>descarga de C<sub>oss</sub>: P<sub>on</sub> =
@@ -1608,9 +1760,13 @@ Q<sub>g</sub>·V<sub>CC</sub>·f<sub>s</sub> = 17 nC × 16,4 V × 65 000 =
 62,5 °C/W):</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">total</mtext></msub><mo>=</mo><mn>0,15</mn><mo>+</mo><mn>0,85</mn><mo>+</mo><mn>0,12</mn><mo>+</mo><mn>0,018</mn><mo>≈</mo><mrow><mn mathvariant="bold">𝟏</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟏𝟒</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">W</mtext></mrow><annotation encoding="application/x-tex">P_{\text{total}}=0,15+0,85+0,12+0,018\approx\mathbf{ 1,14 }\ \text{W}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>a</mi></msub><mo>+</mo><msub><mi>P</mi><mtext mathvariant="normal">total</mtext></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mrow><mi>θ</mi><mi>J</mi><mi>A</mi></mrow></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>1,14</mn><mo>×</mo><mn>62,5</mn><mo>=</mo><mn mathvariant="bold">𝟏𝟏𝟏</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext></mrow><annotation encoding="application/x-tex">T_j=T_a+P_{\text{total}}\,R_{\theta JA}=40+1,14\times 62{,}5=\mathbf{ 111 }\ \text{°C}</annotation></semantics></math></p>
-<p>Abaixo dos 150 °C do datasheet, mas acima dos 100 °C para dispensar
-dissipador (seção 3.3): dissipador <strong>recomendado</strong> (seção
-4.11). Em 90 V~ o total é 0,98 W, dominado pela condução.</p>
+<p>Pela regra da Aula 02 (slide 71) o limite é 0,8 × 150 = 120 °C: sem
+dissipador o Q1 ficaria 9 °C abaixo dele. O dissipador é
+<strong>mantido</strong> porque a folga é pequena e depende do
+t<sub>f,ef</sub>, que é uma estimativa (abaixo), e porque com
+T<sub>a</sub> = 50 °C (dentro de um gabinete) T<sub>j</sub> chegaria a
+121 °C (seção 4.11). Em 90 V~ o total é 0,98 W, dominado pela
+condução.</p>
 </div>
 <p><strong>Tabela 8 – MOSFETs candidatos (650 V) <span class="badge b-C">C</span>.</strong></p>
 <table style="width:100%;">
@@ -1680,13 +1836,17 @@ no dissipador.</p>
 <h3 id="grampo-rcd">4.6 Grampo RCD</h3>
 <p><strong>Função.</strong> Absorver a energia da dispersão no bloqueio
 e limitar a tensão no dreno.</p>
-<p><strong>Critério</strong> (Aula 07, slides 36–39). V<sub>ds</sub> ≤
-520 V (80 % de 650 V) em 264 V~. Resistores para a potência no
-<strong>limite de corrente</strong>, porque a energia de dispersão
-cresce com I<sub>p</sub>².</p>
+<p><strong>Critério.</strong> A Aula 07 (slides 36–39) mostra a origem
+da sobretensão e o circuito RCD, sem fórmulas: o dimensionamento segue a
+nota de aplicação AN-4147 (onsemi). V<sub>ds</sub> ≤ 520 V (80 % de 650
+V, critério do projeto) em 264 V~. A AN-4147 sugere V<sub>c</sub> entre
+2 e 2,5·V<sub>r</sub>; aqui se usa 1,8·V<sub>r</sub> porque com
+2·V<sub>r</sub> o V<sub>ds</sub> passaria de 520 V. Resistores para a
+potência no <strong>limite de corrente</strong>, porque a energia de
+dispersão cresce com I<sub>p</sub>².</p>
 <div class="calc">
-<p>Memória de cálculo 7 – snubber RCD (<code>snubber.py</code>; Aula
-07)</p>
+<p>Memória de cálculo 7 – snubber RCD (<code>snubber.py</code>; AN-4147;
+Aula 07, slides 36–39)</p>
 <p><strong>Projeto:</strong> V<sub>c</sub> = 1,8·V<sub>r</sub>
 (compromisso da figura 7), dispersão de 2 % de L<sub>p</sub>
 (L<sub>lk</sub> = 6,0 µH) e I<sub>p</sub> = 2,12 A:</p>
@@ -1797,9 +1957,9 @@ baixas.</li>
 <h3 id="secundário-e-diodo-de-saída">4.7 Secundário e diodo de
 saída</h3>
 <p><strong>Função.</strong> Retificar a corrente do secundário.</p>
-<p><strong>Critério</strong> (Aula 03; Aula 02, slides 7 e 15). Tensão
-reversa simulada ≤ 80 % de V<sub>RRM</sub>, correntes, perdas e
-temperatura.</p>
+<p><strong>Critério</strong> (Aula 03, slide 8; Aula 02, slides 7 e 15).
+Tensão reversa simulada ≤ 80 % de V<sub>RRM</sub> (critério do projeto),
+correntes, perdas e temperatura.</p>
 <div class="calc">
 <p>Memória de cálculo 8 – diodo de saída e amortecimento
 (<code>semicondutores.py</code>, <code>snubber.py</code>)</p>
@@ -1813,7 +1973,7 @@ correntes do secundário em plena carga são iguais em qualquer rede: pico
 I<sub>s,pk</sub> = 12,7 A, média I<sub>s,méd</sub> = I<sub>o</sub> = 3 A
 e eficaz I<sub>s,rms</sub> = 5,42 A.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mrow><mi>s</mi><mo>,</mo><mtext mathvariant="normal">méd</mtext></mrow></msub><mo>+</mo><msub><mi>R</mi><mi>d</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>I</mi><mrow><mi>s</mi><mo>,</mo><mtext mathvariant="normal">rms</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mn>0,64</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>5,5</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo>×</mo><mn>5</mn><mo>,</mo><msup><mn>42</mn><mn>2</mn></msup><mo>=</mo><mrow><mn mathvariant="bold">𝟐</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟎𝟖</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">W</mtext></mrow><annotation encoding="application/x-tex">P_D=V_0\,I_{s,\text{méd}}+R_d\,I_{s,\text{rms}}^2=0,64\times 3+5,5\cdot 10^{-3}\times 5,42^2=\mathbf{ 2,08 }\ \text{W}</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>a</mi></msub><mo>+</mo><msub><mi>P</mi><mi>D</mi></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mrow><mi>θ</mi><mi>J</mi><mi>A</mi></mrow></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>2,08</mn><mo>×</mo><mn>62</mn><mo>≈</mo><mn mathvariant="bold">𝟏𝟔𝟗</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">sem dissipador</mtext><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>T</mi><mrow><mi>j</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub><mo>=</mo><mn>175</mn><mspace width="0.222em"></mspace><msup><mrow></mrow><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">dissipador obrigatório</mtext></mrow><annotation encoding="application/x-tex">T_j=T_a+P_D\,R_{\theta JA}=40+2,08\times 62\approx\mathbf{ 169 }\ \text{°C}\quad(\text{sem dissipador},\ T_{j,\text{máx}}=175\ {}^\circ\text{C})\ \Rightarrow\ \text{dissipador obrigatório}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>a</mi></msub><mo>+</mo><msub><mi>P</mi><mi>D</mi></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mrow><mi>θ</mi><mi>J</mi><mi>A</mi></mrow></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>2,08</mn><mo>×</mo><mn>62</mn><mo>≈</mo><mn mathvariant="bold">𝟏𝟔𝟓</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">sem dissipador</mtext><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>T</mi><mrow><mi>j</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub><mo>=</mo><mn>175</mn><mspace width="0.222em"></mspace><msup><mrow></mrow><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">dissipador obrigatório</mtext></mrow><annotation encoding="application/x-tex">T_j=T_a+P_D\,R_{\theta JA}=40+2,08\times 62\approx\mathbf{ 165 }\ \text{°C}\quad(\text{sem dissipador},\ T_{j,\text{máx}}=175\ {}^\circ\text{C})\ \Rightarrow\ \text{dissipador obrigatório}</annotation></semantics></math></p>
 <p>RC para a ressonância da dispersão de projeto (2 % de L<sub>p</sub>)
 refletida ao secundário com C<sub>j</sub> ≈ 2 × 400 pF:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>l</mi><mi>k</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0,02</mn><mspace width="0.167em"></mspace><msub><mi>L</mi><mi>p</mi></msub></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>0,02</mn><mo>×</mo><mn>299,4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><mrow><mn>6</mn><mo>,</mo><msup><mn>00</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>166</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">nH</mtext><mspace width="2.0em"></mspace><msub><mi>f</mi><mtext mathvariant="normal">osc</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><msub><mi>L</mi><mrow><mi>l</mi><mi>k</mi><mo>,</mo><mi>s</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mi>j</mi></msub></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mn>166</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><mo>×</mo><mn>800</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>13,8</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">MHz</mtext></mrow><annotation encoding="application/x-tex">L_{lk,s}=\frac{0{,}02\,L_p}{n^2}=\frac{0{,}02\times 299,4\cdot 10^{-6}}{ 6,00^2}=166\ \text{nH}\qquad f_{\text{osc}}=\frac{1}{2\pi\sqrt{L_{lk,s}\,C_j}}=\frac{1}{2\pi\sqrt{ 166\cdot 10^{-9}\times 800\cdot 10^{-12}}}=13,8\ \text{MHz}</annotation></semantics></math></p>
@@ -1841,11 +2001,12 @@ RSE, corrente eficaz, tensão, temperatura e custo.</p>
 (<code>saida.py</code>; Aula 03)</p>
 <p>Em plena carga o diodo conduz D<sub>2</sub> = 0,542 do período em
 qualquer rede (em MCD só depende da carga). No resto, o banco fornece
-I<sub>o</sub> sozinho. Reservando ΔV<sub>C</sub> = 50 mV para a parcela
-capacitiva:</p>
+I<sub>o</sub> sozinho (ΔV = I·Δt/C, Aula 03, slides 66–68). Reservando
+ΔV<sub>C</sub> = 50 mV para a parcela capacitiva:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext mathvariant="normal">mín</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>f</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>C</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0,542</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>65</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>×</mo><mn>0,05</mn></mrow></mfrac><mo>=</mo><mn mathvariant="bold">𝟒𝟐𝟐</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">µF</mtext></mrow><annotation encoding="application/x-tex">C_{\text{mín}}=\frac{I_o\,(1-D_2)}{f_s\,\Delta V_C}=\frac{3\times(1-0,542)}{65\,000\times 0{,}05}=\mathbf{ 422 }\ \text{µF}</annotation></semantics></math></p>
-<p>Os 70 mV restantes ficam para a RSE, percorrida pelo degrau
-I<sub>s,pk</sub> na entrada em condução do diodo:</p>
+<p>Os 70 mV restantes ficam para a RSE (ΔV ≈ RSE·ΔI, Aula 03, slide 50),
+percorrida pelo degrau I<sub>s,pk</sub> na entrada em condução do
+diodo:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><msub><mi>E</mi><mtext mathvariant="normal">máx</mtext></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>o</mi></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>C</mi></msub></mrow><msub><mi>I</mi><mrow><mi>s</mi><mo>,</mo><mi>p</mi><mi>k</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>0,12</mn><mo>−</mo><mn>0,05</mn></mrow><mrow><mn>12,7</mn></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟓</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟓</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">mΩ</mtext></mrow><annotation encoding="application/x-tex">RSE_{\text{máx}}=\frac{\Delta V_o-\Delta V_C}{I_{s,pk}}=\frac{0{,}12-0{,}05}{ 12,7 }=\mathbf{ 5,5 }\ \text{mΩ}</annotation></semantics></math></p>
 <p>Impraticável com um só eletrolítico: usa-se banco em paralelo e
 pós-filtro LC. O banco precisa de:</p>
@@ -1853,7 +2014,9 @@ pós-filtro LC. O banco precisa de:</p>
 <li>corrente eficaz I<sub>C,rms</sub> = 4,51 A (catálogo a 105 °C / 100
 kHz)</li>
 <li>tensão nominal de 25 V (≥ 1,5–2·V<sub>o</sub>)</li>
-<li>vida ≥ 5 000 h a 105 °C.</li>
+<li>vida: a série ZLH é de 10 000 h a 105 °C. Com I/I<sub>R</sub> =
+4,51/6,8 = 0,67 e T<sub>A</sub> = 40 °C, o ponto fica abaixo da curva de
+200 000 h do slide 39 da Aula 03.</li>
 </ul>
 <p>Com <strong>3 × Rubycon ZLH 1000µF/25V (10x23)</strong> (tabela 10):
 RSE<sub>eq</sub> = 19 mΩ / 3 = 6,3 mΩ (catálogo) e I<sub>ripple</sub> =
@@ -1962,7 +2125,8 @@ MOSFET e proteger a fonte contra curto. <strong>Critério.</strong>
 Datasheet do UC3845 (SLUS223) e Aula 05 (slides 9–12 e 41).</p>
 <div class="calc">
 <p>Memória de cálculo 10 – oscilador, sensor de corrente, partida e
-driver (<code>uc3845.py</code>; Aula 05)</p>
+driver (<code>uc3845.py</code>; datasheet SLUS223; Aula 05, slides 9–12;
+Aula 07, slide 23)</p>
 <p><strong>Oscilador.</strong> A saída do UC3845 comuta na metade da
 frequência do oscilador (D ≤ 50 %). Para f<sub>s</sub> = 65 kHz, o alvo
 é f<sub>osc</sub> = 2·f<sub>s</sub> = 130 kHz. Com C<sub>T</sub> = 2,2
@@ -1995,10 +2159,12 @@ de metade do menor t<sub>on</sub> (264 V~, 10 % de carga):</p>
 kΩ (<em>bulk</em> → VCC) deve fornecer os 0,5 mA máximos de partida do
 UC3845<strong>B</strong> no vale do <em>bulk</em> em 90 V~:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">start</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>b</mi><mo>,</mo><mtext mathvariant="normal">mín</mtext></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi><mo>,</mo><mi>o</mi><mi>n</mi></mrow></msub></mrow><msub><mi>R</mi><mtext mathvariant="normal">start</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>104,1</mn><mo>−</mo><mn>8,4</mn></mrow><mrow><mn>164</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟎</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟓𝟖</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">mA</mtext><mo>≥</mo><mn>0,5</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">mA</mtext></mrow><annotation encoding="application/x-tex">I_{\text{start}}=\frac{V_{b,\text{mín}}-V_{CC,on}}{R_{\text{start}}}=\frac{ 104,1-8{,}4}{164\,000}=\mathbf{ 0,58 }\ \text{mA}\geq 0{,}5\ \text{mA}</annotation></semantics></math></p>
-<p>Sem o sufixo B (até 1 mA) o CI não partiria em 90 V~. Depois,
-C<sub>VCC</sub> = 220 µF sustenta o CI até o auxiliar assumir, com 17 mA
-máximos (datasheet) mais o <em>gate</em> (34 nC por ciclo, o dobro do
-Q<sub>g</sub>):</p>
+<p>No vale de projeto do T1 (94,6 V) a corrente cai para 0,526 mA, e com
+R<sub>start</sub> 5 % acima do nominal para 0,501 mA: a partida em 90 V~
+fica no limite nesse pior caso. Sem o sufixo B (até 1 mA) o CI não
+partiria em 90 V~. Depois, C<sub>VCC</sub> = 220 µF sustenta o CI até o
+auxiliar assumir, com 17 mA máximos (datasheet) mais o <em>gate</em> (34
+nC por ciclo, o dobro do Q<sub>g</sub>):</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>C</mi><mi>C</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub><mo>=</mo><mn>17</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">mA</mtext><mo>+</mo><msub><mi>Q</mi><mrow><mi>g</mi><mo>,</mo><mtext mathvariant="normal">ef</mtext></mrow></msub><mspace width="0.167em"></mspace><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>17</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">mA</mtext><mo>+</mo><mn>34</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">nC</mtext><mo>×</mo><mn>65</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">kHz</mtext><mo>=</mo><mrow><mn mathvariant="bold">𝟏𝟗</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟐</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">mA</mtext></mrow><annotation encoding="application/x-tex">I_{CC,\text{máx}}=17\ \text{mA}+Q_{g,\text{ef}}\,f_s=17\ \text{mA}+34\ \text{nC}\times 65\ \text{kHz}=\mathbf{ 19,2 }\ \text{mA}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext mathvariant="normal">hold</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>V</mi><mi>C</mi><mi>C</mi></mrow></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8,4</mn><mo>−</mo><mn>7,6</mn><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>I</mi><mrow><mi>C</mi><mi>C</mi><mo>,</mo><mtext mathvariant="normal">máx</mtext></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>220</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><mo>×</mo><mn>0,8</mn></mrow><mrow><mn>19,2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mn mathvariant="bold">𝟗</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟐</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">ms</mtext></mrow><annotation encoding="application/x-tex">t_{\text{hold}}=\frac{C_{VCC}\,(8{,}4-7{,}6)}{I_{CC,\text{máx}}}=\frac{220\cdot 10^{-6}\times 0{,}8}{ 19,2\cdot 10^{-3}}=\mathbf{ 9,2 }\ \text{ms}</annotation></semantics></math></p>
 <p>O auxiliar assume em menos de 6 ms <span class="badge b-S">S</span>.</p>
@@ -2269,10 +2435,12 @@ compensação</h3>
 <p><strong>Função.</strong> Manter V<sub>o</sub> = 12 V com isolação
 entre primário e secundário. <strong>Critério.</strong> Margem de fase ≥
 45° e margem de ganho ≥ 6 dB em toda a faixa de carga e de CTR do
-optoacoplador (Aula 05).</p>
+optoacoplador (TND381 da onsemi; a Aula 05, slide 44, dá o diagrama de
+blocos e a Aula 07, slides 13 e 23, o circuito TL431 + opto com os
+mesmos valores de divisor).</p>
 <div class="calc">
 <p>Memória de cálculo 12 – divisor, planta e compensador
-(<code>compensador.py</code>; Aula 05)</p>
+(<code>compensador.py</code>; TND381; Aula 07, slides 13 e 23)</p>
 <p><strong>Divisor.</strong> Com resistores de 1 % no divisor do
 TL431:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>2,495</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>R</mi><mi>a</mi></msub><msub><mi>R</mi><mi>b</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2,495</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>9,53</mn></mrow><mrow><mn>2,49</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mn mathvariant="bold">𝟏𝟐</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟎𝟒</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">V</mtext></mrow><annotation encoding="application/x-tex">V_o=2{,}495\left(1+\frac{R_a}{R_b}\right)=2{,}495\times\left(1+\frac{ 9,53 }{ 2,49 }\right)=\mathbf{ 12,04 }\ \text{V}</annotation></semantics></math></p>
@@ -2397,10 +2565,11 @@ margem. C<sub>z</sub> (poliéster) e C8 (C0G) não deslocam o zero e o
 polo (tabela 17).</p>
 <h3 id="dissipadores-e-orçamento-de-perdas">4.11 Dissipadores e
 orçamento de perdas</h3>
-<p><strong>Critério.</strong> Se T<sub>j</sub> sem dissipador fica
-abaixo de 100 °C, o dissipador é dispensado. Senão, R<sub>θSA</sub> ≤
-(125 − 40)/P − R<sub>θJC</sub> − R<sub>θCS</sub>, com T<sub>j</sub> de
-projeto de 125 °C e T<sub>a</sub> = 40 °C (Aula 02, slides 59–62).</p>
+<p><strong>Critério</strong> (Aula 02, slides 59–62 e 71). T<sub>j</sub>
+≤ 0,8·T<sub>j,máx</sub> com T<sub>a</sub> = 40 °C. Se T<sub>j</sub> sem
+dissipador fica abaixo do limite, o dissipador é dispensável. Senão,
+R<sub>θSA</sub> ≤ (0,8·T<sub>j,máx</sub> − T<sub>a</sub>)/P −
+R<sub>θJC</sub> − R<sub>θCS</sub>.</p>
 <div class="calc">
 <p>Memória de cálculo 13 – dissipadores (<code>semicondutores.py</code>;
 Aula 02)</p>
@@ -2411,20 +2580,20 @@ são 0,98 W, seção 4.5). TO-220FP isolado, R<sub>θJC</sub> = 5,00 °C/W,
 parafuso M3 e pasta, sem mica: R<sub>θCS</sub> = 1,0 °C/W (a confirmar,
 ver abaixo). Com o <strong>Fischer FK 224 SA 220 1</strong> (18 °C/W,
 catálogo):</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>θ</mi><mi>S</mi><mi>A</mi></mrow></msub><mo>≤</mo><mfrac><mrow><mn>125</mn><mo>−</mo><mn>40</mn></mrow><mrow><mn>1,14</mn></mrow></mfrac><mo>−</mo><mn>5,00</mn><mo>−</mo><mn>1,0</mn><mo>=</mo><mn mathvariant="bold">𝟔𝟗</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C/W</mtext></mrow><annotation encoding="application/x-tex">R_{\theta SA}\leq\frac{125-40}{ 1,14 }-5,00-1,0=\mathbf{ 69 }\ \text{°C/W}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>θ</mi><mi>S</mi><mi>A</mi></mrow></msub><mo>≤</mo><mfrac><mrow><mn>0,8</mn><mo>×</mo><mn>150</mn><mo>−</mo><mn>40</mn></mrow><mrow><mn>1,14</mn></mrow></mfrac><mo>−</mo><mn>5,00</mn><mo>−</mo><mn>1,0</mn><mo>=</mo><mn mathvariant="bold">𝟔𝟒</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C/W</mtext></mrow><annotation encoding="application/x-tex">R_{\theta SA}\leq\frac{0{,}8\times 150-40}{ 1,14 }-5,00-1,0=\mathbf{ 64 }\ \text{°C/W}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>1,14</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>5,00</mn><mo>+</mo><mn>1,0</mn><mo>+</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn mathvariant="bold">𝟔𝟕</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext></mrow><annotation encoding="application/x-tex">T_j=40+1,14\times(5,00+1,0+18)=\mathbf{ 67 }\ \text{°C}</annotation></semantics></math></p>
 <p><strong>D1 – qualquer rede</strong> (2,08 W: em MCD I<sub>s,rms</sub>
 não depende da rede, seção 4.7). A aba é o catodo (+12 V): mica e bucha
 isolante (Aula 02, slides 35–36), R<sub>θCS</sub> = 1,5 °C/W com pasta.
 Com o mesmo FK 224:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>θ</mi><mi>S</mi><mi>A</mi></mrow></msub><mo>≤</mo><mfrac><mrow><mn>125</mn><mo>−</mo><mn>40</mn></mrow><mrow><mn>2,08</mn></mrow></mfrac><mo>−</mo><mn>1,3</mn><mo>−</mo><mn>1,5</mn><mo>=</mo><mrow><mn mathvariant="bold">𝟑𝟖</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟎</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C/W</mtext></mrow><annotation encoding="application/x-tex">R_{\theta SA}\leq\frac{125-40}{ 2,08 }-1,3-1,5=\mathbf{ 38,0 }\ \text{°C/W}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>θ</mi><mi>S</mi><mi>A</mi></mrow></msub><mo>≤</mo><mfrac><mrow><mn>0,8</mn><mo>×</mo><mn>175</mn><mo>−</mo><mn>40</mn></mrow><mrow><mn>2,08</mn></mrow></mfrac><mo>−</mo><mn>1,3</mn><mo>−</mo><mn>1,5</mn><mo>=</mo><mrow><mn mathvariant="bold">𝟒𝟓</mn><mo mathvariant="bold">,</mo><mn mathvariant="bold">𝟐</mn></mrow><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C/W</mtext></mrow><annotation encoding="application/x-tex">R_{\theta SA}\leq\frac{0{,}8\times 175-40}{ 2,08 }-1,3-1,5=\mathbf{ 45,2 }\ \text{°C/W}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>2,08</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>1,3</mn><mo>+</mo><mn>1,5</mn><mo>+</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn mathvariant="bold">𝟖𝟑</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext></mrow><annotation encoding="application/x-tex">T_j=40+2,08\times(1,3+1,5+18)=\mathbf{ 83 }\ \text{°C}</annotation></semantics></math></p>
 <p><strong>Ponte – 90 V~ / 60 Hz</strong> (pior corrente de entrada,
 seção 4.3). GBU4J, quatro diodos (dois conduzindo por vez),
 V<sub>0</sub> = 0,75 V, R<sub>d</sub> = 0,06 Ω e R<sub>θJA</sub> ≈ 22
 °C/W. I<sub>méd</sub> e I<sub>rms</sub> são as de cada diodo:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msub><mi>I</mi><mtext mathvariant="normal">méd</mtext></msub><mo>+</mo><msub><mi>R</mi><mi>d</mi></msub><mspace width="0.167em"></mspace><msubsup><mi>I</mi><mtext mathvariant="normal">rms</mtext><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0,75</mn><mo>×</mo><mn>0,190</mn><mo>+</mo><mn>0,06</mn><mo>×</mo><mn>0</mn><mo>,</mo><msup><mn>63</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0,67</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">W</mtext></mrow><annotation encoding="application/x-tex">P=4\left(V_0\,I_{\text{méd}}+R_d\,I_{\text{rms}}^2\right)=4\times\left(0,75\times 0,190+0,06\times 0,63^2\right)=0,67\ \text{W}</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>0,67</mn><mo>×</mo><mn>22</mn><mo>=</mo><mn mathvariant="bold">𝟓𝟓</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">dispensa dissipador</mtext></mrow><annotation encoding="application/x-tex">T_j=40+0,67\times 22=\mathbf{ 55 }\ \text{°C}\ \Rightarrow\ \text{dispensa dissipador}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><mn>40</mn><mo>+</mo><mn>0,67</mn><mo>×</mo><mn>22</mn><mo>=</mo><mn mathvariant="bold">𝟓𝟓</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mo>&lt;</mo><mn>0,8</mn><mo>×</mo><mn>150</mn><mo>=</mo><mn>120</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">°C</mtext><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">dispensa dissipador</mtext></mrow><annotation encoding="application/x-tex">T_j=40+0,67\times 22=\mathbf{ 55 }\ \text{°C}&lt;0{,}8\times 150=120\ \text{°C}\ \Rightarrow\ \text{dispensa dissipador}</annotation></semantics></math></p>
 </div>
 <p><strong>Tabela 15 – Necessidade de dissipador (T<sub>a</sub> = 40 °C,
 plena carga; Q1 em 264 V~, D1 em qualquer rede, BR1 em 90 V~ / 60 Hz)
@@ -2445,7 +2614,7 @@ plena carga; Q1 em 264 V~, D1 em qualquer rede, BR1 em 90 V~ / 60 Hz)
 <th>Encapsulamento</th>
 <th>P (W)</th>
 <th>T<sub>j</sub> sem dissipador</th>
-<th>T<sub>j,máx</sub> (datasheet)</th>
+<th>limite 0,8·T<sub>j,máx</sub></th>
 <th>T<sub>j</sub> com FK 224 (18 °C/W)</th>
 <th>Decisão</th>
 </tr>
@@ -2456,28 +2625,28 @@ plena carga; Q1 em 264 V~, D1 em qualquer rede, BR1 em 90 V~ / 60 Hz)
 <td>TO-220FP (isolado)</td>
 <td>1,14</td>
 <td>111 °C</td>
-<td>150 °C</td>
+<td>120 °C</td>
 <td>67 °C</td>
-<td><strong>recomendado</strong>: abaixo do máximo, mas acima de 100
-°C</td>
+<td><strong>mantido</strong>: dispensável pela regra, mas com folga de
+só 9 °C (seção 4.5)</td>
 </tr>
 <tr>
 <td>D1 STPS20150CT</td>
 <td>TO-220 (aba = catodo)</td>
 <td>2,08</td>
-<td>≈ 169 °C</td>
-<td>175 °C</td>
+<td>≈ 165 °C</td>
+<td>140 °C</td>
 <td>83 °C</td>
-<td><strong>obrigatório</strong>: quase no limite sem dissipador</td>
+<td><strong>obrigatório</strong>: acima do limite sem dissipador</td>
 </tr>
 <tr>
 <td>BR1 GBU4J</td>
 <td>GBU (SIP)</td>
 <td>0,67</td>
 <td>55 °C</td>
-<td>150 °C</td>
+<td>120 °C</td>
 <td>—</td>
-<td><strong>dispensa</strong>: abaixo de 100 °C</td>
+<td><strong>dispensa</strong>: abaixo do limite</td>
 </tr>
 </tbody>
 </table>
@@ -2741,7 +2910,7 @@ temperatura</td>
 <td>BR1</td>
 <td>GBU4J</td>
 <td>ponte retificadora</td>
-<td>V<sub>RRM</sub> ≥ 1,5·V<sub>pk,máx</sub> = 560 V<br>I<sub>pico</sub>
+<td>V<sub>RRM</sub> ≥ 1,5·V<sub>pk,máx</sub> = 467 V<br>I<sub>pico</sub>
 2,72 A em 90 V~ <span class="badge b-C">C</span></td>
 <td>600 V, 4 A, I<sub>FSM</sub> 150 A</td>
 <td>retificação em 50/60 Hz: recuperação lenta não importa</td>
@@ -4170,11 +4339,13 @@ do lote principal por
 transformador final. Os pontos em aberto foram simulados de novo (tabela
 20, “Verificação de componentes”). Critérios de margem:</p>
 <ul>
-<li>tensão ≤ 80 % da nominal em regime: 520 V no MOSFET (Aula 03);</li>
-<li>tensão ≤ 85 % em transitórios, como a partida: 552 V no MOSFET (Aula
-03);</li>
-<li>tensão ≤ 90 % em falha: 585 V no MOSFET (Aula 03);</li>
-<li>T<sub>j</sub> ≤ 125 °C com T<sub>a</sub> = 40 °C (Aula 02).</li>
+<li>tensão ≤ 80 % da nominal em regime: 520 V no MOSFET (critério do
+projeto);</li>
+<li>tensão ≤ 85 % em transitórios, como a partida: 552 V no MOSFET
+(critério do projeto);</li>
+<li>tensão ≤ 90 % em falha: 585 V no MOSFET (critério do projeto);</li>
+<li>T<sub>j</sub> ≤ 0,8·T<sub>j,máx</sub> com T<sub>a</sub> = 40 °C
+(Aula 02, slide 71).</li>
 </ul>
 <p><strong>Tabela 28 – Verificação de componentes: cálculo <span class="badge b-C">C</span> ×
 simulação <span class="badge b-S">S</span> × datasheet.</strong></p>
@@ -4354,7 +4525,7 @@ sobrecarga prolongada</td>
 </tr>
 <tr>
 <td>C1 – corrente eficaz (100 Hz + 65 kHz, 90 V~)</td>
-<td>0,80 A (só 100 Hz)</td>
+<td>0,81 A (só 100 Hz)</td>
 <td>0,97 A → 0,85 A equiv. em 120 Hz</td>
 <td>1,03 A (120 Hz, 105 °C)</td>
 <td>82 %</td>
@@ -4698,8 +4869,11 @@ mm</td>
 <ul>
 <li>1,2 mm no dreno, no SW e na entrada da rede</li>
 <li>1,5 mm no <em>bulk</em> e no retorno de potência do primário</li>
-<li>2,0–3,0 mm no secundário de potência (1,4 mm só nos pescoços de
-poucos milímetros junto aos pinos de D1)</li>
+<li>2,0–3,0 mm no secundário de potência. Pelo gráfico do slide 61,
+I<sub>s,rms</sub> = 5,42 A em 35 µm pede ≈ 2,0 mm para elevação de 20 °C
+(≈ 1,6 mm para 30 °C). Os pescoços de 1,4 mm junto aos pinos de D1 têm
+poucos milímetros e ficam encostados na ilha e no dissipador, que
+espalham o calor</li>
 <li>0,8 mm no <em>gate</em> e no VCC</li>
 <li>0,5 mm nos sinais.</li>
 </ul>
@@ -4887,6 +5061,25 @@ TL431)</td>
 <td>Térmico (slide 16)</td>
 <td>Q1 e D1 com FK 224 parafusado · R5/R6 em pé, afastados de C1</td>
 <td>lista de materiais, <code>placement.py</code></td>
+</tr>
+<tr>
+<td>Magnéticos e sensíveis afastados (slides 18 e 20)</td>
+<td>potência na metade de cima da placa (C1, Q1, T1, D1, a até 38 mm da
+borda superior) · controle e realimentação na metade de baixo (U1, U2,
+U3, a partir de 62 mm) · T1 a ≈ 39 mm do U1</td>
+<td><code>placement.py</code></td>
+</tr>
+<tr>
+<td><em>Driver</em> perto do MOSFET (slide 26)</td>
+<td>trilha de <em>gate</em> de 20,7 mm entre o pino 6 do U1 e Q1</td>
+<td><code>mede_layout.py</code></td>
+</tr>
+<tr>
+<td>DFM (slides 62–74)</td>
+<td>só PTH, montagem e solda manual de protótipo (sem solda por onda) ·
+ilhas grandes para fenolite · componentes com o mesmo sentido por bloco
+· serigrafia com referências e polaridade</td>
+<td>inspeção da placa</td>
 </tr>
 <tr>
 <td>Pontos de medida no protótipo (slide 49)</td>
@@ -5746,8 +5939,9 @@ r<sub>d</sub>·I<sub>rms</sub>²) = 0,67 W → T<sub>j</sub> = T<sub>a</sub>
 + P·R<sub>θJA</sub> = 40 + 0,67·22 = <strong>55 °C</strong> (sem
 dissipador)</li>
 </ul></li>
-<li><strong>Critério e referência:</strong> 80 % da tensão de bloqueio e
-I<sub>FSM</sub> acima do pico de ligação [1][14]</li>
+<li><strong>Critério e referência:</strong> pré-escolha pela tensão de
+bloqueio [1] com tensão ≤ 80 % (critério do projeto); I<sub>FSM</sub>
+acima do pico de ligação [14]</li>
 <li><strong>Situação:</strong> ✓ atende.</li>
 </ul>
 <h4 id="c1-150-µf-400-v-105-c-nichicon-ucy">C1 — 150 µF / 400 V, 105 °C
@@ -5761,9 +5955,11 @@ mantém a tensão entre os picos da rede. Necessário.</li>
 V<sub>mín</sub>²)] = 43,9/[50·(125,3² − 94,6²)] = <strong>130
 µF</strong> → 150 µF (4,2 µF/W; a AN-4137 sugere 2–3 µF/W em entrada
 universal) [30]</li>
-<li>Tensão: V<sub>pk</sub> = 373 V ≤ 400 V (93 % do nominal) ; vida
-(Aula 03): L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = 12000
-h·2<sup>(105 − 55)/10</sup> = 384 kh com o capacitor a 55 °C</li>
+<li>Tensão: V<sub>pk</sub> = 373 V ≤ 400 V (93 % do nominal; operação
+contínua até V<sub>R</sub>, Aula 03, slide 43)</li>
+<li>vida (Aula 03, slide 39): com I/I<sub>R</sub> = 0,86 e T<sub>A</sub>
+= 40 °C o ponto fica abaixo da curva de 200 000 h (L<sub>0</sub> do UCY
+= 12000 h a 105 °C)</li>
 <li>Corrente eficaz: da rede I<sub>LF</sub> = 0,81 A ; do chaveamento
 I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,med</sub>²) = √(0,773² −
 0,422²) = 0,65 A</li>
@@ -5828,7 +6024,7 @@ sobra 0,71 V até o UVLO</li>
 </ul></li>
 <li><strong>Critério e referência:</strong> capacitor de VCC
 dimensionado pela queda admissível entre V<sub>on</sub> e
-V<sub>off</sub> [7]; tensão ≤ 80 % [1]</li>
+V<sub>off</sub> [7]; tensão ≤ 80 % (critério do projeto)</li>
 <li><strong>Situação:</strong> ✓ atende. Atende com folga; um valor
 menor (47–100 µF) partiria mais rápido, mas foi mantido pela margem no
 ensaio (ver avaliação de simplificações).</li>
@@ -5862,8 +6058,8 @@ V<sub>CC</sub> = 370·7/30 + 16,4 = <strong>103 V</strong> → 400 V (26
 <li>t<sub>rr</sub> = 50 ns ≪ T<sub>s</sub> = 15,4 µs (diodo de 50/60 Hz,
 como o 1N4004, não serve)</li>
 </ul></li>
-<li><strong>Critério e referência:</strong> 80 % da tensão [1];
-recuperação rápida [15]</li>
+<li><strong>Critério e referência:</strong> tensão ≤ 80 % (critério do
+projeto); recuperação rápida [15]</li>
 <li><strong>Situação:</strong> ✓ atende.</li>
 </ul>
 <h4 id="r13-47-ω">R13 — 47 Ω</h4>
@@ -5999,15 +6195,18 @@ V<sub>grampo</sub> = 523 V (80 % de 650 V) ; simulado 478 V (74 %)</li>
 0,12 + 0,85 = 1,14 W (264 V~)</li>
 </ul></li>
 <li><strong>Critério e referência:</strong> ≤ 80 % da tensão em regime
-[1]; dados [12]</li>
+(critério do projeto; pré-escolha da Aula 03 [1]); dados [12]</li>
 <li><strong>Situação:</strong> ✓ atende.</li>
 </ul>
 <h4 id="hs1-dissipador-fischer-fk-224-sa-220">HS1 — dissipador Fischer
 FK 224 SA 220</h4>
 <ul>
 <li><strong>Função e necessidade:</strong> sem dissipador T<sub>j</sub>
-= T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62,5 = 111 °C, acima do
-limite de projeto (100 °C). Necessário.</li>
+= T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62,5 = 111 °C, abaixo do
+limite de 0,8·T<sub>j,máx</sub> = 120 °C da Aula 02 (slide 71), mas com
+folga de só 9 °C, que depende do t<sub>f</sub> estimado; com
+T<sub>a</sub> = 50 °C (gabinete) passaria do limite. Mantido por
+margem.</li>
 <li><strong>Cálculo:</strong>
 <ul>
 <li>T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub> + R<sub>θCS</sub>
@@ -6237,8 +6436,8 @@ I<sub>s,pk</sub> = 12,7 A ≤ 20 A (2 × 10 A)</li>
 <li>P = V<sub>TO</sub>·I<sub>F</sub> + r<sub>d</sub>·I<sub>rms</sub>² =
 0,64·3 + 0,0055·5,42² = <strong>2,08 W</strong></li>
 </ul></li>
-<li><strong>Critério e referência:</strong> 80 % da tensão [1]; modelo
-de perdas do fabricante [13]</li>
+<li><strong>Critério e referência:</strong> tensão ≤ 80 % (critério do
+projeto); modelo de perdas do fabricante [13]</li>
 <li><strong>Situação:</strong> ✓ atende.</li>
 </ul>
 <h4 id="hs2-dissipador-fk-224-com-mica-aba-12-v">HS2 — dissipador FK 224
@@ -6249,7 +6448,7 @@ com mica (aba = +12 V)</h4>
 <li><strong>Cálculo:</strong>
 <ul>
 <li>T<sub>j</sub> = 40 + 2,08·(1,3 + 1,5 + 18) = <strong>83 °C</strong>
-≤ 125 °C</li>
+≤ 0,8·175 = 140 °C (Aula 02, slide 71)</li>
 </ul></li>
 <li><strong>Critério e referência:</strong> [13][25]</li>
 <li><strong>Situação:</strong> ✓ atende. Mesma ressalva de fixação do FK
@@ -6296,9 +6495,9 @@ e pela RSE.</li>
 <li>RSE ≤ ΔV/I<sub>s,pk</sub> → 5,5 mΩ ; banco: 18/3 = 6,0 mΩ →
 ΔV<sub>1</sub> = 88 mV</li>
 <li>I<sub>C,rms</sub> = 4,51 A ≤ 3·2,25 = 6,75 A (67 %)</li>
-<li>Tensão 25 V ≥ 2·V<sub>o</sub> ; vida: L = L<sub>0</sub>·2<sup>(105 −
-T)/10</sup> = 10000 h·2<sup>(105 − 50)/10</sup> = 453 kh a 50 °C no
-capacitor</li>
+<li>Tensão 25 V ≥ 2·V<sub>o</sub> ; vida (Aula 03, slide 39): com
+I/I<sub>R</sub> = 0,67 e T<sub>A</sub> = 40 °C o ponto fica abaixo da
+curva de 200 000 h (L<sub>0</sub> do ZLH = 10000 h a 105 °C)</li>
 </ul></li>
 <li><strong>Critério e referência:</strong> [1][23]</li>
 <li><strong>Situação:</strong> ✓ atende.</li>
@@ -6477,8 +6676,8 @@ V<sub>CEO</sub> = 35 V ≥ 5 V</li>
 <h3 id="referências-deste-apêndice">Referências deste apêndice</h3>
 <ol type="1">
 <li>MOIA, J. Aula 03 – Metodologia de projeto de conversores estáticos.
-IFSC, 2026 (pré-escolha de semicondutores, critério de 80 % da tensão,
-dimensionamento e vida útil de capacitores, p. 6 e 37–49).</li>
+IFSC, 2026 (pré-escolha de semicondutores pela tensão e corrente, p. 6 e
+12; dimensionamento e vida útil de capacitores, p. 6 e 37–49).</li>
 <li>MOIA, J. Aula 04C – Projeto de transformadores de alta frequência
 (flyback). IFSC, 2026.</li>
 <li>MOIA, J. Aula 05 – Circuitos de comando. IFSC, 2026 (circuito básico

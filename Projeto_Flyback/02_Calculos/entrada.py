@@ -106,17 +106,17 @@ def main():
         ntc="NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)", r_ntc_frio=r_ntc_frio, i_inrush_pico_264V=i_inrush,
         i_inrush_sem_ntc=vpk_max / R_SERIE,
         varistor="MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A",
-        capacitor_bulk=dict(C=C_ESCOLHIDO, tensao="400 V", temp="105 °C", i_rms_req=pior["i_cap_rms"],
+        capacitor_bulk=dict(C=C_ESCOLHIDO, tensao="400 V", temp="105 °C", i_rms_req=pior_i["i_cap_rms"],
                             sugestao="Nichicon UCY2G151MHD (150 µF/400 V, 105 °C)"),
         ponte=dict(i_med_max=pior_i["i_diode_avg"], i_rms_max=pior_i["i_diode_rms"], i_pico_max=pior_i["i_pk"],
-                   vrrm_min=vpk_max * 1.5, sugestao="GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)"),
+                   vrrm_min=vpk_max / 0.8, sugestao="GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)"),
     )
     print("\n## Proteções e componentes de entrada\n")
     print(f"- Corrente eficaz de entrada máxima (90 VAC): {pior['i_rms_in']:.2f} A → fusível 2,5× = {fusivel_calc:.2f} A → **{prot['fusivel_escolhido']}**")
     print(f"- Inrush sem NTC (264 VAC): {prot['i_inrush_sem_ntc']:.0f} A ; com NTC 10 Ω frio: {i_inrush:.1f} A → **{prot['ntc']}**")
     print(f"- Varistor: **{prot['varistor']}**")
     print(f"- Ponte: I_med = {pior['i_diode_avg']:.3f} A, I_rms = {pior['i_diode_rms']:.2f} A, I_pico = {pior['i_pk']:.1f} A, VRRM ≥ {vpk_max*1.5:.0f} V → **{prot['ponte']['sugestao']}**")
-    print(f"- Bulk: {si(C_ESCOLHIDO,'F')} / 400 V, I_C,rms = {pior['i_cap_rms']:.2f} A (90 VAC) → **{prot['capacitor_bulk']['sugestao']}**")
+    print(f"- Bulk: {si(C_ESCOLHIDO,'F')} / 400 V, I_C,rms = {pior_i["i_cap_rms"]:.2f} A (90 VAC / 60 Hz) → **{prot['capacitor_bulk']['sugestao']}**")
     print(f"- Vbulk mín (90 VAC/50 Hz) = {pior['vbulk_min']:.1f} V ; Vbulk máx (264 VAC) = {melhor['vbulk_max']:.1f} V")
 
     save("entrada", dict(C=C_ESCOLHIDO, R_SERIE=R_SERIE, vbulk_min=pior["vbulk_min"], vbulk_max=melhor["vbulk_max"],

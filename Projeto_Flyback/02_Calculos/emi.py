@@ -19,7 +19,7 @@ C_X = 220e-9      # X2
 C_X2 = 100e-9     # segundo X2 (apos o choke, junto a ponte)
 C_Y = 2.2e-9      # Y1 entre primario e secundario (limite de corrente de fuga classe II: < 0,25 mA → C_Y ≤ ~2,7 nF a 250 V/60 Hz)
 R_LISN = 50.0
-R_BLEED = 1.0e6   # descarga do X2 (IEC 60335: < 1 s para < 34 V) → 2 × 470 kΩ
+R_BLEED = 940e3   # R1 + R2 = 2 × 470 kΩ (esquemático)
 
 # fonte de ruido (estimativa): corrente de modo diferencial = corrente pulsada do primario (harmonicas de 65 kHz)
 # e de modo comum = dv/dt do dreno sobre a capacitancia parasita trafo + dissipador (~ 50 pF)

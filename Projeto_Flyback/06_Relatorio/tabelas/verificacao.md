@@ -154,7 +154,7 @@ Converte a rede em tensão contínua (104–370 V) para o flyback. Sem C1 o barr
   - V<sub>RRM</sub> ≥ V<sub>pk</sub>/0,8 = 373/0,8 = 467 V → **600 V** (62 % do nominal)
   - I<sub>med</sub> por diodo = 0,190 A ; I<sub>pk</sub> = 2,72 A ; pico de ligação 31,1 A ≤ I<sub>FSM</sub> = 150 A
   - P = 4·(V<sub>0</sub>·I<sub>med</sub> + r<sub>d</sub>·I<sub>rms</sub>²) = 0,67 W → T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 0,67·22 = **55 °C** (sem dissipador)
-- **Critério e referência:** 80 % da tensão de bloqueio e I<sub>FSM</sub> acima do pico de ligação [1][14]
+- **Critério e referência:** pré-escolha pela tensão de bloqueio [1] com tensão ≤ 80 % (critério do projeto); I<sub>FSM</sub> acima do pico de ligação [14]
 - **Situação:** ✓ atende.
 
 #### C1 — 150 µF / 400 V, 105 °C (Nichicon UCY)
@@ -162,7 +162,8 @@ Converte a rede em tensão contínua (104–370 V) para o flyback. Sem C1 o barr
 - **Função e necessidade:** reservatório do barramento: mantém a tensão entre os picos da rede. Necessário.
 - **Cálculo:**
   - C ≥ P<sub>in</sub>/[f<sub>rede</sub>·(V<sub>pk</sub>² − V<sub>mín</sub>²)] = 43,9/[50·(125,3² − 94,6²)] = **130 µF** → 150 µF (4,2 µF/W; a AN-4137 sugere 2–3 µF/W em entrada universal) [30]
-  - Tensão: V<sub>pk</sub> = 373 V ≤ 400 V (93 % do nominal) ; vida (Aula 03): L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = 12000 h·2<sup>(105 − 55)/10</sup> = 384 kh com o capacitor a 55 °C
+  - Tensão: V<sub>pk</sub> = 373 V ≤ 400 V (93 % do nominal; operação contínua até V<sub>R</sub>, Aula 03, slide 43)
+  - vida (Aula 03, slide 39): com I/I<sub>R</sub> = 0,86 e T<sub>A</sub> = 40 °C o ponto fica abaixo da curva de 200 000 h (L<sub>0</sub> do UCY = 12000 h a 105 °C)
   - Corrente eficaz: da rede I<sub>LF</sub> = 0,81 A ; do chaveamento I<sub>HF</sub> = √(I<sub>p,rms</sub>² − I<sub>p,med</sub>²) = √(0,773² − 0,422²) = 0,65 A
   - Equivalente em 120 Hz: I<sub>eq</sub> = √(I<sub>LF</sub>² + (I<sub>HF</sub>/k<sub>f</sub>)²) = √(0,81² + (0,65/1,80)²) = **0,89 A** ≤ I<sub>R</sub> = 1,03 A
 - **Critério e referência:** capacitância pelo vale adotado no projeto do T1; tensão nominal ≥ pico; corrente eficaz ≤ nominal com o multiplicador de frequência [1][22]
@@ -190,7 +191,7 @@ Na ligação o UC3845 é alimentado pelo barramento através de R3 + R4, que car
   - Sustentação sem o auxiliar: t = C5·(V<sub>on</sub> − V<sub>off</sub>)/(I<sub>CC</sub> + Q<sub>g</sub>·f<sub>s</sub>) = 220 µ·(8,4 − 7,6)/(17 m + 17 n·65,0 k) = **9,7 ms**
   - Simulação da partida a 90 V~ com carga plena: o VCC cai de 8,4 V a 8,31 V antes do auxiliar assumir (queda de 90 mV, 1,1 ms de consumo): sobra 0,71 V até o UVLO
   - Tensão: VCC ≤ 16,4 V em regime → 35 V (47 %)
-- **Critério e referência:** capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> [7]; tensão ≤ 80 % [1]
+- **Critério e referência:** capacitor de VCC dimensionado pela queda admissível entre V<sub>on</sub> e V<sub>off</sub> [7]; tensão ≤ 80 % (critério do projeto)
 - **Situação:** ✓ atende. Atende com folga; um valor menor (47–100 µF) partiria mais rápido, mas foi mantido pela margem no ensaio (ver avaliação de simplificações).
 
 #### C6 — 100 nF X7R junto aos pinos 7 e 5
@@ -207,7 +208,7 @@ Na ligação o UC3845 é alimentado pelo barramento através de R3 + R4, que car
 - **Cálculo:**
   - V<sub>R</sub> = V<sub>bulk,máx</sub>·N<sub>aux</sub>/N<sub>p</sub> + V<sub>CC</sub> = 370·7/30 + 16,4 = **103 V** → 400 V (26 %)
   - t<sub>rr</sub> = 50 ns ≪ T<sub>s</sub> = 15,4 µs (diodo de 50/60 Hz, como o 1N4004, não serve)
-- **Critério e referência:** 80 % da tensão [1]; recuperação rápida [15]
+- **Critério e referência:** tensão ≤ 80 % (critério do projeto); recuperação rápida [15]
 - **Situação:** ✓ atende.
 
 #### R13 — 47 Ω
@@ -277,12 +278,12 @@ O UC3845 aciona o MOSFET diretamente pela saída totem-pole (±1 A), sem driver 
   - V<sub>DS,máx</sub> calculado = V<sub>bulk,máx</sub> + V<sub>grampo</sub> = 523 V (80 % de 650 V) ; simulado 478 V (74 %)
   - I<sub>p</sub> = 2,12 A ; I<sub>p,rms</sub> = 0,773 A ≪ I<sub>D</sub> = 10 A
   - P = P<sub>cond</sub> + P<sub>on</sub> + P<sub>off</sub> = 0,15 + 0,12 + 0,85 = 1,14 W (264 V~)
-- **Critério e referência:** ≤ 80 % da tensão em regime [1]; dados [12]
+- **Critério e referência:** ≤ 80 % da tensão em regime (critério do projeto; pré-escolha da Aula 03 [1]); dados [12]
 - **Situação:** ✓ atende.
 
 #### HS1 — dissipador Fischer FK 224 SA 220
 
-- **Função e necessidade:** sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62,5 = 111 °C, acima do limite de projeto (100 °C). Necessário.
+- **Função e necessidade:** sem dissipador T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> = 40 + 1,14·62,5 = 111 °C, abaixo do limite de 0,8·T<sub>j,máx</sub> = 120 °C da Aula 02 (slide 71), mas com folga de só 9 °C, que depende do t<sub>f</sub> estimado; com T<sub>a</sub> = 50 °C (gabinete) passaria do limite. Mantido por margem.
 - **Cálculo:**
   - T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub> + R<sub>θCS</sub> + R<sub>θSA</sub>) = 40 + 1,14·(5,0 + 1,0 + 18) = **67 °C**
 - **Critério e referência:** Aula 02 (cálculo térmico) e R<sub>θSA</sub> do FK 224 [25]
@@ -398,14 +399,14 @@ D1 conduz a corrente do secundário durante a desmagnetização; R15–C9 amorte
   - V<sub>R</sub> = V<sub>bulk,máx</sub>/n + V<sub>o</sub> = 370/6 + 12 = 73,6 V ; simulado com a oscilação: 87 V → **58 % de 150 V**
   - I<sub>F,med</sub> = 3 A ; I<sub>s,rms</sub> = 5,42 A ; I<sub>s,pk</sub> = 12,7 A ≤ 20 A (2 × 10 A)
   - P = V<sub>TO</sub>·I<sub>F</sub> + r<sub>d</sub>·I<sub>rms</sub>² = 0,64·3 + 0,0055·5,42² = **2,08 W**
-- **Critério e referência:** 80 % da tensão [1]; modelo de perdas do fabricante [13]
+- **Critério e referência:** tensão ≤ 80 % (critério do projeto); modelo de perdas do fabricante [13]
 - **Situação:** ✓ atende.
 
 #### HS2 — dissipador FK 224 com mica (aba = +12 V)
 
 - **Função e necessidade:** sem dissipador T<sub>j</sub> = 40 + 2,08·60 = 165 °C. Necessário.
 - **Cálculo:**
-  - T<sub>j</sub> = 40 + 2,08·(1,3 + 1,5 + 18) = **83 °C** ≤ 125 °C
+  - T<sub>j</sub> = 40 + 2,08·(1,3 + 1,5 + 18) = **83 °C** ≤ 0,8·175 = 140 °C (Aula 02, slide 71)
 - **Critério e referência:** [13][25]
 - **Situação:** ✓ atende. Mesma ressalva de fixação do FK 224 (ver HS1); a aba do D1 é o catodo: mica e bucha.
 
@@ -431,7 +432,7 @@ O banco C10–C12 absorve a corrente pulsada do secundário; o pós-filtro L2–
   - C ≥ I<sub>o</sub>·(1 − D<sub>2</sub>)·T<sub>s</sub>/ΔV = 422 µF ≤ 3000 µF
   - RSE ≤ ΔV/I<sub>s,pk</sub> → 5,5 mΩ ; banco: 18/3 = 6,0 mΩ → ΔV<sub>1</sub> = 88 mV
   - I<sub>C,rms</sub> = 4,51 A ≤ 3·2,25 = 6,75 A (67 %)
-  - Tensão 25 V ≥ 2·V<sub>o</sub> ; vida: L = L<sub>0</sub>·2<sup>(105 − T)/10</sup> = 10000 h·2<sup>(105 − 50)/10</sup> = 453 kh a 50 °C no capacitor
+  - Tensão 25 V ≥ 2·V<sub>o</sub> ; vida (Aula 03, slide 39): com I/I<sub>R</sub> = 0,67 e T<sub>A</sub> = 40 °C o ponto fica abaixo da curva de 200 000 h (L<sub>0</sub> do ZLH = 10000 h a 105 °C)
 - **Critério e referência:** [1][23]
 - **Situação:** ✓ atende.
 
@@ -515,7 +516,7 @@ O TL431 compara a saída dividida com 2,495 V e controla a corrente do LED do op
 
 ### Referências deste apêndice
 
-1. MOIA, J. Aula 03 – Metodologia de projeto de conversores estáticos. IFSC, 2026 (pré-escolha de semicondutores, critério de 80 % da tensão, dimensionamento e vida útil de capacitores, p. 6 e 37–49).
+1. MOIA, J. Aula 03 – Metodologia de projeto de conversores estáticos. IFSC, 2026 (pré-escolha de semicondutores pela tensão e corrente, p. 6 e 12; dimensionamento e vida útil de capacitores, p. 6 e 37–49).
 2. MOIA, J. Aula 04C – Projeto de transformadores de alta frequência (flyback). IFSC, 2026.
 3. MOIA, J. Aula 05 – Circuitos de comando. IFSC, 2026 (circuito básico não isolado com Rg de ligar/desligar e resistor gate–fonte, p. 11–12).
 4. MOIA, J. Aula 07 – Fontes de alimentação chaveadas. IFSC, 2026 (fusível 2–3 × a corrente nominal, p. 18; NTC e varistor, p. 14 e 19; estágio UCx84x, p. 23; grampeamento RCD, p. 36–38).
