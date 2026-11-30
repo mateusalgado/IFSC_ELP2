@@ -20,7 +20,7 @@ SIM = HERE.parent
 sys.path.insert(0, str(SIM))
 from gera_netlist import CASOS  # noqa: E402  (so le os parametros dos casos; nao grava netlists)
 
-RAWDIR = Path.home() / "ELP2_sim_runs" / "REV_B1"
+RAWDIR = Path(__import__("os").environ.get("ELP2_RUNS_WIN", str(Path.home() / "ELP2_sim_runs" / "REV_B")))   # lote de 28/11/2026 (R14/R19/C8 novos)
 CALC = SIM.parent / "02_Calculos" / "resultados"
 TR = json.loads((CALC / "trafo.json").read_text(encoding="utf-8"))
 UC = json.loads((CALC / "uc3845.json").read_text(encoding="utf-8"))

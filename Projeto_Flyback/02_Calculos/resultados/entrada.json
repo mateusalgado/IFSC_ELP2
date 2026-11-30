@@ -142,8 +142,8 @@
     }
   },
   "protecoes": {
-    "i_in_rms_90V": 0.8872174377880844,
-    "fusivel_calc_A": 2.218043594470211,
+    "i_in_rms_90V": 0.8958590630322387,
+    "fusivel_calc_A": 2.239647657580597,
     "fusivel_escolhido": "T 2 A / 300 V (TR5, Littelfuse 383)",
     "ntc": "NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)",
     "r_ntc_frio": 10.0,
@@ -158,9 +158,9 @@
       "sugestao": "Nichicon UCY2G151MHD (150 µF/400 V, 105 °C)"
     },
     "ponte": {
-      "i_med_max": 0.19189351881334046,
-      "i_rms_max": 0.6273574666469084,
-      "i_pico_max": 2.6621571182803265,
+      "i_med_max": 0.18969887951114248,
+      "i_rms_max": 0.6334680184575227,
+      "i_pico_max": 2.7197328209769154,
       "vrrm_min": 560.0285706997456,
       "sugestao": "GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)"
     }

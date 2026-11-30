@@ -50,7 +50,7 @@ def main():
     i1 = (1 / (z_cpar + z_par)) * (z_cy / (z_cy + z_lcm + r_cm))
     att_cm = 20 * np.log10(np.abs(i0) / (np.abs(i1) + 1e-15))
     f_dm = 1 / (2 * math.pi * math.sqrt(L_LK * C_X * C_X2 / (C_X + C_X2)))
-    f_cm = 1 / (2 * math.pi * math.sqrt(L_CM * 2 * C_Y))
+    f_cm = 1 / (2 * math.pi * math.sqrt(L_CM * C_Y))       # um só Y1 (CY1, BULK -> SGND)
     i_fuga = 2 * math.pi * 60 * C_Y * 250
     t_bleed = R_BLEED * (C_X + C_X2) * math.log(373 / 34)
     print("## Componentes\n")

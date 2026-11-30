@@ -33,13 +33,13 @@ MOSFETS = {
 }
 # ---- diodos de saida (modelo V0 + Rd I a 125 C) ----
 DIODOS = {
-    "STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo": dict(v0=0.62, rd=0.006, rthjc=1.3, vrrm=150, tj=175, pn="STPS20150CT"),   # rev. B1 [VF conferir no datasheet]
+    "STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo": dict(v0=0.64, rd=0.0055, rthjc=1.3, vrrm=150, tj=175, pn="STPS20150CT"),   # ST DS2252: P = 0,64·IF(AV) + 0,011·IF²(RMS) por diodo -> 5,5 mOhm com os dois em paralelo
     "STPS20H100CT (ST, 2×10 A, 100 V) – ânodos em paralelo": dict(v0=0.55, rd=0.0045, rthjc=1.3, vrrm=100, tj=175, pn="STPS20H100CT"),
     "STPS20H100CT (ST) – uma perna": dict(v0=0.55, rd=0.009, rthjc=0.9, vrrm=100, tj=175, pn="STPS20H100CT"),
     "MBR20100CT (onsemi/Vishay, 2×10 A, 100 V) – paralelo": dict(v0=0.62, rd=0.006, rthjc=1.0, vrrm=100, tj=150, pn="MBR20100CT"),
     "MBR10100 (onsemi, 10 A, 100 V)": dict(v0=0.65, rd=0.012, rthjc=2.0, vrrm=100, tj=150, pn="MBR10100G"),
 }
-PONTE = dict(nome="GBU4J (Vishay, 4 A / 600 V)", v0=0.75, rd=0.06, rthja=26.0, pn="GBU4J-E3/51")   # RthJA 26 C/W (Vishay GBU, PCI com 12x12 mm de cobre)
+PONTE = dict(nome="GBU4J (Vishay, 4 A / 600 V)", v0=0.75, rd=0.06, rthja=22.0, pn="GBU4J-E3/51")   # RthJA 22 C/W (Vishay doc. 88614, ar livre, ilhas 12 x 12 mm)
 DISSIPADORES = {  # RthSA em conveccao natural, TO-220
     "sem dissipador": None,
     # rev. B1: dissipadores de clip de mola (Aavid 574502B, Boyd 5768) nao prendem o TO-220FP (corpo mais espesso);
@@ -48,7 +48,7 @@ DISSIPADORES = {  # RthSA em conveccao natural, TO-220
     "Same Sky HSE17-252525P (25×25×25 mm)": 12.6,
     "Same Sky HSE15-644225P (64×42×25 mm)": 7.0,
 }
-VGS_DRV = 13.0
+VGS_DRV = 16.4   # V_CC em regime (simulado, 264 V~): a carga do gate sai do VCC, P_gate = Qg·VCC·fs (mesmo valor do item U1 da verificação)
 
 
 def perdas_mosfet(m, p, vds_on, vds_clamp, r_g_ext=10.0, r_drv_sink=10.0):
@@ -135,9 +135,14 @@ def main():
     print("\n## Orçamento de perdas e rendimento estimado (plena carga)\n")
     def budget(vac):
         p = pts[f"{vac:.0f}V_100%"]
-        e = ent["pontos"][f"{vac:.0f}V_50Hz"]
-        key = "lo" if vac < 150 else "hi"
-        pm = m[key]["P_total"]
+        e = ent["pontos"][f"{vac:.0f}V_60Hz"]        # pior corrente de entrada (60 Hz), como na ponte
+        if vac == 90:
+            pm = m["lo"]["P_total"]
+        elif vac == 264:
+            pm = m["hi"]["P_total"]
+        else:                                    # 127 e 220 V~: perda calculada na própria rede (grampo montado, Llk 2 %)
+            pm = perdas_mosfet(m["dados"], p, p.get("vbulk_pico", p["vbulk"]), e["vbulk_max"] + sn["Vc_2pct"],
+                               uc["driver"]["R_g_off"], uc["driver"]["R_drv_sink"])["P_total"]
         pd = d["dados"]["v0"] * IO + d["dados"]["rd"] * p["Is_rms"] ** 2
         pponte = 4 * (PONTE["v0"] * e["i_diode_avg"] + PONTE["rd"] * e["i_diode_rms"] ** 2)
         ptr = tr["P_nuc"] + tr["Rp"] * p["Ip_rms"] ** 2 + tr["Rs"] * p["Is_rms"] ** 2

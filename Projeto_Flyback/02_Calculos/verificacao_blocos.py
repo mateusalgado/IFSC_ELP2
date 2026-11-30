@@ -165,7 +165,7 @@ VPK_MAX = VAC_MAX * math.sqrt(2)
 VPK_MIN = VAC_MIN * math.sqrt(2) - 2 * VF_BRIDGE
 I_IN = ent["protecoes"]["i_in_rms_90V"]
 C1 = ent["C"]
-FSW = uc["oscilador"]["fsw"]
+FSW = FS          # f_s nominal de 65 kHz em todas as contas (o oscilador montado dá 64,7 kHz: item R12, C4)
 
 
 def main():
@@ -292,7 +292,7 @@ def bloco_barramento():
          f"80 % da tensão de bloqueio e I<sub>FSM</sub> acima do pico de ligação {R('A03', 'VIS_GBU')}", OK + ".")
     vmin_c = 94.6
     c_min = PIN / (50 * (VPK_MIN ** 2 - vmin_c ** 2))
-    i_lf = ent["pontos"]["90V_50Hz"]["i_cap_rms"]
+    i_lf = ent["pontos"]["90V_60Hz"]["i_cap_rms"]      # pior corrente de baixa frequência (90 V~, 60 Hz)
     ipr, ipa = fb["pontos"]["90V_100%"]["Ip_rms"], fb["pontos"]["90V_100%"]["Ip_avg"]
     i_hf = math.sqrt(ipr ** 2 - ipa ** 2)
     i_eq = math.sqrt(i_lf ** 2 + (i_hf / DS["ucy_kf"]) ** 2)

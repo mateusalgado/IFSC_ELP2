@@ -93,10 +93,11 @@ def main():
     print(md_table(["Vac", "f (Hz)", "Vb mín", "Vb máx", "ΔVb", "I pico (A)", "I in,rms (A)", "I D,med (A)",
                     "I D,rms (A)", "I C,rms (A)", "FP", "THD %", "cond. (°)"], rows))
 
-    pior = res["90V_50Hz"]
+    pior = res["90V_50Hz"]                       # pior vale de Vbulk (50 Hz)
     melhor = res["264V_60Hz"]
-    i_in_rms_max = pior["i_rms_in"]
-    fusivel_calc = i_in_rms_max * 2.5
+    pior_i = max(res["90V_50Hz"], res["90V_60Hz"], key=lambda r: r["i_rms_in"])   # pior corrente (60 Hz)
+    i_in_rms_max = pior_i["i_rms_in"]
+    fusivel_calc = i_in_rms_max * 2.5          # meio da faixa de 2 a 3 × da Aula 07
     vpk_max = VAC_MAX * math.sqrt(2)
     r_ntc_frio = 10.0
     i_inrush = vpk_max / (r_ntc_frio + R_SERIE)
@@ -107,7 +108,7 @@ def main():
         varistor="MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A",
         capacitor_bulk=dict(C=C_ESCOLHIDO, tensao="400 V", temp="105 °C", i_rms_req=pior["i_cap_rms"],
                             sugestao="Nichicon UCY2G151MHD (150 µF/400 V, 105 °C)"),
-        ponte=dict(i_med_max=pior["i_diode_avg"], i_rms_max=pior["i_diode_rms"], i_pico_max=pior["i_pk"],
+        ponte=dict(i_med_max=pior_i["i_diode_avg"], i_rms_max=pior_i["i_diode_rms"], i_pico_max=pior_i["i_pk"],
                    vrrm_min=vpk_max * 1.5, sugestao="GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)"),
     )
     print("\n## Proteções e componentes de entrada\n")

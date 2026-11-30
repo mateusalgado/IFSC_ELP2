@@ -80,20 +80,23 @@ c = med["curto_220V"]
 m220 = med["regime_220V_100pct"]; m264 = med["regime_264V_100pct"]; m90 = med["regime_90V_100pct"]
 t90 = tab["90_100"]; t264 = tab["264_100"]
 d = lambda a, b: f"{100 * (b - a) / a:+.1f} %".replace(".", ",")
-analise = (f"A tensão de saída fica entre {f(min(vo), 3)} e {f(max(vo), 3)} V em toda a faixa (regulação de linha e carga < 0,1 %). Em plena carga a corrente de pico do primário difere {d(t90['ip_t'], t90['ip_s'])} da teoria "
+analise = (f"A tensão de saída fica entre {f(min(vo), 3)} e {f(max(vo), 3)} V em toda a faixa (regulação de linha e carga < 0,1 %). Em 90 V~ com plena carga, a corrente de pico do primário difere {d(t90['ip_t'], t90['ip_s'])} da teoria "
            f"(limiar efetivo do comparador e atraso do filtro), I<sub>s,pk</sub> {d(t90['ispk_t'], t90['ispk_s'])}, I<sub>s,rms</sub> {d(t90['isrms_t'], t90['isrms_s'])} (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>) "
-           f"e V<sub>ds</sub> {d(t264['vds_t'], t264['vds_s'])} em 264 V (grampo real abaixo de 1,8·V<sub>r</sub>).")
+           f"e V<sub>ds</sub> {d(t264["vds_t"], t264["vds_s"])} em 264 V~ com plena carga (grampo real abaixo de 1,8·V<sub>r</sub>).")
 orc = "\n".join(f"| {k.rstrip('V')} | " + " | ".join(f(v["itens"][i]) for i in ("MOSFET", "diodo", "ponte", "transformador", "snubber", "Rsense", "startup", "capacitores_saida", "NTC", "indutor_LC", "UC3845")) + f" | {f(v['total'])} | {f(100 * v['eta'], 1)} |" for k, v in sm["orcamento"].items())
 hic = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in uc["partida"]["hiccup"])
 start_tab = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} |" for r in uc["partida"]["tabela"]) if isinstance(uc["partida"].get("tabela"), list) and uc["partida"]["tabela"] and isinstance(uc["partida"]["tabela"][0], (list, tuple)) else ""
 mg = cp["margens"]
-e90 = en["pontos"]["90V_50Hz"]; e264 = en["pontos"]["264V_60Hz"]
+e90 = en["pontos"]["90V_50Hz"]; e264 = en["pontos"]["264V_60Hz"]   # e90: pior vale de Vbulk (50 Hz)
+e90i = en["pontos"]["90V_60Hz"]                                   # pior corrente de entrada (60 Hz)
 pr = en["protecoes"]
 mos = sm["mosfet"]; dio = sm.get("diodo", {}); pon = sm.get("ponte", {})
 blocos = sorted(custo["blocos"].items(), key=lambda kv: -kv[1]["usd1"])
-custo_blocos = "\n".join(f"| {k} | {v['itens']} | {f(v['usd1'])} | {f(v['usd100'])} | {f(100 * v['usd1'] / custo['total_1'], 1)} |" for k, v in blocos)
+_ACENTO = {"Entrada e protecoes": "Entrada e proteções", "Potencia primaria": "Potência primária", "Secundario": "Secundário",
+           "Realimentacao": "Realimentação", "Mecanica": "Mecânica"}
+custo_blocos = "\n".join(f"| {_ACENTO.get(k, k)} | {v['itens']} | {f(v['usd1'])} | {f(v['usd100'])} | {f(100 * v['usd1'] / custo['total_1'], 1)} |" for k, v in blocos)
 nuc = tr["candidatos"]
-nucleos = "\n".join(f"| {'**' + k + '**' if k == tr['nucleo'] else k} | {f(v['AeAw'])} | {f(v['lg_mm'])} | {v['Np']}/{v['Ns']}/{v['Naux']} | {f(1e6 * v['Lp_real'], 0)} | {f(v['P_nuc'])} | {f(v['P_cu'])} | {f(v['dT'], 1)} | {f(v['Kocup'])} | {('sim' if v.get('modo', 'MCD') == 'MCD' else 'não (MCC)') if v.get('Kocup', 1) <= 0.7 and v.get('dT', 99) <= 40 else 'não'} |" for k, v in nuc.items())
+nucleos = "\n".join(f"| {'**' + k + '**' if k == tr['nucleo'] else k} | {f(v['AeAw'])} | {f(v['lg_mm'])} | {v['Np']}/{v['Ns']}/{v['Naux']} | {f(1e6 * v['Lp_real'], 0)} | {f(v['P_nuc'])} | {f(v['P_cu'])} | {f(v['dT'], 1)} | {f(v['Kocup'])} | {('não (A<sub>e</sub>A<sub>w</sub> < mín.)' if v.get('AeAw', 0) < tr['AeAw_min'] else ('sim' if v.get('modo', 'MCD') == 'MCD' else 'não (MCC)') if v.get('Kocup', 1) <= 0.7 and v.get('dT', 99) <= 40 else 'não')} |" for k, v in nuc.items())
 cand = "\n".join(f"| {k} | {f(1e3 * v['esr'], 1)} | {f(v['irip'], 1)} | {f(1e3 * v['dv'], 0)} | {f(v['p_esr'])} | {v['ok']} |" for k, v in sd["candidatos"].items())
 snub_tab = "\n".join(f"| {k} ({f(1e6 * v['Llk'], 1)} µH) | {f(v['E_uJ'], 1)} | {f(v['P'])} | {f(v['R'] / 1e3, 1)} | {f(1e9 * v['C'], 1)} | {f(v['t_clamp_ns'], 0)} | {f(v['Vds_max'], 0)} |" for k, v in sn["tabela"].items())
 mosfets = "\n".join(f"| {'**' + k.split(' (')[0] + '**' if k == mos['nome'] else k.split(' (')[0]} ({k.split('(')[1].rstrip(')')}) | {f(1e3 * v['dados']['rds25'] if v['dados']['rds25'] < 10 else v['dados']['rds25'], 0)} | {f(v['lo']['P_total'])} | {f(v['hi']['P_total'])} | {f(v['dados'].get('rthjc', v.get('rthjc', 0)) if isinstance(v['dados'], dict) else 0, 2) if False else f(v.get('rthjc', v['dados'].get('rthjc')), 2)} | {'sim' if 'FP' in k or 'TO-220F' in k else 'não'} | {f(v['tj'], 0)} |" for k, v in sm["mosfets"].items()) if "mosfets" in sm else ""
@@ -130,7 +133,7 @@ p264_17 = med_all.get("partida_264V_icc17", {})
 pct = lambda x, lim: f"{f(100 * x / lim, 0)} %" if x is not None else "-"
 VLIM = 585.0     # criterio de falha: 90 % de 650 V na aplicacao do curto
 st = lambda ok, txt_ok="OK", txt_no="ATENÇÃO": f"**{txt_ok}**" if ok else f"**{txt_no}**"
-icc_tot_typ = (12e-3 + 34e-9 * uc["oscilador"]["fsw"]) * 1e3
+icc_tot_typ = (12e-3 + 34e-9 * 65e3) * 1e3          # f_s nominal
 e_ntc = lambda vac, k=1.0: 0.5 * en["C"] * k * (vac * 2 ** 0.5) ** 2
 vrow = []
 if VQ:
@@ -196,8 +199,8 @@ val = {
     "pin_w": f(pin_w, 1), "c_bulk": f(1e6 * en["C"], 0), "vb_min": f(e90["vbulk_min"], 1), "vb_max": f(en["vbulk_max"], 1), "vb_rip": f(e90["ripple"], 1),
     "iin_rms": f(pr["i_in_rms_90V"]), "ic_bulk": f(g(pr, "capacitor_bulk", "i_rms_req"), 2), "fus_calc": f(pr["fusivel_calc_A"]), "inrush": f(pr["i_inrush_pico_264V"], 0), "inrush_sem": f(pr["i_inrush_sem_ntc"], 0),
     "pon_imed": f(g(pr, "ponte", "i_med_max"), 3), "pon_irms": f(g(pr, "ponte", "i_rms_max")), "pon_ipk": f(g(pr, "ponte", "i_pico_max")), "vrrm_min": f(g(pr, "ponte", "vrrm_min"), 0),
-    "fp_90": f(e90.get("fp"), 2) if e90.get("fp") else "0,58", "thd_90": f(100 * e90.get("thd"), 0) if e90.get("thd") else "132", "cond_90": f(e90.get("ang_cond", e90.get("angulo_conducao")), 0),
-    "iin_pk_90": f(e90.get("i_pk")),
+    "fp_90": f(e90i.get("fp"), 2), "thd_90": f(100 * e90i.get("thd"), 0), "cond_90": f(e90i.get("angulo_conducao"), 0),
+    "iin_pk_90": f(e90i.get("i_pk")),
     # ---- flyback
     "vb_proj": f(fb["vbulk_min"], 1), "dmax_proj": "0,43", "vr_calc": f(fb["Vr"] if fb.get("n_calc") is None else fb["vbulk_min"] * 0.43 / 0.57, 1), "n_calc": f(fb["n_calc"]), "ip_calc": f(fb["Ip_calc"], 3),
     "lp_calc": f(1e6 * fb["Lp_calc"], 1), "w_uJ": f(fb["W_uJ"], 0), "n_real": f(fb["n"], 2), "lp_real": f(1e6 * fb["Lp"], 1), "vr_real": f(fb["Vr"], 1),
@@ -214,7 +217,7 @@ val = {
     "fc_lc": f(sd["fc"] / 1e3, 1), "att_lc": f(-sd["att_dB"], 0), "dv_out": f(1e3 * sd["dv_out"], 1), "escolha_saida": sd["escolha"], "n_par": sd["n_par"],
     # ---- snubber
     "vc": f(sn["tabela"]["2%"]["Vc"], 0), "e2": f(sn["tabela"]["2%"]["E_uJ"], 1), "p2": f(sn["P_2pct"]), "p3": f(sn["P_3pct"]), "r_calc2": f(sn["tabela"]["2%"]["R"] / 1e3, 1), "c_calc2": f(1e9 * sn["tabela"]["2%"]["C"], 1),
-    "r_sn": f(sn["R"] / 1e3, 0), "c_sn": f(1e9 * sn["C"], 0), "vc2": f(sn["Vc_2pct"], 0), "vc3": f(sn["Vc_3pct"], 0), "vds3": f(sn["Vds_max_3pct"], 0), "t_clamp2": f(sn["tabela"]["2%"]["t_clamp_ns"], 0),
+    "r_sn": f(sn["R"] / 1e3, 0), "c_sn": f(1e9 * sn["C"], 0), "vc2": f(sn["Vc_2pct"], 1), "vc3": f(sn["Vc_3pct"], 1), "vds3": f(sn["Vds_max_3pct"], 0), "t_clamp2": f(sn["tabela"]["2%"]["t_clamp_ns"], 0),
     "llk2": f(1e6 * sn["tabela"]["2%"]["Llk"], 1), "vc_real": f(sn["Vc_2pct"], 0), "p_lim": f(sn["P_lim"], 1), "p_lim_r": f(sn["P_lim"] / 2, 1), "p2_r": f(sn["P_2pct"] / 2, 1),
     "rc_p220": f(rc_p(220)), "rc_p264": f(rc_p(264)), "llk_sec_nh": f(1e9 * 0.02 * fb["Lp"] / tr["n_real"] ** 2, 0), "rc_r": f(sn["rc_diodo"]["R"], 0), "rc_c": f(1e9 * sn["rc_diodo"]["C"], 1), "rc_p": f(sn["rc_diodo"]["P"]),
     # ---- semicondutores
@@ -361,7 +364,7 @@ for nome, kr, ka, kt in (("90 V~, 100 %", "90V_100pct", "regime_90V_100pct", "90
     if not rr or not aa:
         continue
     tt = fb["pontos"].get(kt) if kt else None
-    casos_real.append(f"| {nome} | {f(aa['vo_avg'], 3)} / {f(rr['vo_avg'], 3)} | {(f(tt['Vds_clamp_max'], 0) + ' / ') if tt else ''}{f(aa['vds_max'], 0)} / {f(rr['vds_max'], 0)} | "
+    casos_real.append(f"| {nome} | {f(aa['vo_avg'], 3)} / {f(rr['vo_avg'], 3)} | {(f(tt['Vds_clamp_max'], 0) + ' / ') if tt else '— / '}{f(aa['vds_max'], 0)} / {f(rr['vds_max'], 0)} | "
                       f"{f(aa['is_rms'])} / {f(rr['is_rms'])} | {f(-aa['vd_min'], 0)} / {f(-rr['vd_min'], 0)} | {f(aa['vcc_min'], 1)} / {f(rr['vcc_min'], 1)} | "
                       f"{f(100 * aa['po'] / aa['pin'], 1)} / {f(100 * rr['po'] / rr['pin'], 1)} |")
 rp = real.get("partida_90V", {})
@@ -399,7 +402,7 @@ op = ve.get("opto", {})
 import math as _m
 _vpk = 264 * _m.sqrt(2)
 _tau = 940e3 * (em["C_X"] + em["C_X2"])
-_ilf = en["pontos"]["90V_50Hz"]["i_cap_rms"]
+_ilf = en["pontos"]["90V_60Hz"]["i_cap_rms"]
 _p = fb["pontos"]["90V_100%"]
 _ihf = _m.sqrt(_p["Ip_rms"] ** 2 - _p["Ip_avg"] ** 2)
 val.update({
@@ -422,6 +425,15 @@ val.update({
     "novo_cs_borda": f(VC["CS_pico_borda_isns"]["valor"], 3), "novo_vth_10": f(VC["Vth_264V_10pct"], 3), "novo_vth_5": f(VC["Vth_264V_5pct"], 3),
     "novo_po_220": f(m220["po"]), "novo_pin_220": f(m220["pin"]), "novo_eta_220_corr": f(100 * m220["po"] / (m220["pin"] + 0.5), 1),
     "novo_custo_pecas": f"{sum(v['itens'] for v in custo['blocos'].values()):.0f}",
+})
+# segunda revisão (30/11): valores com a precisão usada nas contas do texto
+val.update({
+    "novo2_vcc_reg": f(med["regime_264V_100pct"]["vcc_avg"], 1),
+    "novo2_vaux_plato": f(uc["partida"]["V_aux_plato"], 1),
+    "novo2_tf_eff1": f(mos["hi"]["tf_eff_ns"], 1), "novo2_vd_rev1": f(fb["Vd_rev_max"], 1),
+    "novo2_rc_p264": f(sn["rc_diodo"]["C"] * fb["Vd_rev_max"] ** 2 * 65e3),
+    "novo2_dfs": f(100 * (65e3 - uc["oscilador"]["fsw"]) / 65e3, 1), "novo2_klim": f(uc["sense"]["i_lim_min"] / fb["Ip_max"]),
+    "novo2_d2_5": str(uc["partida"]["vcc_carga"][4][2]), "novo2_vcc5_max": str(uc["partida"]["vcc_carga"][4][4]),
 })
 # esquematicos largos: copia girada 90 graus (pagina inteira em retrato, para ficarem legiveis no PDF A4)
 try:

@@ -34,7 +34,7 @@ Pin = Po/eta = 36/0.82 = 43.90 W ; Rs = 2.0 ohm
 
 ## Proteções e componentes de entrada
 
-- Corrente eficaz de entrada máxima (90 VAC): 0.89 A → fusível 2,5× = 2.22 A → **T 2 A / 300 V (TR5, Littelfuse 383)**
+- Corrente eficaz de entrada máxima (90 VAC): 0.89 A → fusível 2,5× = 2.24 A → **T 2 A / 300 V (TR5, Littelfuse 383)**
 - Inrush sem NTC (264 VAC): 187 A ; com NTC 10 Ω frio: 31.1 A → **NTC 10 Ω / 3 A / 17 J (Vishay/Ametherm SL10 10003)**
 - Varistor: **MOV 275 VAC (ex.: S14K275 / 14D431K), Vclamp ≈ 710 V @ 50 A**
 - Ponte: I_med = 0.192 A, I_rms = 0.63 A, I_pico = 2.7 A, VRRM ≥ 560 V → **GBU4J (4 A / 600 V) ou KBP206 (2 A / 600 V)**
@@ -242,7 +242,7 @@ Figura: assets/snubber_compromisso.png
 | Vac | t até UVLO (ms) | t recarga (ms) | t ligado por tentativa (ms) | ciclo de trabalho da falha (%) |
 |---|---|---|---|---|
 | 90 | 151 | 854 | 13,0 | 1,5 |
-| 127 | 155 | 335 | 13,4 | 3,8 |
+| 127 | 155 | 335 | 13,3 | 3,8 |
 | 220 | 165 | 133 | 14,2 | 9,7 |
 | 264 | 170 | 103 | 14,7 | 12,4 |
 
@@ -288,10 +288,10 @@ Figura: assets/snubber_compromisso.png
 
 | MOSFET | RDS(on) 25 °C (mΩ) | Qg (nC) | P cond (W) | P on/Coss (W) | P off (W) | P gate (W) | P tot 90 V (W) | P tot 264 V (W) | RθJC | RθSA máx | dissipador | Tj (°C) | custo |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| IPA65R400CE (Infineon CoolMOS CE, TO-220FP) | 400 | 20 | 0,14 | 0,14 | 1,06 | 0,017 | 1,08 | 1,37 | 4,00 | 57 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 71 | ≈ US$ 1,0 |
-| STP13N65M2 (ST MDmesh M2, TO-220) | 430 | 17 | 0,15 | 0,12 | 0,85 | 0,014 | 0,98 | 1,14 | 1,14 | 73 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 62 | ≈ US$ 1,3 |
-| STF13N65M2 (ST MDmesh M2, TO-220FP isolado) | 430 | 17 | 0,15 | 0,12 | 0,85 | 0,014 | 0,98 | 1,14 | 5,00 | 69 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 67 | ≈ US$ 1,4 |
-| FCPF190N65S3 (onsemi SuperFET III, TO-220F) | 190 | 34 | 0,07 | 0,26 | 1,03 | 0,029 | 0,80 | 1,38 | 3,50 | 57 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 71 | ≈ US$ 1,9 |
+| IPA65R400CE (Infineon CoolMOS CE, TO-220FP) | 400 | 20 | 0,14 | 0,14 | 1,06 | 0,021 | 1,08 | 1,37 | 4,00 | 57 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 72 | ≈ US$ 1,0 |
+| STP13N65M2 (ST MDmesh M2, TO-220) | 430 | 17 | 0,15 | 0,12 | 0,85 | 0,018 | 0,98 | 1,14 | 1,14 | 73 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 62 | ≈ US$ 1,3 |
+| STF13N65M2 (ST MDmesh M2, TO-220FP isolado) | 430 | 17 | 0,15 | 0,12 | 0,85 | 0,018 | 0,98 | 1,14 | 5,00 | 69 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 67 | ≈ US$ 1,4 |
+| FCPF190N65S3 (onsemi SuperFET III, TO-220F) | 190 | 34 | 0,07 | 0,26 | 1,03 | 0,036 | 0,81 | 1,39 | 3,50 | 57 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 71 | ≈ US$ 1,9 |
 
 **Escolhido: STF13N65M2 (ST MDmesh M2, TO-220FP isolado)** – menor perda total (1.14 W), RθJC = 5.0 °C/W, encapsulamento isolado TO-220FP (sem mica; dissipador parafusado sem potencial do dreno) ; dissipador: **Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)** → Tj ≈ 67 °C (meta ≤ 125 °C)
 - tf efetivo (carga de gate, Ig,off = Vpl/(Rg+Rg,int+Rdrv)) = 24 ns ; sem dissipador Tj seria 111 °C
@@ -300,28 +300,28 @@ Figura: assets/snubber_compromisso.png
 
 | Diodo | V0 (V) | Rd (mΩ) | P (W) | RθJC | RθSA máx | dissipador | Tj (°C) |
 |---|---|---|---|---|---|---|---|
-| STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo | 0,62 | 6,0 | 2,04 | 1,30 | 38,9 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 82 |
+| STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo | 0,64 | 5,5 | 2,08 | 1,30 | 38,0 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 83 |
 | STPS20H100CT (ST, 2×10 A, 100 V) – ânodos em paralelo | 0,55 | 4,5 | 1,78 | 1,30 | 44,9 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 77 |
 | STPS20H100CT (ST) – uma perna | 0,55 | 9,0 | 1,91 | 0,90 | 42,0 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 79 |
 | MBR20100CT (onsemi/Vishay, 2×10 A, 100 V) – paralelo | 0,62 | 6,0 | 2,04 | 1,00 | 39,2 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 82 |
 | MBR10100 (onsemi, 10 A, 100 V) | 0,65 | 12,0 | 2,30 | 2,00 | 33,4 | Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm) | 90 |
 
-**Escolhido: STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo** – P = 2.04 W, dissipador **Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)** → Tj ≈ 82 °C com mica + pasta (RθCS = 1.5 °C/W; mesma prática das Tarefas 1 e 2; Tj máx 175 °C)
+**Escolhido: STPS20150CT (ST, 2×10 A, 150 V) – ânodos em paralelo** – P = 2.08 W, dissipador **Fischer FK 224 SA 220 (perfil U, parafusado M3 pelo furo do TO-220, 25 × 8,3 mm)** → Tj ≈ 83 °C com mica + pasta (RθCS = 1.5 °C/W; mesma prática das Tarefas 1 e 2; Tj máx 175 °C)
 
 ## Ponte retificadora
 
-- **GBU4J (Vishay, 4 A / 600 V)**: P ≈ 4·(V0·I_med + Rd·I_rms²) = 0.67 W (90 VAC) ; RθJA ≈ 26 °C/W → Tj ≈ 57 °C → sem dissipador
+- **GBU4J (Vishay, 4 A / 600 V)**: P ≈ 4·(V0·I_med + Rd·I_rms²) = 0.67 W (90 VAC) ; RθJA ≈ 22 °C/W → Tj ≈ 55 °C → sem dissipador
 
 ## Orçamento de perdas e rendimento estimado (plena carga)
 
 | Vac | MOSFET | diodo | ponte | transformador | snubber | Rsense | startup | capacitores_saida | NTC | indutor_LC | UC3845 | total (W) | η (%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 90 | 0,98 | 2,04 | 0,67 | 0,81 | 2,02 | 0,20 | 0,09 | 0,13 | 0,79 | 0,09 | 0,22 | 8,04 | 81,7 |
-| 127 | 0,98 | 2,04 | 0,45 | 0,77 | 2,02 | 0,13 | 0,19 | 0,13 | 0,48 | 0,09 | 0,22 | 7,49 | 82,8 |
-| 220 | 1,14 | 2,04 | 0,24 | 0,74 | 2,02 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 7,50 | 82,8 |
-| 264 | 1,14 | 2,04 | 0,20 | 0,73 | 2,02 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 7,64 | 82,5 |
+| 90 | 0,98 | 2,08 | 0,67 | 0,81 | 2,02 | 0,20 | 0,09 | 0,13 | 0,80 | 0,09 | 0,22 | 8,10 | 81,6 |
+| 127 | 0,90 | 2,08 | 0,45 | 0,77 | 2,02 | 0,13 | 0,19 | 0,13 | 0,49 | 0,09 | 0,22 | 7,47 | 82,8 |
+| 220 | 1,03 | 2,08 | 0,24 | 0,74 | 2,02 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 7,44 | 82,9 |
+| 264 | 1,14 | 2,08 | 0,20 | 0,73 | 2,02 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 7,69 | 82,4 |
 
-Hipótese de projeto η = 82 % → estimativa 81.7–82.8 % : consistente
+Hipótese de projeto η = 82 % → estimativa 81.6–82.9 % : consistente
 
 Figura: assets/perdas_semicondutores.png
 
@@ -385,7 +385,7 @@ Figura: assets/compensador_bode.png
 ## Frequências de corte estimadas
 
 - Modo diferencial (dispersão do choke + X2): f_DM ≈ 43 kHz ; atenuação em 65 kHz: 25 dB, em 150 kHz: 51 dB, em 1 MHz: 101 dB
-- Modo comum (L_CM + C_Y): f_CM ≈ 24.0 kHz ; atenuação em 150 kHz: 26 dB, em 1 MHz: 59 dB
+- Modo comum (L_CM + C_Y): f_CM ≈ 33.9 kHz ; atenuação em 150 kHz: 26 dB, em 1 MHz: 59 dB
 - Harmônicas da corrente do primário a partir de 150 kHz (3ª harmônica de 65 kHz = 195 kHz) são as primeiras dentro da faixa CISPR; o filtro foi dimensionado para ≥ 40 dB em 195 kHz (DM)
 
 Figura: assets/emi_atenuacao.png

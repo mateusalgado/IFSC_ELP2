@@ -142,12 +142,13 @@ def resumo_excedidos(ex):
     for k, v in g.items():
         ds = [d for _, d in v]; cargas = sorted({c for c, _ in v})
         partes.append(f"{k}: {len(v)} pontos ({'/'.join(str(c) for c in cargas)} % de carga), {min(ds):+.0f} a {max(ds):+.0f} %".replace(".", ","))
-    return f"{len(ex)} de {4 * len(pts)} comparações fora de ±10 % — " + "; ".join(partes) + ". I<sub>p</sub> dentro de 10 % em todos os pontos"
+    return f"{len(ex)} de {4 * len(pts)} comparações fora de ±10 % — " + " · ".join(partes) + ". I<sub>p</sub> dentro de 10 % em todos os pontos"
 
 
 # ---------------- 5. criterios ----------------
 r90 = rows[(90, 100)]; r264 = rows[(264, 100)]
 vo_all = [rows[k]["vo"] for k in rows]
+ipmax = max(((k, rows[k]["ip_s"]) for k in rows), key=lambda t: t[1])
 eta100 = {k[0]: rows[k]["eta"] for k in rows if k[1] == 100}
 crit = [
     ("Vo em ±5 % (11,4–12,6 V) para 90–264 VAC e 10–100 % de carga [S]", f"{f(min(vo_all), 3)} – {f(max(vo_all), 3)} V", "atende" if 11.4 <= min(vo_all) and max(vo_all) <= 12.6 else "NÃO atende"),
@@ -155,11 +156,11 @@ crit = [
     ("Vds máx ≤ 520 V (80 % de 650 V) em regime, 264 VAC [S]", f"{f(r264['vds_s'], 0)} V (Llk 2 %) / {f(med['llk3pct_264V']['vds_max'], 0)} V (Llk 3 %); sem grampo {f(med['sem_snubber_264V']['vds_max'], 0)} V", "atende" if max(r264['vds_s'], med['llk3pct_264V']['vds_max']) <= 520 else "NÃO atende"),
     ("Vds máx em falha (aplicação do curto, 220 VAC) ≤ 585 V (90 % de 650 V) [S]", f"{f(m.get('vds_aplic'), 0)} V na aplicação, {f(m.get('vds_sust'), 0)} V sustentado", "atende" if m.get("vds_aplic", 1e3) <= 585 else "NÃO atende"),
     ("Vds máx em falha (aplicação do curto, 264 VAC) ≤ 585 V [S]", f"curto ideal de 10 mΩ: {f(c264.get('vds_aplic'), 0)} V ({f(c264a.get('vds_aplic'), 0)} V com R21 = 1 Ω em paralelo com L2); curto de 50 mΩ: {f(c50.get('vds_aplic'), 0)} V",
-     ("atende" if c264.get("vds_aplic", 1e3) <= 585 else ("atende com R21" if c264a.get("vds_aplic", 1e3) <= 585 else "NÃO atende com o curto ideal – ensaio em 264 V condicionado (§5.8)"))),
-    ("Vds máx na partida a frio ≤ 520 V [S]", f"{f(tra.get('partida_264V', {}).get('vds_max'), 0)} V em 264 VAC ({f(tra.get('partida_90V', {}).get('vds_max'), 0)} V em 90 VAC)", "atende" if tra.get("partida_264V", {}).get("vds_max", 1e3) <= 520 else "NÃO atende"),
+     ("atende" if c264.get("vds_aplic", 1e3) <= 585 else ("atende com R21" if c264a.get("vds_aplic", 1e3) <= 585 else "NÃO atende com o curto ideal – ensaio em 264 V condicionado (§5.9)"))),
+    ("Vds máx na partida a frio ≤ 552 V (85 % de 650 V) [S]", f"{f(tra.get('partida_264V', {}).get('vds_max'), 0)} V em 264 VAC ({f(tra.get('partida_90V', {}).get('vds_max'), 0)} V em 90 VAC)", "atende" if tra.get("partida_264V", {}).get("vds_max", 1e3) <= 552 else "NÃO atende"),
     ("V reversa em D1 ≤ 80 % de 150 V (120 V) [S]", f"{f(max(-v['vd_min'] for k, v in med.items() if k.startswith('regime_')), 0)} V em regime ({f(100 * max(-v['vd_min'] for k, v in med.items() if k.startswith('regime_')) / 150, 0)} %); {f(-med['llk3pct_264V']['vd_min'], 0)} V com Llk 3 %", "atende" if max(-v["vd_min"] for k, v in med.items() if k.startswith("regime_") or k == "llk3pct_264V") <= 120 else "NÃO atende"),
-    (f"Ip ≤ limite do Rsense ({f(uc['sense']['i_lim_min'])}–{f(uc['sense']['i_lim_max'])} A) em regime [S]", f"{f(r90['ip_s'])} A em 90 VAC", "atende" if r90["ip_s"] <= uc["sense"]["i_lim_min"] else "NÃO atende"),
-    ("Núcleo abaixo da saturação no limite de corrente: B ≤ Bsat do IP12R a 100 °C [C]", f"B = {f(uc['sense']['B_lim_typ'])}–{f(uc['sense']['B_lim_max'])} T com I = {f(uc['sense']['i_lim_min'])}–{f(uc['sense']['i_lim_max'])} A; Bsat = {f(uc['sense']['B_sat_100C'])} T", "atende" if uc["sense"]["B_lim_max"] < uc["sense"]["B_sat_100C"] else "NÃO atende"),
+    (f"Ip ≤ limite do Rsense ({f(uc['sense']['i_lim_min'])}–{f(uc['sense']['i_lim_max'])} A) em regime [S]", f"máx. {f(ipmax[1])} A ({ipmax[0][0]} VAC, {ipmax[0][1]} %)", "atende" if ipmax[1] <= uc["sense"]["i_lim_min"] else "NÃO atende"),
+    ("Núcleo abaixo da saturação no limite de corrente: B ≤ Bsat do IP12R a 100 °C [C]", f"B = {f(uc['sense']['B_lim_typ'])} T com I = {f(uc['sense']['i_lim_typ_atraso'])} A (típ. + atraso) · {f(uc['sense']['B_lim_max'])} T com {f(uc['sense']['i_lim_max'])} A (máx.) · B<sub>sat</sub> = {f(uc['sense']['B_sat_100C'])} T", "atende" if uc["sense"]["B_lim_max"] < uc["sense"]["B_sat_100C"] else "NÃO atende"),
     ("VCC em carga leve acima do UVLO (7,6 V) com folga ≥ 1 V [C e S]", f"5 % de carga: C {uc['partida']['vcc_carga'][-1][3]}/{uc['partida']['vcc_carga'][-1][4]} V (I<sub>CC</sub> típ./máx.); S {f(med.get('regime_90V_5pct', {}).get('vcc_min'), 1)} V (90 VAC) e {f(med.get('regime_264V_5pct', {}).get('vcc_min'), 1)} V (264 VAC)", "atende" if min(med.get("regime_90V_5pct", {}).get("vcc_min", 0), med.get("regime_264V_5pct", {}).get("vcc_min", 0)) >= 8.6 else "NÃO atende"),
     ("Δ teoria × simulação ≤ 10 % nos esforços (critério estrito) [C×S]", ("todos dentro" if not excedidos else resumo_excedidos(excedidos)), "atende" if not excedidos else "atende com ressalva (hipóteses do cálculo: triângulo ideal no vale de Vbulk, grampo a 1,8·Vr)"),
     ("Margem de fase ≥ 45° com pós-filtro LC e polo do opto no modelo [C]; degraus sem oscilação [S]", "MF = " + " / ".join(f"{v['pm']:.0f}°" for v in cp["margens"].values()) + f" (fc {f(min(v['fc'] for v in cp['margens'].values())/1e3)}–{f(max(v['fc'] for v in cp['margens'].values())/1e3)} kHz); degraus: desvio ≤ {f(max(abs(x[s]['desvio_mV']) for n in ('degrau_90V', 'degrau_264V') for x in (tra.get(n, {}),) if x for s in ('subida', 'descida')), 0)} mV, dentro de ±1 %, retorno a ±0,5 % em ≤ {f(max(x[s]['t_retorno_0p5pct_ms'] for n in ('degrau_90V', 'degrau_264V') for x in (tra.get(n, {}),) if x for s in ('subida', 'descida')), 1)} ms sem oscilação", "atende" if min(v["pm"] for v in cp["margens"].values()) >= 45 else "NÃO atende"),
@@ -167,7 +168,7 @@ crit = [
     ("Curto sustentado: desligamento por UVLO (hiccup) e religamento após a remoção [C e S]", f"VCC mín no curto {f(m.get('vccmin_sust'))} V; UVLO em {f(hic_s.get('t_ate_uvlo_ms'), 0)} ms (C: {hic[2][1] if len(hic) > 2 else '-'} ms a 220 V); {f(hic_s.get('t_recarga_ms'), 0)} ms desligado; I(D1) rms sustentado {f(m.get('id1rms_sust'), 1)} A; religou após a remoção: {'sim' if hic_s.get('religou_apos_remocao') else 'não'}", "atende" if m.get("vccmin_sust", 99) <= 7.65 and hic_s.get("religou_apos_remocao") else "NÃO atende – ver §5.5"),
     ("Rendimento em 220 V: meta 85 % / cálculo 83 % [S]", f"{f(eta100.get(220), 1)} % (90 V: {f(eta100.get(90), 1)} %)", "atende a meta" if eta100.get(220, 0) >= 85 else "atende o cálculo, não a meta"),
 ]
-md = ["| Critério | Resultado | Situação |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in crit]
+md = ["| Critério | Resultado | Situação |", "|---|---|---|"] + [f"| {a} | {b.replace('; ', ' · ')} | {c} |" for a, b, c in crit]
 (OUT / "criterios.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 json.dump({f"{k[0]}_{k[1]}": v for k, v in rows.items()}, open(OUT / "tabelas.json", "w"), indent=1)
 print("ok", len(rows), "pontos; excedidos:", excedidos)

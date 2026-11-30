@@ -83,7 +83,7 @@ def main():
                         B_lim_max_Amin=b_lim_max_amin, B_sat_100C=B_SAT_100C, P_RS=p_rs, R_filt=R_CS_FILT, C_filt=C_CS_FILT, tau_ns=tau * 1e9)
 
     # ---- partida e alimentacao ----
-    i_cc = I_CC_MAX + 34e-9 * fsw
+    i_cc = I_CC_MAX + 34e-9 * FS
     R_START = 2 * 82e3
     rows = []
     for vac in VAC_POINTS:
@@ -104,7 +104,7 @@ def main():
     print(f"- Tempo que C_VCC sustenta o CI entre 8,4 e 7,6 V sem o auxiliar: {t_hold*1e3:.1f} ms (o auxiliar deve estabelecer VCC antes disso → soft-start curto)")
     print(f"- Auxiliar: Naux/Ns = {tr['Naux']}/{tr['Ns']} → Vaux ≈ {v_aux:.1f} V (< {VCC_ZENER:.0f} V do zener interno ✓, > {VCC_OFF} V ✓) ; diodo **UF4004** + resistor série **{R_AUX:.0f} Ω** (rev. B: filtra o pico de dispersão para que, com a saída em curto, o auxiliar não sustente o VCC e o CI desligue por UVLO)")
     # ---- protecao de curto por hiccup (rev. B) ----
-    i_cc_typ = I_CC_TYP + 34e-9 * fsw
+    i_cc_typ = I_CC_TYP + 34e-9 * FS
     rows2 = []
     for vac in VAC_POINTS:
         vb = ent["pontos"][f"{vac:.0f}V_60Hz"]["vbulk_max"]
@@ -124,8 +124,8 @@ def main():
     for carga in (1.0, 0.5, 0.2, 0.1, 0.05):
         ip = math.sqrt(2 * PIN * carga / (tr["Lp_real"] * FS))
         d2 = ip * tr["Lp_real"] / (tr["n_real"] * (VO + VF_DIODE_OUT)) * FS
-        v_typ = v_plato - 0.9 - (I_CC_TYP + 34e-9 * fsw) * R_AUX / d2
-        v_max = v_plato - 0.9 - (I_CC_MAX + 34e-9 * fsw) * R_AUX / d2
+        v_typ = v_plato - 0.9 - (I_CC_TYP + 34e-9 * FS) * R_AUX / d2
+        v_max = v_plato - 0.9 - (I_CC_MAX + 34e-9 * FS) * R_AUX / d2
         rows3.append([f"{100*carga:.0f}", fmt(ip, 2), fmt(d2, 3), fmt(v_typ, 1), fmt(v_max, 1), "✓" if v_max > VCC_OFF + 1.0 else "✗"])
     print(f"\n### VCC em carga leve (rev. B1: R_aux = {R_AUX:.0f} Ω, N_aux/N_s = {tr['Naux']}/{tr['Ns']}, platô do auxiliar {v_plato:.1f} V)\n")
     print(f"- VCC ≈ V_aux − V_D4 − I_CC·R_aux/D2 (sem contar o pico de dispersão, que só ajuda); I_CC = {I_CC_TYP*1e3:.0f} mA típ. / {I_CC_MAX*1e3:.0f} mA máx. (datasheet) + gate ; critério: VCC > UVLO + 1 V com I_CC máximo")
