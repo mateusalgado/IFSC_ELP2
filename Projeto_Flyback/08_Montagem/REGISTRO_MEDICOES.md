@@ -95,11 +95,11 @@ Formas de onda a salvar (PNG/CSV do osciloscópio, nome `osc_<Vac>V_<carga>pct_<
 | Componente | Previsto [C] (T<sub>a</sub> = 40 °C) | T medida [M] (°C) | Método |
 |---|---|---|---|
 | Q1 (dissipador FK 224, 18 °C/W) | 1,14 W → T<sub>j</sub> ≈ 67 °C (R<sub>θJC</sub> 5 °C/W); dissipador ≤ 70–80 °C | | |
-| D1 (dissipador FK 224, com mica) | 2,03 W → T<sub>j</sub> ≈ 82 °C (mica + pasta 1,5 °C/W); dissipador ≤ 70–80 °C | | |
-| Ponte BR1 | 0,67 W → T<sub>j</sub> ≈ 57 °C | | |
+| D1 (dissipador FK 224, com mica) | 2,08 W → T<sub>j</sub> ≈ 83 °C (mica + pasta 1,5 °C/W); dissipador ≤ 70–80 °C | | |
+| Ponte BR1 | 0,67 W → T<sub>j</sub> ≈ 55 °C | | |
 | R5 / R6 (grampo, 3 W em pé) | ≈ 1,0 W cada em regime | | |
 | R15 (RC do diodo, 2 W) | ≤ 0,9 W (264 V); sem escurecer | | |
-| T1 (núcleo / cobre) | ΔT ≈ 24 °C (aceite ΔT ≤ 40 °C) | | |
+| T1 (núcleo / cobre) | ΔT ≈ 19 °C (0,82 W × 22,7 °C/W; aceite ΔT ≤ 40 °C) | | |
 | L2 | ΔT ≤ 25 °C | | |
 | C1, C10–C12 | < 60 °C; C1 frio (> 10 mm de R5/R6) | | |
 | Rendimento em 220 V / 3 A (wattímetro) | esperado 83–84 % (S: 84,5 %; ≈ 83,5 % com núcleo e DCR do L2); meta interna de 85 % não atingida | | |

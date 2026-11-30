@@ -136,10 +136,10 @@
   <ul style="margin-top:4mm" class="small">
     <li>Dissipador <strong>Fischer FK 224 SA 220 1</strong> (18 °C/W), parafusado M3 com pasta térmica, em Q1 e D1 (T<sub>a</sub> = 40 °C)</li>
     <li>Q1: 1,14 W → <strong>T<sub>j</sub> ≈ 67 °C</strong> (111 °C sem dissipador); TO-220FP isolado, sem mica</li>
-    <li>D1 <strong>STPS20150CT</strong> (2 × 10 A em paralelo): 2,04 W → <strong>T<sub>j</sub> ≈ 82 °C</strong> (166 °C sem dissipador); aba = catodo → mica + bucha</li>
-    <li>Os dissipadores de clip de mola não prendem o TO-220FP; ponte GBU4J sem dissipador (0,67 W, 57 °C)</li>
+    <li>D1 <strong>STPS20150CT</strong> (2 × 10 A em paralelo): 2,08 W → <strong>T<sub>j</sub> ≈ 83 °C</strong> (165 °C sem dissipador); aba = catodo → mica + bucha</li>
+    <li>Os dissipadores de clip de mola não prendem o TO-220FP; ponte GBU4J sem dissipador (0,67 W, 55 °C)</li>
     <li>Driver = saída totem-pole do UC3845 (±1 A), R<sub>g</sub> 10 Ω + 1N4148 + 10 kΩ</li>
-    <li>Orçamento: 7,5–8,0 W → <strong>η = 81,7–82,8 %</strong> (hipótese 82 % ✔)</li>
+    <li>Orçamento: 7,4–8,1 W → <strong>η = 81,6–82,9 %</strong> (hipótese 82 % ✔)</li>
   </ul></div>
   <div class="fig"><img src="../06_Relatorio/assets/perdas_semicondutores.png"><div class="cap">Distribuição de perdas em plena carga</div></div></div>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>6 / 17</span></div>
@@ -152,7 +152,7 @@
     <li>R<sub>T</sub> = 6,04 kΩ, C<sub>T</sub> = 2,2 nF → f<sub>sw</sub> = 64,7 kHz (D ≤ 50 %)</li>
     <li>R<sub>sense</sub> = 0,34 Ω (2 × 0,68 Ω/1 W): limite <strong>2,65–3,73 A</strong> (V<sub>th</sub> 0,9–1,1 V + atraso); filtro <strong>1 kΩ / 100 pF</strong> (τ = 100 ns) no pino 3</li>
     <li>Partida 2 × 82 kΩ/1 W, C<sub>VCC</sub> 220 µF; <strong>UC3845BN obrigatório</strong> (I<sub>start</sub> ≤ 0,5 mA)</li>
-    <li>Auxiliar 7 esp. (≈ 17 V), UF4004 + <strong>R13 = 47 Ω</strong>: VCC ≥ 11,6 V a 10 % e 9,4 V a 5 % com I<sub>CC</sub> máx. [C]; 11,3 V a 5 % [S]</li>
+    <li>Auxiliar 7 esp. (≈ 17 V), UF4004 + <strong>R13 = 47 Ω</strong>: VCC ≥ 11,6 V a 10 % e 9,4 V a 5 % com I<sub>CC</sub> máx. [C]; 11,4 V a 5 % [S]</li>
     <li><strong>Hiccup</strong>: no curto o auxiliar cai, VCC desce até o UVLO, o CI desliga e R<sub>start</sub> recarrega → 220 V: 165 ms até o UVLO, 133 ms de recarga, 14,2 ms ligado, ciclo de falha 9,7 % [C]</li>
     <li>Realimentação: TL431 (R<sub>a</sub> 9,53 k / R<sub>b</sub> 2,49 k), <strong>LTV-817M</strong> (400 mil, rank A: CTR 0,8–1,6); VFB aterrado: o opto absorve também ~1 mA do amplificador de erro → <strong>R14 = 1,5 kΩ, R19 = 866 Ω, C8 = 3,3 nF</strong> (I<sub>LED</sub> 8,4 mA disponível × 6,4 mA no CTR mínimo; antes 4,7 k / 2,74 k / 1 nF não regulava em carga leve com CTR mínimo)</li>
     <li>Compensador tipo 2: R<sub>z</sub> = 21,5 kΩ, C<sub>z</sub> = 270 nF (filme MKS2) → f<sub>c</sub> = 0,79 kHz, <strong>MF = 88°</strong>, MG 13 dB; ≥ 86° em 10 % e CTR 0,5–1,6</li>
@@ -164,9 +164,9 @@
 
 <section>
   <h2>7. Simulação LTspice – regime permanente [S]</h2>
-  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/regime_90V_100pct_ciclo.png"><div class="cap">Um ciclo em 90 VAC, plena carga</div></div>
-  <div class="fig"><img src="../06_Relatorio/assets/regime_264V_100pct_comut.png"><div class="cap">Comutação em 264 VAC: dreno com grampo RCD (483 V)</div></div></div>
-  <p style="margin-top:3mm">Modelo comportamental do UC3845 (oscilador, latch 50 %, comparador 1 V, UVLO 8,4/7,6 V, I<sub>start</sub> 0,5 mA), VDMOS do STP13N65M2, TL431/PC817, transformador 30:5:7 com L<sub>lk</sub> e RSE explícitas; 6 ciclos de rede com medição nos 2 últimos; 34 casos (14 de regime, incluindo 5 % de carga, transitórios, curto e verificação de componentes); .raw relidos para as janelas.</p>
+  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/capsl_C01_entrada_90V.png" style="max-height:78mm"><div class="cap">Captura do LTspice, 90 VAC / 3 A: C1 (TP1) com vale de 103 V (cálculo 104 V) e corrente da rede</div></div>
+  <div class="fig"><img src="../06_Relatorio/assets/capsl_C04_Q1_dreno_264V.png" style="max-height:78mm"><div class="cap">Captura do LTspice, 264 VAC / 3 A: dreno com grampo RCD (478 V, 74 % de 650 V) e corrente do primário</div></div></div>
+  <p style="margin-top:3mm">Capturas: modelos dos fabricantes. Lote principal: modelo comportamental do UC3845 (oscilador, latch 50 %, comparador 1 V, UVLO 8,4/7,6 V, I<sub>start</sub> 0,5 mA), VDMOS do STP13N65M2, TL431/PC817, transformador 30:5:7 com L<sub>lk</sub> e RSE explícitas; 6 ciclos de rede com medição nos 2 últimos; 34 casos (14 de regime, incluindo 5 % de carga, transitórios, curto e verificação de componentes); .raw relidos para as janelas.</p>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>8 / 17</span></div>
 </section>
 
@@ -174,28 +174,28 @@
   <h2>8. Teoria [C] × simulação [S] – plena carga</h2>
   <table>
     <tr><th>V<sub>ac</sub> (100 %)</th><th>V<sub>o</sub> (V)</th><th>I<sub>p</sub> C / S (A)</th><th>I<sub>s,pk</sub> C / S (A)</th><th>I<sub>s,rms</sub> C / S (A)</th><th>V<sub>ds</sub> C / S (V)</th><th>η C / S (%)</th></tr>
-    <tr><td>90</td><td>12,06</td><td>2,12 / 2,05 (−3 %)</td><td>12,7 / 13,9 (+9 %)</td><td>5,42 / 4,87 (−10 %)</td><td>261 / 248 (−5 %)</td><td>81,7 / 82,1</td></tr>
-    <tr><td>127</td><td>12,06</td><td>2,12 / 2,06</td><td>12,7 / 13,8</td><td>5,42 / 4,87</td><td>313 / 298</td><td>82,8 / 84,1</td></tr>
-    <tr><td>220</td><td>12,06</td><td>2,12 / 2,06</td><td>12,7 / 13,7</td><td>5,42 / 4,87</td><td>445 / 423</td><td>82,8 / 84,6</td></tr>
-    <tr><td>264</td><td>12,06</td><td>2,12 / 2,06</td><td>12,7 / 13,6</td><td>5,42 / 4,87</td><td>507 / 483 (−5 %)</td><td>82,5 / 84,0</td></tr>
+    <tr><td>90</td><td>12,07</td><td>2,12 / 2,05 (−3 %)</td><td>12,7 / 13,9 (+9 %)</td><td>5,42 / 4,88 (−10 %)</td><td>261 / 248 (−5 %)</td><td>81,6 / 82,0</td></tr>
+    <tr><td>127</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,9</td><td>5,42 / 4,88</td><td>313 / 298</td><td>82,8 / 84,0</td></tr>
+    <tr><td>220</td><td>12,07</td><td>2,12 / 2,07</td><td>12,7 / 13,7</td><td>5,42 / 4,87</td><td>445 / 423</td><td>82,9 / 84,6</td></tr>
+    <tr><td>264</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,6</td><td>5,42 / 4,87</td><td>507 / 483 (−5 %)</td><td>82,4 / 84,0</td></tr>
   </table>
   <ul style="margin-top:4mm" class="small">
-    <li>Regulação de linha e carga &lt; 0,1 % (12,059–12,063 V); ondulação de chaveamento ≤ 5,2 mV e excursão total em ciclos da rede ≤ 11,4 mV (meta 120 mV)</li>
+    <li>Regulação de linha e carga &lt; 0,1 % (12,067–12,079 V de 5 a 100 % de carga); ondulação de chaveamento ≤ 6,8 mV e excursão total em ciclos da rede ≤ 9,9 mV (meta 120 mV)</li>
     <li>I<sub>p</sub> e V<sub>ds</sub> dentro de 5 %; I<sub>s</sub> dentro de 10 % (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>)</li>
-    <li>V<sub>ds</sub> = 483 V (74 % de 650 V) com L<sub>lk</sub> 2 %; 498 V com 3 %; <strong>858 V sem grampo</strong> → snubber obrigatório</li>
-    <li>η = 82,1–84,6 %: na hipótese de cálculo (82 %), <span class="warn">abaixo da meta de 85 %</span>; V<sub>rev</sub> D1 = 86 V (57 % de 150 V)</li>
-    <li>VCC: 16,2–16,3 V a 100 %, 13,5–13,8 V a 10 %, <strong>≥ 11,3 V a 5 %</strong> (UVLO 7,6 V); C1 com −20 % (120 µF): vale 99,6 V, V<sub>o</sub> 12,06 V</li>
+    <li>V<sub>ds</sub> = 483 V (74 % de 650 V) com L<sub>lk</sub> 2 %; 498 V com 3 %; <strong>856 V sem grampo</strong> → snubber obrigatório</li>
+    <li>η = 82,0–84,6 %: na hipótese de cálculo (82 %), <span class="warn">abaixo da meta de 85 %</span>; V<sub>rev</sub> D1 = 86 V (57 % de 150 V)</li>
+    <li>VCC: 16,2–16,4 V a 100 %, 13,9–14,1 V a 10 %, <strong>≥ 12,2 V a 5 %</strong> (11,4 V com I<sub>CC</sub> = 17 mA; UVLO 7,6 V); C1 com −20 % (120 µF): vale 99,5 V, V<sub>o</sub> 12,07 V</li>
   </ul>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>9 / 17</span></div>
 </section>
 
 <section>
   <h2>9. LTspice com os modelos dos fabricantes [S]</h2>
-  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/lt_01_vds_ip_220V.png" style="max-height:62mm"><div class="cap">220 VAC: dreno (TP2), grampo, bulk; corrente do primário</div></div>
-  <div class="fig"><img src="../06_Relatorio/assets/lt_04_diodo_d1_220V.png" style="max-height:62mm"><div class="cap">D1 (modelo ST): MCD e tensão reversa</div></div></div>
+  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/capsl_C05_Q1_dreno_220V.png" style="max-height:66mm"><div class="cap">Captura do LTspice, 220 VAC: dreno (TP2), grampo e corrente do primário (418 V, 2,05 A)</div></div>
+  <div class="fig"><img src="../06_Relatorio/assets/capsl_C10b_D1_secundario_220V.png" style="max-height:66mm"><div class="cap">Captura do LTspice, 220 VAC: D1 (modelo ST) em MCD, tensão reversa de 75 V (50 % de 150 V)</div></div></div>
   <ul style="margin-top:3mm" class="small">
-    <li>Esquemático desenhado a partir da netlist do KiCad (mesmos componentes e TPs); D1 ST, D2/D4/BR1 Vishay, TL431 TI, opto e 1N4148 da biblioteca</li>
-    <li>220 VAC / 3 A: V<sub>o</sub> 12,05 V, V<sub>ds</sub> 418 V, I<sub>s,rms</sub> 4,89 A, η 83,9 % — dentro de 0,5–5 % do lote ajustado; 264 VAC: V<sub>ds</sub> 478 V (74 %)</li>
+    <li>Esquemático desenhado a partir da netlist do KiCad (mesmos componentes e TPs); D1 ST, D2/D4/BR1 Vishay, TL431 TI, opto e 1N4148 da biblioteca; 17 capturas por componente no <code>CADERNO_MEDICOES</code> (seção 5.10 do relatório)</li>
+    <li>220 VAC / 3 A: V<sub>o</sub> 12,05 V, V<sub>ds</sub> 418 V, I<sub>s,rms</sub> 4,89 A, η 84,0 % — dentro de 0,5–5 % do lote ajustado; 264 VAC: V<sub>ds</sub> 478 V (74 %)</li>
     <li>Diferenças vêm dos diodos: C<sub>j</sub> do Schottky (pico curto de I<sub>s</sub>) e recuperação do UF4007 (−5 V no dreno, −11 % no grampo); nenhuma decisão muda</li>
     <li><span class="warn">Limitação</span>: Q1 e UC3845 com os modelos ajustados — os oficiais (ST, TI UCC28C45) não convergem no circuito completo</li>
   </ul>
@@ -204,12 +204,12 @@
 
 <section>
   <h2>10. Partida a frio e degraus de carga [S]</h2>
-  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/partida_90V_rede.png" style="max-height:70mm"><div class="cap">Partida a frio em 90 VAC após a pré-carga (barramento e fase da rede transferidos do cruzamento do UVLO)</div></div>
+  <div class="cols"><div class="fig"><img src="../06_Relatorio/assets/capsl_C16_partida_90V.png" style="max-height:70mm"><div class="cap">Captura do LTspice (modelos dos fabricantes): partida em 90 VAC / 3 A a partir do UVLO: V<sub>o</sub>, VCC e COMP, corrente do primário</div></div>
   <div class="fig"><img src="../06_Relatorio/assets/degrau_90V_rede.png" style="max-height:70mm"><div class="cap">Degraus 50 → 100 % e 100 → 50 % em 90 VAC</div></div></div>
   <ul style="margin-top:3mm" class="small">
     <li>Pré-carga de C1 e C5 descarregados com I<sub>start</sub> máximo (0,5 mA): UVLO em 1,05 s (264 V) e <span class="warn">7,3 s (90 V)</span> — partida lenta em rede baixa; produto pediria partida ativa</li>
-    <li>V<sub>o</sub> ≥ 11,4 V em 5,3 / 4,1 ms, sem sobretensão (máx 12,06 V); VCC mín 8,31 V; I<sub>p</sub> de pico 3,06–3,69 A por &lt; 1 ms, dentro do limite do CI (B ≤ 0,30 T na A<sub>e</sub>, 0,38 T na A<sub>mín</sub>); V<sub>ds</sub> 519 V em 264 V</li>
-    <li>Degraus em 90 e 264 V: −114 mV na subida, +114 mV na descida, sem sair de ±1 %, ±0,5 % em ≤ 4,4 ms; CTR = 0,5: ±200 mV, ±1 % em 4,1 ms, sem oscilação</li>
+    <li>V<sub>o</sub> ≥ 11,4 V em 8,7 / 8,6 ms, sem sobretensão (máx 12,07 V); VCC mín 8,31 V; I<sub>p</sub> de pico 3,06–3,69 A por &lt; 1 ms, dentro do limite do CI (B ≤ 0,30 T na A<sub>e</sub>, 0,38 T na A<sub>mín</sub>); V<sub>ds</sub> 517 V em 264 V</li>
+    <li>Degraus em 90 e 264 V: −108 mV na subida, +108 mV na descida, sem sair de ±1 %, ±0,5 % em ≤ 3,9 ms; CTR = 0,5: ±196 mV, ±1 % em 3,8 ms, sem oscilação</li>
   </ul>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>11 / 17</span></div>
 </section>
@@ -221,12 +221,12 @@
     <tr><th>Janela</th><th>I<sub>p</sub> máx</th><th>I(D1) máx / rms</th><th>V<sub>ds</sub> máx</th><th>VCC mín</th></tr>
     <tr><td>aplicação (2 ms)</td><td>8,2 A</td><td>58 A / 22,6 A</td><td>570 V</td><td>16,3 V</td></tr>
     <tr><td>sustentado</td><td>3,5 A</td><td>26 A / 15,7 A</td><td>434 V</td><td><strong>7,6 V</strong></td></tr>
-    <tr><td>recuperação</td><td>3,5 A</td><td>24 A / 4,5 A</td><td>461 V</td><td>8,2 V</td></tr>
+    <tr><td>recuperação</td><td>3,5 A</td><td>24 A / 4,4 A</td><td>458 V</td><td>8,2 V</td></tr>
   </table>
   <ul style="margin-top:3mm">
     <li>Aplicação: sem reset do núcleo com a saída em zero a corrente sobe por alguns ciclos (modelo linear; o núcleo real satura acima de ≈ 3,8 A e a corrente subiria mais rápido até o corte) — dentro dos limites pulsados (Q1 44 A, D1 I<sub>FSM</sub> 200 A, V<sub>ds</sub> &lt; 600 V)</li>
-    <li>Sustentado: <strong>≈ 231 ms até o UVLO, 127 ms desligado</strong> (cálculo 165 / 133 / 14,2 ms, ciclo de falha 9,7 %)</li>
-    <li>Recuperação: curto removido em 380 ms, o CI religa em 418 ms (próxima tentativa do hiccup) e V<sub>o</sub> volta a 12,06 V, sem sobretensão</li>
+    <li>Sustentado: <strong>≈ 230 ms até o UVLO, 127 ms desligado</strong> (cálculo 165 / 133 / 14,2 ms, ciclo de falha 9,7 %)</li>
+    <li>Recuperação: curto removido em 380 ms, o CI religa em 417 ms (próxima tentativa do hiccup) e V<sub>o</sub> volta a 12,06 V, sem sobretensão</li>
     <li>Revisão A: VCC ficava em 13 V e o curto era sustentado indefinidamente</li>
   </ul></div></div>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>12 / 17</span></div>
@@ -290,9 +290,9 @@
   <h2>16. Conclusões</h2>
   <ul class="small" style="font-size:13pt">
     <li>Projeto completo do Tema II em revisão B1: parecer da revisão A respondido (B) e revisão independente do dimensionamento incorporada (B1); referência elétrica única (cálculo → esquemático → netlist → BOM → guia)</li>
-    <li>Simulação confirma a teoria (I<sub>p</sub> e V<sub>ds</sub> dentro de 5 %), V<sub>o</sub> = 12,06 V, ondulação de poucos mV, V<sub>ds</sub> = 483 V (74 % de 650 V), partida e degraus estáveis, η = 82,1–84,6 %; os modelos dos fabricantes confirmam (diferenças de poucos %)</li>
+    <li>Simulação confirma a teoria (I<sub>p</sub> e V<sub>ds</sub> dentro de 5 %), V<sub>o</sub> = 12,07 V, ondulação de poucos mV, V<sub>ds</sub> = 483 V (74 % de 650 V), partida e degraus estáveis, η = 82,0–84,6 %; os modelos dos fabricantes confirmam (diferenças de poucos %)</li>
     <li>Transformador E-30/15/14 (30/5/7 espiras) com folga de saturação (0,17 T no nominal, ≤ 0,38 T na seção mínima no limite de corrente); diodo de 150 V; dissipadores parafusados com T<sub>j</sub> de 67 °C (Q1) e 82 °C (D1)</li>
-    <li><strong>Curto-circuito protegido</strong>: limite ciclo a ciclo + desligamento por UVLO e hiccup (≈ 231 ms até o UVLO, 127 ms desligado); VCC ≥ 11,3 V mesmo com 5 % de carga</li>
+    <li><strong>Curto-circuito protegido</strong>: limite ciclo a ciclo + desligamento por UVLO e hiccup (≈ 230 ms até o UVLO, 127 ms desligado); VCC ≥ 11,4 V mesmo com 5 % de carga</li>
     <li>Placa de face simples 110 × 100 mm, fabricável no laboratório: 7,5 mm primário–secundário, 7 jumpers, <strong>DRC 0 erros</strong>; custo US$ 43,00 (1 un.) / US$ 24,86 (100 un.)</li>
     <li><strong>Verificação por bloco</strong> (apêndice A do relatório): 55 componentes conferidos contra datasheets, notas de aplicação e normas; corrigidos R14/R19/C8 (corrente do LED do opto); NTC trocado pelo SL10 10003 (17 J; o SL10 10002 só aguentava a partida a frio até ≈ 230 V~), com <em>footprint</em> de passo 7,8 mm; ressalvas de compra: soquete do fusível de 250 V, fixação do FK 224</li>
     <li>Nenhuma medição física ainda — protótipo em montagem com guia, pedido de compra e registro de medições da B1</li>
