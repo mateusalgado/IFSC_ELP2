@@ -30,6 +30,7 @@ CAP.mkdir(exist_ok=True)
 RS = 0.34            # R9 // R10
 N = 6.0              # Np/Ns
 VF_D1 = 0.7          # queda do D1 usada no cálculo
+R15 = 15.0           # resistor do amortecedor do D1
 T_ATRASO = 250e-9    # atraso do comparador de corrente (150 ns típ.) + filtro R11·C3 (100 ns)
 
 
@@ -175,6 +176,8 @@ def mede(nome):
     r["eta"] = r["po"] / r["pin"]
     r["pmos"] = media((g["v(drain)"] - g["v(sw)"]) * g["ix(q1:drain)"], t)
     r["pd1"] = abs(media(vd1 * g["ix(d1:2)"], t))
+    # corrente do ramo R15–C9 pelo nó do anodo: o que sai do secundário e não entra nos dois anodos do D1
+    r["p_r15"] = R15 * media((g["ix(t1:s2)"] + g["ix(d1:1)"] + g["ix(d1:3)"]) ** 2, t)
     r["pgrampo"] = media((g["v(d2_k)"] - g["v(bulk)"]) * -(g["i(r5)"] + g["i(r6)"]), t)
     r["pgrampo"] = abs(r["pgrampo"])
     r["prs"] = RS * rms(g["ix(q1:source)"], t) ** 2
@@ -351,7 +354,8 @@ def vistas(M):
              ("Corrente de pico do secundário", n(m["is_pk"], 1, "A") + " (" + n(m["is_apos_1us"], 1, "A") + " após 1 µs)", n(f["Is_pk"], 1, "A"), "ponteira de corrente"),
              ("Corrente eficaz do secundário", n(m["is_rms"], 2, "A"), n(f["Is_rms"], 2, "A"), "ponteira de corrente"),
              ("Tempo de desmagnetização", n(m["t_desmag_us"], 2, "µs") + " (D2 = " + n(m["D2"], 2) + ")", n(f["D2"] / fsw * 1e6, 2, "µs"), "TP2"),
-             ("Perda no D1", n(m["pd1"], 2, "W"), n(o["diodo"], 2, "W"), "temperatura do dissipador")])
+             ("Perda no D1", n(m["pd1"], 2, "W"), n(o["diodo"], 2, "W"), "temperatura do dissipador"),
+             ("Perda no R15 (amortecedor)", n(m["p_r15"], 2, "W"), n(o["RC_diodo"], 2, "W") + " (C·V²·fs, limite superior)", "temperatura do corpo do R15")])
     # 7) saída: C10–C12, L2, C13
     vo = m220["vo_avg"]
     add("C11_saida_ondulacao_220V.png", "220V_100pct", "Saída a 220 V~, 3 A: ondulação em C10–C12, na saída depois de L2/C13 (TP10) e corrente nos capacitores", "C10–C12, L2, C13",

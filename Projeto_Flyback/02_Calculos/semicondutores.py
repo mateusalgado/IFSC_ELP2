@@ -150,13 +150,14 @@ def main():
         pponte = 4 * (PONTE["v0"] * e["i_diode_avg"] + PONTE["rd"] * e["i_diode_rms"] ** 2)
         ptr = tr["P_nuc"] + tr["Rp"] * p["Ip_rms"] ** 2 + tr["Rs"] * p["Is_rms"] ** 2
         psn = sn["P_2pct"] * (p["Ip"] / fb["Ip_max"]) ** 2
+        prc = sn["rc_diodo"]["C"] * p["Vd_rev_max"] ** 2 * FS      # R15: energia de C9 a cada ciclo, C·V²·fs (mesma conta da memória 8)
         prs = p["Ip_rms"] ** 2 * uc["sense"]["RS"]
         pst = e["vbulk_max"] ** 2 / uc["partida"]["R_start"]
         pcap = sd["ESR1"] * p["Ic_rms"] ** 2
         pntc = e["i_rms_in"] ** 2 * 1.0
         pl = IO ** 2 * 0.01
         pci = 15e-3 * 15.0
-        itens = dict(MOSFET=pm, diodo=pd, ponte=pponte, transformador=ptr, snubber=psn, Rsense=prs, startup=pst, capacitores_saida=pcap, NTC=pntc, indutor_LC=pl, UC3845=pci)
+        itens = dict(MOSFET=pm, diodo=pd, ponte=pponte, transformador=ptr, snubber=psn, RC_diodo=prc, Rsense=prs, startup=pst, capacitores_saida=pcap, NTC=pntc, indutor_LC=pl, UC3845=pci)
         tot = sum(itens.values())
         return itens, tot, PO / (PO + tot)
     rows = []; bud = {}
@@ -190,7 +191,8 @@ def main():
     b = bud["90V"]["itens"]; b2 = bud["220V"]["itens"]
     x = np.arange(len(b)); w = 0.38
     ax[1].bar(x - w / 2, list(b.values()), w, label="90 VAC"); ax[1].bar(x + w / 2, list(b2.values()), w, label="220 VAC")
-    ax[1].set_xticks(x); ax[1].set_xticklabels(list(b.keys()), rotation=45, ha="right"); ax[1].set_ylabel("W"); ax[1].set_title("Orçamento de perdas (plena carga)"); ax[1].legend(); ax[1].grid(alpha=.3, axis="y")
+    rot = dict(snubber="grampo RCD", RC_diodo="R15 (RC de D1)", Rsense="R sense", startup="partida", transformador="trafo", capacitores_saida="cap. saída", indutor_LC="L2")   # mesmos nomes da tabela 16
+    ax[1].set_xticks(x); ax[1].set_xticklabels([rot.get(k, k) for k in b], rotation=45, ha="right"); ax[1].set_ylabel("W"); ax[1].set_title("Orçamento de perdas (plena carga)"); ax[1].legend(); ax[1].grid(alpha=.3, axis="y")
     fig.tight_layout(); fig.savefig(ASSETS / "perdas_semicondutores.png", dpi=150)
     print("\nFigura: assets/perdas_semicondutores.png")
 

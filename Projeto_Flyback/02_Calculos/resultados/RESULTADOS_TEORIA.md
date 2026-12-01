@@ -200,7 +200,7 @@ Lp = 299 µH, Ip = 2.12 A, Vr = 76.2 V, Vbulk máx = 370 V, fs = 65 kHz, Vc = 1.
 
 ## RC de amortecimento no diodo de saída
 
-- Llk refletida ao secundário ≈ 166 nH ; Cj ≈ 800 pF → f ring ≈ 13.8 MHz ; R = √(L/C) ≈ 14.4 Ω → **15 Ω** ; C ≈ 3·Cj → **2.2 nF / 250 V** (a simulação dá até 91 V no diodo, abaixo dos 250 V do C9) ; P ≈ C·V²·fs = 0.85 W (≤ 0,9 W em 264 V~) → resistor **2 W** (R15, PR02)
+- Llk refletida ao secundário ≈ 166 nH ; Cj ≈ 800 pF → f ring ≈ 13.8 MHz ; R = √(L/C) ≈ 14.4 Ω → **15 Ω** ; C ≈ 3·Cj → **2.2 nF / 250 V** (a simulação dá até 89 V no diodo, abaixo dos 250 V do C9) ; P ≈ C·V²·fs = 0.77 W em 264 V~ → resistor **2 W** (R15, PR02)
 
 Figura: assets/snubber_compromisso.png
 
@@ -314,14 +314,14 @@ Figura: assets/snubber_compromisso.png
 
 ## Orçamento de perdas e rendimento estimado (plena carga)
 
-| Vac | MOSFET | diodo | ponte | transformador | snubber | Rsense | startup | capacitores_saida | NTC | indutor_LC | UC3845 | total (W) | η (%) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 90 | 0,98 | 2,08 | 0,67 | 0,81 | 2,02 | 0,20 | 0,09 | 0,13 | 0,80 | 0,09 | 0,22 | 8,10 | 81,6 |
-| 127 | 0,90 | 2,08 | 0,45 | 0,77 | 2,02 | 0,13 | 0,19 | 0,13 | 0,49 | 0,09 | 0,22 | 7,47 | 82,8 |
-| 220 | 1,03 | 2,08 | 0,24 | 0,74 | 2,02 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 7,44 | 82,9 |
-| 264 | 1,14 | 2,08 | 0,20 | 0,73 | 2,02 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 7,69 | 82,4 |
+| Vac | MOSFET | diodo | ponte | transformador | snubber | RC_diodo | Rsense | startup | capacitores_saida | NTC | indutor_LC | UC3845 | total (W) | η (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 90 | 0,98 | 2,08 | 0,67 | 0,81 | 2,02 | 0,15 | 0,20 | 0,09 | 0,13 | 0,80 | 0,09 | 0,22 | 8,25 | 81,4 |
+| 127 | 0,90 | 2,08 | 0,45 | 0,77 | 2,02 | 0,24 | 0,13 | 0,19 | 0,13 | 0,49 | 0,09 | 0,22 | 7,72 | 82,3 |
+| 220 | 1,03 | 2,08 | 0,24 | 0,74 | 2,02 | 0,57 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 8,01 | 81,8 |
+| 264 | 1,14 | 2,08 | 0,20 | 0,73 | 2,02 | 0,77 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 8,47 | 81,0 |
 
-Hipótese de projeto η = 82 % → estimativa 81.6–82.9 % : consistente
+Hipótese de projeto η = 82 % → estimativa 81.0–82.3 % : consistente
 
 Figura: assets/perdas_semicondutores.png
 

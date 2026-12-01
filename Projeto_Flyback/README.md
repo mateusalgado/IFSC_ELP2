@@ -25,7 +25,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 
 ## Resultados em uma linha
 
-12 V / 3 A, 90–264 VAC, 65 kHz, MCD; **STF13N65M2 (TO-220FP isolado)** + **STPS20150CT**, ambos em dissipador Fischer FK 224 (T<sub>j</sub> 67 / 83 °C [C]); trafo E-30/15/14 IP12R **30:5:7**, L<sub>p</sub> 299 µH, entreferro 0,46 mm, B = 0,17 T (0,27–0,31 T na A<sub>e</sub> e 0,38 T na seção mínima no limite de corrente de 2,65–3,73 A) [C]; C1 150 µF; V<sub>o</sub> [S] 12,07 V em toda a faixa, ondulação ≤ 6,8 mV (excursão total ≤ 9,9 mV), V<sub>ds</sub> máx 483 V em 264 V (74 % de 650 V; 517 V na partida), η 82,0–84,6 % [S] (81,6–82,9 % [C]), VCC ≥ 12,2 V com 5 % de carga (11,4 V com I<sub>CC</sub> = 17 mA), MF 88° [C]; partida a frio e degraus (−108 / +108 mV) estáveis; **curto-circuito com desligamento por UVLO e hiccup** (≈ 230 ms até o UVLO, 127 ms desligado em 220 V) [S]; placa de face simples 110 × 100 mm, isolação 6,4 mm + fendas [CAD]; custo US$ 43,25 (1 un.) / 25,01 (100 un.), 59 itens.
+12 V / 3 A, 90–264 VAC, 65 kHz, MCD; **STF13N65M2 (TO-220FP isolado)** + **STPS20150CT**, ambos em dissipador Fischer FK 224 (T<sub>j</sub> 67 / 83 °C [C]); trafo E-30/15/14 IP12R **30:5:7**, L<sub>p</sub> 299 µH, entreferro 0,46 mm, B = 0,17 T (0,27–0,31 T na A<sub>e</sub> e 0,38 T na seção mínima no limite de corrente de 2,65–3,73 A) [C]; C1 150 µF; V<sub>o</sub> [S] 12,07 V em toda a faixa, ondulação ≤ 6,8 mV (excursão total ≤ 9,9 mV), V<sub>ds</sub> máx 483 V em 264 V (74 % de 650 V; 517 V na partida), η 82,0–84,6 % [S] (81,0–82,3 % [C]), VCC ≥ 12,2 V com 5 % de carga (11,4 V com I<sub>CC</sub> = 17 mA), MF 88° [C]; partida a frio e degraus (−108 / +108 mV) estáveis; **curto-circuito com desligamento por UVLO e hiccup** (≈ 230 ms até o UVLO, 127 ms desligado em 220 V) [S]; placa de face simples 110 × 100 mm, isolação 6,4 mm + fendas [CAD]; custo US$ 43,25 (1 un.) / 25,01 (100 un.), 59 itens.
 
 ## O que mudou da B para a B1 (23/11/2026, revisão do dimensionamento)
 
@@ -38,7 +38,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 | UC3845 | R11 330 Ω (τ = 33 ns); R13 100 Ω; UC3845 genérico | R11 **1 kΩ** (τ = 100 ns); R13 **47 Ω** (VCC ≥ 11,3 V a 5 %, N<sub>aux</sub>/N<sub>s</sub> = 7/5); **UC3845BN obrigatório** |
 | Opto, fusível, capacitores | PC817X2NSZ9F; 5 × 20 em clipes Keystone; CX2 passo 15 mm; C14 X7R | **LTV-817M** (400 mil); **TR5 T2A em soquete Littelfuse 560**; CX2 B32921 (10 mm); C14 filme MKS2; CY1 Y1 2,2 nF (K) de BULK ao retorno do secundário; MLCC de passo 5 mm |
 | Placa | 2 camadas FR-4 140 × 90 mm, máscara, malhas PGND/SGND, vias, laços JP1/JP2 | **face simples**, fenolite FR-2 1,6 mm, 110 × 100 mm, sem máscara (estanhar ou envernizar), ilhas ≥ 2 mm, sem malha de terra na potência, jumpers de fio W, fendas de 1,2 mm sob Y1 + T1 e sob o opto |
-| Custo | US$ 42,73 / 22,37 | US$ 43,00 / 24,86 |
+| Custo | US$ 42,73 / 22,37 | US$ 43,25 / 25,01 |
 
 ## O que mudou da A para a B (parecer técnico; histórico)
 
@@ -69,7 +69,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 | Componentes associados ao CI | ✔ (B1: R11 1 kΩ, R13 47 Ω, UC3845BN) | `uc3845.py`, `compensador.py` |
 | Escolha do driver | ✔ | saída totem-pole do UC3845 |
 | Transistor: perdas e dissipador | ✔ (B1: Fischer FK 224) | `semicondutores.py` |
-| Lista de materiais com part number e custo (com PCI) | ✔ (B1: 59 itens, US$ 43,00 / 24,86) | `05_BOM_Custo` |
+| Lista de materiais com part number e custo (com PCI) | ✔ (B1: 59 itens, US$ 43,25 / 25,01) | `05_BOM_Custo` |
 | Layout da PCI (potência + comando) | **em finalização (B1, face simples)** — jumpers e Gerbers B1 a regenerar | `04_KiCad` |
 | Relatório nas 6 seções | ✔ (atualização para B1 em andamento) | `06_Relatorio` |
 | Apresentação | ✔ (B1) | `07_Apresentacao` |

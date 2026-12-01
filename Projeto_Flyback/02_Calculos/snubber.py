@@ -75,13 +75,14 @@ def main():
     Cj = 400e-12           # STPS20150CT, ~400 pF @ 10 V por perna x2 -> estimativa
     Llk_sec = 0.02 * Lp / tr["n_real"] ** 2
     f_ring = 1 / (2 * math.pi * math.sqrt(Llk_sec * 2 * Cj))
-    Rd = math.sqrt(Llk_sec / (2 * Cj)); Cd = 3 * 2 * Cj
-    Pd = Cd * (VO + Vb_max / tr["n_real"]) ** 2 * FS
+    Rd = math.sqrt(Llk_sec / (2 * Cj)); Cd = 3 * 2 * Cj      # 3·Cj = 2,4 nF -> adotado 2,2 nF (C9)
+    C9 = 2.2e-9
+    Pd = C9 * fb["Vd_rev_max"] ** 2 * FS                    # com o C9 adotado e o Vd_rev do flyback.py (um valor só no projeto)
     print(f"\n## RC de amortecimento no diodo de saída\n")
-    print(f"- Llk refletida ao secundário ≈ {Llk_sec*1e9:.0f} nH ; Cj ≈ {2*Cj*1e12:.0f} pF → f ring ≈ {f_ring/1e6:.1f} MHz ; R = √(L/C) ≈ {Rd:.1f} Ω → **{e24(Rd):.0f} Ω** ; C ≈ 3·Cj → **{2.2e-9*1e9:.1f} nF / 250 V** (a simulação dá até 91 V no diodo, abaixo dos 250 V do C9) ; P ≈ C·V²·fs = {Pd:.2f} W (≤ 0,9 W em 264 V~) → resistor **2 W** (R15, PR02)")
+    print(f"- Llk refletida ao secundário ≈ {Llk_sec*1e9:.0f} nH ; Cj ≈ {2*Cj*1e12:.0f} pF → f ring ≈ {f_ring/1e6:.1f} MHz ; R = √(L/C) ≈ {Rd:.1f} Ω → **{e24(Rd):.0f} Ω** ; C ≈ 3·Cj → **{2.2e-9*1e9:.1f} nF / 250 V** (a simulação dá até 89 V no diodo, abaixo dos 250 V do C9) ; P ≈ C·V²·fs = {Pd:.2f} W em 264 V~ → resistor **2 W** (R15, PR02)")
 
     save("snubber", dict(K_CLAMP=K_CLAMP, R=R, C=C, Vc_2pct=vc2, Vc_3pct=vc3, P_2pct=P2, P_3pct=P3, Vds_max_3pct=Vb_max + vc3, i_lim_max=i_lim_max, P_lim=P_lim,
-                         diodo="UF4007", tabela=res, rc_diodo=dict(R=e24(Rd), C=2.2e-9, P=Pd),
+                         diodo="UF4007", tabela=res, rc_diodo=dict(R=e24(Rd), C=C9, P=Pd),
                          componentes=[
                              dict(ref="R5,R6", valor=f"{2*R/1e3:.0f} kΩ 3 W", descricao="resistor do grampo RCD (2 em paralelo)", pn="Vishay PR03", qtd=2),
                              dict(ref="C2", valor=f"{C*1e9:.0f} nF 630 V", descricao="capacitor de filme do grampo RCD, passo 15 mm", pn="TDK/EPCOS B32642B6223J", qtd=1),

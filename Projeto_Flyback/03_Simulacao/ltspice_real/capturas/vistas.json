@@ -512,6 +512,12 @@
     "sim": "2,06 W",
     "teoria": "2,08 W",
     "onde": "temperatura do dissipador"
+   },
+   {
+    "grandeza": "Perda no R15 (amortecedor)",
+    "sim": "0,59 W",
+    "teoria": "0,77 W (C·V²·fs, limite superior)",
+    "onde": "temperatura do corpo do R15"
    }
   ],
   "faixa": [
@@ -520,7 +526,8 @@
    "Corrente de pico do secundário:  simulação 15,8 A (10,7 A após 1 µs)   |   teoria 12,7 A",
    "Corrente eficaz do secundário:  simulação 4,89 A   |   teoria 5,42 A",
    "Tempo de desmagnetização:  simulação 7,93 µs (D2 = 0,51)   |   teoria 8,38 µs",
-   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W"
+   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W",
+   "Perda no R15 (amortecedor):  simulação 0,59 W   |   teoria 0,77 W (C·V²·fs, limite superior)"
   ]
  },
  {
@@ -570,6 +577,12 @@
     "sim": "2,06 W",
     "teoria": "2,08 W",
     "onde": "temperatura do dissipador"
+   },
+   {
+    "grandeza": "Perda no R15 (amortecedor)",
+    "sim": "0,42 W",
+    "teoria": "0,57 W (C·V²·fs, limite superior)",
+    "onde": "temperatura do corpo do R15"
    }
   ],
   "faixa": [
@@ -578,7 +591,8 @@
    "Corrente de pico do secundário:  simulação 16,0 A (11,1 A após 1 µs)   |   teoria 12,7 A",
    "Corrente eficaz do secundário:  simulação 4,89 A   |   teoria 5,42 A",
    "Tempo de desmagnetização:  simulação 7,93 µs (D2 = 0,51)   |   teoria 8,38 µs",
-   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W"
+   "Perda no D1:  simulação 2,06 W   |   teoria 2,08 W",
+   "Perda no R15 (amortecedor):  simulação 0,42 W   |   teoria 0,57 W (C·V²·fs, limite superior)"
   ]
  },
  {
@@ -766,7 +780,7 @@
    {
     "grandeza": "Rendimento",
     "sim": "84,0 %",
-    "teoria": "82,9 %",
+    "teoria": "81,8 %",
     "onde": "wattímetro"
    }
   ],
@@ -775,7 +789,7 @@
    "Excursão de Vo no ciclo da rede:  simulação 4,2 mV   |   teoria limite 120 mV",
    "Potência de entrada:  simulação 43,2 W   |   teoria 44,7 W",
    "Potência de saída:  simulação 36,3 W   |   teoria 36,0 W",
-   "Rendimento:  simulação 84,0 %   |   teoria 82,9 %"
+   "Rendimento:  simulação 84,0 %   |   teoria 81,8 %"
   ]
  },
  {

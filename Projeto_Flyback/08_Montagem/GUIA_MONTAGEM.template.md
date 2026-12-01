@@ -13,7 +13,7 @@ Este guia serve para a decisão **montar ou não montar** (Possibilidade II do e
 
 | Critério | Possibilidade I (só projeto + Tarefa Extra) | Possibilidade II (protótipo) |
 |---|---|---|
-| Custo | zero | BOM B1 ≈ **US$ 43,00 por fonte** com a PCI rateada em 5 placas (≈ R$ 237); saída de caixa para 1 exemplar comprando o lote mínimo de 5 placas ≈ US$ 63 (43,00 − 5,00 + 25) antes de fretes, impostos e mínimos, ou menos se a placa de face simples for corroída no laboratório; com sobressalentes, ver `PEDIDO_COMPRA.md`; detalhes em `05_BOM_Custo/custo.md` |
+| Custo | zero | BOM B1 ≈ **US$ 43,25 por fonte** com a PCI rateada em 5 placas (≈ R$ 238); saída de caixa para 1 exemplar comprando o lote mínimo de 5 placas ≈ US$ 63 (43,25 − 5,00 + 25) antes de fretes, impostos e mínimos, ou menos se a placa de face simples for corroída no laboratório; com sobressalentes, ver `PEDIDO_COMPRA.md`; detalhes em `05_BOM_Custo/custo.md` |
 | Prazo | relatório pronto | compra (2–4 semanas importado; 1 semana lojas BR) + PCI de face simples (1 dia se corroída no laboratório) + enrolar o trafo (2–3 h) + montagem com jumpers (4 h) + ensaios (4 h) — apresentação em **21/12/2026** |
 | Bancada necessária | nenhuma | transformador isolador, variac, osciloscópio com sonda diferencial, multímetro CAT II, wattímetro de potência ativa (ou V·I com sonda de corrente), carga eletrônica ou resistores 4 Ω/40 W e 8 Ω/20 W, medidor LCR (L<sub>p</sub> e L<sub>lk</sub>), termômetro IR ou termopar |
 | Risco técnico | — | enrolamento do transformador (L<sub>p</sub>, L<sub>lk</sub> e isolação), disponibilidade do STF13N65M2 e do STPS20150CT (substitutos listados), ajuste do entreferro, qualidade da corrosão (ilhas e fendas) |
@@ -33,7 +33,7 @@ Lista completa com part numbers e preços de referência em `05_BOM_Custo/BOM.xl
 | HS1, HS2 | clip de mola Aavid 574502B (24 °C/W) | **Fischer FK 224 SA 220 1 (18 °C/W), parafusado M3 + pasta térmica** | o clip de mola não prende o TO-220FP. **Conferir na peça:** o catálogo Fischer (pág. C 11) também classifica o FK 224 como de encaixe por lingueta, sem furo M3 desenhado, nas variantes “220 1” e “220 2”; se a lingueta não prender o TO-220FP, fixar com parafuso M3 + porca pelo furo do encapsulamento (furar a chapa) |
 | ISO2 | — | **mica + bucha para D1** | a aba do D1 é o catodo (+12 V) |
 | R5, R6 | 18 kΩ / 2 W | **18 kΩ / 3 W, em pé, corpo 2 mm acima da placa** | no limite de corrente o grampo dissipa 3 W por resistor |
-| R15 | 15 Ω / 1/2 W | **15 Ω / 2 W** | P = C·V²·f<sub>s</sub> ≤ 0,9 W (264 V~) |
+| R15 | 15 Ω / 1/2 W | **15 Ω / 2 W** | P = C·V²·f<sub>s</sub> = 0,77 W em 264 V~ (simulado 0,59 W) |
 | C9 | 2,2 nF / 100 V | **2,2 nF / 250 V** (filme PP) | mesma razão do D1 |
 | R11, C3 | 330 Ω / 100 pF (τ = 33 ns) | **1 kΩ / 100 pF (τ = 100 ns)** | filtra melhor o pico de borda no ISENSE |
 | R13 | 100 Ω | **47 Ω** | VCC ≥ 12,2 V com 5 % de carga (simulado); o hiccup no curto continua garantido |
@@ -159,7 +159,7 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 | I<sub>p</sub> (90 V, 3 A) | TP3 ÷ 0,34 Ω | 2,12 A | {{ip_90}} A | ≤ 2,5 A |
 | V<sub>ds</sub> máx (264 V, 3 A) | dreno (diferencial) | 504 V (523 V com L<sub>lk</sub> 3 %) | {{vds_264}} V ({{vds_llk3}} V com L<sub>lk</sub> 3 %) | **≤ 520 V** (80 % de 650 V); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
 | V<sub>rev</sub> máx em D1 | D1 (K–A) | 75 V | {{vd_264}} V | ≤ 120 V (80 % de 150 V) |
-| Rendimento em plena carga (potência ativa) | wattímetro ou v(t)·i(t) | {{eta_c}} % ({{eta_c220}} % em 220 V) | {{eta_s}} % ({{eta_220}} % em 220 V; ≈ 83,5 % somando as perdas do núcleo e da DCR real do L2) | esperado 83–84 % em 220 V; ≥ 82 % (hipótese de cálculo). Registrar a meta interna de 85 % como **não atingida** |
+| Rendimento em plena carga (potência ativa) | wattímetro ou v(t)·i(t) | {{eta_c}} % ({{eta_c220}} % em 220 V) | {{eta_s}} % ({{eta_220}} % em 220 V; ≈ 83,5 % somando as perdas do núcleo e da DCR real do L2) | esperado 83–84 % em 220 V; ≥ {{eta_c220}} % (orçamento de perdas). Registrar a meta interna de 85 % como **não atingida** |
 | VCC a 100 % | TP5 | 14,4–14,9 V | {{vcc_100}} V | 12–18 V |
 | VCC a 10 % / 5 % de carga (90 e 264 V) | TP5 | {{vcc10_c}} V / {{vcc5_c}} V (I<sub>CC</sub> máx. / típ.) | {{vcc_10}} V / ≥ {{vcc_5}} V (I<sub>CC</sub> 11 mA); ≥ {{vcc5_icc17}} V com I<sub>CC</sub> = 17 mA | **> 9 V**, sem hiccup (o UVLO desliga em até 8,2 V). Se ficar abaixo: **R13 de 47 Ω para 33 Ω** e repetir o ensaio de curto (o hiccup precisa continuar) |
 | Pico de borda no CS em carga leve (264 V, 10 % e 5 %) | TP8 (pino 3, após o filtro) | τ = 100 ns | pico ≤ {{cs_pico}} V após o filtro; nível de corte {{vth10}} V (10 %) e {{vth5}} V (5 %) | pico abaixo do nível de corte, sem pulsos truncados nem funcionamento errático. Se houver: **C3 de 100 pF para 220 pF** (τ = 220 ns < t<sub>on,mín</sub>/2 ≈ 260 ns) |

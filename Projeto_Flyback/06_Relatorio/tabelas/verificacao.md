@@ -416,7 +416,7 @@ D1 conduz a corrente do secundário durante a desmagnetização; R15–C9 amorte
 - **Cálculo:**
   - Projeto original: C<sub>j</sub> ≈ 800 pF (2 × 400 pF, medido a baixa tensão) → R = √(L<sub>lk,s</sub>/C<sub>j</sub>) = √(166 n/800 p) = 14 Ω → 15 Ω ; C ≈ 3·C<sub>j</sub> → 2,2 nF
   - Com a curva do datasheet, C<sub>j</sub> a ~75 V ≈ 2 × 70 pF = 140 pF (mais a capacitância do enrolamento): o R ótimo seria √(166 n/140 p) ≈ 34 Ω. O RC adotado é mais capacitivo que o necessário (perde mais), mas amortece: o pico simulado no D1 fica 14 V acima do valor sem oscilação
-  - P<sub>R</sub> ≈ C·V²·f<sub>s</sub> = 2,2 n·87²·65,0 k = 1,09 W ≤ 2 W
+  - P<sub>R</sub> ≈ C·V<sub>D,rev</sub>²·f<sub>s</sub> = 2,2 n·73,6²·65 k = 0,77 W em 264 V~ (simulado: 0,59 W) ≤ 2 W. Entra no orçamento de perdas
   - V<sub>C9</sub> ≤ 87 V ≤ 250 V
 - **Critério e referência:** [31][30]
 - **Situação:** ✓ atende.

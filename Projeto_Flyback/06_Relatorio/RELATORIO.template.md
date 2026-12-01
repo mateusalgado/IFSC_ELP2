@@ -280,7 +280,7 @@ Cada etapa lê os resultados da anterior, então relatório, esquemático, lista
 | Hipótese | Valor | Justificativa |
 |---|---|---|
 | Frequência nas contas | f<sub>s</sub> = 65 kHz (nominal) | todas as contas usam 65 kHz. O oscilador montado (R<sub>T</sub> = {{rt}} kΩ, C<sub>T</sub> = {{ct}} nF) dá {{fsw}} kHz, 0,4 % abaixo (seção 4.9) |
-| Rendimento, η | 0,82 | conservador para 36 W com grampo RCD. Em plena carga, de 90 a 264 V~, o orçamento de perdas dá {{eta_calc_min}}–{{eta_calc_max}} % [C] e a simulação {{eta_min}}–{{eta_max}} % [S] |
+| Rendimento, η | 0,82 | valor típico para 36 W com grampo RCD. Em plena carga, de 90 a 264 V~, o orçamento de perdas dá {{eta_calc_min}}–{{eta_calc_max}} % [C] e a simulação {{eta_min}}–{{eta_max}} % [S]. Um ponto a menos no rendimento muda I<sub>p</sub> em 0,6 % |
 | Razão cíclica máxima, D<sub>máx</sub> | 0,43 | no vale V<sub>b,mín</sub>, abaixo dos 0,5 do UC3845, com folga para o atraso do comparador |
 | Vale do *bulk* para o projeto, V<sub>b,mín</sub> | {{vb_proj}} V | hipótese conservadora. Com o capacitor escolhido, o vale em 90 V~ / 50 Hz e plena carga é {{vb_min}} V [C] |
 | Densidade de fluxo, B<sub>máx</sub> | {{b_max}} T | no limite de corrente, B na A<sub>e</sub> chega a {{b_lim_typ}} T com o limite típico mais o atraso ({{i_lim_typ_d}} A) e a {{b_lim_max}} T com o limite máximo ({{i_lim_max}} A). Com {{i_lim_max}} A, na seção mínima chega a {{b_lim_amin}} T, abaixo de B<sub>sat</sub> ≈ {{b_sat}} T a 100 °C (seção 4.4) |
@@ -744,9 +744,11 @@ $$L_{lk,s}=\frac{0{,}02\,L_p}{n^2}=\frac{0{,}02\times {{lp_real}}\cdot 10^{-6}}{
 
 $$R=\sqrt{\frac{L_{lk,s}}{C_j}}=\sqrt{\frac{ {{llk_sec}}\cdot 10^{-9}}{800\cdot 10^{-12}}}={{r_damp}}\ \Omega\ \Rightarrow\ R_{15}=\mathbf{ {{rc_r}} }\ \Omega$$
 
-C ≈ 3·C<sub>j</sub> → **C9 = {{rc_c}} nF / 250 V, filme PP**. O resistor dissipa a energia de C9 a cada ciclo, em 264 V~:
+C ≈ 3·C<sub>j</sub> → **C9 = {{rc_c}} nF / 250 V, filme PP**. O resistor dissipa a energia de C9 a cada ciclo. Em 264 V~:
 
 $$P_{RC}\approx C\,V_{D,\text{rev}}^2\,f_s={{rc_c}}\cdot 10^{-9}\times {{novo2_vd_rev1}}^2\times 65\,000\approx\mathbf{ {{novo2_rc_p264}} }\ \text{W}\ \Rightarrow\ R_{15}\ \text{de 2 W}$$
+
+A mesma conta dá {{rc_p90}} W em 90 V~ e {{rc_p220}} W em 220 V~. A simulação com os modelos dos fabricantes mede {{rc_s90}} / {{rc_s220}} / {{rc_s264}} W em 90 / 220 / 264 V~ [S]: a conta é um limite superior, porque parte das transições de tensão no diodo é lenta em relação a R15·C9 (33 ns). Essa perda entra no orçamento da tabela 16.
 :::
 
 **Decisão e tecnologia.**
@@ -1031,12 +1033,12 @@ $$T_j=40+{{pon_p}}\times {{pon_rthja}}=\mathbf{ {{pon_tj}} }\ \text{°C}<0{,}8\t
 
 Os dissipadores ficam em pé, posição em que vale o R<sub>θSA</sub> de catálogo (Aula 02, slide 37). Os resistores do grampo (até {{p_lim_r}} W cada em sobrecarga), R15 e o NTC dissipam no próprio corpo e ficam longe dos eletrolíticos (Aula 08, slide 16).
 
-Na tabela 16, o MOSFET usa a perda de 90 V~ nas linhas de 90 e 127 V~ e a de 264 V~ nas de 220 e 264 V~.
+Na tabela 16, a perda do MOSFET é calculada em cada tensão de rede (as de 90 e 264 V~ são as da seção 4.5). A coluna R15 é a perda do amortecedor de D1 (seção 4.7, C·V<sub>D,rev</sub>²·f<sub>s</sub> em cada tensão de rede).
 
 **Tabela 16 – Orçamento de perdas em plena carga (W) e rendimento estimado [C].**
 
-| V<sub>ac</sub> | MOSFET | diodo | ponte | trafo | snubber | R<sub>sense</sub> | partida | cap. saída | NTC | L<sub>LC</sub> | UC3845 | total | η (%) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V<sub>ac</sub> | MOSFET | diodo | ponte | trafo | grampo | R15 | R<sub>sense</sub> | partida | cap. saída | NTC | L<sub>LC</sub> | UC3845 | total | η (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 {{orcamento}}
 
 ![Figura 14 – Distribuição de perdas em plena carga: o diodo de saída e o grampo dominam (semicondutores.py) [C].](assets/perdas_semicondutores.png)
@@ -1337,7 +1339,7 @@ Cada componente de potência e de controle é confrontado com o datasheet pelas 
    - *VCC com I<sub>CC</sub> = 17 mA:* numa rodada com 17 mA desde t = 0, o sobressinal inicial deixou o CI ≈ 40 ms sem pulsos e o VCC chegou ao UVLO (a fonte reinicia sozinha). É artefato da condição inicial, conferido na bancada pelo degrau 100 → 5 % em 90 V~: se o VCC medido ficar abaixo de 9 V, R13 passa de {{r_aux}} Ω para 33 Ω e o curto é ensaiado de novo.
 6. **Rendimento (aceito).**
    - *Problema:* o rendimento simulado em 220 V~ com plena carga (seção 5.3) não inclui as perdas no núcleo nem a resistência real do L2, estimadas em ≈ 0,5 W.
-   - *Número:* η ≈ P<sub>o</sub>/(P<sub>in</sub> + 0,5 W) = {{novo_po_220}}/({{novo_pin_220}} + 0,5) = {{novo_eta_220_corr}} %, coerente com o cálculo em 220 V~ ({{eta_calc_220}} %).
+   - *Número:* η ≈ P<sub>o</sub>/(P<sub>in</sub> + 0,5 W) = {{novo_po_220}}/({{novo_pin_220}} + 0,5) = {{novo_eta_220_corr}} %, acima do cálculo em 220 V~ ({{eta_calc_220}} %), que usa o grampo de projeto (1,8·V<sub>r</sub>) e o limite superior da perda no R15.
    - *Situação:* a meta interna de 85 % não é atingida. O enunciado não fixa rendimento.
 ### 5.10 Capturas do LTspice e medições por componente
 

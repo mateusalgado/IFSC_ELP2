@@ -64,9 +64,9 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Tensão reversa do D1 (V) | 63,2 (sem oscilação) | 73,6 | 74,8 | +1,7 % | 50 % de 150 V |
 | VCC média (V) | 16,88 | 16,33 | 16,13 | −1,3 % |  |
 | VCOMP média (V) | não calculada | 3,21 | 3,22 | +0,4 % |  |
-| Pin (W) | 43,44 | 43,04 | 43,22 | +0,4 % |  |
+| Pin (W) | 44,01 | 43,04 | 43,22 | +0,4 % |  |
 | Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 82,9 | 84,6 | 84,0 | −0,6 p.p. |  |
+| Rendimento (%) | 81,8 | 84,6 | 84,0 | −0,6 p.p. |  |
 | P MOSFET (W) | 1,03 | 0,75 | 0,74 | −2,2 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,35 | 1,20 | −11,2 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
@@ -87,9 +87,9 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Is eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % | a teoria integra o triângulo ideal no vale do bulk |
 | Tensão reversa do D1 (V) | 73,6 (sem oscilação) | 85,9 | 87,3 | +1,6 % | 58 % de 150 V |
 | VCC média (V) | 16,88 | 16,36 | 16,14 | −1,3 % |  |
-| Pin (W) | 43,69 | 43,37 | 43,55 | +0,4 % |  |
+| Pin (W) | 44,47 | 43,37 | 43,55 | +0,4 % |  |
 | Po (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 82,4 | 84,0 | 83,3 | −0,6 p.p. |  |
+| Rendimento (%) | 81,0 | 84,0 | 83,3 | −0,6 p.p. |  |
 | P MOSFET (W) | 1,14 | 0,94 | 0,92 | −2,5 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,3 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,30 | 1,16 | −11,0 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |
@@ -109,9 +109,9 @@ Diferença = (fabricantes − ajustada) / ajustada. T1 E-30/15/14 com Np/Ns/Naux
 | Is eficaz (A) | 5,42 | 4,88 | 4,91 | +0,6 % | a teoria integra o triângulo ideal no vale do bulk |
 | Tensão reversa do D1 (V) | 32,6 (sem oscilação) | 38,4 | 39,5 | +2,9 % | 26 % de 150 V |
 | VCC média (V) | 16,88 | 16,25 | 16,11 | −0,8 % |  |
-| Pin (W) | 44,10 | 44,37 | 44,51 | +0,3 % |  |
+| Pin (W) | 44,25 | 44,37 | 44,51 | +0,3 % |  |
 | Po (W) | 36,00 | 36,40 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 81,6 | 82,0 | 81,6 | −0,5 p.p. |  |
+| Rendimento (%) | 81,4 | 82,0 | 81,6 | −0,5 p.p. |  |
 | P MOSFET (W) | 0,98 | 0,48 | 0,48 | −0,9 % | mesmo modelo do Q1 nas duas simulações |
 | P diodo D1 (W) | 2,08 | 1,97 | 2,06 | +4,5 % | VF do modelo ST |
 | P grampo RCD (W) | 2,02 (Vc fixo) | 1,55 | 1,37 | −11,8 % | o cálculo fixa Vc = 1,8·Vr e Llk = 2 % |

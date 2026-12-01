@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 P = HERE.parent
 R = P / "02_Calculos/resultados"
 J = lambda p: json.load(open(p, encoding="utf-8"))
+_cad = J(P / "03_Simulacao/ltspice_real/medicoes_caderno.json")   # medidas do caderno (perda simulada no R15)
 med = J(P / "03_Simulacao/runs/medidas.json")
 tra = J(P / "03_Simulacao/runs/transitorios.json")
 hic_s = J(P / "03_Simulacao/runs/curto_220V_hiccup.json")
@@ -83,7 +84,7 @@ d = lambda a, b: f"{100 * (b - a) / a:+.1f} %".replace(".", ",")
 analise = (f"A tensão de saída fica entre {f(min(vo), 3)} e {f(max(vo), 3)} V em toda a faixa (regulação de linha e carga < 0,1 %). Em 90 V~ com plena carga, a corrente de pico do primário difere {d(t90['ip_t'], t90['ip_s'])} da teoria "
            f"(limiar efetivo do comparador e atraso do filtro), I<sub>s,pk</sub> {d(t90['ispk_t'], t90['ispk_s'])}, I<sub>s,rms</sub> {d(t90['isrms_t'], t90['isrms_s'])} (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>) "
            f"e V<sub>ds</sub> {d(t264["vds_t"], t264["vds_s"])} em 264 V~ com plena carga (grampo real abaixo de 1,8·V<sub>r</sub>).")
-orc = "\n".join(f"| {k.rstrip('V')} | " + " | ".join(f(v["itens"][i]) for i in ("MOSFET", "diodo", "ponte", "transformador", "snubber", "Rsense", "startup", "capacitores_saida", "NTC", "indutor_LC", "UC3845")) + f" | {f(v['total'])} | {f(100 * v['eta'], 1)} |" for k, v in sm["orcamento"].items())
+orc = "\n".join(f"| {k.rstrip('V')} | " + " | ".join(f(v["itens"][i]) for i in ("MOSFET", "diodo", "ponte", "transformador", "snubber", "RC_diodo", "Rsense", "startup", "capacitores_saida", "NTC", "indutor_LC", "UC3845")) + f" | {f(v['total'])} | {f(100 * v['eta'], 1)} |" for k, v in sm["orcamento"].items())
 hic = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in uc["partida"]["hiccup"])
 start_tab = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} |" for r in uc["partida"]["tabela"]) if isinstance(uc["partida"].get("tabela"), list) and uc["partida"]["tabela"] and isinstance(uc["partida"]["tabela"][0], (list, tuple)) else ""
 mg = cp["margens"]
@@ -442,7 +443,9 @@ val.update({
     "novo3_nfs_aula": f(fb["Ip_calc"] * fb["n"] * _m.sqrt((1 - 0.43) / 3) / 450 / 2.58e-3),
     "novo2_vaux_plato": f(uc["partida"]["V_aux_plato"], 1),
     "novo2_tf_eff1": f(mos["hi"]["tf_eff_ns"], 1), "novo2_vd_rev1": f(fb["Vd_rev_max"], 1),
-    "novo2_rc_p264": f(sn["rc_diodo"]["C"] * fb["Vd_rev_max"] ** 2 * 65e3),
+    "novo2_rc_p264": f(sn["rc_diodo"]["P"]),
+    "rc_p90": f(sm["orcamento"]["90V"]["itens"]["RC_diodo"]), "rc_p220": f(sm["orcamento"]["220V"]["itens"]["RC_diodo"]),
+    "rc_s90": f(_cad["90V_100pct"]["p_r15"]), "rc_s220": f(_cad["220V_100pct"]["p_r15"]), "rc_s264": f(_cad["264V_100pct"]["p_r15"]),
     "novo2_dfs": f(100 * (65e3 - uc["oscilador"]["fsw"]) / 65e3, 1), "novo2_klim": f(uc["sense"]["i_lim_min"] / fb["Ip_max"]),
     "novo2_d2_5": str(uc["partida"]["vcc_carga"][4][2]), "novo2_vcc5_max": str(uc["partida"]["vcc_carga"][4][4]),
 })
@@ -459,6 +462,10 @@ except ImportError:
 import shutil
 for _png in sorted((P / "03_Simulacao/ltspice_real/capturas").glob("C*.png")):
     shutil.copy2(_png, HERE / "assets" / ("cap_" + _png.name))
+# figuras dos scripts de cálculo (02_Calculos/assets) -> assets/ (só as que o relatório já usa), para não ficar cópia antiga
+for _png in sorted((P / "02_Calculos/assets").glob("*.png")):
+    if (HERE / "assets" / _png.name).exists():
+        shutil.copy2(_png, HERE / "assets" / _png.name)
 txt = (HERE / "RELATORIO.template.md").read_text(encoding="utf-8")
 out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(val.get(m.group(1), m.group(0))), txt)
 (HERE / "RELATORIO.md").write_text(out, encoding="utf-8")

@@ -139,7 +139,7 @@
     <li>D1 <strong>STPS20150CT</strong> (2 × 10 A em paralelo): 2,08 W → <strong>T<sub>j</sub> ≈ 83 °C</strong> (165 °C sem dissipador); aba = catodo → mica + bucha</li>
     <li>Os dissipadores de clip de mola não prendem o TO-220FP; ponte GBU4J sem dissipador (0,67 W, 55 °C)</li>
     <li>Driver = saída totem-pole do UC3845 (±1 A), R<sub>g</sub> 10 Ω + 1N4148 + 10 kΩ</li>
-    <li>Orçamento: 7,4–8,1 W → <strong>η = 81,6–82,9 %</strong> (hipótese 82 % ✔)</li>
+    <li>Orçamento: 7,7–8,5 W → <strong>η = 81,0–82,3 %</strong> (hipótese 82 %; simulação 82,0–84,6 %)</li>
   </ul></div>
   <div class="fig"><img src="../06_Relatorio/assets/perdas_semicondutores.png"><div class="cap">Distribuição de perdas em plena carga</div></div></div>
   <div class="foot"><span>Fonte flyback 12 V / 3 A – UC3845 – Rev. B1</span><span>6 / 17</span></div>
@@ -174,10 +174,10 @@
   <h2>8. Teoria [C] × simulação [S] – plena carga</h2>
   <table>
     <tr><th>V<sub>ac</sub> (100 %)</th><th>V<sub>o</sub> (V)</th><th>I<sub>p</sub> C / S (A)</th><th>I<sub>s,pk</sub> C / S (A)</th><th>I<sub>s,rms</sub> C / S (A)</th><th>V<sub>ds</sub> C / S (V)</th><th>η C / S (%)</th></tr>
-    <tr><td>90</td><td>12,07</td><td>2,12 / 2,05 (−3 %)</td><td>12,7 / 13,9 (+9 %)</td><td>5,42 / 4,88 (−10 %)</td><td>261 / 248 (−5 %)</td><td>81,6 / 82,0</td></tr>
-    <tr><td>127</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,9</td><td>5,42 / 4,88</td><td>313 / 298</td><td>82,8 / 84,0</td></tr>
-    <tr><td>220</td><td>12,07</td><td>2,12 / 2,07</td><td>12,7 / 13,7</td><td>5,42 / 4,87</td><td>445 / 423</td><td>82,9 / 84,6</td></tr>
-    <tr><td>264</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,6</td><td>5,42 / 4,87</td><td>507 / 483 (−5 %)</td><td>82,4 / 84,0</td></tr>
+    <tr><td>90</td><td>12,07</td><td>2,12 / 2,05 (−3 %)</td><td>12,7 / 13,9 (+9 %)</td><td>5,42 / 4,88 (−10 %)</td><td>261 / 248 (−5 %)</td><td>81,4 / 82,0</td></tr>
+    <tr><td>127</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,9</td><td>5,42 / 4,88</td><td>313 / 298</td><td>82,3 / 84,0</td></tr>
+    <tr><td>220</td><td>12,07</td><td>2,12 / 2,07</td><td>12,7 / 13,7</td><td>5,42 / 4,87</td><td>445 / 423</td><td>81,8 / 84,6</td></tr>
+    <tr><td>264</td><td>12,07</td><td>2,12 / 2,06</td><td>12,7 / 13,6</td><td>5,42 / 4,87</td><td>507 / 483 (−5 %)</td><td>81,0 / 84,0</td></tr>
   </table>
   <ul style="margin-top:4mm" class="small">
     <li>Regulação de linha e carga &lt; 0,1 % (12,067–12,079 V de 5 a 100 % de carga); ondulação de chaveamento ≤ 6,8 mV e excursão total em ciclos da rede ≤ 9,9 mV (meta 120 mV)</li>
@@ -272,9 +272,9 @@
     <tr><td>PCI face simples (lote de 5 / 100)</td><td>5,00</td><td>1,20</td><td>12</td></tr>
     <tr><td>Potência primária</td><td>4,10</td><td>2,78</td><td>10</td></tr>
     <tr><td>Retificador e bulk</td><td>3,90</td><td>2,55</td><td>9</td></tr>
-    <tr><td>Entrada e proteções</td><td>3,20</td><td>2,08</td><td>8</td></tr>
+    <tr><td>Entrada e proteções</td><td>3,45</td><td>2,23</td><td>8</td></tr>
     <tr><td>Demais (mecânica, comando, realim., snubber)</td><td>7,86</td><td>4,14</td><td>19</td></tr>
-    <tr><td><strong>Total por fonte</strong></td><td><strong>43,00 (R$ 237)</strong></td><td><strong>24,86 (R$ 137)</strong></td><td>100</td></tr>
+    <tr><td><strong>Total por fonte</strong></td><td><strong>43,25 (R$ 238)</strong></td><td><strong>25,01 (R$ 138)</strong></td><td>100</td></tr>
   </table></div>
   <div><ul class="small">
     <li>59 itens com part number, fabricante e código de distribuidor (BOM.xlsx, custo.xlsx)</li>
@@ -293,7 +293,7 @@
     <li>Simulação confirma a teoria (I<sub>p</sub> e V<sub>ds</sub> dentro de 5 %), V<sub>o</sub> = 12,07 V, ondulação de poucos mV, V<sub>ds</sub> = 483 V (74 % de 650 V), partida e degraus estáveis, η = 82,0–84,6 %; os modelos dos fabricantes confirmam (diferenças de poucos %)</li>
     <li>Transformador E-30/15/14 (30/5/7 espiras) com folga de saturação (0,17 T no nominal, ≤ 0,38 T na seção mínima no limite de corrente); diodo de 150 V; dissipadores parafusados com T<sub>j</sub> de 67 °C (Q1) e 82 °C (D1)</li>
     <li><strong>Curto-circuito protegido</strong>: limite ciclo a ciclo + desligamento por UVLO e hiccup (≈ 230 ms até o UVLO, 127 ms desligado); VCC ≥ 11,4 V mesmo com 5 % de carga</li>
-    <li>Placa de face simples 110 × 100 mm, fabricável no laboratório: 7,5 mm primário–secundário, 7 jumpers, <strong>DRC 0 erros</strong>; custo US$ 43,00 (1 un.) / US$ 24,86 (100 un.)</li>
+    <li>Placa de face simples 110 × 100 mm, fabricável no laboratório: 7,5 mm primário–secundário, 7 jumpers, <strong>DRC 0 erros</strong>; custo US$ 43,25 (1 un.) / US$ 25,01 (100 un.)</li>
     <li><strong>Verificação por bloco</strong> (apêndice A do relatório): 55 componentes conferidos contra datasheets, notas de aplicação e normas; corrigidos R14/R19/C8 (corrente do LED do opto); NTC trocado pelo SL10 10003 (17 J; o SL10 10002 só aguentava a partida a frio até ≈ 230 V~), com <em>footprint</em> de passo 7,8 mm; ressalvas de compra: soquete do fusível de 250 V, fixação do FK 224</li>
     <li>Nenhuma medição física ainda — protótipo em montagem com guia, pedido de compra e registro de medições da B1</li>
     <li>Trabalho futuro: medir L<sub>lk</sub> e a saturação do trafo real, emissões conduzidas com LISN, partida mais rápida em 90 V</li>

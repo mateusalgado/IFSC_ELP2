@@ -50,7 +50,7 @@ Orçamento de engenharia em US$: preços herdados da A e provisões B para compo
 | D1 | 1 | Diodo Schottky duplo 150 V / 2x10 A TO-220 | STPS20150CT | STMicroelectronics | Mouser 511-STPS20150CT | 1.10 | 0.700 | Classe 150 V: simulado ≤ 89 V de pico reverso com a oscilação e Llk de 3 % (59 % de 150 V). P = 2,08 W; Tj ≈ 83 °C com o FK 224 e mica + pasta (RθCS = 1,5 °C/W) |
 | HS2 | 1 | Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda | FK 224 SA 220 1 | Fischer Elektronik | Farnell 4621116 / RS 504-0621 | 1.60 | 1.100 | Rev. B1: a aba do D1 é o catodo (+12 V): mica + bucha entre D1 e o dissipador |
 | ISO2 | 1 | Kit isolador TO-220 (mica + bucha) para D1 | 4880G | Aavid/Boyd | Mouser 532-4880G | 0.30 | 0.180 | isola a aba (catodo) do D1 do dissipador |
-| R15 | 1 | Resistor RC do diodo 15 ohm 2 W (em pé) | PR02000201509JR500 | Vishay | Mouser série PR02 | 0.18 | 0.100 | P = C·V²·fs ≤ 0,9 W (264 V~; snubber.py 0,87 W) < 2 W |
+| R15 | 1 | Resistor RC do diodo 15 ohm 2 W (em pé) | PR02000201509JR500 | Vishay | Mouser série PR02 | 0.18 | 0.100 | P = C·V²·fs = 0,77 W em 264 V~ (snubber.py; simulado 0,59 W) < 2 W |
 | C9 | 1 | Capacitor de filme RC do diodo 2,2 nF / 250 V | FKP2F012201D00JSSD | WIMA | Digi-Key 1928-1258-ND | 0.30 | 0.160 | Rev. B1: 250 V (simulado 86-89 V) |
 | C10,C11,C12 | 3 | Capacitor eletrolitico baixo ESR 1000 uF / 25 V | 25ZLH1000MEFC10X23 | Rubycon | Mouser série ZLH | 0.55 | 0.320 |  |
 | L2 | 1 | Indutor do pos-filtro 3,3 uH / 3,6 A | RLB0914-3R3ML | Bourns | Mouser 652-RLB0914-3R3ML | 0.35 | 0.220 | Rev. B1: footprint Ø 9,5 mm passo 5 mm; perda 0,24 W a 3 A (DCR 27 mΩ) |

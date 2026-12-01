@@ -67,7 +67,7 @@ for vac in (90, 127, 220, 264):
 # ---------------- 2. plena carga: perdas e rendimento ----------------
 md = ["| Vac | Vbulk mín C (V) | Vbulk mín S (V) | I in,rms C (A) | I in,rms S (A) | P MOSFET C (W) | P MOSFET S (W) | P diodo C (W) | P diodo S (W) | P snubber C (W) | P snubber S (W) | P ponte C (W) | P ponte S (W) | η C (%) | η S (%) |",
       "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-orc = {int(k.rstrip("V")): dict(ponte=v["itens"]["ponte"], eta=100 * v["eta"]) for k, v in sm["orcamento"].items()}
+orc = {int(k.rstrip("V")): dict(ponte=v["itens"]["ponte"], mosfet=v["itens"]["MOSFET"], eta=100 * v["eta"]) for k, v in sm["orcamento"].items()}
 ent = {}
 for k, v in en["pontos"].items():
     vac = int(k.split("V_")[0])
@@ -78,7 +78,7 @@ for vac in (90, 127, 220, 264):
     if not r:
         continue
     o = orc.get(vac, {}); e = ent.get(vac, {})
-    pm_t = sm["mosfet"]["lo"]["P_total"] if vac <= 127 else sm["mosfet"]["hi"]["P_total"]
+    pm_t = o["mosfet"]            # mesmo valor da tabela 16 (orçamento de perdas), calculado em cada tensão de rede
     md.append(f"| {vac} | {f(r['vb_t'], 1)} | {f(r['vbmin'], 1)} | {f(e['Iin_rms'])} | {f(r['iin'])} | {f(pm_t)} | {f(r['pmos'])} | {f(sm['diodo']['P'])} | {f(r['pdiode'])} | {f(sn['P_2pct'])} | {f(r['psnub'])} | {f(o['ponte'])} | {f(r['pbr'])} | {f(o['eta'], 1)} | {f(r['eta'], 1)} |")
 (OUT / "perdas.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 

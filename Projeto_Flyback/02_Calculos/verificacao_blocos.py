@@ -18,6 +18,7 @@ from params import *
 ROOT = HERE.parent
 SIM = json.loads((ROOT / "03_Simulacao/runs/medidas.json").read_text(encoding="utf-8"))
 SIMR = json.loads((ROOT / "03_Simulacao/ltspice_real/medidas_real.json").read_text(encoding="utf-8"))
+CAD = json.loads((ROOT / "03_Simulacao/ltspice_real/medicoes_caderno.json").read_text(encoding="utf-8"))   # medidas do caderno (inclui a perda no R15)
 ent, fb, tr, sd, sn, uc, cp, em = (load(n) for n in ("entrada", "flyback", "trafo", "saida", "snubber", "uc3845", "compensador", "emi"))
 
 # ------------------------------------------------------------------------------------------------
@@ -523,7 +524,7 @@ def bloco_retificador_saida():
          [f"Projeto original: C<sub>j</sub> ≈ 800 pF (2 × 400 pF, medido a baixa tensão) → R = √(L<sub>lk,s</sub>/C<sub>j</sub>) = √(166 n/800 p) = 14 Ω → 15 Ω ; C ≈ 3·C<sub>j</sub> → 2,2 nF",
           f"Com a curva do datasheet, C<sub>j</sub> a ~75 V ≈ 2 × {DS['d1_cj']*1e12:.0f} pF = {2*DS['d1_cj']*1e12:.0f} pF (mais a capacitância do enrolamento): o R ótimo seria √(166 n/{2*DS['d1_cj']*1e12:.0f} p) ≈ {math.sqrt(166e-9/(2*DS['d1_cj'])):.0f} Ω. "
           f"O RC adotado é mais capacitivo que o necessário (perde mais), mas amortece: o pico simulado no D1 fica {f(-SIMR['264V_100pct']['vd_min'] - fb['Vd_rev_max'], 0)} V acima do valor sem oscilação",
-          f"P<sub>R</sub> ≈ C·V²·f<sub>s</sub> = 2,2 n·{f(-SIMR['264V_100pct']['vd_min'], 0)}²·{f(FSW/1e3, 1)} k = {f(2.2e-9*SIMR['264V_100pct']['vd_min']**2*FSW)} W ≤ 2 W",
+          f"P<sub>R</sub> ≈ C·V<sub>D,rev</sub>²·f<sub>s</sub> = 2,2 n·{f(fb['Vd_rev_max'], 1)}²·65 k = {f(rc['P'])} W em 264 V~ (simulado: {f(CAD['264V_100pct']['p_r15'])} W) ≤ 2 W. Entra no orçamento de perdas",
           f"V<sub>C9</sub> ≤ {f(-SIMR['264V_100pct']['vd_min'], 0)} V ≤ 250 V"],
          f"{R('TODD', 'AN4137')}", OK + ".")
 

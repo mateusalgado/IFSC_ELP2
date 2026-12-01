@@ -151,6 +151,7 @@ Componentes verificados: D1 (150 V), R15, C9.
 | Corrente eficaz do secundário | 5,42 A | 4,89 A | | ponteira de corrente |
 | Tempo de desmagnetização | 8,38 µs | 7,93 µs (D2 = 0,51) | | TP2 |
 | Perda no D1 | 2,08 W | 2,06 W | | temperatura do dissipador |
+| Perda no R15 (amortecedor) | 0,77 W (C·V²·fs, limite superior) | 0,59 W | | temperatura do corpo do R15 |
 
 ## 11. D1 a 220 V~, 3 A: corrente do secundário e tensão sobre o diodo (anodo − catodo)
 
@@ -166,6 +167,7 @@ Componentes verificados: D1 (150 V), R15, C9.
 | Corrente eficaz do secundário | 5,42 A | 4,89 A | | ponteira de corrente |
 | Tempo de desmagnetização | 8,38 µs | 7,93 µs (D2 = 0,51) | | TP2 |
 | Perda no D1 | 2,08 W | 2,06 W | | temperatura do dissipador |
+| Perda no R15 (amortecedor) | 0,57 W (C·V²·fs, limite superior) | 0,42 W | | temperatura do corpo do R15 |
 
 ## 12. Saída a 220 V~, 3 A: ondulação em C10–C12, na saída depois de L2/C13 (TP10) e corrente nos capacitores
 
@@ -220,7 +222,7 @@ Componentes verificados: conjunto.
 | Excursão de Vo no ciclo da rede | limite 120 mV | 4,2 mV | | TP10–TP11 |
 | Potência de entrada | 44,7 W | 43,2 W | | wattímetro |
 | Potência de saída | 36,0 W | 36,3 W | | Vo × Io |
-| Rendimento | 82,9 % | 84,0 % | | wattímetro |
+| Rendimento | 81,8 % | 84,0 % | | wattímetro |
 
 ## 16. Carga leve (5 %, 0,15 A) a 264 V~: dreno, corrente do primário, COMP e VCC
 

@@ -30,7 +30,7 @@ e itens do Enunciado do Projeto Semestral (Tema II, Possibilidade II). O relató
 | Entrada | 90–264 V~ | 50/60 Hz, universal |
 | Saída | 12 V / 3 A | 36 W, isolada |
 | Topologia | Flyback MCD | 65 kHz nominal (64,7 kHz no oscilador), modo corrente de pico |
-| Rendimento em 220 V [S] | 84,6 % | meta 85 %, cálculo 82,9 % |
+| Rendimento em 220 V [S] | 84,6 % | meta 85 %, cálculo 81,8 % |
 | V<sub>ds</sub> máx. em regime, 264 V [S] | 483 V | 74 % de 650 V |
 | Regulação [S] | 12,067–12,079 V | ondulação ≤ 6,8 mV |
 | Curto-circuito [S] | hiccup | UVLO em 230 ms, 127 ms desligado |
@@ -280,7 +280,7 @@ Cada etapa lê os resultados da anterior, então relatório, esquemático, lista
 | Hipótese | Valor | Justificativa |
 |---|---|---|
 | Frequência nas contas | f<sub>s</sub> = 65 kHz (nominal) | todas as contas usam 65 kHz. O oscilador montado (R<sub>T</sub> = 6,04 kΩ, C<sub>T</sub> = 2,2 nF) dá 64,7 kHz, 0,4 % abaixo (seção 4.9) |
-| Rendimento, η | 0,82 | conservador para 36 W com grampo RCD. Em plena carga, de 90 a 264 V~, o orçamento de perdas dá 81,6–82,9 % [C] e a simulação 82,0–84,6 % [S] |
+| Rendimento, η | 0,82 | valor típico para 36 W com grampo RCD. Em plena carga, de 90 a 264 V~, o orçamento de perdas dá 81,0–82,3 % [C] e a simulação 82,0–84,6 % [S]. Um ponto a menos no rendimento muda I<sub>p</sub> em 0,6 % |
 | Razão cíclica máxima, D<sub>máx</sub> | 0,43 | no vale V<sub>b,mín</sub>, abaixo dos 0,5 do UC3845, com folga para o atraso do comparador |
 | Vale do *bulk* para o projeto, V<sub>b,mín</sub> | 94,6 V | hipótese conservadora. Com o capacitor escolhido, o vale em 90 V~ / 50 Hz e plena carga é 104,1 V [C] |
 | Densidade de fluxo, B<sub>máx</sub> | 0,18 T | no limite de corrente, B na A<sub>e</sub> chega a 0,27 T com o limite típico mais o atraso (3,25 A) e a 0,31 T com o limite máximo (3,73 A). Com 3,73 A, na seção mínima chega a 0,38 T, abaixo de B<sub>sat</sub> ≈ 0,39 T a 100 °C (seção 4.4) |
@@ -755,9 +755,11 @@ $$L_{lk,s}=\frac{0{,}02\,L_p}{n^2}=\frac{0{,}02\times 299,4\cdot 10^{-6}}{ 6,00^
 
 $$R=\sqrt{\frac{L_{lk,s}}{C_j}}=\sqrt{\frac{ 166\cdot 10^{-9}}{800\cdot 10^{-12}}}=14,4\ \Omega\ \Rightarrow\ R_{15}=\mathbf{ 15 }\ \Omega$$
 
-C ≈ 3·C<sub>j</sub> → **C9 = 2,2 nF / 250 V, filme PP**. O resistor dissipa a energia de C9 a cada ciclo, em 264 V~:
+C ≈ 3·C<sub>j</sub> → **C9 = 2,2 nF / 250 V, filme PP**. O resistor dissipa a energia de C9 a cada ciclo. Em 264 V~:
 
 $$P_{RC}\approx C\,V_{D,\text{rev}}^2\,f_s=2,2\cdot 10^{-9}\times 73,6^2\times 65\,000\approx\mathbf{ 0,77 }\ \text{W}\ \Rightarrow\ R_{15}\ \text{de 2 W}$$
+
+A mesma conta dá 0,15 W em 90 V~ e 0,57 W em 220 V~. A simulação com os modelos dos fabricantes mede 0,11 / 0,42 / 0,59 W em 90 / 220 / 264 V~ [S]: a conta é um limite superior, porque parte das transições de tensão no diodo é lenta em relação a R15·C9 (33 ns). Essa perda entra no orçamento da tabela 16.
 :::
 
 **Decisão e tecnologia.**
@@ -1060,16 +1062,16 @@ $$T_j=40+0,67\times 22=\mathbf{ 55 }\ \text{°C}<0{,}8\times 150=120\ \text{°C}
 
 Os dissipadores ficam em pé, posição em que vale o R<sub>θSA</sub> de catálogo (Aula 02, slide 37). Os resistores do grampo (até 3,0 W cada em sobrecarga), R15 e o NTC dissipam no próprio corpo e ficam longe dos eletrolíticos (Aula 08, slide 16).
 
-Na tabela 16, o MOSFET usa a perda de 90 V~ nas linhas de 90 e 127 V~ e a de 264 V~ nas de 220 e 264 V~.
+Na tabela 16, a perda do MOSFET é calculada em cada tensão de rede (as de 90 e 264 V~ são as da seção 4.5). A coluna R15 é a perda do amortecedor de D1 (seção 4.7, C·V<sub>D,rev</sub>²·f<sub>s</sub> em cada tensão de rede).
 
 **Tabela 16 – Orçamento de perdas em plena carga (W) e rendimento estimado [C].**
 
-| V<sub>ac</sub> | MOSFET | diodo | ponte | trafo | snubber | R<sub>sense</sub> | partida | cap. saída | NTC | L<sub>LC</sub> | UC3845 | total | η (%) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 90 | 0,98 | 2,08 | 0,67 | 0,81 | 2,02 | 0,20 | 0,09 | 0,13 | 0,80 | 0,09 | 0,22 | 8,10 | 81,6 |
-| 127 | 0,90 | 2,08 | 0,45 | 0,77 | 2,02 | 0,13 | 0,19 | 0,13 | 0,49 | 0,09 | 0,22 | 7,47 | 82,8 |
-| 220 | 1,03 | 2,08 | 0,24 | 0,74 | 2,02 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 7,44 | 82,9 |
-| 264 | 1,14 | 2,08 | 0,20 | 0,73 | 2,02 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 7,69 | 82,4 |
+| V<sub>ac</sub> | MOSFET | diodo | ponte | trafo | grampo | R15 | R<sub>sense</sub> | partida | cap. saída | NTC | L<sub>LC</sub> | UC3845 | total | η (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 90 | 0,98 | 2,08 | 0,67 | 0,81 | 2,02 | 0,15 | 0,20 | 0,09 | 0,13 | 0,80 | 0,09 | 0,22 | 8,25 | 81,4 |
+| 127 | 0,90 | 2,08 | 0,45 | 0,77 | 2,02 | 0,24 | 0,13 | 0,19 | 0,13 | 0,49 | 0,09 | 0,22 | 7,72 | 82,3 |
+| 220 | 1,03 | 2,08 | 0,24 | 0,74 | 2,02 | 0,57 | 0,07 | 0,58 | 0,13 | 0,23 | 0,09 | 0,22 | 8,01 | 81,8 |
+| 264 | 1,14 | 2,08 | 0,20 | 0,73 | 2,02 | 0,77 | 0,06 | 0,83 | 0,13 | 0,18 | 0,09 | 0,22 | 8,47 | 81,0 |
 
 ![Figura 14 – Distribuição de perdas em plena carga: o diodo de saída e o grampo dominam (semicondutores.py) [C].](assets/perdas_semicondutores.png)
 
@@ -1240,7 +1242,7 @@ As figuras 16 a 24 são capturas da janela de curvas do LTspice, abertas sobre o
 
 Fora de ±10 % ficam I<sub>s,rms</sub> em quase todos os pontos, I<sub>s,pk</sub> com 10 % de carga e V<sub>ds</sub> com 10 e 50 % de carga (tabela 27). Todos são para menos (a favor da segurança), pelas mesmas hipóteses do cálculo. Com pouca carga há menos energia de dispersão e o grampo fica ainda mais baixo.
 
-Em 220 V~ com plena carga, o rendimento simulado é 84,6 % (cálculo 82,9 %, meta 85 %, ressalva 6 da seção 5.9). As maiores perdas são as de D1 (1,97 W) e do grampo (1,35 W), como no orçamento da seção 4.11.
+Em 220 V~ com plena carga, o rendimento simulado é 84,6 % (cálculo 81,8 %, meta 85 %, ressalva 6 da seção 5.9). As maiores perdas são as de D1 (1,97 W) e do grampo (1,35 W), como no orçamento da seção 4.11.
 
 **Carga leve e VCC.** O VCC mínimo simulado por carga está na tabela 11. O pior caso é 5 % de carga, com 12,2 V em 90 V~ e 12,5 V em 264 V~, ainda com folga ≥ 1 V sobre o UVLO de 7,6 V (tabela 27). Na figura 22 (264 V~, 5 % de carga) os pulsos são curtos, o COMP fica em ≈ 1,65 V e o auxiliar mantém o VCC médio em 12,5 V.
 
@@ -1316,9 +1318,9 @@ A tabela 25 compara cálculo, lote principal (modelos ajustados) e modelos dos f
 | I<sub>s</sub> de pico (A) | 12,7 | 13,7 | 16,0 | +17,0 % | pico curto no início da condução de D1 (C<sub>j</sub> do modelo ST com a dispersão) |
 | I<sub>s</sub> eficaz (A) | 5,42 | 4,87 | 4,89 | +0,4 % |  |
 | Tensão reversa de D1 (V) | 63,2 (sem oscilação) | 73,6 | 74,8 | +1,7 % |  |
-| P<sub>in</sub> (W) | 43,44 | 43,04 | 43,22 | +0,4 % |  |
+| P<sub>in</sub> (W) | 44,01 | 43,04 | 43,22 | +0,4 % |  |
 | P<sub>o</sub> (W) | 36,00 | 36,41 | 36,30 | −0,3 % |  |
-| Rendimento (%) | 82,9 | 84,6 | 84,0 | −0,6 p.p. |  |
+| Rendimento (%) | 81,8 | 84,6 | 84,0 | −0,6 p.p. |  |
 | Perda no MOSFET (W) | 1,03 | 0,75 | 0,74 | −2,2 % |  |
 | Perda em D1 (W) | 2,08 | 1,97 | 2,06 | +4,3 % | V<sub>F</sub> do modelo ST, igual ao do cálculo |
 | Perda no grampo RCD (W) | 2,02 | 1,35 | 1,20 | −11,2 % | o cálculo fixa V<sub>c</sub> = 1,8·V<sub>r</sub> e L<sub>lk</sub> = 2 % |
@@ -1383,7 +1385,7 @@ Cada componente de potência e de controle é confrontado com o datasheet pelas 
 | T1 – MCD no pior caso (D + D<sub>2</sub>, 90 V~, C1 −20 %) | 0,94 | 0,920; tempo morto 1,23 µs | < 1 | 8,0 % do período | **OK** |
 | R5/R6 – potência por resistor (regime / limite de corrente) | 1,01–1,31 / 3,02 W | 0,83 W; 1,17 W no curto | 3 W a 70 °C (PR03) | 28 % / 101 % | **OK** em regime; **ATENÇÃO** em sobrecarga prolongada |
 | C2 / D2 – tensão (grampo; reversa em D2) | 153 V / ≤ 590 V | 268 V (curto) / 643 V | 630 V / 1000 V | 42 % / 64 % | **OK** |
-| R15 – potência do RC de D1 (264 V~) | 0,85 W | ≈ 0,77 W (estimada) | 2 W (PR02) | 42 % | **OK** |
+| R15 – potência do RC de D1 (264 V~) | 0,77 W | ≈ 0,77 W (estimada) | 2 W (PR02) | 39 % | **OK** |
 | C1 – corrente eficaz (100 Hz + 65 kHz, 90 V~) | 0,81 A (só 100 Hz) | 0,97 A → 0,85 A equiv. em 120 Hz | 1,03 A (120 Hz, 105 °C) | 82 % | **OK** |
 | C1 – vale de V<sub>bulk</sub> (90 V~, 50 Hz; C1 nominal / −20 %) | 104,1 V | 103,7 / 99,5 V | ≥ 94,6 V (premissa do T1) | — | **OK** |
 | RT1 – energia na partida a frio (264 V~; C1 +20 %) | 10,5 / 12,5 J | — | 17 J (SL10 10003) | 61 %–74 % | atende (o SL10 10002, de 10 J, não atendia) |
@@ -1411,7 +1413,7 @@ Cada componente de potência e de controle é confrontado com o datasheet pelas 
    - *VCC com I<sub>CC</sub> = 17 mA:* numa rodada com 17 mA desde t = 0, o sobressinal inicial deixou o CI ≈ 40 ms sem pulsos e o VCC chegou ao UVLO (a fonte reinicia sozinha). É artefato da condição inicial, conferido na bancada pelo degrau 100 → 5 % em 90 V~: se o VCC medido ficar abaixo de 9 V, R13 passa de 47 Ω para 33 Ω e o curto é ensaiado de novo.
 6. **Rendimento (aceito).**
    - *Problema:* o rendimento simulado em 220 V~ com plena carga (seção 5.3) não inclui as perdas no núcleo nem a resistência real do L2, estimadas em ≈ 0,5 W.
-   - *Número:* η ≈ P<sub>o</sub>/(P<sub>in</sub> + 0,5 W) = 36,41/(43,04 + 0,5) = 83,6 %, coerente com o cálculo em 220 V~ (82,9 %).
+   - *Número:* η ≈ P<sub>o</sub>/(P<sub>in</sub> + 0,5 W) = 36,41/(43,04 + 0,5) = 83,6 %, acima do cálculo em 220 V~ (81,8 %), que usa o grampo de projeto (1,8·V<sub>r</sub>) e o limite superior da perda no R15.
    - *Situação:* a meta interna de 85 % não é atingida. O enunciado não fixa rendimento.
 ### 5.10 Capturas do LTspice e medições por componente
 
@@ -1639,7 +1641,7 @@ Critérios de bancada vindos da seção 5.9:
 **Verificação.**
 
 - **Simulação:** V<sub>o</sub> = 12,067–12,079 V em todos os casos de regime, ondulação ≤ 6,8 mV, V<sub>ds</sub> = 483 V em 264 V~ (74 % de 650 V), partida e degraus estáveis.
-- **Rendimento em 220 V~, plena carga:** 84,6 % simulado, 83,6 % somando os ≈ 0,5 W que o modelo não tem (seção 5.9), contra 82,9 % no orçamento de perdas (81,6–82,9 % na faixa). A meta interna de 85 % não foi atingida (o enunciado não fixa rendimento).
+- **Rendimento em 220 V~, plena carga:** 84,6 % simulado, 83,6 % somando os ≈ 0,5 W que o modelo não tem (seção 5.9), contra 81,8 % no orçamento de perdas (81,0–82,3 % na faixa). A meta interna de 85 % não foi atingida (o enunciado não fixa rendimento).
 - **Curto-circuito:** desligamento por UVLO em 230 ms e religamento sozinho após o curto. Em 90 V~ com 5 % de carga, R13 = 47 Ω mantém VCC ≥ 12,2 V (11,4 V com o consumo máximo do CI).
 - **Modelos dos fabricantes:** confirmaram esses números com diferenças de poucos por cento, mas MOSFET e UC3845 ficaram com os modelos ajustados (os oficiais não convergiram), então não é verificação independente.
 - **Datasheets e blocos (seções 4.14 e 5.9, apêndice A):** dois problemas corrigidos. (1) O opto também absorve a corrente de fonte do amplificador de erro (VFB aterrado), e com o CTR mínimo do rank A a saída iria a 12,61 V em carga leve: R14, R19 e C8 mudaram, sem mexer na malha nem na placa. (2) A partida a frio em 264 V~ com C1 +20 % exige 12,5 J do NTC, acima dos 10 J do SL10 10002: o RT1 passou para o SL10 10003 (17 J).
