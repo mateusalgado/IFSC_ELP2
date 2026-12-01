@@ -1,5 +1,7 @@
 # Verificação técnica da rev. B1 — fonte flyback 12 V / 3 A (UC3845BN)
 
+> **Documento datado.** Esta verificação é de 23/11/2026 e mantém os números daquela rodada. Depois dela as simulações foram refeitas (28/11) e os cálculos auditados contra as Aulas (30/11): os valores atuais estão em `02_Calculos/resultados/VERIFICACAO_POR_BLOCO.md`, em `03_Simulacao/ltspice_real/COMPARACAO.md` e no relatório. Exemplos do que mudou: D1 com 2,08 W e T<sub>j</sub> ≈ 83 °C (aqui 2,03 W e 82 °C), V<sub>DS</sub> ≤ 483 V em regime (aqui 497 V com L<sub>lk</sub> 3 %, hoje 498 V), degraus de ±108 mV (aqui ±115 mV). Nenhuma peça mudou por causa dessas diferenças.
+
 Data: 23/11/2026. Objetivo: decidir se o projeto rev. B1 está alinhado (cálculo ↔ simulação ↔ esquemático/BOM ↔ datasheets) e pronto para a montagem do protótipo (Possibilidade II do enunciado).
 
 Base usada:

@@ -36,7 +36,7 @@ Lista completa com part numbers e preços de referência em `05_BOM_Custo/BOM.xl
 | R15 | 15 Ω / 1/2 W | **15 Ω / 2 W** | P = C·V²·f<sub>s</sub> ≤ 0,9 W (264 V~) |
 | C9 | 2,2 nF / 100 V | **2,2 nF / 250 V** (filme PP) | mesma razão do D1 |
 | R11, C3 | 330 Ω / 100 pF (τ = 33 ns) | **1 kΩ / 100 pF (τ = 100 ns)** | filtra melhor o pico de borda no ISENSE |
-| R13 | 100 Ω | **47 Ω** | VCC ≥ 10,7 V com 5 % de carga (simulado); o hiccup no curto continua garantido |
+| R13 | 100 Ω | **47 Ω** | VCC ≥ 12,2 V com 5 % de carga (simulado); o hiccup no curto continua garantido |
 | U1 | UC3845 | **UC3845BN (versão B obrigatória)** | com R3 + R4 = 164 kΩ, a versão sem "B" (I<sub>start</sub> até 1 mA) não parte em 90 V~ |
 | U3 | PC817X2NSZ9F (300 mil) | **LTV-817M rank A (400 mil, CTR 80–160 %)** | 6,4 mm entre ilhas do primário e do secundário; o rank A fica na faixa de CTR usada no projeto da malha (0,5–1,6). Com o rank B (CTR até 2,6) a margem de ganho cai para ≈ 5 dB: **não comprar rank B, C ou D** |
 | F1 | 5 × 20 T2A em clipes Keystone 3517 | **TR5 T2A / 250 V em soquete Littelfuse 560** | footprint da placa; troca sem dessoldar |
@@ -157,7 +157,7 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 | f<sub>sw</sub> | TP4 ou pino 6 | 64,7 kHz | 64,7 kHz | 60–70 kHz |
 | V<sub>bulk</sub> mín. (90 V, 3 A, 50 Hz) | TP1 | 104 V (150 µF) | 103,7 V | ≥ 95 V |
 | I<sub>p</sub> (90 V, 3 A) | TP3 ÷ 0,34 Ω | 2,12 A | 2,05 A | ≤ 2,5 A |
-| V<sub>ds</sub> máx (264 V, 3 A) | dreno (diferencial) | 504 V (522 V com L<sub>lk</sub> 3 %) | 483 V (498 V com L<sub>lk</sub> 3 %) | **≤ 520 V** (80 % de 650 V); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
+| V<sub>ds</sub> máx (264 V, 3 A) | dreno (diferencial) | 504 V (523 V com L<sub>lk</sub> 3 %) | 483 V (498 V com L<sub>lk</sub> 3 %) | **≤ 520 V** (80 % de 650 V); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
 | V<sub>rev</sub> máx em D1 | D1 (K–A) | 75 V | 86 V | ≤ 120 V (80 % de 150 V) |
 | Rendimento em plena carga (potência ativa) | wattímetro ou v(t)·i(t) | 81,6–82,9 % (82,9 % em 220 V) | 82,0–84,6 % (84,6 % em 220 V; ≈ 83,5 % somando as perdas do núcleo e da DCR real do L2) | esperado 83–84 % em 220 V; ≥ 82 % (hipótese de cálculo). Registrar a meta interna de 85 % como **não atingida** |
 | VCC a 100 % | TP5 | 14,4–14,9 V | 16,2–16,4 V | 12–18 V |
@@ -172,7 +172,7 @@ Origem de cada valor: **C** = cálculo (`RESULTADOS_TEORIA.md`), **S** = simula�
 |---|---|---|---|
 | Tempo até UVLO (8,4 V) em 90 / 264 V | 4,3 s / 1,0 s (I<sub>start</sub> típ.) | 7,34 s / 1,05 s (I<sub>start</sub> máx.) | < 10 s |
 | V<sub>o</sub> ≥ 11,4 V após o início do chaveamento | — | 8,7 ms / 8,6 ms | < 50 ms, sem sobretensão > 12,6 V |
-| V<sub>ds</sub> máx na partida a frio em 264 V | 522 V (no limite de corrente) | 517 V | **≤ 552 V** (85 % de 650 V, critério de transitório); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
+| V<sub>ds</sub> máx na partida a frio em 264 V | 523 V (grampo com L<sub>lk</sub> 3 %) | 517 V | **≤ 552 V** (85 % de 650 V, critério de transitório); se passar: L<sub>lk</sub> alta → refazer o sanduíche |
 | VCC mínimo logo após o UVLO (afundamento) | — | 8,31 V (I<sub>CC</sub> 11 mA); 8,28 V com I<sub>CC</sub> = 17 mA | > 7,6 V típ. (desliga em 7,0–8,2 V): a partida não pode reiniciar |
 | Pico de I<sub>p</sub> na partida (primeiros ciclos, saída em zero → sem reset do núcleo) | 2,65–3,73 A (limite ciclo a ciclo; B ≤ 0,31 T) | 3,69 A por < 1 ms | ≤ 3,8 A por < 1 ms; parar se > 4 A ou se durar > 2 ms |
 

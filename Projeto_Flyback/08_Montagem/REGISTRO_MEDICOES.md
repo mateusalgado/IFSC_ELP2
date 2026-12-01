@@ -1,6 +1,6 @@
 # Registro de medições do protótipo – revisão B1 (Possibilidade II)
 
-Preencher **durante** os ensaios, na ordem do `GUIA_MONTAGEM.md`. Cada linha tem a referência de cálculo [C] e de simulação [S] já preenchida pela revisão B1 (23/11/2026); a coluna **[M]** é a medição física (instrumento, escala e condição anotados). Ao final, copiar os valores para `medicoes.json` (modelo em `medicoes.template.json`) — a revisão C do relatório lê esse arquivo. Nada aqui foi medido ainda: todas as células [M] estão vazias.
+Preencher **durante** os ensaios, na ordem do `GUIA_MONTAGEM.md`. Cada linha tem a referência de cálculo [C] e de simulação [S] já preenchida pela revisão B1 (simulações de 28/11/2026); a coluna **[M]** é a medição física (instrumento, escala e condição anotados). Ao final, copiar os valores para `medicoes.json` (modelo em `medicoes.template.json`) — a revisão C do relatório lê esse arquivo. Nada aqui foi medido ainda: todas as células [M] estão vazias.
 
 > Valores da revisão B1: T1 no **E-30/15/14 com 30/5/7 espiras** e entreferro total de 0,46 mm (um T1 enrolado num E-30/15/7 deve ser refeito antes de qualquer medição), PCI de **face simples** (os Gerbers de 2 camadas estão superados), D1 STPS20150CT, R13 = 47 Ω, dissipadores Fischer FK 224.
 
@@ -63,9 +63,9 @@ Identificação: data ____/____/2026 · bancada ____________ · responsável ___
 | 264 | 50 % | | | | | | | | | | |
 | 264 | 100 % | | | | | | | | | | |
 
-Referências B1 (plena carga, 90 / 127 / 220 / 264 V): V<sub>o</sub> **12,06 V** [S] em toda a faixa (12,04 V [C]); ondulação de chaveamento ≤ 4,1 mV / excursão total ≤ 7,6 mV [S]; I<sub>p</sub> 2,05–2,06 A [S] (2,12 A [C]); V<sub>ds</sub> 246 / 296 / 422 / **481 V** [S] (258 / 311 / 442 / 504 V [C]); V<sub>rev</sub> D1 39 / 49 / 75 / 87 V [S] (aceite ≤ 120 V); η 81,9 / 83,9 / 84,5 / 83,9 % [S] (calculado **81,9 / 82,9 / 83,0 / 82,7 %** [C]); VCC **15,4–15,5 V** a 100 %, **12,8–13,1 V** a 10 % e **≥ 10,7 V** a 5 % [S] (aceite ≥ 8,6 V, sem hiccup); V<sub>bulk</sub> mín 104 V em 90 V/50 Hz [C].
+Referências B1 (plena carga, 90 / 127 / 220 / 264 V): V<sub>o</sub> **12,07 V** [S] em toda a faixa (12,04 V [C]); ondulação de chaveamento ≤ 6,8 mV / excursão total ≤ 9,9 mV [S]; I<sub>p</sub> 2,05–2,07 A [S] (2,12 A [C]); V<sub>ds</sub> 248 / 298 / 423 / **483 V** [S] (261 / 313 / 445 / 507 V [C], grampo em 1,8·V<sub>r</sub>); V<sub>rev</sub> D1 38 / 47 / 74 / 86 V [S] (aceite ≤ 120 V); η 82,0 / 84,0 / 84,6 / 84,0 % [S] (calculado **81,6 / 82,8 / 82,9 / 82,4 %** [C]); VCC **16,2–16,4 V** a 100 %, **13,8–14,1 V** a 10 % e **≥ 12,2 V** a 5 % [S] (aceite > 9 V, sem hiccup); V<sub>bulk</sub> mín 104 V em 90 V/50 Hz [C].
 
-Carga leve em 264 V (10 % e 5 %): VCC (TP5) **> 9 V** (S: ≥ 10,6 V com I<sub>CC</sub> = 17 mA) — se ficar abaixo, R13 de 47 para 33 Ω e repetir o curto; pico de borda no CS (TP8) abaixo do nível de corte (S: 0,098 V × 0,129 V em 10 % e 0,088 V em 5 %) — se houver pulsos truncados, C3 de 100 para 220 pF. VCC [M] 10 % ____ V / 5 % ____ V; pico CS [M] ____ V.
+Carga leve em 264 V (10 % e 5 %): VCC (TP5) **> 9 V** (S: ≥ 12,2 V; ≥ 11,4 V com I<sub>CC</sub> = 17 mA) — se ficar abaixo, R13 de 47 para 33 Ω e repetir o curto; pico de borda no CS (TP8) abaixo do nível de corte (S: pico de 0,097 V contra o nível de corte de 0,129 V em 10 % e 0,083 V em 5 %) — se houver pulsos truncados, C3 de 100 para 220 pF. VCC [M] 10 % ____ V / 5 % ____ V; pico CS [M] ____ V.
 
 Formas de onda a salvar (PNG/CSV do osciloscópio, nome `osc_<Vac>V_<carga>pct_<sinal>.png`): dreno (TP2, diferencial), SW (TP3), V<sub>o</sub> AC acoplado (TP10), VCC (TP5) em 5 e 10 %, corrente da rede (sonda de corrente no cabo de fase) em 90 e 264 V plena carga.
 
@@ -74,21 +74,21 @@ Formas de onda a salvar (PNG/CSV do osciloscópio, nome `osc_<Vac>V_<carga>pct_<
 | Grandeza | Aceite | 90 V [M] | 264 V [M] |
 |---|---|---|---|
 | Tempo até o UVLO (VCC chega a 8,4 V) | < 10 s (S: 7,3 / 1,05 s com I<sub>start</sub> máx.; C: 4,3 / 1,0 s) | | |
-| V<sub>o</sub> ≥ 11,4 V após início do chaveamento | < 50 ms, sem sobretensão > 12,6 V (S: 5,3 / 4,1 ms) | | |
-| V<sub>o</sub> máximo na partida | ≤ 12,6 V (S: 12,06 V) | | |
+| V<sub>o</sub> ≥ 11,4 V após início do chaveamento | < 50 ms, sem sobretensão > 12,6 V (S: 8,7 / 8,6 ms) | | |
+| V<sub>o</sub> máximo na partida | ≤ 12,6 V (S: 12,07 V) | | |
 | V<sub>ds</sub> máx na partida | ≤ 552 V (85 %, transitório; S: **517 V** em 264 V); se passar → L<sub>lk</sub> alta, refazer o sanduíche | | |
 | Pico de I<sub>p</sub> na partida | ≤ 3,8 A por < 1 ms (S: 3,06–3,69 A; limite do CI 2,65–3,73 A) | | |
-| VCC mínimo após o UVLO | > 7,6 V (S: 8,3 V com I<sub>CC</sub> 11 mA; 8,27 V com 17 mA) | | |
+| VCC mínimo após o UVLO | > 7,6 V (S: 8,3 V com I<sub>CC</sub> 11 mA; 8,28 V com 17 mA) | | |
 | Energia no NTC (RT1 SL10 10003, 17 J) | partida a frio até 264 V~ (exige 10,5 J; 12,5 J com C1 +20 %); esperar ≈ 1,5 min entre desligar e religar | | |
 
 ## 5. Degraus de carga 50 ↔ 100 % – guia §5.3
 
 | V<sub>ac</sub> | sentido | ΔV<sub>o</sub> [M] (mV) | retorno a ±1 % [M] (ms) | oscilação? | Referência B1 |
 |---|---|---|---|---|---|
-| 90 | 50 → 100 % | | | | −115 mV, não sai de ±1 % [S] |
-| 90 | 100 → 50 % | | | | +116 mV [S] |
-| 264 | 50 → 100 % | | | | −115 mV [S] |
-| 264 | 100 → 50 % | | | | +116 mV [S] |
+| 90 | 50 → 100 % | | | | −108 mV, não sai de ±1 % [S] |
+| 90 | 100 → 50 % | | | | +108 mV [S] |
+| 264 | 50 → 100 % | | | | −107 mV [S] |
+| 264 | 100 → 50 % | | | | +108 mV [S] |
 
 ## 6. Térmico (após 30 min em 220 V / 3 A, T<sub>a</sub> = ____ °C)
 
@@ -102,19 +102,19 @@ Formas de onda a salvar (PNG/CSV do osciloscópio, nome `osc_<Vac>V_<carga>pct_<
 | T1 (núcleo / cobre) | ΔT ≈ 19 °C (0,82 W × 22,7 °C/W; aceite ΔT ≤ 40 °C) | | |
 | L2 | ΔT ≤ 25 °C | | |
 | C1, C10–C12 | < 60 °C; C1 frio (> 10 mm de R5/R6) | | |
-| Rendimento em 220 V / 3 A (wattímetro) | esperado 83–84 % (S: 84,5 %; ≈ 83,5 % com núcleo e DCR do L2); meta interna de 85 % não atingida | | |
+| Rendimento em 220 V / 3 A (wattímetro) | esperado 83–84 % (S: 84,6 %; ≈ 83,5 % com núcleo e DCR do L2); meta interna de 85 % não atingida | | |
 
 ## 7. Curto-circuito – guia §5.4 (SÓ se liberado: saturação do T1 a quente conferida, isolador, 127 V → 220 V, 2 s, chave ≤ 50 mΩ; 264 V só se V<sub>ds</sub> na aplicação em 220 V ≤ 520 V)
 
 | Grandeza | Limite de parada / referência | [M] 127 V | [M] 220 V | [M] 264 V (se liberado) |
 |---|---|---|---|---|
 | I<sub>p</sub> sustentada (TP3) | > 3,8 A → parar (S: 3,5 A) | | | |
-| VCC cai abaixo de 8 V em ≤ 300 ms? | não cair → parar (S: **≈ 208 ms** até o UVLO em 220 V; C: 150 ms) | | | |
+| VCC cai abaixo de 8 V em ≤ 300 ms? | não cair → parar (S: **≈ 230 ms** até o UVLO em 220 V; C: 165 ms) | | | |
 | Período do hiccup (desligado / ligado) | S: **127 ms desligado** em 220 V | | | |
-| V<sub>ds</sub> máx na aplicação (sonda diferencial, disparo no curto) | ≤ 585 V (90 %); em 220 V ≤ 520 V libera o ensaio em 264 V (S, curto de 10 mΩ: 562 V em 220 V; 634 V em 264 V; 508 V em 264 V com curto de 50 mΩ) | | | |
-| I<sub>p</sub> de pico na aplicação (TP3) | S, 10 mΩ: 8,0 A (220 V) / 8,4 A (264 V); 3,3 A com 50 mΩ; I<sub>DM</sub> 40 A | | | |
+| V<sub>ds</sub> máx na aplicação (sonda diferencial, disparo no curto) | ≤ 585 V (90 %); em 220 V ≤ 520 V libera o ensaio em 264 V (S, curto de 10 mΩ: 570 V em 220 V; 644 V em 264 V; 508 V em 264 V com curto de 50 mΩ) | | | |
+| I<sub>p</sub> de pico na aplicação (TP3) | S, 10 mΩ: 8,2 A (220 V) / 8,6 A (264 V); 3,3 A com 50 mΩ; I<sub>DM</sub> 40 A | | | |
 | Temperatura de D1 após 30 s de curto | < 100 °C | | | |
-| Religamento ao remover o curto | sim, sem sobretensão (S: V<sub>o</sub> volta a 12,02 V) | | | |
+| Religamento ao remover o curto | sim, sem sobretensão (S: V<sub>o</sub> volta a 12,06 V) | | | |
 
 ## 8. Ocorrências e diagnósticos (guia §6)
 

@@ -25,7 +25,7 @@ Fonte de alimentação CA-CC compacta de **36 W (12 V / 3 A)**, entrada universa
 | Tensão de saída | 12,0 V ± 5 % (11,4 a 12,6 V) em toda a faixa de linha e carga | Escolha de projeto (< 25 V, enunciado) |
 | Corrente de saída | 0,3 A (10 %) a 3,0 A (100 %); potência nominal 36 W | Escolha de projeto |
 | Ondulação de saída | ≤ 120 mV pico a pico (1 % de Vo) em plena carga | Mesmo critério das Tarefas 1–3 |
-| Rendimento | ≥ 85 % em plena carga, 220 V | Meta de projeto; os cálculos usam a hipótese η = 82 % (rev. B1: 83,0 % [C], 84,5 % [S] em 220 V — meta não atingida) |
+| Rendimento | ≥ 85 % em plena carga, 220 V | Meta de projeto; os cálculos usam a hipótese η = 82 % (rev. B1: 82,9 % [C], 84,6 % [S] em 220 V — meta não atingida) |
 | Regulação de linha e carga | ≤ ±2 % (malha fechada com TL431 + optoacoplador) | Enunciado (malha fechada) |
 | Frequência de comutação | 65 kHz (UC3845, razão cíclica máxima 50 %) | Escolha de projeto |
 | Proteções | fusível de entrada T2A (rev. B1: TR5 T2A/250 V em soquete no protótipo; produto: cerâmico de alta capacidade de ruptura), NTC de inrush, varistor 275 V (surtos), limitação de corrente ciclo a ciclo (Rsense), curto na saída com desligamento por UVLO e religamento automático (hiccup, rev. B), grampeamento RCD do MOSFET | Enunciado + Aula 07 + parecer da rev. A |
