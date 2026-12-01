@@ -42,7 +42,7 @@ Lista completa com part numbers e preços de referência em `05_BOM_Custo/BOM.xl
 | F1 | 5 × 20 T2A em clipes Keystone 3517 | **TR5 T2A / 250 V em soquete Littelfuse 560** | footprint da placa; troca sem dessoldar |
 | CX2 | B32922 (passo 15 mm) | **B32921 (passo 10 mm)** | footprint |
 | C14 | X7R 270 nF | **filme MKS2 270 nF** | capacitância estável (f<sub>z</sub> não se desloca) |
-| CY1 | Y1 2,2 nF (M), ao PGND | **Y1 2,2 nF tolerância K, de BULK ao retorno do secundário, junto ao T1** | fuga ≤ 0,24 mA |
+| CY1 | Y1 2,2 nF (M), ao PGND | **Y1 2,2 nF ±20 % (VY1222M47Y5UQ63V0), medido no LCR e escolhido com C ≤ 2,5 nF; de BULK ao retorno do secundário, junto ao T1** | fuga ≤ 0,25 mA em 264 V~ |
 | C3, C4, C6–C8 | MLCC de passo 2,5 mm | **MLCC de passo 5 mm** | ilha ≥ 2 mm na face simples |
 | JP1, JP2 | laços para sonda de corrente | **removidos** | placa de face simples |
 | PCI | 2 camadas FR-4 140 × 90 mm, máscara, malhas PGND/SGND | **face simples, fenolite FR-2 1,6 mm, 110 × 100 mm, sem máscara, jumpers de fio** | pode ser feita no laboratório |

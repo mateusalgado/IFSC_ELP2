@@ -1,29 +1,29 @@
-# Pedido de compra – 1 protótipo (Possibilidade II) – revisão B1 (23/11/2026)
+# Pedido de compra – 1 protótipo (Possibilidade II) – revisão B1 (lista final de 30/11/2026)
 
 Gerado de `05_BOM_Custo/BOM.csv` por `pedido_compra.py`. Quantidades = por placa + sobressalentes; preços de referência (orçamento de engenharia, out/nov 2026), sem frete nem impostos. **Total estimado: US$ 88.74 (≈ R$ 488 a R$ 5,50/US$)** — a PCI de face simples (fenolite FR-2, 110 × 100 mm, cobre só embaixo) entra pelo lote mínimo de 5 placas (US$ 25 com frete) ou é corroída no laboratório.
 
 > **Substitui o pedido da revisão B (09/11).** Não comprar mais: STPS20H100CT (→ STPS20150CT), PC817X2NSZ9F (→ LTV-817M, 400 mil), fusível 5 × 20 com clipes Keystone 3517 (→ TR5 em soquete Littelfuse 560), dissipadores clip 574502B (→ Fischer FK 224, parafusados), resistores de grampo de 2 W (→ 3 W) e R15 de 1/2 W (→ 2 W). Os Gerbers de 2 camadas (140 × 90 mm) estão superados: pedir/corroer a placa B1 de face simples.
 
-Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 em `04_KiCad/gerbers/`: B.Cu + Edge.Cuts + furação; ou corrosão no laboratório); 2) importados de prazo longo (STF13N65M2, STPS20150CT, choke Schaffner, Rubycon ZLH, UC3845BN, LTV-817M, fusível TR5 + soquete 560, dissipadores Fischer FK 224); 3) núcleo/carretel/fio (Thornton ou loja nacional); 4) passivos comuns e mecânica (loja nacional).
+Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 em `04_KiCad/gerbers_B1_face_simples.zip`: B.Cu + Edge.Cuts + furação; ou corrosão no laboratório); 2) importados de prazo longo (STF13N65M2, STPS20150CT, choke Schaffner, Rubycon ZLH, UC3845BN, LTV-817M, fusível TR5 + soquete 560, dissipadores Fischer FK 224); 3) núcleo/carretel/fio (Thornton ou loja nacional); 4) passivos comuns e mecânica (loja nacional).
 
 | Refs | Descrição | Valor | Fabricante / PN | Fornecedor | por placa | comprar | motivo | US$ |
 |---|---|---|---|---|---|---|---|---|
 | J1 | Borne a parafuso 2 vias 5,08 mm (entrada CA) | MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0) | Phoenix Contact 1715721 | Mouser 651-1715721 | 1 | 1 |  | 0.80 |
 | F1 | Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA | T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm) | Littelfuse 38312000000 (série 383, TR5, 2 A T, 300 V) | Farnell/Mouser série 383 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
-| F1h | Soquete para fusível TR5, PTH | Littelfuse No. 560 (passo 5,08 mm) | Littelfuse série 560 [conferir PN] | Mouser série 560 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
+| F1h | Soquete para fusível TR5, PTH | Littelfuse No. 560 (passo 5,08 mm) | Littelfuse 56000001009 (série 560, 250 V) | LCSC C142909 / Farnell 1185363 / RS 769-0136 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
 | RV1 | Varistor 275 VAC disco 14 mm | S14K275 | TDK/EPCOS B72214S0271K101 | Mouser 871-B72214S0271K101 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.90 |
-| RT1 | Termistor NTC de inrush 10 ohm, 3 A, 17 J | 10 ohm ±20 % @25 C, Ø 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm | Vishay/Ametherm SL10 10003 (SL1010003) | Mouser/Digi-Key SL1010003 [conferir código] | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
+| RT1 | Termistor NTC de inrush 10 ohm, 3 A, 17 J | 10 ohm ±20 % @25 C, Ø 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm | Vishay/Ametherm SL1010003 (SL10 10003) | Digi-Key 570-SL1010003-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.80 |
 | CX1 | Capacitor X2 220 nF 305 VAC | 220 nF X2, passo 15 mm | TDK/EPCOS B32922C3224K | Mouser 871-B32922C3224K | 1 | 3 | mínimo de loja / reserva | 1.65 |
 | CX2 | Capacitor X2 100 nF 305 VAC | 100 nF X2, passo 10 mm | TDK/EPCOS B32921C3104M | Mouser 871-B32921C3104M | 1 | 3 | mínimo de loja / reserva | 1.20 |
 | L1 | Choke de modo comum | 2 x 10 mH, 1,2 A a 40 °C, 300 VCA | TE / Schaffner RN214-1.2-02-10M | Schaffner série RN | 1 | 1 |  | 4.50 |
-| CY1 | Capacitor Y1 cerâmico 2,2 nF, tolerância ±10 % (K) | 2,2 nF Y1 K (Y5U, Ø ≤ 12 mm), passo 10 mm | Vishay VY1222K47Y5UQ63V0 [conferir PN] | Mouser série VY1 | 1 | 3 | mínimo de loja / reserva | 1.35 |
+| CY1 | Capacitor Y1 cerâmico 2,2 nF ±20 % (M) | 2,2 nF Y1 500 VAC (Y5U, Ø ≤ 12 mm), passo 10 mm | Vishay VY1222M47Y5UQ63V0 | LCSC C3294748 / RS 176-2495 | 1 | 3 | mínimo de loja / reserva | 1.35 |
 | R1,R2 | Resistor de descarga do X2 470 kohm 1/4 W | 470 kohm 1 % | Yageo MFR-25FBF52-470K | Mouser 603-MFR-25FBF52-470K | 2 | 4 | mínimo de loja / reserva | 0.12 |
 | BR1 | Ponte retificadora 600 V / 4 A | GBU4J | Vishay GBU4J-E3/51 | Mouser 625-GBU4J-E3 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.40 |
 | C1 | Capacitor eletrolítico de barramento | 150 µF / 400 V, 105 °C, 18 x 40 mm | Nichicon UCY2G151MHD | Nichicon UCY | 1 | 2 | reserva | 6.40 |
 | R3,R4 | Resistor de partida 82 kohm 1 W | 82 kohm 5 % 1 W | Vishay PR01000108209JR500 | Mouser 594-PR01000108209JR5 | 2 | 3 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.36 |
 | D2 | Diodo ultrarrapido do snubber 1000 V / 1 A | UF4007 | Vishay UF4007-E3/54 | Mouser 625-UF4007-E3 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.40 |
-| C2 | Capacitor de filme 22 nF / 630 V do snubber | 22 nF 630 V, passo 15 mm (18 × 5 mm) | TDK/EPCOS B32642B6223J [conferir] | Mouser série B32642 | 1 | 3 | mínimo de loja / reserva | 1.35 |
-| R5,R6 | Resistor do snubber 18 kohm 3 W (em pé) | 18 kohm 5 % 3 W, corpo 0617 | Vishay PR03 18 kohm [conferir PN] | Mouser série PR03 | 2 | 4 | mínimo de loja / reserva | 1.20 |
+| C2 | Capacitor de filme 22 nF / 630 V do snubber | 22 nF 630 V, passo 15 mm (18 × 5 mm) | TDK/EPCOS B32642B6223J000 | Digi-Key 495-7180-ND | 1 | 3 | mínimo de loja / reserva | 1.35 |
+| R5,R6 | Resistor do snubber 18 kohm 3 W (em pé) | 18 kohm 5 % 3 W, corpo 0617 | Vishay PR03000201802JAC00 | Future Electronics / Arrow (série PR03) | 2 | 4 | mínimo de loja / reserva | 1.20 |
 | Q1 | MOSFET 650 V / 11 A TO-220FP (encapsulamento isolado) MDmesh M2 | STF13N65M2 | STMicroelectronics STF13N65M2 | Mouser 511-STF13N65M2 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 4.40 |
 | HS1 | Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) | Fischer Elektronik FK 224 SA 220 1 | Farnell 4621116 / RS 504-0621 | 1 | 1 |  | 1.60 |
 | ISO1 | Kit isolador TO-220 (mica + bucha) - nao necessario com Q1 em TO-220FP | mica TO-220 | Aavid/Boyd 4880G | Mouser 532-4880G | 0 | 0 |  | 0.00 |
@@ -38,7 +38,7 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | HS2 | Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) | Fischer Elektronik FK 224 SA 220 1 | Farnell 4621116 / RS 504-0621 | 1 | 1 |  | 1.60 |
 | ISO2 | Kit isolador TO-220 (mica + bucha) para D1 | mica TO-220 | Aavid/Boyd 4880G | Mouser 532-4880G | 1 | 2 | reserva (a mica trinca no aperto) | 0.60 |
 | R15 | Resistor RC do diodo 15 ohm 2 W (em pé) | 15 ohm 5 % 2 W | Vishay PR02000201509JR500 | Mouser série PR02 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.36 |
-| C9 | Capacitor de filme RC do diodo 2,2 nF / 250 V | 2,2 nF 250 V PP, passo 5 mm | WIMA FKP2 2,2 nF 250 V [conferir PN] | Mouser série FKP2 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.60 |
+| C9 | Capacitor de filme RC do diodo 2,2 nF / 250 V | 2,2 nF 250 V PP, passo 5 mm | WIMA FKP2F012201D00JSSD | Digi-Key 1928-1258-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.60 |
 | C10,C11,C12 | Capacitor eletrolitico baixo ESR 1000 uF / 25 V | Rubycon ZLH 1000 uF 25 V, 10x23 | Rubycon 25ZLH1000MEFC10X23 | Mouser série ZLH | 3 | 4 | reserva | 2.20 |
 | L2 | Indutor do pos-filtro 3,3 uH / 3,6 A | 3,3 uH radial Ø 9 mm, passo 5 mm, Isat 11,3 A, DCR 27 mohm máx. | Bourns RLB0914-3R3ML | Mouser 652-RLB0914-3R3ML | 1 | 1 |  | 0.35 |
 | C13 | Capacitor eletrolitico 470 uF / 25 V | Rubycon ZLH 470 uF 25 V, 10x12,5 | Rubycon 25ZLH470MEFC10X12.5 | Mouser 232-25ZLH470MEFC10X1 | 1 | 2 | reserva | 0.80 |
@@ -46,22 +46,22 @@ Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 e
 | U1 | Controlador PWM modo corrente | UC3845BN DIP-8 (versão B: corrente de partida ≤ 0,5 mA) | STMicroelectronics (ou onsemi UC3845BNG) UC3845BN | Mouser 511-UC3845BN | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 1.70 |
 | U1s | Soquete DIP-8 | DIP-8 | diversos - | LCSC / lojas BR | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.30 |
 | R12 | Resistor RT 6,04 kohm 1 % | 6,04 kohm 1 % | Yageo MFR-25FBF52-6K04 | Mouser 603-MFR-25FBF52-6K04 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.06 |
-| C4 | Capacitor CT 2,2 nF C0G/NP0, passo 5 mm | 2,2 nF 50 V C0G | TDK FG28C0G1H222JNT06 [conferir] | Mouser série FG28 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.40 |
+| C4 | Capacitor CT 2,2 nF C0G/NP0, passo 5 mm | 2,2 nF 50 V C0G | TDK FG28C0G1H222JNT06 | Digi-Key 445-173487-1-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.40 |
 | R11 | Resistor do filtro de CS 1 kohm | 1 kohm 5 % | Yageo CFR-25JB-52-1K | Mouser 603-CFR-25JB-52-1K | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.04 |
-| C3 | Capacitor do filtro de CS 100 pF C0G, passo 5 mm | 100 pF 50 V C0G | TDK FG28C0G1H101JNT06 [conferir] | Mouser série FG28 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.30 |
-| C6 | Capacitor de desacoplamento 100 nF X7R, passo 5 mm | 100 nF 50 V X7R | KEMET C322C104K5R5TA [conferir] | Mouser série C322 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.24 |
-| C7 | Capacitor do VREF 1 uF X7R, passo 5 mm | 1 uF 50 V X7R | KEMET C322C105K5R5TA [conferir] | Mouser série C322 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.40 |
+| C3 | Capacitor do filtro de CS 100 pF C0G, passo 5 mm | 100 pF 50 V C0G | TDK FG28C0G1H101JNT06 | Digi-Key 445-173472-1-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.30 |
+| C6 | Capacitor de desacoplamento 100 nF X7R, passo 5 mm | 100 nF 50 V X7R | KEMET C322C104K5R5TA | Digi-Key 399-4329-ND / Farnell 1457699 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.24 |
+| C7 | Capacitor do VREF 1 uF X7R, passo 5 mm | 1 uF 50 V X7R | KEMET C322C105K5R5TA | Digi-Key 399-17991-ND | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.40 |
 | C5 | Capacitor do VCC 220 uF / 35 V | 220 uF 35 V 105 C | Panasonic EEU-FR1V221 | Mouser 667-EEU-FR1V221 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.60 |
 | D4 | Diodo do auxiliar 400 V / 1 A ultrarrapido | UF4004 | Vishay UF4004-E3/54 | Mouser 625-UF4004-E3 | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.36 |
 | R13 | Resistor serie do auxiliar 47 ohm | 47 ohm 5 % 1/4 W | Yageo CFR-25JB-52-47R | Mouser 603-CFR-25JB-52-47R | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.04 |
 | R14 | Resistor de pull-up do COMP 1,5 kohm | 1,5 kohm 5 % | Yageo CFR-25JB-52-1K5 | Mouser 603-CFR-25JB-52-1K5 | 1 | 3 | mínimo de loja / reserva | 0.06 |
-| C8 | Capacitor do COMP 3,3 nF C0G, passo 5 mm | 3,3 nF 50 V C0G | TDK FG28C0G1H332JNT06 [conferir] | Mouser série FG28 | 1 | 2 | reserva | 0.30 |
-| U3 | Optoacoplador, terminais de 400 mil (8,6 mm entre ilhas), rank de CTR A | LTV-817M rank A (CTR 80-160 %) | Lite-On LTV-817M rank A [conferir sufixo do PN] | Mouser / LCSC | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
+| C8 | Capacitor do COMP 3,3 nF C0G, passo 5 mm | 3,3 nF 50 V C0G | TDK FG28C0G1H332JNT06 | Digi-Key 445-173494-1-ND | 1 | 2 | reserva | 0.30 |
+| U3 | Optoacoplador, terminais de 400 mil (8,6 mm entre ilhas), rank de CTR A | LTV-817M rank A (CTR 80-160 %) | Lite-On LTV-817M-A | TME / Future Electronics (a Digi-Key só tem o LTV-817M sem rank) | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.80 |
 | U2 | Referencia ajustavel 2,5 V | TL431ACLPR TO-92 (terminais dobrados, passo 2,54) | Texas Instruments TL431ACLPR | Mouser 595-TL431ACLP | 1 | 1 |  | 0.30 |
 | R16 | Resistor divisor Ra 9,53 kohm 1 % | 9,53 kohm 1 % | Yageo MFR-25FBF52-9K53 | Mouser 603-MFR-25FBF52-9K53 | 1 | 3 | mínimo de loja / reserva | 0.09 |
 | R17 | Resistor divisor Rb 2,49 kohm 1 % | 2,49 kohm 1 % | Yageo MFR-25FBF52-2K49 | Mouser 603-MFR-25FBF52-2K49 | 1 | 3 | mínimo de loja / reserva | 0.09 |
 | R18 | Resistor do compensador Rz 21,5 kohm 1 % | 21,5 kohm 1 % | Yageo MFR-25FBF52-21K5 | Mouser 603-MFR-25FBF52-21K5 | 1 | 3 | mínimo de loja / reserva | 0.09 |
-| C14 | Capacitor do compensador Cz 270 nF filme poliéster, passo 5 mm | 0,27 uF 63 V filme MKT, passo 5 mm | TDK/EPCOS série B32529 0,27 uF [conferir PN] | Mouser série B32529 | 1 | 3 | mínimo de loja / reserva | 0.75 |
+| C14 | Capacitor do compensador Cz 270 nF filme poliéster, passo 5 mm | 0,27 uF 63 V filme MKT, passo 5 mm | TDK/EPCOS B32529C0274J000 (ou Vishay BFC237011274, em estoque) | Digi-Key BC1629-ND (Vishay) / Arrow (TDK) | 1 | 3 | mínimo de loja / reserva | 0.75 |
 | R19 | Resistor do LED do opto 866 ohm 1 % | 866 ohm 1 % | Yageo MFR-25FBF52-866R | Mouser 603-MFR-25FBF52-866R | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.06 |
 | R20 | Resistor de polarizacao do TL431 1 kohm | 1 kohm 5 % | Yageo CFR-25JB-52-1K | Mouser 603-CFR-25JB-52-1K | 1 | 2 | sobressalente (componente sensível a erro de montagem/ensaio) | 0.04 |
 | TP1-TP11 | Ponto de teste (terminal PTH) | Keystone 5000 ou pino de header | Keystone 5000 | Mouser 534-5000 | 11 | 11 |  | 2.20 |

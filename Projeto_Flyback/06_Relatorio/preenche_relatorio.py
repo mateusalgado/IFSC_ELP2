@@ -409,7 +409,7 @@ val.update({
     "rled_ohm": f"{cp['Rled']:.0f}", "ctr_min_ef": f(op.get("ctr_ef"), 3), "i_led_nec": f(1e3 * op["i_nec"]) if op else "-",
     "i_led_disp": f(1e3 * op["i_disp"]) if op else "-", "folga_opto": f(op.get("folga")), "folga_opto_ant": f(op.get("folga_ant")),
     "i_led_disp_ant": f(1e3 * op["i_disp_ant"]) if op else "-", "i_led_nec_ant": f(1e3 * op["i_nec_ant"]) if op else "-",
-    "y_fuga": f(2 * _m.pi * 60 * 2.2e-9 * 1.1 * 264 * 1e3, 2), "t_desc_x": f(_tau * _m.log(_vpk / 60), 2),
+    "y_fuga": f(2 * _m.pi * 60 * 2.5e-9 * 264 * 1e3, 2), "t_desc_x": f(_tau * _m.log(_vpk / 60), 2),
     "c1_uso": f"{100 * _m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03:.0f}",
     "novo3_banco_rel": f(fb["Ic_rms_max"] / sd["Irip1"]), "novo3_ihf": f(_ihf), "novo3_ieq": f(_m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2)),
     "novo3_c1_rel": f(_m.sqrt(_ilf ** 2 + (_ihf / 1.8) ** 2) / 1.03),

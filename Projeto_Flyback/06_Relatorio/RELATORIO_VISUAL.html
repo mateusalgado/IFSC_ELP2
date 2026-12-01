@@ -1230,9 +1230,11 @@ de EMI nos modos diferencial e comum (emi.py) <span class="badge b-C">C</span>.<
 <li><strong>CX1 e CX2:</strong> filme <strong>classe X2</strong> entre
 fase e neutro (autorregenera e falha em aberto).</li>
 <li><strong>CY1:</strong> cerâmico <strong>classe Y1</strong> (isolação
-reforçada), único tipo admitido na barreira de isolação. Com +10 % de
-tolerância, fuga ≤ 0,24 mA em 264 V~. Liga o <em>bulk</em> ao retorno do
-secundário junto ao T1, pelo menor caminho.</li>
+reforçada), único tipo admitido na barreira de isolação. A fuga nominal
+é 2π·60·2,2 nF·264 V = 0,22 mA. O código comprável tem tolerância de ±20
+%, que daria até 0,26 mA; por isso a peça montada é escolhida por
+medição, com C ≤ 2,5 nF (fuga ≤ 0,25 mA em 264 V~). Liga o <em>bulk</em>
+ao retorno do secundário junto ao T1, pelo menor caminho.</li>
 <li><strong>Limite do cálculo:</strong> a figura 2 é ideal e usa a
 dispersão estimada. A verificação com LISN fica para o protótipo.</li>
 </ul>
@@ -2814,10 +2816,10 @@ neutro</td>
 </tr>
 <tr>
 <td>CY1</td>
-<td>2,2 nF, tolerância K</td>
+<td>2,2 nF ±20 %, escolhido por medição (≤ 2,5 nF)</td>
 <td>cerâmico classe <strong>Y1</strong></td>
 <td>filtro de modo comum, através da isolação</td>
-<td>único tipo admitido para isolação reforçada · fuga ≤ 0,24 mA em 264
+<td>único tipo admitido para isolação reforçada · fuga ≤ 0,25 mA em 264
 V~</td>
 </tr>
 <tr>
@@ -3054,7 +3056,7 @@ V~</td>
 <tr>
 <td>2. Filtro de EMI</td>
 <td>todos atendem</td>
-<td>fuga do CY1 de 0,24 mA (limite ES1 de 0,5 mA da IEC
+<td>fuga do CY1 de 0,25 mA (limite ES1 de 0,5 mA da IEC
 62368-1)<br>descarga das X a 60 V em 0,55 s (norma: 2 s)</td>
 </tr>
 <tr>

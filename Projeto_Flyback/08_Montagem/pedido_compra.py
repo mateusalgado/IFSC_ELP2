@@ -59,11 +59,11 @@ with open(HERE / "PEDIDO_COMPRA.csv", "w", newline="", encoding="utf-8-sig") as 
     w.writerow(dict(Refs="TOTAL", USD=round(total, 2)))
 
 pci = next((float(r["US$ unit. (1)"]) * 5 for r in rows if "pci" in (r["Descricao"] + r["Bloco"]).lower()), 0.0)
-md = ["# Pedido de compra – 1 protótipo (Possibilidade II) – revisão B1 (23/11/2026)", "",
+md = ["# Pedido de compra – 1 protótipo (Possibilidade II) – revisão B1 (lista final de 30/11/2026)", "",
       f"Gerado de `05_BOM_Custo/BOM.csv` por `pedido_compra.py`. Quantidades = por placa + sobressalentes; preços de referência (orçamento de engenharia, out/nov 2026), sem frete nem impostos. "
       f"**Total estimado: US$ {total:.2f} (≈ R$ {total * 5.5:.0f} a R$ 5,50/US$)** — a PCI de face simples (fenolite FR-2, 110 × 100 mm, cobre só embaixo) entra pelo lote mínimo de 5 placas (US$ {pci:.0f} com frete) ou é corroída no laboratório.", "",
       "> **Substitui o pedido da revisão B (09/11).** Não comprar mais: STPS20H100CT (→ STPS20150CT), PC817X2NSZ9F (→ LTV-817M, 400 mil), fusível 5 × 20 com clipes Keystone 3517 (→ TR5 em soquete Littelfuse 560), dissipadores clip 574502B (→ Fischer FK 224, parafusados), resistores de grampo de 2 W (→ 3 W) e R15 de 1/2 W (→ 2 W). Os Gerbers de 2 camadas (140 × 90 mm) estão superados: pedir/corroer a placa B1 de face simples.", "",
-      "Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 em `04_KiCad/gerbers/`: B.Cu + Edge.Cuts + furação; ou corrosão no laboratório); 2) importados de prazo longo (STF13N65M2, STPS20150CT, choke Schaffner, Rubycon ZLH, UC3845BN, LTV-817M, fusível TR5 + soquete 560, dissipadores Fischer FK 224); "
+      "Prioridade de compra (prazo de chegada): 1) PCI B1 de face simples (Gerbers B1 em `04_KiCad/gerbers_B1_face_simples.zip`: B.Cu + Edge.Cuts + furação; ou corrosão no laboratório); 2) importados de prazo longo (STF13N65M2, STPS20150CT, choke Schaffner, Rubycon ZLH, UC3845BN, LTV-817M, fusível TR5 + soquete 560, dissipadores Fischer FK 224); "
       "3) núcleo/carretel/fio (Thornton ou loja nacional); 4) passivos comuns e mecânica (loja nacional).", "",
       "| Refs | Descrição | Valor | Fabricante / PN | Fornecedor | por placa | comprar | motivo | US$ |", "|---|---|---|---|---|---|---|---|---|"]
 for o in out:

@@ -421,7 +421,7 @@ $$t=R_d\,(C_{X1}+C_{X2})\ln\frac{V_{pk,\text{máx}}}{34}=0{,}94\cdot 10^{6}\time
 **Componentes.**
 
 - **CX1 e CX2:** filme **classe X2** entre fase e neutro (autorregenera e falha em aberto).
-- **CY1:** cerâmico **classe Y1** (isolação reforçada), único tipo admitido na barreira de isolação. Com +10 % de tolerância, fuga ≤ 0,24 mA em 264 V~. Liga o *bulk* ao retorno do secundário junto ao T1, pelo menor caminho.
+- **CY1:** cerâmico **classe Y1** (isolação reforçada), único tipo admitido na barreira de isolação. A fuga nominal é 2π·60·2,2 nF·264 V = 0,22 mA. O código comprável tem tolerância de ±20 %, que daria até 0,26 mA; por isso a peça montada é escolhida por medição, com C ≤ 2,5 nF (fuga ≤ 0,25 mA em 264 V~). Liga o *bulk* ao retorno do secundário junto ao T1, pelo menor caminho.
 - **Limite do cálculo:** a figura 2 é ideal e usa a dispersão estimada. A verificação com LISN fica para o protótipo.
 
 ### 4.3 Retificador e capacitor de bulk
@@ -1051,7 +1051,7 @@ As tabelas 17 e 18 atendem ao item "escolha dos capacitores e dos diodos" do enu
 |---|---|---|---|---|
 | C1 | {{c_bulk}} µF / 400 V, 105 °C | eletrolítico de alumínio | *bulk* | só o eletrolítico guarda essa energia no volume disponível · 105 °C pela vida útil |
 | CX1, CX2 | 220 nF e 100 nF | filme, classe **X2** | filtro de modo diferencial | autorregenerante e falha em aberto · exigido entre fase e neutro |
-| CY1 | 2,2 nF, tolerância K | cerâmico classe **Y1** | filtro de modo comum, através da isolação | único tipo admitido para isolação reforçada · fuga ≤ {{y_fuga}} mA em 264 V~ |
+| CY1 | 2,2 nF ±20 %, escolhido por medição (≤ 2,5 nF) | cerâmico classe **Y1** | filtro de modo comum, através da isolação | único tipo admitido para isolação reforçada · fuga ≤ {{y_fuga}} mA em 264 V~ |
 | C2 | 22 nF / 630 V | filme PP | capacitor do grampo RCD | suporta o pulso de corrente a cada bloqueio com perdas muito baixas |
 | C9 | 2,2 nF / 250 V | filme PP | RC de amortecimento de D1 | oscilação de ≈ {{f_ring}} MHz no bloqueio de D1 · 250 V para os {{vd1_sim}} V simulados |
 | C10–C12 | 3 × 1000 µF / 25 V | eletrolítico de baixa RSE | banco de saída | capacitância e corrente eficaz de {{ic_rms}} A divididas entre três |

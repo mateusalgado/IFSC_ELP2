@@ -421,7 +421,7 @@ $$t=R_d\,(C_{X1}+C_{X2})\ln\frac{V_{pk,\text{máx}}}{34}=0{,}94\cdot 10^{6}\time
 **Componentes.**
 
 - **CX1 e CX2:** filme **classe X2** entre fase e neutro (autorregenera e falha em aberto).
-- **CY1:** cerâmico **classe Y1** (isolação reforçada), único tipo admitido na barreira de isolação. Com +10 % de tolerância, fuga ≤ 0,24 mA em 264 V~. Liga o *bulk* ao retorno do secundário junto ao T1, pelo menor caminho.
+- **CY1:** cerâmico **classe Y1** (isolação reforçada), único tipo admitido na barreira de isolação. A fuga nominal é 2π·60·2,2 nF·264 V = 0,22 mA. O código comprável tem tolerância de ±20 %, que daria até 0,26 mA; por isso a peça montada é escolhida por medição, com C ≤ 2,5 nF (fuga ≤ 0,25 mA em 264 V~). Liga o *bulk* ao retorno do secundário junto ao T1, pelo menor caminho.
 - **Limite do cálculo:** a figura 2 é ideal e usa a dispersão estimada. A verificação com LISN fica para o protótipo.
 
 ### 4.3 Retificador e capacitor de bulk
@@ -1083,7 +1083,7 @@ As tabelas 17 e 18 atendem ao item "escolha dos capacitores e dos diodos" do enu
 |---|---|---|---|---|
 | C1 | 150 µF / 400 V, 105 °C | eletrolítico de alumínio | *bulk* | só o eletrolítico guarda essa energia no volume disponível · 105 °C pela vida útil |
 | CX1, CX2 | 220 nF e 100 nF | filme, classe **X2** | filtro de modo diferencial | autorregenerante e falha em aberto · exigido entre fase e neutro |
-| CY1 | 2,2 nF, tolerância K | cerâmico classe **Y1** | filtro de modo comum, através da isolação | único tipo admitido para isolação reforçada · fuga ≤ 0,24 mA em 264 V~ |
+| CY1 | 2,2 nF ±20 %, escolhido por medição (≤ 2,5 nF) | cerâmico classe **Y1** | filtro de modo comum, através da isolação | único tipo admitido para isolação reforçada · fuga ≤ 0,25 mA em 264 V~ |
 | C2 | 22 nF / 630 V | filme PP | capacitor do grampo RCD | suporta o pulso de corrente a cada bloqueio com perdas muito baixas |
 | C9 | 2,2 nF / 250 V | filme PP | RC de amortecimento de D1 | oscilação de ≈ 13,8 MHz no bloqueio de D1 · 250 V para os 86 V simulados |
 | C10–C12 | 3 × 1000 µF / 25 V | eletrolítico de baixa RSE | banco de saída | capacitância e corrente eficaz de 4,51 A divididas entre três |
@@ -1127,7 +1127,7 @@ Cada componente foi conferido de novo contra datasheets, notas de aplicação (T
 | Bloco | Situação | Ação |
 |---|---|---|
 | 1. Entrada e proteções | J1, RT1 e RV1 atendem<br>F1 com ressalva | F1 = Littelfuse 383 (300 V) · soquete 560 só até 250 V~<br>RT1 **trocado** pelo SL10 10003 (17 J, passo 7,8 mm, *footprint* novo): o SL10 10002 (10 J) só atendia até ≈ 230 V~ |
-| 2. Filtro de EMI | todos atendem | fuga do CY1 de 0,24 mA (limite ES1 de 0,5 mA da IEC 62368-1)<br>descarga das X a 60 V em 0,55 s (norma: 2 s) |
+| 2. Filtro de EMI | todos atendem | fuga do CY1 de 0,25 mA (limite ES1 de 0,5 mA da IEC 62368-1)<br>descarga das X a 60 V em 0,55 s (norma: 2 s) |
 | 3. Retificador e barramento | atendem | C1 com 86 % da corrente eficaz nominal (componentes de baixa frequência e de 65 kHz somados em quadratura) |
 | 4. Partida e VCC | atendem | exige o UC3845**B** (I<sub>start</sub> ≤ 0,5 mA) |
 | 5. Oscilador e referência | atendem | — |
