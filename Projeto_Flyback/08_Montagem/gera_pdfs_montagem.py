@@ -1,7 +1,7 @@
 """Gera os PDFs de bancada a partir dos .md desta pasta: pedido de compra, guia de montagem e registro de medições.
 Reusa o CSS e o pós-processamento do relatório (06_Relatorio/build.py), sem alterar aquele script.
 Uso (Windows): "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" 08_Montagem/gera_pdfs_montagem.py
-Antes: pedido_compra.py (se a BOM mudou) e preenche_guia.py (se a simulação ou o cálculo mudaram).
+Antes: pedido_compra.py e lista_orcamento.py (se a BOM mudou) e preenche_guia.py (se a simulação ou o cálculo mudaram).
 """
 import re
 import subprocess
@@ -16,6 +16,7 @@ import build  # noqa: E402  (CSS, PANDOC, CHROME, pos_processa)
 # (arquivo .md, título, PDF de saída, página deitada?)
 DOCS = [("PEDIDO_COMPRA.md", "Pedido de compra – Fonte flyback 12 V / 3 A (UC3845)", "PEDIDO_COMPRA_MATEUS_SALGADO.pdf", True),
         ("GUIA_MONTAGEM.md", "Guia de montagem e ensaios – Fonte flyback 12 V / 3 A (UC3845)", "GUIA_MONTAGEM_MATEUS_SALGADO.pdf", False),
+        ("LISTA_ORCAMENTO.md", "Solicitação de orçamento – Fonte flyback 12 V / 3 A", "LISTA_ORCAMENTO_FONTE_FLYBACK.pdf", True),
         ("REGISTRO_MEDICOES.md", "Registro de medições – Fonte flyback 12 V / 3 A (UC3845)", "REGISTRO_MEDICOES_MATEUS_SALGADO.pdf", True)]
 
 
