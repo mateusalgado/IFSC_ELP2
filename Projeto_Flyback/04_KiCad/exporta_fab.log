@@ -1,30 +1,30 @@
 referencia sem lugar livre (fica sobre o corpo): D1
 referencia sem lugar livre (fica sobre o corpo): Q1
-rotas: 397 trilhas, 7 jumpers, falhas: 0
+rotas: 399 trilhas, 7 jumpers, falhas: 0
 ok: fonte_flyback_12V3A.kicad_pcb 78 footprints 33 redes
 ilhas preenchidas
 
-DRC: 0 erros, 178 avisos, 0 nao conectados
+DRC: 0 erros, 180 avisos, 0 nao conectados
   erros: []
-  avisos: [('silk_over_copper', 73), ('silk_overlap', 66), ('lib_footprint_mismatch', 24), ('lib_footprint_issues', 7), ('silk_edge_clearance', 5), ('text_height', 3)]
+  avisos: [('silk_over_copper', 73), ('silk_overlap', 68), ('lib_footprint_mismatch', 24), ('lib_footprint_issues', 7), ('silk_edge_clearance', 5), ('text_height', 3)]
 paridade com o esquematico: 7 itens (jumpers W esperados)
     Extra footprint ['Footprint W2']
-    Extra footprint ['Footprint W7']
-    Extra footprint ['Footprint W6']
+    Extra footprint ['Footprint W5']
     Extra footprint ['Footprint W3']
+    Extra footprint ['Footprint W7']
     Extra footprint ['Footprint W1']
     Extra footprint ['Footprint W4']
-    Extra footprint ['Footprint W5']
+    Extra footprint ['Footprint W6']
 Gerbers: ['fonte_flyback_12V3A-B_Cu.gbl', 'fonte_flyback_12V3A-Edge_Cuts.gm1', 'fonte_flyback_12V3A-F_Silkscreen.gto', 'fonte_flyback_12V3A-job.gbrjob', 'fonte_flyback_12V3A-NPTH-drl_map.gbr', 'fonte_flyback_12V3A-NPTH.drl', 'fonte_flyback_12V3A-PTH-drl_map.gbr', 'fonte_flyback_12V3A-PTH.drl'] -> gerbers_B1_face_simples.zip
 imagens: ['pcb_B1_cobre.png', 'pcb_B1_completa.png', 'pcb_B1_serigrafia.png', 'pcb_B1_transferencia.png'] ['pcb_B1_3d_fundo.png', 'pcb_B1_3d_iso.png', 'pcb_B1_3d_topo.png']
 comprimentos (mm):
-  /DRAIN           29.8  (largura min 1.2 mm)
+  /DRAIN           31.0  (largura min 1.2 mm)
   /SW              32.8  (largura min 1.2 mm)
   /GATE            20.7  (largura min 0.8 mm)
   /DRV             14.5  (largura min 0.8 mm)
   /CS              14.6  (largura min 0.5 mm)
-  PGND_P           25.2  (largura min 1.5 mm)
-  /BULK           109.7  (largura min 1.5 mm)
+  PGND_P           26.6  (largura min 1.5 mm)
+  /BULK           110.1  (largura min 1.5 mm)
   Net-(T1-S2)      38.1  (largura min 1.4 mm)
   Net-(D1-K)       70.7  (largura min 1.4 mm)
 distancias (mm):
@@ -36,17 +36,17 @@ distancias (mm):
   R10.2 (estrela) -> U1.5 (GND)                  42.8
   C6 (desacoplamento) -> U1.7 (VCC)              19.7
 menor distancia entre cobres (medida / exigida):
-  DRAIN x HV                                     2.96 / 2.90  OK  (/BULK x /DRAIN)
-  DRAIN x LV                                     2.96 / 2.90  OK  (/DRAIN x PGND_S)
-  DRAIN x LV (area dos pinos TO-220)             0.38 / 2.90  OK  (/GATE x /DRAIN)
-  DRAIN x MV                                     7.96 / 2.90  OK  (/DRAIN x /AUX)
-  HV x HV                                        1.65 / 2.60  VIOLA  (/BULK x Net-(BR1-Pad2))
-  HV x LV                                        1.84 / 2.60  VIOLA  (Net-(BR1-Pad3) x PGND_P)
-  HV x MV                                        3.48 / 2.60  OK  (/AUX x /BULK)
-  LV x LV                                        0.50 / 0.50  OK  (SGND_P x /VO)
-  LV x LV (area dos pinos TO-220)                2.92 / 0.50  OK  (/GATE x /SW)
-  MV x LV                                        0.78 / 0.70  OK  (Net-(D4-K) x /AUX)
-  MV x LV (area dos pinos TO-220)                0.59 / 0.70  OK  (Net-(T1-S2) x Net-(D1-K))
-  primario x secundario                          7.50 / 6.50  OK  (/BULK x SGND_P)
+  DRAIN x HV                                     2.96 / 2.80  OK  (/BULK x /DRAIN)
+  DRAIN x LV                                     3.02 / 2.80  OK  (/SW x /DRAIN)
+  DRAIN x LV (area dos pinos TO-220)             0.80 / 2.80  OK  (/GATE x /DRAIN)
+  DRAIN x MV                                     8.38 / 2.80  OK  (/AUX x /DRAIN)
+  HV x HV                                        2.59 / 2.50  OK  (/BULK x Net-(BR1-Pad2))
+  HV x LV                                        2.47 / 2.50  OK  (/BULK x PGND_S)
+  HV x MV                                        3.48 / 2.50  OK  (/AUX x /BULK)
+  LV x LV                                        0.50 / 0.40  OK  (SGND_P x /VO)
+  LV x LV (area dos pinos TO-220)                3.47 / 0.40  OK  (/GATE x /SW)
+  MV x LV                                        0.78 / 0.60  OK  (Net-(D4-K) x /AUX)
+  MV x LV (area dos pinos TO-220)                0.77 / 0.60  OK  (Net-(T1-S2) x Net-(D1-K))
+  primario x secundario                          7.50 / 6.40  OK  (/BULK x SGND_P)
 jumpers: 7  falhas: 0
 

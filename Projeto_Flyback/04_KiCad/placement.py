@@ -54,9 +54,9 @@ POS = {
     # sensor de corrente a esquerda do dissipador (fonte -> Rsense por baixo do dissipador); estrela = R10.2
     "R9": (41.9, 30.0, 180), "R10": (41.9, 35.0, 180),
     # capacitor de barramento e ponte: + no tronco BULK (y = 14), - na estrela
-    "C1": (33.3, 13.5, 270), "BR1": (22.0, 9.0, 270),
+    "C1": (32.6, 11.6, 270), "BR1": (19.0, 9.0, 270),   # rev. B2: C1 de 22 mm (220 uF / 450 V); ponte 3 mm a esquerda
     # grampo RCD acima do tronco BULK; D2 em pe atravessando o tronco (anodo desce direto ao dreno)
-    "R5": (46.0, 14.0, 90), "R6": (52.55, 14.0, 90), "C2": (41.5, 3.5, 0), "D2": (57.5, 9.0, 270),
+    "R5": (49.0, 14.0, 90), "R6": (55.55, 14.0, 90), "C2": (41.5, 3.5, 0), "D2": (60.5, 9.0, 270),   # rev. B2: 3 mm a direita (C1 de 22 mm)
     "TP1": (35.5, 3.5, 0), "TP2": (55.5, 28.0, 0),
     # ===== entrada (coluna esquerda, de baixo para cima: borne -> fusivel/NTC -> varistor -> X1 -> descarga -> choke -> X2 -> ponte)
     "J1": (6.5, 91.0, 270), "F1": (6.5, 84.0, 90), "RT1": (18.0, 92.0, 90), "RV1": (8.0, 72.0, 0),

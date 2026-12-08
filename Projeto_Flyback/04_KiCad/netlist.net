@@ -1,22 +1,22 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\mateu\\ELP2\\Projeto_Flyback\\04_KiCad\\fonte_flyback_12V3A.kicad_sch")
-		(date "2026-11-29T15:01:33")
+		(source "C:\\Users\\mateu\\IFSC\\ELP2\\Projeto_Flyback\\04_KiCad\\fonte_flyback_12V3A.kicad_sch")
+		(date "2026-12-07T21:37:35")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Fonte flyback 12 V / 3 A – UC3845 – rev. B1 – 23/11/2026")
+				(title "Fonte flyback 12 V / 3 A – UC3845 – rev. B2 (montagem) – 07/12/2026")
 				(company "IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")
-				(rev "B1")
-				(date "2026-11-23")
+				(rev "B2")
+				(date "2026-12-07")
 				(source "fonte_flyback_12V3A.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gerado por 04_KiCad/gera_sch.py (valores B1)")
+					(value "Gerado por 04_KiCad/gera_sch.py (rev. B2: pecas da montagem)")
 				)
 				(comment
 					(number "2")
@@ -56,7 +56,7 @@
 	(components
 		(comp
 			(ref "BR1")
-			(value "GBU4J")
+			(value "GBU08L")
 			(footprint "Diode_THT:Diode_Bridge_Vishay_GBU")
 			(fields
 				(field
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8b5e196d-89d6-474a-9a46-049f4e14ebc9")
+			(tstamps "f39785af-e9ba-431b-8904-56398923400e")
 			(units
 				(unit
 					(name "A")
@@ -116,11 +116,11 @@
 		)
 		(comp
 			(ref "C1")
-			(value "150uF 400V")
-			(footprint "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm")
+			(value "220u 450V")
+			(footprint "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm")
+					(name "Footprint") "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn")
 				(field
 					(name "Datasheet")
 				)
@@ -153,7 +153,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5c06d232-adbf-4d24-8e20-33cdb56f5ccb")
+			(tstamps "c85b3de3-65a6-4941-98e4-2dc9c0be7998")
 			(units
 				(unit
 					(name "A")
@@ -170,7 +170,7 @@
 		)
 		(comp
 			(ref "C2")
-			(value "22nF 630V")
+			(value "33n 1600V")
 			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
 			(fields
 				(field
@@ -207,7 +207,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d923d5c7-ae58-4e01-b3a9-8726107b1558")
+			(tstamps "b4b868ea-5be9-4229-9016-ab1352444652")
 			(units
 				(unit
 					(name "A")
@@ -261,7 +261,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2da8b501-50f9-4543-bc4c-9b8686d809b2")
+			(tstamps "892367c1-a217-4d3b-8df1-a3980be5773c")
 			(units
 				(unit
 					(name "A")
@@ -315,7 +315,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a71e83b7-9e35-457a-ac65-caa545fb5ab5")
+			(tstamps "06d71701-e3f5-42ac-8f72-edfa4f0c5def")
 			(units
 				(unit
 					(name "A")
@@ -369,7 +369,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e37b623a-73e9-4036-9fb9-a2fe552d48af")
+			(tstamps "d2a496a4-0660-406f-b417-7c9010f3d8e4")
 			(units
 				(unit
 					(name "A")
@@ -423,7 +423,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2da9a866-7f12-4779-b9cc-2227fd60d04e")
+			(tstamps "5396607e-a961-479c-bc97-6aa85db18036")
 			(units
 				(unit
 					(name "A")
@@ -440,7 +440,7 @@
 		)
 		(comp
 			(ref "C7")
-			(value "1u")
+			(value "100n")
 			(footprint "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm")
 			(fields
 				(field
@@ -477,7 +477,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c2ce6284-7790-4f61-8a15-74eef29951f4")
+			(tstamps "8aed268c-64b9-43ef-93e5-7440f4d8026b")
 			(units
 				(unit
 					(name "A")
@@ -531,7 +531,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0dd6eb66-4081-46ed-adf3-457fa69cef83")
+			(tstamps "a30f817d-ed9d-445b-985f-050eb644e1bd")
 			(units
 				(unit
 					(name "A")
@@ -585,7 +585,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "14bba540-b90b-4835-a67f-a7a74bd4867d")
+			(tstamps "8a677971-f1bc-454b-b8e1-e0f9e002dd73")
 			(units
 				(unit
 					(name "A")
@@ -639,7 +639,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0dbb46bf-d432-4129-a237-afcc63b61b98")
+			(tstamps "00815729-13b9-47f8-93db-59f605d643e5")
 			(units
 				(unit
 					(name "A")
@@ -693,7 +693,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "87a46386-5a69-4191-bd3c-20da0c91218b")
+			(tstamps "9b6d9c7c-ba45-4d0b-afe7-7c9fd23a0ac1")
 			(units
 				(unit
 					(name "A")
@@ -747,7 +747,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9ea0e4e2-b6e6-47bc-8c3f-472cac75e39c")
+			(tstamps "42508266-20dc-4770-a8d2-993e89d2b97f")
 			(units
 				(unit
 					(name "A")
@@ -801,7 +801,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8bb81a0d-4f06-4601-9663-4d59d8463637")
+			(tstamps "e51ec3c5-8a84-4c4f-bd53-d815dd9dc7de")
 			(units
 				(unit
 					(name "A")
@@ -855,7 +855,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bb4da2f0-4f2b-43d8-9da5-04bf69d1c6d9")
+			(tstamps "16889f22-5df6-494c-945c-8630dc6147f3")
 			(units
 				(unit
 					(name "A")
@@ -909,7 +909,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bce327b0-b030-4f4a-a542-4b4af0a9b62d")
+			(tstamps "d0722807-af47-49c2-afee-0abe0f482eb2")
 			(units
 				(unit
 					(name "A")
@@ -926,7 +926,7 @@
 		)
 		(comp
 			(ref "CX2")
-			(value "100nF X2")
+			(value "68n X2")
 			(footprint "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4")
 			(fields
 				(field
@@ -963,7 +963,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c7d97a96-a63c-4793-8997-dc2a837efe2a")
+			(tstamps "d1cca10c-5db6-46a7-9a6d-ddcf0ce1364d")
 			(units
 				(unit
 					(name "A")
@@ -1017,7 +1017,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d3ae5978-e986-479c-be8b-c6a4350ce582")
+			(tstamps "53d98f9d-1d9c-49e7-ae52-00940fa138cb")
 			(units
 				(unit
 					(name "A")
@@ -1034,7 +1034,7 @@
 		)
 		(comp
 			(ref "D1")
-			(value "STPS20150CT")
+			(value "MUR1020CT")
 			(footprint "fonte:TO-220-3_Vertical_Furo1.3")
 			(fields
 				(field
@@ -1067,7 +1067,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "89b358cc-76ed-438c-9bc7-ea611507058f")
+			(tstamps "5abb0189-ad58-45a4-8047-3cc30ec4e3fd")
 			(units
 				(unit
 					(name "A")
@@ -1124,7 +1124,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bd2e485a-6897-4497-a4ea-8ad3588a1cb8")
+			(tstamps "de67ab7c-04c8-4e1c-b10f-15372eaa797e")
 			(units
 				(unit
 					(name "A")
@@ -1178,7 +1178,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dcf60818-6de6-4f4d-a2c3-7a1008917c9a")
+			(tstamps "e4f2484a-c2de-42ac-ad40-4228936a8abb")
 			(units
 				(unit
 					(name "A")
@@ -1195,7 +1195,7 @@
 		)
 		(comp
 			(ref "D4")
-			(value "UF4004")
+			(value "UF4007")
 			(footprint "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -1232,7 +1232,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c5aaaf4c-fa53-4cfe-80a0-141d5762f9cc")
+			(tstamps "30561d22-2d62-47d8-8252-ec2baabc16fe")
 			(units
 				(unit
 					(name "A")
@@ -1286,7 +1286,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "41446c88-c3f8-4a89-a96f-3907c06ee932")
+			(tstamps "cd4dab75-d029-449e-b528-9a33381d7349")
 			(units
 				(unit
 					(name "A")
@@ -1343,7 +1343,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2d084b5d-6c4d-408f-a289-4fc27ae6ef6b")
+			(tstamps "05851e19-075a-44b9-b3e7-defae38c01ec")
 			(units
 				(unit
 					(name "A")
@@ -1393,7 +1393,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "573256d7-c606-4218-9eef-cf8e7eef3d9b")
+			(tstamps "40714e96-d522-492f-a124-f91caec848e7")
 			(units
 				(unit
 					(name "A")
@@ -1443,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9f358bb8-2474-4d6a-9a6f-0a171f2057f5")
+			(tstamps "70dca1aa-f6f1-4953-ab43-f8b0d2eda403")
 			(units
 				(unit
 					(name "A")
@@ -1493,7 +1493,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3a0c8ced-c70e-4c80-8cb1-12154ba2218a")
+			(tstamps "81c5c942-1052-40d9-a8cc-f9bceb76c604")
 			(units
 				(unit
 					(name "A")
@@ -1540,7 +1540,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "81901767-37fb-4a72-a554-c43008406208")
+			(tstamps "a1079917-4905-4e47-99e7-7dab32626f2b")
 			(units
 				(unit
 					(name "A")
@@ -1587,7 +1587,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a6c8c4dc-194b-4547-b8db-8bc5b73d2c08")
+			(tstamps "f778a478-1ff9-4fcb-9275-4249e7474cb7")
 			(units
 				(unit
 					(name "A")
@@ -1634,7 +1634,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7ce5f818-7ac5-4c23-aaf0-ea23da280046")
+			(tstamps "49f65edc-c27f-42db-a814-4a73e07ebeb2")
 			(units
 				(unit
 					(name "A")
@@ -1688,7 +1688,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d22600c8-0c3d-4143-b802-1085642309fe")
+			(tstamps "73342b47-8f64-43eb-9250-6fe299c8469d")
 			(units
 				(unit
 					(name "A")
@@ -1742,7 +1742,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "37ef917d-bee8-4a1a-8a99-4de140783a2d")
+			(tstamps "0f136e5d-6980-4852-ab90-5245e6152a5a")
 			(units
 				(unit
 					(name "A")
@@ -1802,7 +1802,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9a880806-0475-4f3b-86f8-e8057126b6ef")
+			(tstamps "95596acd-bb91-42bb-8771-9121b057824f")
 			(units
 				(unit
 					(name "A")
@@ -1819,7 +1819,7 @@
 		)
 		(comp
 			(ref "Q1")
-			(value "STF13N65M2")
+			(value "6R190P6")
 			(footprint "fonte:TO-220F-3_Vertical_Furo1.3")
 			(fields
 				(field
@@ -1852,7 +1852,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c960181b-7de1-4f17-831d-cd33801a18e1")
+			(tstamps "e82a5c0c-2eb7-4896-8e58-657fae0808be")
 			(units
 				(unit
 					(name "A")
@@ -1909,7 +1909,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "310c2b9c-beed-46f7-8070-3202863e3f28")
+			(tstamps "bbf5acb6-cedb-48fa-a191-8f0e59a514b4")
 			(units
 				(unit
 					(name "A")
@@ -1963,7 +1963,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "32e966c8-77c5-4367-b9df-ab74feeb7fc9")
+			(tstamps "2dc7be30-b180-4c15-b721-7949c4dd1b35")
 			(units
 				(unit
 					(name "A")
@@ -2017,7 +2017,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a9e5e1b0-33a4-41dd-9aef-5bf568763a15")
+			(tstamps "ae6606ee-b132-4a16-a120-e15fbdf02c04")
 			(units
 				(unit
 					(name "A")
@@ -2071,7 +2071,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3bf70a5b-02c6-471b-9241-b62fcb532602")
+			(tstamps "cfb4dbca-73c0-44b7-b6ad-ed9436a29c08")
 			(units
 				(unit
 					(name "A")
@@ -2125,7 +2125,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2ea025c4-e9ba-4e57-a710-00bade5b2597")
+			(tstamps "99040a45-f9c2-4daa-b298-779b59ee2860")
 			(units
 				(unit
 					(name "A")
@@ -2179,7 +2179,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8cf3b640-f7ef-481c-b0b3-ccbe165c4c07")
+			(tstamps "2f3d7bf3-c0b8-499c-9c5f-131c4771cfdc")
 			(units
 				(unit
 					(name "A")
@@ -2233,7 +2233,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0adbede6-232d-4799-9d14-35cd05755fa0")
+			(tstamps "49441c6a-350b-48cf-8cbd-38ce743038c1")
 			(units
 				(unit
 					(name "A")
@@ -2287,7 +2287,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "500cbac9-653b-4fd3-92a3-521d516e6da9")
+			(tstamps "c3c2512c-456f-43fa-8b7a-aeaf28c6fb39")
 			(units
 				(unit
 					(name "A")
@@ -2341,7 +2341,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0f419977-7393-490c-9c5d-a14d6377d128")
+			(tstamps "4f0cba8d-b71a-4c52-a064-f8ffc54c1b79")
 			(units
 				(unit
 					(name "A")
@@ -2395,7 +2395,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6606bf69-b272-471a-8e8a-42158fb69bab")
+			(tstamps "e5742e72-4417-4db1-9ebc-ae3b9f6e0a22")
 			(units
 				(unit
 					(name "A")
@@ -2449,7 +2449,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "999043bd-2720-4199-9afb-b4a4d6e7819a")
+			(tstamps "68b39860-e41b-45c2-a726-0ed185be04ae")
 			(units
 				(unit
 					(name "A")
@@ -2466,7 +2466,7 @@
 		)
 		(comp
 			(ref "R12")
-			(value "6.04k")
+			(value "6.2k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -2503,7 +2503,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "31242ceb-4a7e-45fb-a224-df65d6d9ffc5")
+			(tstamps "d7f3f068-9161-4558-ac9a-a6836ac6eeb4")
 			(units
 				(unit
 					(name "A")
@@ -2557,7 +2557,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c3839c14-d218-4639-9715-97870fc7df5f")
+			(tstamps "ff8441fb-aeb9-495d-a5f8-77c8537abb6d")
 			(units
 				(unit
 					(name "A")
@@ -2611,7 +2611,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8c207669-d654-4426-baa6-46218f5e9c70")
+			(tstamps "404db735-ee4e-4092-b8cd-e1468a929fc1")
 			(units
 				(unit
 					(name "A")
@@ -2665,7 +2665,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "83082c9c-a3b5-4c6e-8c69-78cd23257bab")
+			(tstamps "e2e7d11e-91c1-4442-b0bc-26b73178dcdf")
 			(units
 				(unit
 					(name "A")
@@ -2682,7 +2682,7 @@
 		)
 		(comp
 			(ref "R16")
-			(value "9.53k")
+			(value "9.1k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -2719,7 +2719,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9a6fd5b0-142b-40be-b7cf-393f7a45513d")
+			(tstamps "c95faa36-636f-42a5-bd58-667208c1fb50")
 			(units
 				(unit
 					(name "A")
@@ -2736,7 +2736,7 @@
 		)
 		(comp
 			(ref "R17")
-			(value "2.49k")
+			(value "2.4k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -2773,7 +2773,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "00e92e3b-8ce0-4c64-92db-78e3e2d28e5a")
+			(tstamps "5119605f-bb64-4f27-996d-0a328b0fbb11")
 			(units
 				(unit
 					(name "A")
@@ -2790,7 +2790,7 @@
 		)
 		(comp
 			(ref "R18")
-			(value "21.5k")
+			(value "22k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -2827,7 +2827,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8339d84e-ad5e-4f21-86cd-106044a3be77")
+			(tstamps "64413026-f903-4843-9888-3762df801bf4")
 			(units
 				(unit
 					(name "A")
@@ -2844,7 +2844,7 @@
 		)
 		(comp
 			(ref "R19")
-			(value "866")
+			(value "910")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
 			(fields
 				(field
@@ -2881,7 +2881,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a1313478-df28-46d5-9e57-b7621d3bf80e")
+			(tstamps "be31ad2b-2bac-4d0b-9ea8-458d2131f5a8")
 			(units
 				(unit
 					(name "A")
@@ -2935,7 +2935,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b098201e-e1a8-41d0-9a61-c04e47f32be2")
+			(tstamps "08427f84-a107-4f02-8a7e-ca6ee88bdc69")
 			(units
 				(unit
 					(name "A")
@@ -2952,7 +2952,7 @@
 		)
 		(comp
 			(ref "RT1")
-			(value "NTC 10R")
+			(value "NTC 10D-11")
 			(footprint "fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2")
 			(fields
 				(field
@@ -2989,7 +2989,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0b5d454e-db25-44bb-8d1f-1b22d98efe05")
+			(tstamps "8c31e6b2-b484-42f8-b0a0-621738cda56c")
 			(units
 				(unit
 					(name "A")
@@ -3006,7 +3006,7 @@
 		)
 		(comp
 			(ref "RV1")
-			(value "S14K275")
+			(value "07D431K")
 			(footprint "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2")
 			(fields
 				(field
@@ -3043,7 +3043,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "abfe3e64-0000-4dd2-90b0-247877065e45")
+			(tstamps "3a7c5846-9fe5-4555-a8b0-787af6ec7682")
 			(units
 				(unit
 					(name "A")
@@ -3089,7 +3089,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "975efd86-e75d-4af7-ae6c-8dc22efcb3a5")
+			(tstamps "fcc3997c-d399-4a1c-b9ba-557dbb95733a")
 			(units
 				(unit
 					(name "A")
@@ -3170,7 +3170,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "80298a13-ba45-4ffd-a607-6cbb84cde52b")
+			(tstamps "45d862eb-cdf9-4f31-a54a-a004eb3980d0")
 			(units
 				(unit
 					(name "A")
@@ -3224,7 +3224,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2ac1142b-25f2-40bd-b159-62f0ccdd0cff")
+			(tstamps "53039f33-4201-43e7-826d-837995a890c9")
 			(units
 				(unit
 					(name "A")
@@ -3278,7 +3278,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0a19a979-c0be-40d6-a200-81994990a7a5")
+			(tstamps "284a5d62-5c90-4450-b43f-b4383511ec28")
 			(units
 				(unit
 					(name "A")
@@ -3332,7 +3332,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfbf9c16-d6c1-4551-940a-a03dbc076c7d")
+			(tstamps "71a97930-a016-48e5-acde-bfe6f7bdc139")
 			(units
 				(unit
 					(name "A")
@@ -3386,7 +3386,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "749cc021-4bee-4909-a983-03d80f2df8ae")
+			(tstamps "ec41c325-4619-4019-8621-21ed728e629e")
 			(units
 				(unit
 					(name "A")
@@ -3440,7 +3440,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "07bee052-31ea-4175-8bfd-4069ee01251c")
+			(tstamps "6b64717e-2b85-42c4-81aa-0293edde5f67")
 			(units
 				(unit
 					(name "A")
@@ -3494,7 +3494,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e412350c-bd9a-4410-993f-81d68439a6dc")
+			(tstamps "5338bf09-10ea-4f0d-ad02-6eecd35f2ad6")
 			(units
 				(unit
 					(name "A")
@@ -3548,7 +3548,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1bd5204b-b805-4099-bfae-7bca404cf71b")
+			(tstamps "4ff977ae-d7c9-4456-a222-f9c94323fdd4")
 			(units
 				(unit
 					(name "A")
@@ -3602,7 +3602,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6adad6f0-367e-4a8f-a4af-125e63b44dd9")
+			(tstamps "4115a15d-ca47-4a8c-912d-7215eb9e6e58")
 			(units
 				(unit
 					(name "A")
@@ -3656,7 +3656,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "132aac25-9671-4ba2-bb71-f16b92abf915")
+			(tstamps "efe4f1ca-613c-4822-b8eb-d40c08cc73ae")
 			(units
 				(unit
 					(name "A")
@@ -3710,7 +3710,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "92c4a6d5-28d1-470c-94f0-c791c70421d1")
+			(tstamps "aa1a5f47-860e-4f8b-8747-80a6a11c8999")
 			(units
 				(unit
 					(name "A")
@@ -3724,7 +3724,7 @@
 		)
 		(comp
 			(ref "U1")
-			(value "UC3845BN")
+			(value "UC3845AN")
 			(footprint "Package_DIP:DIP-8_W7.62mm_LongPads")
 			(fields
 				(field
@@ -3761,7 +3761,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3de43081-83dc-4134-ab8e-d3a07a0b6b81")
+			(tstamps "2a75134a-cc64-4a03-938d-27b11a69e240")
 			(units
 				(unit
 					(name "A")
@@ -3833,7 +3833,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "442b48f7-51ba-4ad1-a18c-544feec84e3d")
+			(tstamps "42d88725-7d5a-4174-a9b5-c707d0af56cc")
 			(units
 				(unit
 					(name "A")
@@ -3853,7 +3853,7 @@
 		)
 		(comp
 			(ref "U3")
-			(value "LTV-817M")
+			(value "PC817")
 			(footprint "Package_DIP:DIP-4_W10.16mm")
 			(fields
 				(field
@@ -3890,7 +3890,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a6501d27-604b-4e05-96b4-4541c3307297")
+			(tstamps "305219f2-b5ff-400a-b2c2-59404db3dfce")
 			(units
 				(unit
 					(name "A")

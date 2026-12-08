@@ -94,3 +94,11 @@ São todos de baixa tensão e baixa corrente. É a topologia clássica do UC384x
 - IEC 62368-1 (isolação reforçada, distância de escoamento e fendas) e IEC 60664-1 (ranhura ≥ 1 mm interrompe a linha de fuga).
 - Aula 08 — Layout de PCI e DFM (laços de alta di/dt, terra em estrela, separação entre potência e sinal).
 - Texas Instruments, UC3845 (SLUS223), seção "Layout"; Power Integrations AN-18 (layout de flyback).
+
+## Rev. B2 (07/12/2026): peças da montagem do protótipo
+
+- **C1 de 220 µF / 450 V, Ø 22 mm, passo 10 mm** (footprint `CP_Radial_D22.0mm_P10.00mm_SnapIn`, furo de 2 mm: serve para terminal de fio e snap-in). Para caber, a ponte BR1 foi 3 mm para a esquerda e o grampo (R5, R6, D2) 3 mm para a direita; o centro do C1 ficou em (32,6; 16,6) mm.
+- Só as redes que tocam essas peças foram roteadas de novo (`reroteia_b2.py`: /DRAIN, /BULK, PGND_P, as duas fases CA da ponte e o nó do grampo). O resto da placa é o da B1.
+- DRC: 0 erros, 0 não conectados; paridade com o esquemático só com os 7 jumpers de fio (W1–W7), como antes. ERC: 0 violações.
+- Valores trocados no esquemático (sem mudar footprint): U1 UC3845AN, Q1 6R190P6, D1 MUR1020CT, D4 UF4007, BR1 GBU08L, RV1 07D431K, RT1 10D-11, C2 33 nF / 1600 V, C7 100 nF, CX2 68 nF X2, U3 PC817, R12 6,2 k, R16 9,1 k, R17 2,4 k, R18 22 k, R19 910 Ω. Lista completa e situação de cada peça: `08_Montagem/BOM_MONTAGEM_B2.md`.
+- Os nomes dos arquivos de fabricação continuam `*_B1*` (gerbers, imagens, DRC); o carimbo da placa e o texto da serigrafia dizem rev. B2.

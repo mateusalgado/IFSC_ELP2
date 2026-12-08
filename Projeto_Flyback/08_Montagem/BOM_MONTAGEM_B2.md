@@ -1,0 +1,82 @@
+# BOM da montagem do protótipo – rev. B2 (07/12/2026)
+
+Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da rev. B2 já têm estes valores e o C1 de Ø 22 mm.
+
+## Comprar (15)
+
+| Refs | Qtd | Na montagem | Projeto (B1) | Observação |
+|---|---|---|---|---|
+| F1h | 1 | soquete TR5 | Littelfuse No. 560 (passo 5,08 mm) | Junto com o fusível da versão final. |
+| R5,R6 | 2 | 18 kΩ 3 W | 18 kohm 5 % 3 W, corpo 0617 |  |
+| HS1 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) |  |
+| ISO1 | 0 | mica + bucha TO-220 | mica TO-220 | Só se o 6R190P6 for IPP (aba de metal). |
+| T1 | 1 | núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas | núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas |  |
+| T1w | 1 | ~8 m de 23 AWG + 1 m de 28 AWG | ~8 m de 23 AWG + 1 m de 28 AWG |  |
+| T1i | 1 | fita poliéster 10 mm + fita de margem 3 mm | fita poliéster 10 mm + fita de margem 3 mm |  |
+| HS2 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) |  |
+| ISO2 | 1 | mica + bucha TO-220 | mica TO-220 | A aba do D1 é o catodo (+12 V). |
+| L2 | 1 | 3,3 µH ≥ 4 A (2,2 a 4,7 µH), DCR ≤ 30 mΩ | 3,3 uH radial Ø 9 mm, passo 5 mm, Isat 11,3 A, DCR 27 mohm máx. | Ou 10 espiras de 18 AWG em toroide T50-26. |
+| U1s | 1 | soquete DIP-8 | DIP-8 |  |
+| C14 | 1 | 270 nF filme ≥ 63 V (274J) | 0,27 uF 63 V filme MKT, passo 5 mm | Aceita 220 ou 330 nF. |
+| TP1-TP11 | 11 | pino de teste ou barra de pinos | Keystone 5000 ou pino de header |  |
+| H1-H4 | 4 | espaçador M3 + parafuso | M3 |  |
+| PCB | 1 | placa rev. B2 (gerbers_B1_face_simples.zip, regerado em 07/12) | fonte_flyback_12V3A (gerbers/ B.Cu + furação) | Corroer só depois de medir os itens "confirmar" com passo. |
+
+## Em mãos, falta confirmar (10)
+
+| Refs | Qtd | Na montagem | Projeto (B1) | Observação |
+|---|---|---|---|---|
+| CX1 | 1 | 0,22 µF X2 275 V~ | 220 nF X2, passo 15 mm | Medir o passo: a placa tem 15 mm. |
+| CX2 | 1 | 68 nF X2 MKP62 | 100 nF X2, passo 10 mm | Medir o passo: a placa tem 10 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor. |
+| L1 | 1 | choke 1708V4 (2 × 10 mH) | 2 x 10 mH, 1,2 A a 40 °C, 300 VCA | Pinos em retângulo de 12,5 × 10 mm; ≤ 0,5 Ω; conferir o sentido. |
+| BR1 | 1 | GBU08L | GBU4J | Confirmar tensão ≥ 600 V na folha de dados do fabricante. |
+| R3,R4 | 2 | 82 kΩ | 82 kohm 5 % 1 W | Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. |
+| C2 | 1 | 33 nF / 1600 V | 22 nF 630 V, passo 15 mm (18 × 5 mm) | Medir o passo: a placa tem 15 mm. |
+| R15 | 1 | 15 Ω | 15 ohm 5 % 2 W | Precisa ser de 2 W (corpo de 12 a 15 mm). Se não for: comprar 15 Ω 2 W. |
+| C10,C11,C12 | 3 | 1000 µF / 25 V | Rubycon ZLH 1000 uF 25 V, 10x23 | Confirmar série de baixa ESR, Ø 10 mm, altura ≤ 23 mm. |
+| C4 | 1 | 2,2 nF (222) | 2,2 nF 50 V C0G | Precisa ser C0G/NP0 (cerâmico de disco comum deriva com a temperatura). |
+| U3 | 1 | PC817 Sharp | LTV-817M rank A (CTR 80-160 %) | Ver a letra do rank no corpo: A monta com R19 = 910 Ω; B troca R19 por 1,5 kΩ; C, D ou sem letra: comprar LTV-817M-A. Passo de 7,62 mm: abrir as pernas até 10,16 mm. |
+
+## Em mãos para os testes, comprar para a versão final (4)
+
+| Refs | Qtd | Na montagem | Projeto (B1) | Observação |
+|---|---|---|---|---|
+| F1 | 1 | F2,5AL250V (rápido, 250 V) em porta-fusível no cabo | T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm) | Nos testes, só em 127 e 220 V~. Versão final: TR5 T 2 A ≥ 300 V no soquete da placa. |
+| RT1 | 1 | NTC 10D-11 | 10 ohm ±20 % @25 C, Ø 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm | Com o C1 de 220 µF: 127 V~ tranquilo; 220 V~ no limite (esperar ~2 min entre partidas). 264 V~: NTC de ≥ 20 J (10D-20) ou C1 de 150 µF. |
+| CY1 | 1 | não montado nos testes | 2,2 nF Y1 500 VAC (Y5U, Ø ≤ 12 mm), passo 10 mm | Versão final: Y1 2,2 nF (222M Y1). O MKP62 é X2 e não serve como Y. |
+| Q1 | 1 | 6R190P6 (Infineon, 600 V) | STF13N65M2 | Só em 127 e 220 V~, sem ensaio de curto. Aba de metal (IPP): mica + bucha. Versão final e 264 V~: STF13N65M2. |
+
+## Em mãos (30)
+
+| Refs | Qtd | Na montagem | Projeto (B1) | Observação |
+|---|---|---|---|---|
+| J1 | 1 | borne 2 vias 5,08 mm | MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0) |  |
+| RV1 | 1 | 07D431K (disco 7 mm) | S14K275 | Abrir as pernas até o passo de 7,5 mm da placa. |
+| R1,R2 | 2 | 470 kΩ | 470 kohm 1 % |  |
+| C1 | 1 | 220 µF / 450 V, Ø 22 mm, passo 10 mm | 150 µF / 400 V, 105 °C, 18 x 40 mm | Placa B2 refeita para Ø 22 mm (ilhas com furo de 2 mm). |
+| D2 | 1 | UF4007 | UF4007 |  |
+| R9,R10 | 2 | 0,68 Ω 1 W | 0,68 ohm 5 % 1 W |  |
+| R7 | 1 | 10 Ω | 10 ohm 5 % |  |
+| D3 | 1 | 1N4148 | 1N4148 |  |
+| R8 | 1 | 10 kΩ | 10 kohm 5 % |  |
+| D1 | 1 | MUR1020CT (2 × 5 A, 200 V, ultrarrápido) | STPS20150CT | Mesma pinagem do STPS20150CT. Perde mais (≈ 2,6 a 3,0 W): FK 224 com mica dá Tj ≈ 100 °C, ok. |
+| C9 | 1 | 2,2 nF 250 V filme (2E222K) | 2,2 nF 250 V PP, passo 5 mm |  |
+| C13 | 1 | 470 µF / 25 V | Rubycon ZLH 470 uF 25 V, 10x12,5 |  |
+| J2 | 1 | borne 2 vias 5,08 mm | MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0) |  |
+| U1 | 1 | UC3845AN | UC3845BN DIP-8 (versão B: corrente de partida ≤ 0,5 mA) | Partida 0,5 mA máx., igual à versão B. |
+| R12 | 1 | 6,2 kΩ | 6,04 kohm 1 % | f_sw = 63 kHz (projeto 65 kHz). |
+| R11 | 1 | 1 kΩ | 1 kohm 5 % |  |
+| C3 | 1 | 100 pF C0G (101) | 100 pF 50 V C0G |  |
+| C6 | 1 | 100 nF (104) | 100 nF 50 V X7R |  |
+| C7 | 1 | 100 nF filme (u1k63) | 1 uF 50 V X7R | 100 nF no VREF atende o mínimo da folha de dados. |
+| C5 | 1 | 220 µF / 35 V | 220 uF 35 V 105 C |  |
+| D4 | 1 | UF4007 | UF4004 |  |
+| R13 | 1 | 47 Ω | 47 ohm 5 % 1/4 W |  |
+| R14 | 1 | 1,5 kΩ | 1,5 kohm 5 % |  |
+| C8 | 1 | 3,3 nF C0G (332) | 3,3 nF 50 V C0G |  |
+| U2 | 1 | TL431 | TL431ACLPR TO-92 (terminais dobrados, passo 2,54) |  |
+| R16 | 1 | 9,1 kΩ | 9,53 kohm 1 % | Vo = 2,495 × (1 + 9,1/2,4) = 11,96 V. |
+| R17 | 1 | 2,4 kΩ | 2,49 kohm 1 % |  |
+| R18 | 1 | 22 kΩ | 21,5 kohm 1 % |  |
+| R19 | 1 | 910 Ω | 866 ohm 1 % | Vale para PC817 rank A; rank B: 1,5 kΩ. |
+| R20 | 1 | 1 kΩ | 1 kohm 5 % |  |

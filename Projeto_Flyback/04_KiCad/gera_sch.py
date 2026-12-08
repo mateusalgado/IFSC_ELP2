@@ -73,7 +73,7 @@ FP = dict(
     C_X2="Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
     C_film="Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm",
     C_fkp2="Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",   # WIMA FKP2 2,2 nF 250 V (C9)
-    CP_bulk="Capacitor_THT:CP_Radial_D18.0mm_P7.50mm",
+    CP_bulk="Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",               # rev. B2: 220 uF / 450 V, D 22 mm, passo 10 mm (furo 2 mm: serve snap-in e terminal de fio)
     CP_out="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
     CP_vcc="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
     D41="Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
@@ -84,7 +84,7 @@ FP = dict(
     HS="Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",                       # Fischer FK 224 SA 220 1: 18 C/W, parafusado M3 (serve no TO-220FP)
     TO92="fonte:TL431_TI_LP",
     DIP8="Package_DIP:DIP-8_W7.62mm_LongPads",                                 # ilhas alongadas: melhor aderencia no fenolite
-    DIP4="Package_DIP:DIP-4_W10.16mm",                                         # opto com terminais de 400 mil: 8,6 mm entre ilhas
+    DIP4="Package_DIP:DIP-4_W10.16mm",                                         # 400 mil: 8,6 mm entre ilhas (PC817 de 300 mil: abrir os terminais)
     GBU="Diode_THT:Diode_Bridge_Vishay_GBU",
     FUSE="Fuse:Fuseholder_TR5_Littelfuse_No560_No460",                          # fusivel TR5 em soquete: troca sem solda, 10 x 10 mm
     MOV="fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",                              # S14K275: disco 14 mm (D 15,5 max)
@@ -113,6 +113,13 @@ VAL = dict(
     R18="21.5k",   # Rz E96 da BOM (MFR-25FBF52-21K5); compensador.json ainda guarda Rz = 21000 (arredondado)
     R19=eng(cp["Rled"], ""), R20=eng(cp["R_bias"], ""), U3="LTV-817M", CY1=eng(em["C_Y"], "F") + " Y1",
     J1="ENTRADA CA", J2="SAIDA 12V",
+)
+# rev. B2 (montagem do prototipo, 07/12/2026): pecas que o aluno tem em maos no lugar das da B1.
+# Malha conferida com Ra/Rb/Rz/Rled de E24 (MF 85-90 graus, MG 9-23 dB); f_sw = 1,72/(6,2k x 2,2n)/2 = 63 kHz.
+VAL.update(
+    U1="UC3845AN", Q1="6R190P6", D1="MUR1020CT", D4="UF4007", BR1="GBU08L",
+    RV1="07D431K", RT1="NTC 10D-11", C1="220u 450V", C2="33n 1600V", C7="100n", CX2="68n X2",
+    U3="PC817", R12="6.2k", R16="9.1k", R17="2.4k", R18="22k", R19="910",
 )
 
 # ------------------------------------------------------------------ simbolos
@@ -203,7 +210,7 @@ def trafo_symbol():
 
 
 # ------------------------------------------------------------------ esquematico
-TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B1 – 23/11/2026 – IFSC EPO II"
+TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B2 (montagem) – 07/12/2026 – IFSC EPO II"
 GREY = [110, 110, 110, 1]
 
 
@@ -343,9 +350,9 @@ class Sch:
         doc = ["kicad_sch", ["version", 20260101], ["generator", QStr("eeschema")], ["generator_version", QStr("10.0")], ["uuid", QStr(ROOT_UUID)],
                ["paper", QStr("A3")],
                ["title_block", ["title", QStr(TITULO.rsplit(" – ", 1)[0])],     # o campo Title do A3 comporta ~60 caracteres
-                ["date", QStr("2026-11-23")], ["rev", QStr("B1")],
+                ["date", QStr("2026-12-07")], ["rev", QStr("B2")],
                 ["company", QStr("IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")],
-                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (valores B1)")]],
+                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B2: pecas da montagem)")]],
                libs] + self.items + [["sheet_instances", ["path", QStr("/"), ["page", QStr("1")]]]]
         return dumps(doc)
 
@@ -527,7 +534,7 @@ def build():
     W(c13b, (c13b[0], ygs)); gnd_x.append(c13b[0])
     W(j2b, (xj2, j2b[1]), (xj2, ygs))
     W(*[(x, ygs) for x in sorted(set(gnd_x + [xj2]))])
-    s.text("C10-C12: 3 x 1000 uF ZLH (baixa ESR) + filtro LC 3,3 uH / 470 uF", 318.77, 67.31, 1.27)
+    s.text("C10-C12: 3 x 1000 uF 25 V (baixa ESR) + filtro LC 3,3 uH / 470 uF", 318.77, 67.31, 1.27)
     s.text("CY1 (Y1): BULK -> SGND junto ao T1", 281.94, 74.93, 1.27)
 
     # ---- chave: gate (Rg || D de desligamento, Rgs) e sensor de corrente
@@ -599,7 +606,7 @@ def build():
     W(c3b, (c3b[0], c3b[1] + 2.54)); s.power("PGND", c3b[0], c3b[1] + 2.54)
     W(gnd, (gnd[0], gnd[1] + 2.54)); s.power("PGND", gnd[0], gnd[1] + 2.54)
     xt = 20.32
-    s.text("RT/CT = 6,04 k / 2,2 nF: f_osc = 129 kHz, f_sw = 65 kHz (UC3845: D <= 50 %)", xt, 175.26)
+    s.text("RT/CT = 6,2 k / 2,2 nF: f_osc = 126 kHz, f_sw = 63 kHz (UC3845: D <= 50 %)", xt, 175.26)
     s.text("FB (pino 2) aterrado: o erro vem do TL431 pelo opto U3, que puxa o COMP", xt, 179.07)
     s.text("Partida: R3 + R4 = 164 k do BULK ao VCC; regime: enrolamento auxiliar (Na = 12) por D4 e R13", xt, 182.88)
     s.text("Filtro do ISENSE (R11 1 k / C3 100 pF) e C6 100 nF junto aos pinos 3 e 7 do U1", xt, 186.69)
@@ -633,7 +640,7 @@ def build():
     s.text("primario", xb8 - 1.27, 106.68, 1.27, just="right")
     s.text("secundario", xb8 + 1.27, 106.68, 1.27)
     xt = 300.99
-    s.text("Vo = 2,495 V x (1 + R16/R17) = 12,04 V", xt, 165.1)
+    s.text("Vo = 2,495 V x (1 + R16/R17) = 11,96 V", xt, 165.1)
     s.text("Compensador tipo 2: R18 + C14 entre K e REF do TL431; polo C8 no COMP", xt, 168.91)
     s.text("R19: corrente do LED do opto; R20: polarizacao minima do TL431", xt, 172.72)
     s.text("TL431 (TI, TO-92 LP): pinos 1-2-3 = K-A-REF", xt, 176.53)
@@ -666,7 +673,7 @@ def build():
     s.frame(230.505, r3y0, 405.13, r3y1, "MECANICOS (dissipadores e furos M3)")
     s.text(TITULO, 15.24, 256.54, 2.54, True)
     s.text("PGND = retorno do primario (- do barramento); SGND = retorno do secundario. Ligados apenas por CY1 (Y1).", 15.24, 262.89, 1.27)
-    s.text("Valores da rev. B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
+    s.text("Rev. B2: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
     s.auto_junctions()
     return s
 

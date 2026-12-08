@@ -13,13 +13,13 @@
  },
  {
   "ref": "RT1",
-  "value": "NTC 10R",
+  "value": "NTC 10D-11",
   "footprint": "fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2",
   "lib_id": "Device:Thermistor_NTC"
  },
  {
   "ref": "RV1",
-  "value": "S14K275",
+  "value": "07D431K",
   "footprint": "fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",
   "lib_id": "Device:Varistor"
  },
@@ -49,20 +49,20 @@
  },
  {
   "ref": "CX2",
-  "value": "100nF X2",
+  "value": "68n X2",
   "footprint": "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4",
   "lib_id": "Device:C"
  },
  {
   "ref": "BR1",
-  "value": "GBU4J",
+  "value": "GBU08L",
   "footprint": "Diode_THT:Diode_Bridge_Vishay_GBU",
   "lib_id": "Device:D_Bridge_+AA-"
  },
  {
   "ref": "C1",
-  "value": "150uF 400V",
-  "footprint": "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm",
+  "value": "220u 450V",
+  "footprint": "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",
   "lib_id": "Device:C_Polarized"
  },
  {
@@ -91,7 +91,7 @@
  },
  {
   "ref": "C2",
-  "value": "22nF 630V",
+  "value": "33n 1600V",
   "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
   "lib_id": "Device:C"
  },
@@ -109,7 +109,7 @@
  },
  {
   "ref": "Q1",
-  "value": "STF13N65M2",
+  "value": "6R190P6",
   "footprint": "fonte:TO-220F-3_Vertical_Furo1.3",
   "lib_id": "Transistor_FET:Q_NMOS_GDS"
  },
@@ -145,7 +145,7 @@
  },
  {
   "ref": "D1",
-  "value": "STPS20150CT",
+  "value": "MUR1020CT",
   "footprint": "fonte:TO-220-3_Vertical_Furo1.3",
   "lib_id": "Device:D_Schottky_Dual_CommonCathode_AKA"
  },
@@ -199,13 +199,13 @@
  },
  {
   "ref": "U1",
-  "value": "UC3845BN",
+  "value": "UC3845AN",
   "footprint": "Package_DIP:DIP-8_W7.62mm_LongPads",
   "lib_id": "Regulator_Controller:UC3845_DIP8"
  },
  {
   "ref": "R12",
-  "value": "6.04k",
+  "value": "6.2k",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
@@ -217,7 +217,7 @@
  },
  {
   "ref": "C7",
-  "value": "1u",
+  "value": "100n",
   "footprint": "Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",
   "lib_id": "Device:C"
  },
@@ -235,7 +235,7 @@
  },
  {
   "ref": "U3",
-  "value": "LTV-817M",
+  "value": "PC817",
   "footprint": "Package_DIP:DIP-4_W10.16mm",
   "lib_id": "Isolator:PC817"
  },
@@ -271,19 +271,19 @@
  },
  {
   "ref": "D4",
-  "value": "UF4004",
+  "value": "UF4007",
   "footprint": "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal",
   "lib_id": "Device:D"
  },
  {
   "ref": "R16",
-  "value": "9.53k",
+  "value": "9.1k",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
   "ref": "R17",
-  "value": "2.49k",
+  "value": "2.4k",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
@@ -295,7 +295,7 @@
  },
  {
   "ref": "R18",
-  "value": "21.5k",
+  "value": "22k",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
@@ -307,7 +307,7 @@
  },
  {
   "ref": "R19",
-  "value": "866",
+  "value": "910",
   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
   "lib_id": "Device:R"
  },
