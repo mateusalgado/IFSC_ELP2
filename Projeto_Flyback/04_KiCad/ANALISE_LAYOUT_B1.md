@@ -1,5 +1,7 @@
 # Análise do layout da PCI — face simples (23/11/2026)
 
+> **Rev. B3 (08/12/2026):** o bloco de controle foi refeito, sobrou 1 jumper e há folhas de impressão 1:1. Ver a seção "Rev. B3" no fim; as seções 1 a 5 descrevem a B1.
+
 Placa de **face simples** em fenolite FR-2 1,6 mm, cobre de 35 µm só na face inferior (B.Cu), componentes PTH na face superior, **110 × 100 mm**, sem máscara de solda (estanhar ou envernizar depois da corrosão).
 
 | Verificação | Resultado |
@@ -102,3 +104,48 @@ São todos de baixa tensão e baixa corrente. É a topologia clássica do UC384x
 - DRC: 0 erros, 0 não conectados; paridade com o esquemático só com os 7 jumpers de fio (W1–W7), como antes. ERC: 0 violações.
 - Valores trocados no esquemático (sem mudar footprint): U1 UC3845AN, Q1 6R190P6, D1 MUR1020CT, D4 UF4007, BR1 GBU08L, RV1 07D431K, RT1 10D-11, C2 33 nF / 1600 V, C7 100 nF, CX2 68 nF X2, U3 PC817, R12 6,2 k, R16 9,1 k, R17 2,4 k, R18 22 k, R19 910 Ω. Lista completa e situação de cada peça: `08_Montagem/BOM_MONTAGEM_B2.md`.
 - Os nomes dos arquivos de fabricação continuam `*_B1*` (gerbers, imagens, DRC); o carimbo da placa e o texto da serigrafia dizem rev. B2.
+
+## Rev. B3 (08/12/2026): controle junto ao gate, um jumper e ilhas de passo alternativo
+
+Versão para imprimir e corroer. As seções 1 a 5 descrevem a B1; o que mudou está aqui.
+
+| Verificação (B3) | Resultado |
+|---|---|
+| DRC (`drc_B1.json`) | **0 erros, 0 não conectados** (162 avisos de serigrafia e biblioteca) |
+| Paridade com o esquemático | só o jumper W1 "a mais" |
+| ERC do esquemático (`erc.json`) | 0 violações |
+| Menores distâncias (`medidas_layout.json`) | HV × HV 2,59 / 2,5 mm; HV × BT 2,58 / 2,5 mm; dreno × HV 2,96 / 2,8 mm; primário × secundário 6,70 / 6,4 mm |
+
+**Bloco de controle refeito.** O UC3845 subiu e ficou deitado logo abaixo do MOSFET, com o pino 6 (OUT) na linha do gate:
+
+| Medida | B2 | B3 |
+|---|---|---|
+| Q1.G → U1.6 em linha reta | ≈ 35 mm | 27,8 mm |
+| Trilha do gate (/GATE) + trilha do driver (/DRV) | – | 17,5 + 7,9 mm, 0,8 mm de largura |
+| C6 (desacoplamento) → U1.7 | 19,7 mm | 3,5 mm |
+| Jumpers de fio | 7 (6 no primário) | **1** (W1, SGND da realimentação, 7,5 mm) |
+
+- D3 e R7 ficam em pé sobre o tronco do gate e servem de ponte para o terra de sinal; C6 abraça o pino 6, entre os pinos 7 e 5.
+- **D4 invertido**, encostado no T1 (anodo no pino 5); R13 logo abaixo e C5 à direita. R4 deitado (passo 12,7 mm) serve de ponte.
+- R3 foi para junto do +BULK; o nó entre R3 e R4 desce por uma trilha de 0,8 mm em x = 70,4 mm, por baixo do T1, a 2,58 mm do terra de sinal.
+- VCC, VREF e CS passam pelo canal de 5,2 mm entre as fileiras do DIP-8; o COMP contorna o bloco por baixo até o opto.
+- Roteamento: `reroteia_parcial.py` refaz só as redes pedidas a partir de `rotas_B2_base.json`, com as trilhas traçadas a mão em `guia_controle.json` (o roteador automático não fechava essas redes sem jumper). O posicionamento novo está em `placement_otim.json`.
+
+**Footprints que dependiam de medida** (`utils/fp_tolerantes.py` gera os arquivos em `fonte.pretty`):
+
+| Peça | Footprint B3 | Aceita |
+|---|---|---|
+| L1 (choke, corpo 17 × 19 mm) | `Choke_CM_17x19_ilhas_largas` | ilhas de 4,0 × 5,1 mm em torno de 10 × 12,5 mm: pinos de 8 a 12 mm por 9,5 a 15,5 mm; contorno de 19,5 × 19,5 mm (o corpo cabe nos dois sentidos). Furar onde o pino cair |
+| CX1 | `C_Rect_L18.0mm_W8.0mm_P15.00mm_ou_P22.50mm` | passo de 15 ou 22,5 mm (segunda ilha ligada por trilha) |
+| CX2 | `C_Rect_L13.0mm_W6.0mm_P10.00mm_ou_P15.00mm` | passo de 10 ou 15 mm |
+| C2 | `C_Rect_L18.0mm_W5.0mm_P15.00mm_ou_P20.00mm` | passo de 15 ou 20 mm; corpo de até 7 mm de espessura |
+
+R1 e R2 (descarga do X2) foram para uma fileira entre o choke e o CX1; TP8 (CS) desceu para (34,6; 65,6) mm.
+
+**Dissipadores.** HS1 (Q1) e HS2 (D1) continuam no lugar, com 27,4 × 9,7 mm reservados para cada FK 224 SA 220 (perfil U de 25 × 8,3 mm). Vizinhos do HS1: R9 e R10 à esquerda, D4 à direita e R8, D3 e R7 abaixo, todos fora do contorno. O footprint passou a `fonte:Dissipador_FK224_SA220`, igual ao da biblioteca mas com modelo 3D (o STEP da biblioteca não vem com o KiCad). O choke também ganhou modelo (`utils/modelos_3d.py`).
+
+**L2 (pós-filtro, 3,3 µH).** O footprint radial de passo 5 mm fica. Para enrolar à mão, o núcleo previsto é o **T37-26** (pó de ferro, amarelo/branco): 11 espiras de 20 AWG em uma camada, montado em pé; 3,45 µH sem carga e ≈ 2,8 µH com 3 A, DCR ≈ 6 mΩ. É o único que cabe nos 12,3 mm entre C12 e J2 (cálculo em `02_Calculos/saida.py`).
+
+**Impressão.** `imagens/pcb_B1_impressao_A4.pdf` (gerado por `imprime_placa.py`) tem três folhas A4 em escala 1:1, cada uma com uma barra de 100 mm para conferir a escala: (1) cobre para transferência térmica, **sem espelhar**, em duas cópias; (2) cobre visto pelo lado do cobre; (3) lado dos componentes. A imagem `pcb_B1_transferencia` das revisões anteriores saía espelhada, o que daria a placa invertida na transferência térmica; agora sai na vista de cima.
+
+**Pendências antes de corroer:** as da seção 6 (carretel do T1, FK 224, mica do D1) e conferir com o multímetro que cada enrolamento do L1 fica no sentido de 12,5 mm.

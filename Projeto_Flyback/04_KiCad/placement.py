@@ -89,7 +89,7 @@ POS = {
 # ponto de teste do no SW junto ao Rsense (o otimizador o levou para longe)
 POS["TP3"] = (38.5, 40.0, 0)
 # refinamento do controle e da realimentacao por otimiza_placement.py (recozimento simulado), se existir
-_otim = Path(__file__).resolve().parent / "placement_otim.json"
+_otim = Path(__file__).resolve().parent / __import__("os").environ.get("PLACEMENT_OTIM", "placement_otim.json")
 if _otim.exists():
     POS.update({k: tuple(v) for k, v in json.loads(_otim.read_text(encoding="utf-8")).items()})
 

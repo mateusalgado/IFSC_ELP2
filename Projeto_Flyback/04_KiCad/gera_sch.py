@@ -66,11 +66,11 @@ FP = dict(
     C_cer="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
     C_cer_51="Capacitor_THT:C_Disc_D5.1mm_W3.2mm_P5.00mm",                      # KEMET C322 (esp. 3,18 mm): C6, C7
     C_cer_hv="Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P10.00mm",
-    C_film_hv="Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",        # filme 630 V (grampo; EPCOS B32652/B32642, passo 15 mm)
-    C_X2_10="Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4",     # X2 100 nF passo 10 mm (EPCOS B32921)
+    C_film_hv="fonte:C_Rect_L18.0mm_W5.0mm_P15.00mm_ou_P20.00mm",              # grampo (33 nF / 1600 V em maos): passo 15 mm ou, na 2a ilha, 20 mm
+    C_X2_10="fonte:C_Rect_L13.0mm_W6.0mm_P10.00mm_ou_P15.00mm",               # X2 68 nF MKP62: passo 10 mm ou, na 2a ilha, 15 mm
     C_film_lv="Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",  # filme poliester (compensador)
     C_Y="Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm",                        # Vishay VY1 (D <= 12)
-    C_X2="Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
+    C_X2="fonte:C_Rect_L18.0mm_W8.0mm_P15.00mm_ou_P22.50mm",                   # X2 0,22 uF: passo 15 mm ou, na 2a ilha, 22,5 mm
     C_film="Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm",
     C_fkp2="Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",   # WIMA FKP2 2,2 nF 250 V (C9)
     CP_bulk="Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",               # rev. B2: 220 uF / 450 V, D 22 mm, passo 10 mm (furo 2 mm: serve snap-in e terminal de fio)
@@ -81,7 +81,7 @@ FP = dict(
     D35="Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
     TO220="fonte:TO-220-3_Vertical_Furo1.3",                                    # D1
     TO220F="fonte:TO-220F-3_Vertical_Furo1.3",                             # Q1 em TO-220FP (isolado)
-    HS="Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",                       # Fischer FK 224 SA 220 1: 18 C/W, parafusado M3 (serve no TO-220FP)
+    HS="fonte:Dissipador_FK224_SA220",                                           # Fischer FK 224 SA 220 1: 18 C/W, parafusado M3 (serve no TO-220FP)
     TO92="fonte:TL431_TI_LP",
     DIP8="Package_DIP:DIP-8_W7.62mm_LongPads",                                 # ilhas alongadas: melhor aderencia no fenolite
     DIP4="Package_DIP:DIP-4_W10.16mm",                                         # 400 mil: 8,6 mm entre ilhas (PC817 de 300 mil: abrir os terminais)
@@ -89,7 +89,7 @@ FP = dict(
     FUSE="Fuse:Fuseholder_TR5_Littelfuse_No560_No460",                          # fusivel TR5 em soquete: troca sem solda, 10 x 10 mm
     MOV="fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",                              # S14K275: disco 14 mm (D 15,5 max)
     NTC="fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2",                            # NTC 10R SL10 10003 (17 J, passo 7,8 mm, terminal 0,8 mm)
-    CM="fonte:Choke_Schaffner_RN214_Furo1.3",
+    CM="fonte:Choke_CM_17x19_ilhas_largas",                                    # choke em maos (corpo 17 x 19 mm): ilhas largas, furar onde o pino cair (utils/fp_tolerantes.py)
     L_pos="Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",               # 3,3 uH / >= 4 A (DCR 27 mOhm)
     TERM="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
     TP="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
@@ -210,7 +210,7 @@ def trafo_symbol():
 
 
 # ------------------------------------------------------------------ esquematico
-TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B2 (montagem) – 07/12/2026 – IFSC EPO II"
+TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B3 (montagem) – 08/12/2026 – IFSC EPO II"
 GREY = [110, 110, 110, 1]
 
 
@@ -350,9 +350,9 @@ class Sch:
         doc = ["kicad_sch", ["version", 20260101], ["generator", QStr("eeschema")], ["generator_version", QStr("10.0")], ["uuid", QStr(ROOT_UUID)],
                ["paper", QStr("A3")],
                ["title_block", ["title", QStr(TITULO.rsplit(" – ", 1)[0])],     # o campo Title do A3 comporta ~60 caracteres
-                ["date", QStr("2026-12-07")], ["rev", QStr("B2")],
+                ["date", QStr("2026-12-08")], ["rev", QStr("B3")],
                 ["company", QStr("IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")],
-                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B2: pecas da montagem)")]],
+                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B3: pecas da montagem)")]],
                libs] + self.items + [["sheet_instances", ["path", QStr("/"), ["page", QStr("1")]]]]
         return dumps(doc)
 
@@ -387,7 +387,7 @@ def build():
     s.place("C1", "Device:C_Polarized", VAL["C1"], FP["CP_bulk"], 167.64, 45.72, 0)
     # partida (desenhados no bloco de controle)
     s.place("R3", "Device:R", VAL["R3"], FP["R1W_V"], 33.02, 111.76, 90, fr=(33.02, 108.71, "C"), fv=(33.02, 114.55, "C"))
-    s.place("R4", "Device:R", VAL["R4"], FP["R1W_V"], 45.72, 111.76, 90, fr=(45.72, 108.71, "C"), fv=(45.72, 114.55, "C"))
+    s.place("R4", "Device:R", VAL["R4"], FP["R1W"], 45.72, 111.76, 90, fr=(45.72, 108.71, "C"), fv=(45.72, 114.55, "C"))
     # grampo RCD + transformador
     s.place("R5", "Device:R", VAL["R5"], FP["R3W_V"], 190.5, 45.72, 0)
     s.place("R6", "Device:R", VAL["R6"], FP["R3W_V"], 203.2, 45.72, 0)
@@ -673,7 +673,7 @@ def build():
     s.frame(230.505, r3y0, 405.13, r3y1, "MECANICOS (dissipadores e furos M3)")
     s.text(TITULO, 15.24, 256.54, 2.54, True)
     s.text("PGND = retorno do primario (- do barramento); SGND = retorno do secundario. Ligados apenas por CY1 (Y1).", 15.24, 262.89, 1.27)
-    s.text("Rev. B2: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
+    s.text("Rev. B3: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
     s.auto_junctions()
     return s
 

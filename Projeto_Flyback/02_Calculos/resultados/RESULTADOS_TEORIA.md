@@ -174,6 +174,17 @@ Pior caso (90 VAC, plena carga): Is,pk = 12.7 A, D = 0.397, D2 = 0.542, Ic,rms =
 ## Pós-filtro LC: L2 = 3.3 µH, C13 = 470 µF (RSE 40 mΩ) → fc = 4.0 kHz, atenuação em 65 kHz = -30 dB → ΔVo ≈ **2.6 mV** (meta 120 mV)
 - L2: 3.3 µH, I_DC = 3.0 A → indutor radial Bourns RLB0914-3R3ML (I_DC 3,6 A para ΔT 20 °C, DCR ≤ 27 mΩ → 0.24 W) ; C13: Rubycon ZLH 470 µF/25 V
 
+## L2 enrolado à mão (alternativa ao radial): toroide de pó de ferro, material −26, fio 20 AWG
+
+| Núcleo | Espiras | Máx. em 1 camada | L a 0 A (µH) | H a 3 A (Oe) | µ restante (%) | L a 3 A (µH) | B CC (mT) | DCR (mΩ) | P cobre (mW) | Enrolado: Ø × esp. (mm) | Cabe em 12,3 mm | fc (kHz) | ΔVo (mV) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T37-26 | 11 | 15 | 3,45 | 18,0 | 82 | 2,84 | 121 | 6,2 | 56 | 11,3 × 5,0 | sim | 4,4 | 3,1 |
+| T44-26 | 9 | 17 | 3,00 | 12,7 | 89 | 2,66 | 90 | 6,1 | 55 | 12,9 × 5,8 | não | 4,5 | 3,3 |
+| T50-26 | 10 | 24 | 3,30 | 11,8 | 90 | 2,96 | 79 | 7,0 | 63 | 14,4 × 6,6 | não | 4,3 | 2,9 |
+
+- **Núcleo previsto: T37-26** com 11 espiras de 20 AWG em uma camada, montado em pé com os terminais dobrados para o passo de 5 mm; é o único que cabe nos 12,3 mm entre C12 e J2. Com 3 A a indutância cai para 2,8 µH (curva típica do −26, a conferir com medidor LCR), ainda dentro da faixa aceita (2,2 a 4,7 µH).
+- O T50-26 (10 espiras) só entra com a placa rearranjada; núcleos de ferrite sem entreferro (toroide de filtro de modo comum, verde ou azul) não servem: saturam com 3 A CC.
+
 Figura: assets/saida_ripple.png
 
 

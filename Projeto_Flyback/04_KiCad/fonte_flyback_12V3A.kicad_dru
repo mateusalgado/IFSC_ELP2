@@ -69,3 +69,10 @@
 # anel minimo 0,3 mm: TO-220 (ilha 2,0 / furo 1,3) e TL431 (ilha 1,5 / furo 0,9) limitados pelo passo do encapsulamento
 (rule "anel_fenolite"
   (constraint annular_width (min 0.3mm)))
+
+# ---------------- alivio termico do terra de sinal no pino 2 (FB) do U1 ----------------
+# o pino 2 fica entre o COMP (1) e o CS (3), a 2,54 mm: a zona so alcanca a ilha por baixo (1 raio) e a ligacao
+# principal e a trilha de 0,5 mm que desce ate o C8; um raio basta (o pino so referencia o amplificador de erro).
+(rule "alivio_U1_pino2"
+  (condition "A.memberOfFootprint('U1')")
+  (constraint min_resolved_spokes 1))

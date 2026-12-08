@@ -70,7 +70,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 | Escolha do driver | ✔ | saída totem-pole do UC3845 |
 | Transistor: perdas e dissipador | ✔ (B1: Fischer FK 224) | `semicondutores.py` |
 | Lista de materiais com part number e custo (com PCI) | ✔ (B1: 59 itens, US$ 43,25 / 25,01) | `05_BOM_Custo` |
-| Layout da PCI (potência + comando) | **em finalização (B1, face simples)** — jumpers e Gerbers B1 a regenerar | `04_KiCad` |
+| Layout da PCI (potência + comando) | **rev. B3 (08/12/2026), face simples**: DRC com 0 erros, 1 jumper de fio; folhas de impressão 1:1 em `04_KiCad/imagens/pcb_B1_impressao_A4.pdf` | `04_KiCad` |
 | Relatório nas 6 seções | ✔ (atualização para B1 em andamento) | `06_Relatorio` |
 | Apresentação | ✔ (B1) | `07_Apresentacao` |
 | Tarefa Extra | ☐ opcional (Possibilidade II escolhida); modelo pronto em `09_Tarefa_Extra` |
@@ -85,7 +85,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 - Em carga leve a simulação fica ≈ 10–25 % abaixo da teoria em V<sub>ds</sub> e I<sub>s,pk</sub> (hipóteses conservadoras do cálculo).
 - A BOM é orçamento de engenharia (preços de referência + provisões), não cotação de compra.
 - Nenhum ensaio de emissões conduzidas; filtro de EMI dimensionado por curva ideal.
-- Layout B1 de face simples em finalização: a quantidade de jumpers de fio e os Gerbers B1 saem do roteamento final (`04_KiCad/rotas.json`).
+- Layout de face simples na rev. B3 (08/12/2026): controle junto ao gate, 1 jumper de fio (`04_KiCad/rotas.json`) e ilhas de passo alternativo para L1, CX1, CX2 e C2. Falta medir o carretel do T1 antes de corroer (`04_KiCad/ANALISE_LAYOUT_B1.md`, seção Rev. B3).
 
 ## Decisão tomada: montar o protótipo (Possibilidade II, 04/11/2026; replanejado em 23/11/2026 com a B1)
 

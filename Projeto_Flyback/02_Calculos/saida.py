@@ -21,6 +21,31 @@ N_PAR = 3
 L_POS = 3.3e-6      # H, L2 = Bourns RLB0914-3R3ML (IDC 3,6 A, DCR 27 mOhm max.)
 C_POS = 470e-6      # F, C13 = Rubycon ZLH 470 µF/25 V 10 x 12,5 (1,33 A)
 ESR_POS = 0.040
+# L2 enrolado a mao (alternativa ao radial comprado): toroides de po de ferro, material -26 (amarelo/branco, Micrometals)
+# nome: AL (nH/esp^2), le (cm), Ae (cm^2), De, Di, altura (mm)
+TOROIDES = {
+    "T37-26": dict(AL=28.5, le=2.31, Ae=0.064, De=9.53, Di=5.21, h=3.25),
+    "T44-26": dict(AL=37.0, le=2.68, Ae=0.099, De=11.2, Di=5.82, h=4.04),
+    "T50-26": dict(AL=33.0, le=3.19, Ae=0.112, De=12.7, Di=7.70, h=4.83),
+}
+MU_26 = [(0, 1.00), (5, 0.97), (10, 0.92), (20, 0.80), (30, 0.70), (50, 0.51), (100, 0.27)]   # H (Oe), mu/mu_i: curva tipica do -26 com CC (estimativa)
+FIO_L2 = dict(awg=20, d=0.87, r_m=0.0333)    # 20 AWG: diametro com esmalte (mm), ohm/m a 20 C
+ESPACO_L2 = 12.3    # mm livres na placa entre C12 e o borne J2 (toroide em pe, no plano da borda)
+
+
+def l2_toroide(nome, n=None):
+    t = TOROIDES[nome]
+    n = n or round(math.sqrt(L_POS * 1e9 / t["AL"]))
+    l0 = t["AL"] * n * n * 1e-9
+    h_oe = 0.4 * math.pi * n * IO / t["le"]
+    mu = float(np.interp(h_oe, [a for a, _ in MU_26], [b for _, b in MU_26]))
+    d = FIO_L2["d"]
+    n_max = int(math.pi * (t["Di"] - d) / d)                 # espiras em uma camada (limite do furo)
+    mlt = 2 * (t["h"] + (t["De"] - t["Di"]) / 2) + 4 * d      # mm por espira
+    dcr = (n * mlt + 30) * 1e-3 * FIO_L2["r_m"]              # + 30 mm de terminais
+    b = l0 * mu * IO / (n * t["Ae"] * 1e-4)
+    return dict(n=n, L0=l0, H=h_oe, mu=mu, L=l0 * mu, n_max=n_max, dcr=dcr, p=dcr * IO ** 2, B=b,
+                diam=t["De"] + 2 * d, esp=t["h"] + 2 * d, cabe=bool(t["De"] + 2 * d <= ESPACO_L2))
 
 
 def main():
@@ -63,7 +88,21 @@ def main():
     print(f"\n## Escolha: **C10–C12 = {N_PAR} × {ESCOLHA}** → RSE eq = {esr1*1e3:.1f} mΩ, I ripple = {c['Irip']*N_PAR:.1f} A ≥ {ic_rms:.2f} A, ΔV1 = {dv1*1e3:.0f} mV")
     print(f"## Pós-filtro LC: L2 = {L_POS*1e6:.1f} µH, C13 = {C_POS*1e6:.0f} µF (RSE {ESR_POS*1e3:.0f} mΩ) → fc = {fc/1e3:.1f} kHz, atenuação em {FS/1e3:.0f} kHz = {20*math.log10(att):.0f} dB → ΔVo ≈ **{dv2*1e3:.1f} mV** (meta {DVO_PP_MAX*1e3:.0f} mV)")
     print(f"- L2: {L_POS*1e6:.1f} µH, I_DC = {IO} A → indutor radial Bourns RLB0914-3R3ML (I_DC 3,6 A para ΔT 20 °C, DCR ≤ 27 mΩ → {IO**2*0.027:.2f} W) ; C13: Rubycon ZLH 470 µF/25 V")
-    save("saida", dict(escolha=ESCOLHA, n_par=N_PAR, C1=c1, ESR1=esr1, Irip1=c["Irip"] * N_PAR, dv1=dv1, L_pos=L_POS, C_pos=C_POS,
+    print(f"\n## L2 enrolado à mão (alternativa ao radial): toroide de pó de ferro, material −26, fio {FIO_L2['awg']} AWG\n")
+    rows = []; l2 = {}
+    for nome in TOROIDES:
+        r = l2_toroide(nome); l2[nome] = r
+        zl2 = complex(r["dcr"], w * r["L"]); dvt = dv1 * abs(zc / (zc + zl2))
+        r["fc"] = 1 / (2 * math.pi * math.sqrt(r["L"] * C_POS)); r["dv_out"] = dvt
+        rows.append([nome, r["n"], r["n_max"], fmt(r["L0"] * 1e6, 2), fmt(r["H"], 1), fmt(r["mu"] * 100, 0), fmt(r["L"] * 1e6, 2), fmt(r["B"] * 1e3, 0),
+                     fmt(r["dcr"] * 1e3, 1), fmt(r["p"] * 1e3, 0), f"{fmt(r['diam'], 1)} × {fmt(r['esp'], 1)}", "sim" if r["cabe"] else "não", fmt(r["fc"] / 1e3, 1), fmt(dvt * 1e3, 1)])
+    print(md_table(["Núcleo", "Espiras", "Máx. em 1 camada", "L a 0 A (µH)", f"H a {IO:.0f} A (Oe)", "µ restante (%)", f"L a {IO:.0f} A (µH)", "B CC (mT)",
+                    "DCR (mΩ)", "P cobre (mW)", "Enrolado: Ø × esp. (mm)", f"Cabe em {fmt(ESPACO_L2, 1)} mm", "fc (kHz)", "ΔVo (mV)"], rows))
+    print(f"\n- **Núcleo previsto: T37-26** com {l2['T37-26']['n']} espiras de {FIO_L2['awg']} AWG em uma camada, montado em pé com os terminais dobrados para o passo de 5 mm; "
+          f"é o único que cabe nos {fmt(ESPACO_L2, 1)} mm entre C12 e J2. Com {IO:.0f} A a indutância cai para {fmt(l2['T37-26']['L']*1e6, 1)} µH (curva típica do −26, a conferir com medidor LCR), "
+          f"ainda dentro da faixa aceita (2,2 a 4,7 µH).")
+    print("- O T50-26 (10 espiras) só entra com a placa rearranjada; núcleos de ferrite sem entreferro (toroide de filtro de modo comum, verde ou azul) não servem: saturam com 3 A CC.")
+    save("saida", dict(L2_toroide=l2, L2_nucleo="T37-26", escolha=ESCOLHA, n_par=N_PAR, C1=c1, ESR1=esr1, Irip1=c["Irip"] * N_PAR, dv1=dv1, L_pos=L_POS, C_pos=C_POS,
                        ESR_pos=ESR_POS, fc=fc, att_dB=20 * math.log10(att), dv_out=dv2, c_min=c_min, esr_max=esr_max, candidatos=res))
 
     t = np.linspace(0, 2 * T, 2000); tt = t % T

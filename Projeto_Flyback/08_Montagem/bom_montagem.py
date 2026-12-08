@@ -1,6 +1,6 @@
-"""BOM da montagem do protótipo (rev. B2, 07/12/2026): para cada posição, a peça do projeto (05_BOM_Custo/BOM.csv, rev. B1),
-a peça que vai na placa e a situação (em mãos, comprar, confirmar). O esquemático e a placa da rev. B2 já trazem estes valores
-(04_KiCad/gera_sch.py, VAL.update) e o C1 de 22 mm.
+"""BOM da montagem do protótipo (rev. B3, 08/12/2026): para cada posição, a peça do projeto (05_BOM_Custo/BOM.csv, rev. B1),
+a peça que vai na placa e a situação (em mãos, comprar, confirmar). O esquemático e a placa da rev. B3 já trazem estes valores
+(04_KiCad/gera_sch.py, VAL.update), o C1 de 22 mm e as ilhas de passo alternativo. Os arquivos mantêm o nome B2.
 Saída: BOM_MONTAGEM_B2.csv e BOM_MONTAGEM_B2.md
 Uso: python bom_montagem.py
 """
@@ -23,21 +23,25 @@ AB = {
     "RT1": ("NTC 10D-11", FINAL,
             "Com o C1 de 220 µF: 127 V~ tranquilo; 220 V~ no limite (esperar ~2 min entre partidas). "
             "264 V~: NTC de ≥ 20 J (10D-20) ou C1 de 150 µF."),
-    "CX1": ("0,22 µF X2 275 V~", CONF, "Medir o passo: a placa tem 15 mm."),
-    "CX2": ("68 nF X2 MKP62", CONF, "Medir o passo: a placa tem 10 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor."),
-    "L1": ("choke 1708V4 (2 × 10 mH)", CONF, "Pinos em retângulo de 12,5 × 10 mm; ≤ 0,5 Ω; conferir o sentido."),
+    "CX1": ("0,22 µF X2 275 V~", CONF, "Placa B3: duas ilhas, para passo de 15 mm ou de 22,5 mm. Só conferir se é um dos dois."),
+    "CX2": ("68 nF X2 MKP62", CONF, "Placa B3: duas ilhas, para passo de 10 mm ou de 15 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor."),
+    "L1": ("choke 1708V4 (2 × 10 mH), corpo 17 × 19 mm", CONF,
+           "Placa B3: ilhas largas de 4,0 × 5,1 mm em torno de 10 × 12,5 mm (aceitam 8 a 12 mm entre os enrolamentos e 9,5 a 15,5 mm "
+           "ao longo deles); furar onde o pino cair. Cada enrolamento fica no sentido de 12,5 mm (do CX1 para o CX2): conferir com o "
+           "multímetro, ≤ 0,5 Ω por enrolamento."),
     "CY1": ("não montado nos testes", FINAL, "Versão final: Y1 2,2 nF (222M Y1). O MKP62 é X2 e não serve como Y."),
     "R1,R2": ("470 kΩ", MAO, ""),
     "BR1": ("GBU08L", CONF, "Confirmar tensão ≥ 600 V na folha de dados do fabricante."),
     "C1": ("220 µF / 450 V, Ø 22 mm, passo 10 mm", MAO, "Placa B2 refeita para Ø 22 mm (ilhas com furo de 2 mm)."),
-    "R3,R4": ("82 kΩ", CONF, "Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W."),
+    "R3,R4": ("82 kΩ", CONF, "Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. "
+              "Placa B3: R3 em pé junto ao +BULK, R4 deitado (passo 12,7 mm) ao lado do C5."),
     "D2": ("UF4007", MAO, ""),
-    "C2": ("33 nF / 1600 V", CONF, "Medir o passo: a placa tem 15 mm."),
+    "C2": ("33 nF / 1600 V", CONF, "Placa B3: duas ilhas, para passo de 15 mm ou de 20 mm; corpo de até 7 mm de espessura entre a borda e R5/R6."),
     "R5,R6": ("18 kΩ 3 W", COMPRA, ""),
     "Q1": ("6R190P6 (Infineon, 600 V)", FINAL,
            "Só em 127 e 220 V~, sem ensaio de curto. Aba de metal (IPP): mica + bucha. "
            "Versão final e 264 V~: STF13N65M2."),
-    "HS1": ("FK 224 SA 220 1", COMPRA, ""),
+    "HS1": ("FK 224 SA 220 1", COMPRA, "Espaço na placa: 27,4 × 9,7 mm (perfil U de 25 × 8,3 mm); os vizinhos (R9, R10, R8, D3, R7, D4) ficam fora desse contorno."),
     "ISO1": ("mica + bucha TO-220", COMPRA, "Só se o 6R190P6 for IPP (aba de metal)."),
     "R9,R10": ("0,68 Ω 1 W", MAO, ""),
     "R7": ("10 Ω", MAO, ""),
@@ -45,12 +49,14 @@ AB = {
     "R8": ("10 kΩ", MAO, ""),
     "D1": ("MUR1020CT (2 × 5 A, 200 V, ultrarrápido)", MAO,
            "Mesma pinagem do STPS20150CT. Perde mais (≈ 2,6 a 3,0 W): FK 224 com mica dá Tj ≈ 100 °C, ok."),
-    "HS2": ("FK 224 SA 220 1", COMPRA, ""),
+    "HS2": ("FK 224 SA 220 1", COMPRA, "Mesmo espaço do HS1, entre o T1 e a borda."),
     "ISO2": ("mica + bucha TO-220", COMPRA, "A aba do D1 é o catodo (+12 V)."),
     "R15": ("15 Ω", CONF, "Precisa ser de 2 W (corpo de 12 a 15 mm). Se não for: comprar 15 Ω 2 W."),
     "C9": ("2,2 nF 250 V filme (2E222K)", MAO, ""),
     "C10,C11,C12": ("1000 µF / 25 V", CONF, "Confirmar série de baixa ESR, Ø 10 mm, altura ≤ 23 mm."),
-    "L2": ("3,3 µH ≥ 4 A (2,2 a 4,7 µH), DCR ≤ 30 mΩ", COMPRA, "Ou 10 espiras de 18 AWG em toroide T50-26."),
+    "L2": ("3,3 µH ≥ 4 A (2,2 a 4,7 µH), DCR ≤ 30 mΩ", COMPRA,
+           "Ou enrolar: 11 espiras de fio 20 AWG em toroide T37-26 (pó de ferro, amarelo/branco), em uma camada, montado em pé: "
+           "3,4 µH sem carga e ≈ 2,8 µH com 3 A, DCR ≈ 6 mΩ. O T50-26 não cabe entre C12 e J2 (02_Calculos/saida.py)."),
     "C13": ("470 µF / 25 V", MAO, ""),
     "U1": ("UC3845AN", MAO, "Partida 0,5 mA máx., igual à versão B."),
     "U1s": ("soquete DIP-8", COMPRA, ""),
@@ -77,7 +83,8 @@ AB = {
     "R20": ("1 kΩ", MAO, ""),
     "TP1-TP11": ("pino de teste ou barra de pinos", COMPRA, ""),
     "H1-H4": ("espaçador M3 + parafuso", COMPRA, ""),
-    "PCB": ("placa rev. B2 (gerbers_B1_face_simples.zip, regerado em 07/12)", COMPRA, "Corroer só depois de medir os itens \"confirmar\" com passo."),
+    "PCB": ("placa rev. B3 (08/12): imprimir 04_KiCad/imagens/pcb_B1_impressao_A4.pdf; Gerbers em gerbers_B1_face_simples.zip", COMPRA,
+            "Página 1 do PDF em 100 %, sem espelhar (transferência térmica). Um jumper de fio só (W1, 7,5 mm, na realimentação)."),
 }
 
 linhas = []
@@ -89,13 +96,13 @@ for r in bom:
 
 with open(HERE / "BOM_MONTAGEM_B2.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f, delimiter=";")
-    w.writerow(["Refs", "Qtd", "Descrição", "Projeto (rev. B1)", "Na montagem (rev. B2)", "Situação", "Observação"])
+    w.writerow(["Refs", "Qtd", "Descrição", "Projeto (rev. B1)", "Na montagem (rev. B3)", "Situação", "Observação"])
     for l in linhas:
         w.writerow([l["Refs"], l["Qtd"], l["Descricao"], l["Projeto"], l["Montagem"], l["Situacao"], l["Obs"]])
 
 ORD = [(COMPRA, "Comprar"), (CONF, "Em mãos, falta confirmar"), (FINAL, "Em mãos para os testes, comprar para a versão final"), (MAO, "Em mãos")]
-md = ["# BOM da montagem do protótipo – rev. B2 (07/12/2026)", "",
-      "Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da rev. B2 já têm estes valores e o C1 de Ø 22 mm.", ""]
+md = ["# BOM da montagem do protótipo – rev. B3 (08/12/2026)", "",
+      "Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da rev. B3 já têm estes valores, o C1 de Ø 22 mm e as ilhas de passo alternativo (L1, CX1, CX2, C2).", ""]
 for sit, tit in ORD:
     sel = [l for l in linhas if l["Situacao"] == sit]
     md += [f"## {tit} ({len(sel)})", "", "| Refs | Qtd | Na montagem | Projeto (B1) | Observação |", "|---|---|---|---|---|"]

@@ -3,8 +3,9 @@
   2. DRC com as regras IPC-2221B B2 (drc_B1.json) e verificacao contra o esquematico (os jumpers W nao estao no
      esquematico de proposito: sao fio, nao componente eletrico);
   3. Gerbers de FACE SIMPLES (B.Cu, F.Silkscreen, Edge.Cuts) + furacao Excellon -> gerbers_B1/ e o .zip;
-  4. imagens: cobre (B.Cu espelhado, como a face e vista por baixo), serigrafia + contornos, placa completa, negativo
-     para transferencia termica/fotolito; 3D topo, fundo e isometrico;
+  4. imagens: cobre (B.Cu espelhado, como a face e vista por baixo), serigrafia + contornos, placa completa, cobre em
+     preto e branco para transferencia termica (NAO espelhado: o papel vira sobre o cobre) e as folhas A4 em escala 1:1
+     (imprime_placa.py -> imagens/pcb_B1_impressao_A4.pdf); 3D topo, fundo e isometrico;
   5. medidas do layout (mede_layout.py) -> medidas_layout.json.
 Uso: "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" exporta_fab.py
 """
@@ -70,11 +71,12 @@ print("Gerbers:", [f.name for f in sorted(GB.iterdir())], "->", z.name)
 for nome, camadas, extra in (("pcb_B1_cobre", "B.Cu,Edge.Cuts", ["--mirror"]),
                              ("pcb_B1_serigrafia", "F.Silkscreen,F.Courtyard,Edge.Cuts", []),
                              ("pcb_B1_completa", "B.Cu,F.Silkscreen,Edge.Cuts", []),
-                             ("pcb_B1_transferencia", "B.Cu,Edge.Cuts", ["--mirror", "--black-and-white"])):
+                             ("pcb_B1_transferencia", "B.Cu,Edge.Cuts", ["--black-and-white"])):   # sem espelho: o papel vira sobre o cobre
     out = IMG / f"{nome}.svg"
     run([CLI, "pcb", "export", "svg", "-o", out, "-l", camadas, "--mode-single", "--page-size-mode", "2", "--exclude-drawing-sheet", *extra, PCB])
     if out.exists():
         svg_png(out, out.with_suffix(".png"))
+print(run([PY, HERE / "imprime_placa.py"], cwd=HERE).stdout.strip())
 for nome, args in (("pcb_B1_3d_topo", ["--side", "top"]), ("pcb_B1_3d_fundo", ["--side", "bottom"]),
                    ("pcb_B1_3d_iso", ["--rotate", "-45,0,45", "--perspective"])):
     run([CLI, "pcb", "render", "-o", D3 / f"{nome}.png", "--width", "1800", "--height", "1300", "--quality", "high", "--background", "opaque", *args, PCB])

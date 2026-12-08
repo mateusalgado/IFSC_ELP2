@@ -26,7 +26,7 @@
  {
   "ref": "CX1",
   "value": "220nF X2",
-  "footprint": "Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
+  "footprint": "fonte:C_Rect_L18.0mm_W8.0mm_P15.00mm_ou_P22.50mm",
   "lib_id": "Device:C"
  },
  {
@@ -44,13 +44,13 @@
  {
   "ref": "L1",
   "value": "10mH CM",
-  "footprint": "fonte:Choke_Schaffner_RN214_Furo1.3",
+  "footprint": "fonte:Choke_CM_17x19_ilhas_largas",
   "lib_id": "Device:L_Coupled"
  },
  {
   "ref": "CX2",
   "value": "68n X2",
-  "footprint": "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4",
+  "footprint": "fonte:C_Rect_L13.0mm_W6.0mm_P10.00mm_ou_P15.00mm",
   "lib_id": "Device:C"
  },
  {
@@ -74,7 +74,7 @@
  {
   "ref": "R4",
   "value": "82k 1W",
-  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",
+  "footprint": "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal",
   "lib_id": "Device:R"
  },
  {
@@ -92,7 +92,7 @@
  {
   "ref": "C2",
   "value": "33n 1600V",
-  "footprint": "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3",
+  "footprint": "fonte:C_Rect_L18.0mm_W5.0mm_P15.00mm_ou_P20.00mm",
   "lib_id": "Device:C"
  },
  {
@@ -326,13 +326,13 @@
  {
   "ref": "HS1",
   "value": "FK224 18C/W (Q1)",
-  "footprint": "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",
+  "footprint": "fonte:Dissipador_FK224_SA220",
   "lib_id": "Mechanical:Heatsink"
  },
  {
   "ref": "HS2",
   "value": "FK224 18C/W (D1)",
-  "footprint": "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm",
+  "footprint": "fonte:Dissipador_FK224_SA220",
   "lib_id": "Mechanical:Heatsink"
  }
 ]

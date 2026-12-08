@@ -179,96 +179,6 @@
    }
   ]
  },
- "Capacitor_THT:C_Rect_L13.0mm_W6.0mm_P10.00mm_FKS3_FKP3_MKS4": {
-  "w": 13.55,
-  "h": 6.55,
-  "x0": -1.775,
-  "y0": -3.275,
-  "cw": 13.59,
-  "ch": 6.59,
-  "cx0": -1.795,
-  "cy0": -3.295,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0,
-    "quadrada": false
-   },
-   {
-    "num": "2",
-    "x": 10.0,
-    "y": 0.0,
-    "sx": 2.0,
-    "sy": 2.0,
-    "drill": 1.0,
-    "quadrada": false
-   }
-  ]
- },
- "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3": {
-  "w": 18.55,
-  "h": 5.55,
-  "x0": -1.775,
-  "y0": -2.775,
-  "cw": 18.59,
-  "ch": 5.59,
-  "cx0": -1.795,
-  "cy0": -2.795,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 2.4,
-    "sy": 2.4,
-    "drill": 1.2,
-    "quadrada": false
-   },
-   {
-    "num": "2",
-    "x": 15.0,
-    "y": 0.0,
-    "sx": 2.4,
-    "sy": 2.4,
-    "drill": 1.2,
-    "quadrada": false
-   }
-  ]
- },
- "Capacitor_THT:C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3": {
-  "w": 18.55,
-  "h": 8.55,
-  "x0": -1.775,
-  "y0": -4.275,
-  "cw": 18.59,
-  "ch": 8.59,
-  "cx0": -1.795,
-  "cy0": -4.295,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 2.4,
-    "sy": 2.4,
-    "drill": 1.2,
-    "quadrada": false
-   },
-   {
-    "num": "2",
-    "x": 15.0,
-    "y": 0.0,
-    "sx": 2.4,
-    "sy": 2.4,
-    "drill": 1.2,
-    "quadrada": false
-   }
-  ]
- },
  "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2": {
   "w": 7.75,
   "h": 4.05,
@@ -493,36 +403,6 @@
     "sx": 2.0,
     "sy": 2.0,
     "drill": 1.0,
-    "quadrada": false
-   }
-  ]
- },
- "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm": {
-  "w": 27.35,
-  "h": 9.7,
-  "x0": -1.775,
-  "y0": -1.775,
-  "cw": 27.39,
-  "ch": 9.74,
-  "cx0": -1.795,
-  "cy0": -1.795,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 3.0,
-    "sy": 3.0,
-    "drill": 2.0,
-    "quadrada": false
-   },
-   {
-    "num": "1",
-    "x": 23.8,
-    "y": 0.0,
-    "sx": 3.0,
-    "sy": 3.0,
-    "drill": 2.0,
     "quadrada": false
    }
   ]
@@ -770,6 +650,36 @@
    }
   ]
  },
+ "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal": {
+  "w": 15.65,
+  "h": 4.15,
+  "x0": -1.475,
+  "y0": -2.075,
+  "cw": 15.69,
+  "ch": 4.19,
+  "cx0": -1.495,
+  "cy0": -2.095,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 12.7,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   }
+  ]
+ },
  "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical": {
   "w": 8.63,
   "h": 4.15,
@@ -911,15 +821,54 @@
    }
   ]
  },
- "fonte:Choke_Schaffner_RN214_Furo1.3": {
-  "w": 16.335,
-  "h": 23.835,
-  "x0": -2.06,
-  "y0": -7.06,
-  "cw": 16.09,
-  "ch": 23.59,
+ "fonte:C_Rect_L13.0mm_W6.0mm_P10.00mm_ou_P15.00mm": {
+  "w": 18.55,
+  "h": 6.55,
+  "x0": -1.775,
+  "y0": -3.275,
+  "cw": 18.59,
+  "ch": 6.59,
   "cx0": -1.795,
-  "cy0": -6.795,
+  "cy0": -3.295,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 10.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "sx": 2.0,
+    "sy": 2.0,
+    "drill": 1.0,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:C_Rect_L18.0mm_W5.0mm_P15.00mm_ou_P20.00mm": {
+  "w": 23.55,
+  "h": 5.55,
+  "x0": -1.775,
+  "y0": -2.775,
+  "cw": 23.59,
+  "ch": 5.59,
+  "cx0": -1.795,
+  "cy0": -2.795,
   "pads": [
    {
     "num": "1",
@@ -927,6 +876,84 @@
     "y": 0.0,
     "sx": 2.4,
     "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 20.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:C_Rect_L18.0mm_W8.0mm_P15.00mm_ou_P22.50mm": {
+  "w": 27.05,
+  "h": 8.55,
+  "x0": -2.275,
+  "y0": -4.275,
+  "cw": 27.09,
+  "ch": 8.59,
+  "cx0": -2.295,
+  "cy0": -4.295,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 15.0,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 22.5,
+    "y": 0.0,
+    "sx": 2.4,
+    "sy": 2.4,
+    "drill": 1.2,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:Choke_CM_17x19_ilhas_largas": {
+  "w": 19.835,
+  "h": 19.835,
+  "x0": -3.81,
+  "y0": -5.06,
+  "cw": 19.59,
+  "ch": 19.59,
+  "cx0": -3.545,
+  "cy0": -4.795,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 5.1,
+    "sy": 4.0,
     "drill": 1.3,
     "quadrada": true
    },
@@ -934,27 +961,57 @@
     "num": "2",
     "x": 12.5,
     "y": 0.0,
-    "sx": 2.4,
-    "sy": 2.4,
+    "sx": 5.1,
+    "sy": 4.0,
     "drill": 1.3,
-    "quadrada": false
+    "quadrada": true
    },
    {
     "num": "3",
     "x": 0.0,
     "y": 10.0,
-    "sx": 2.4,
-    "sy": 2.4,
+    "sx": 5.1,
+    "sy": 4.0,
     "drill": 1.3,
-    "quadrada": false
+    "quadrada": true
    },
    {
     "num": "4",
     "x": 12.5,
     "y": 10.0,
-    "sx": 2.4,
-    "sy": 2.4,
+    "sx": 5.1,
+    "sy": 4.0,
     "drill": 1.3,
+    "quadrada": true
+   }
+  ]
+ },
+ "fonte:Dissipador_FK224_SA220": {
+  "w": 27.35,
+  "h": 9.7,
+  "x0": -1.775,
+  "y0": -1.775,
+  "cw": 27.39,
+  "ch": 9.74,
+  "cx0": -1.795,
+  "cy0": -1.795,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 3.0,
+    "sy": 3.0,
+    "drill": 2.0,
+    "quadrada": false
+   },
+   {
+    "num": "1",
+    "x": 23.8,
+    "y": 0.0,
+    "sx": 3.0,
+    "sy": 3.0,
+    "drill": 2.0,
     "quadrada": false
    }
   ]

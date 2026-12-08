@@ -1,6 +1,6 @@
-# BOM da montagem do protótipo – rev. B2 (07/12/2026)
+# BOM da montagem do protótipo – rev. B3 (08/12/2026)
 
-Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da rev. B2 já têm estes valores e o C1 de Ø 22 mm.
+Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da rev. B3 já têm estes valores, o C1 de Ø 22 mm e as ilhas de passo alternativo (L1, CX1, CX2, C2).
 
 ## Comprar (15)
 
@@ -8,30 +8,30 @@ Peça do projeto (rev. B1) e peça que vai na placa. O esquemático e a placa da
 |---|---|---|---|---|
 | F1h | 1 | soquete TR5 | Littelfuse No. 560 (passo 5,08 mm) | Junto com o fusível da versão final. |
 | R5,R6 | 2 | 18 kΩ 3 W | 18 kohm 5 % 3 W, corpo 0617 |  |
-| HS1 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) |  |
+| HS1 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) | Espaço na placa: 27,4 × 9,7 mm (perfil U de 25 × 8,3 mm); os vizinhos (R9, R10, R8, D3, R7, D4) ficam fora desse contorno. |
 | ISO1 | 0 | mica + bucha TO-220 | mica TO-220 | Só se o 6R190P6 for IPP (aba de metal). |
 | T1 | 1 | núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas | núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas |  |
 | T1w | 1 | ~8 m de 23 AWG + 1 m de 28 AWG | ~8 m de 23 AWG + 1 m de 28 AWG |  |
 | T1i | 1 | fita poliéster 10 mm + fita de margem 3 mm | fita poliéster 10 mm + fita de margem 3 mm |  |
-| HS2 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) |  |
+| HS2 | 1 | FK 224 SA 220 1 | FK 224 SA 220 1 (25 × 8,3 × 25,4 mm) | Mesmo espaço do HS1, entre o T1 e a borda. |
 | ISO2 | 1 | mica + bucha TO-220 | mica TO-220 | A aba do D1 é o catodo (+12 V). |
-| L2 | 1 | 3,3 µH ≥ 4 A (2,2 a 4,7 µH), DCR ≤ 30 mΩ | 3,3 uH radial Ø 9 mm, passo 5 mm, Isat 11,3 A, DCR 27 mohm máx. | Ou 10 espiras de 18 AWG em toroide T50-26. |
+| L2 | 1 | 3,3 µH ≥ 4 A (2,2 a 4,7 µH), DCR ≤ 30 mΩ | 3,3 uH radial Ø 9 mm, passo 5 mm, Isat 11,3 A, DCR 27 mohm máx. | Ou enrolar: 11 espiras de fio 20 AWG em toroide T37-26 (pó de ferro, amarelo/branco), em uma camada, montado em pé: 3,4 µH sem carga e ≈ 2,8 µH com 3 A, DCR ≈ 6 mΩ. O T50-26 não cabe entre C12 e J2 (02_Calculos/saida.py). |
 | U1s | 1 | soquete DIP-8 | DIP-8 |  |
 | C14 | 1 | 270 nF filme ≥ 63 V (274J) | 0,27 uF 63 V filme MKT, passo 5 mm | Aceita 220 ou 330 nF. |
 | TP1-TP11 | 11 | pino de teste ou barra de pinos | Keystone 5000 ou pino de header |  |
 | H1-H4 | 4 | espaçador M3 + parafuso | M3 |  |
-| PCB | 1 | placa rev. B2 (gerbers_B1_face_simples.zip, regerado em 07/12) | fonte_flyback_12V3A (gerbers/ B.Cu + furação) | Corroer só depois de medir os itens "confirmar" com passo. |
+| PCB | 1 | placa rev. B3 (08/12): imprimir 04_KiCad/imagens/pcb_B1_impressao_A4.pdf; Gerbers em gerbers_B1_face_simples.zip | fonte_flyback_12V3A (gerbers/ B.Cu + furação) | Página 1 do PDF em 100 %, sem espelhar (transferência térmica). Um jumper de fio só (W1, 7,5 mm, na realimentação). |
 
 ## Em mãos, falta confirmar (10)
 
 | Refs | Qtd | Na montagem | Projeto (B1) | Observação |
 |---|---|---|---|---|
-| CX1 | 1 | 0,22 µF X2 275 V~ | 220 nF X2, passo 15 mm | Medir o passo: a placa tem 15 mm. |
-| CX2 | 1 | 68 nF X2 MKP62 | 100 nF X2, passo 10 mm | Medir o passo: a placa tem 10 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor. |
-| L1 | 1 | choke 1708V4 (2 × 10 mH) | 2 x 10 mH, 1,2 A a 40 °C, 300 VCA | Pinos em retângulo de 12,5 × 10 mm; ≤ 0,5 Ω; conferir o sentido. |
+| CX1 | 1 | 0,22 µF X2 275 V~ | 220 nF X2, passo 15 mm | Placa B3: duas ilhas, para passo de 15 mm ou de 22,5 mm. Só conferir se é um dos dois. |
+| CX2 | 1 | 68 nF X2 MKP62 | 100 nF X2, passo 10 mm | Placa B3: duas ilhas, para passo de 10 mm ou de 15 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor. |
+| L1 | 1 | choke 1708V4 (2 × 10 mH), corpo 17 × 19 mm | 2 x 10 mH, 1,2 A a 40 °C, 300 VCA | Placa B3: ilhas largas de 4,0 × 5,1 mm em torno de 10 × 12,5 mm (aceitam 8 a 12 mm entre os enrolamentos e 9,5 a 15,5 mm ao longo deles); furar onde o pino cair. Cada enrolamento fica no sentido de 12,5 mm (do CX1 para o CX2): conferir com o multímetro, ≤ 0,5 Ω por enrolamento. |
 | BR1 | 1 | GBU08L | GBU4J | Confirmar tensão ≥ 600 V na folha de dados do fabricante. |
-| R3,R4 | 2 | 82 kΩ | 82 kohm 5 % 1 W | Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. |
-| C2 | 1 | 33 nF / 1600 V | 22 nF 630 V, passo 15 mm (18 × 5 mm) | Medir o passo: a placa tem 15 mm. |
+| R3,R4 | 2 | 82 kΩ | 82 kohm 5 % 1 W | Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. Placa B3: R3 em pé junto ao +BULK, R4 deitado (passo 12,7 mm) ao lado do C5. |
+| C2 | 1 | 33 nF / 1600 V | 22 nF 630 V, passo 15 mm (18 × 5 mm) | Placa B3: duas ilhas, para passo de 15 mm ou de 20 mm; corpo de até 7 mm de espessura entre a borda e R5/R6. |
 | R15 | 1 | 15 Ω | 15 ohm 5 % 2 W | Precisa ser de 2 W (corpo de 12 a 15 mm). Se não for: comprar 15 Ω 2 W. |
 | C10,C11,C12 | 3 | 1000 µF / 25 V | Rubycon ZLH 1000 uF 25 V, 10x23 | Confirmar série de baixa ESR, Ø 10 mm, altura ≤ 23 mm. |
 | C4 | 1 | 2,2 nF (222) | 2,2 nF 50 V C0G | Precisa ser C0G/NP0 (cerâmico de disco comum deriva com a temperatura). |
