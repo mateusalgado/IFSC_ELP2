@@ -1,27 +1,27 @@
-﻿Refs;Qtd;Descrição;Projeto (rev. B1);Na montagem (rev. B3);Situação;Observação
+﻿Refs;Qtd;Descrição;Projeto (rev. B1);Na montagem (rev. B4);Situação;Observação
 J1;1;Borne a parafuso 2 vias 5,08 mm (entrada CA);"MKDS 1,5/2-5,08 (passo 5,08; o 1715022 é passo 5,0)";borne 2 vias 5,08 mm;em mãos;
 F1;1;Fusível subminiatura TR5 de ação lenta, em soquete, tensão nominal ≥ 300 VCA;T 2 A / ≥ 300 VCA, TR5 (passo 5,08 mm);F2,5AL250V (rápido, 250 V) em porta-fusível no cabo;"em mãos para os testes; comprar para a versão final";Nos testes, só em 127 e 220 V~. Versão final: TR5 T 2 A ≥ 300 V no soquete da placa.
 F1h;1;Soquete para fusível TR5, PTH;Littelfuse No. 560 (passo 5,08 mm);soquete TR5;comprar;Junto com o fusível da versão final.
 RV1;1;Varistor 275 VAC disco 14 mm;S14K275;07D431K (disco 7 mm);em mãos;Abrir as pernas até o passo de 7,5 mm da placa.
 RT1;1;Termistor NTC de inrush 10 ohm, 3 A, 17 J;10 ohm ±20 % @25 C, Ø 10 ± 1 mm, passo 7,8 mm, terminal 0,8 mm;NTC 10D-11;"em mãos para os testes; comprar para a versão final";"Com o C1 de 220 µF: 127 V~ tranquilo; 220 V~ no limite (esperar ~2 min entre partidas). 264 V~: NTC de ≥ 20 J (10D-20) ou C1 de 150 µF."
-CX1;1;Capacitor X2 220 nF 305 VAC;220 nF X2, passo 15 mm;0,22 µF X2 275 V~;"em mãos; confirmar";Placa B3: duas ilhas, para passo de 15 mm ou de 22,5 mm. Só conferir se é um dos dois.
-CX2;1;Capacitor X2 100 nF 305 VAC;100 nF X2, passo 10 mm;68 nF X2 MKP62;"em mãos; confirmar";Placa B3: duas ilhas, para passo de 10 mm ou de 15 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor.
-L1;1;Choke de modo comum;2 x 10 mH, 1,2 A a 40 °C, 300 VCA;choke 1708V4 (2 × 10 mH), corpo 17 × 19 mm;"em mãos; confirmar";"Placa B3: ilhas largas de 4,0 × 5,1 mm em torno de 10 × 12,5 mm (aceitam 8 a 12 mm entre os enrolamentos e 9,5 a 15,5 mm ao longo deles); furar onde o pino cair. Cada enrolamento fica no sentido de 12,5 mm (do CX1 para o CX2): conferir com o multímetro, ≤ 0,5 Ω por enrolamento."
+CX1;1;Capacitor X2 220 nF 305 VAC;220 nF X2, passo 15 mm;0,22 µF X2 275 V~;"em mãos; confirmar";Placa B4: duas ilhas, para passo de 15 mm ou de 22,5 mm. Só conferir se é um dos dois.
+CX2;1;Capacitor X2 100 nF 305 VAC;100 nF X2, passo 10 mm;68 nF X2 MKP62;"em mãos; confirmar";Placa B4: duas ilhas, para passo de 10 mm ou de 15 mm. 68 nF em vez de 100 nF: filtro diferencial um pouco menor.
+L1;1;Choke de modo comum;2 x 10 mH, 1,2 A a 40 °C, 300 VCA;choke 1708V4 (2 × 10 mH), corpo 17 × 19 mm;"em mãos; confirmar";"Placa B4: ilhas largas de 4,0 × 5,1 mm em torno de 10 × 12,5 mm (aceitam 8 a 12 mm entre os enrolamentos e 9,5 a 15,5 mm ao longo deles); furar onde o pino cair. Cada enrolamento fica no sentido de 12,5 mm (do CX1 para o CX2): conferir com o multímetro, ≤ 0,5 Ω por enrolamento."
 CY1;1;Capacitor Y1 cerâmico 2,2 nF ±20 % (M);2,2 nF Y1 500 VAC (Y5U, Ø ≤ 12 mm), passo 10 mm;não montado nos testes;"em mãos para os testes; comprar para a versão final";Versão final: Y1 2,2 nF (222M Y1). O MKP62 é X2 e não serve como Y.
 R1,R2;2;Resistor de descarga do X2 470 kohm 1/4 W;470 kohm 1 %;470 kΩ;em mãos;
 BR1;1;Ponte retificadora 600 V / 4 A;GBU4J;GBU08L;"em mãos; confirmar";Confirmar tensão ≥ 600 V na folha de dados do fabricante.
 C1;1;Capacitor eletrolítico de barramento;150 µF / 400 V, 105 °C, 18 x 40 mm;220 µF / 450 V, Ø 22 mm, passo 10 mm;em mãos;Placa B2 refeita para Ø 22 mm (ilhas com furo de 2 mm).
-R3,R4;2;Resistor de partida 82 kohm 1 W;82 kohm 5 % 1 W;82 kΩ;"em mãos; confirmar";Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. Placa B3: R3 em pé junto ao +BULK, R4 deitado (passo 12,7 mm) ao lado do C5.
+R3,R4;2;Resistor de partida 82 kohm 1 W;82 kohm 5 % 1 W;82 kΩ;"em mãos; confirmar";Precisam ser de 1 W (corpo ~10 mm). Se forem de 1/4 W: comprar 2 × 82 kΩ 1 W. Placa B4: R3 em pé junto ao +BULK, R4 deitado (passo 12,7 mm) ao lado do C5.
 D2;1;Diodo ultrarrapido do snubber 1000 V / 1 A;UF4007;UF4007;em mãos;
-C2;1;Capacitor de filme 22 nF / 630 V do snubber;22 nF 630 V, passo 15 mm (18 × 5 mm);33 nF / 1600 V;"em mãos; confirmar";"Placa B3: duas ilhas, para passo de 15 mm ou de 20 mm; corpo de até 7 mm de espessura entre a borda e R5/R6."
+C2;1;Capacitor de filme 22 nF / 630 V do snubber;22 nF 630 V, passo 15 mm (18 × 5 mm);33 nF / 1600 V;"em mãos; confirmar";"Placa B4: duas ilhas, para passo de 15 mm ou de 20 mm; corpo de até 7 mm de espessura entre a borda e R5/R6."
 R5,R6;2;Resistor do snubber 18 kohm 3 W (em pé);18 kohm 5 % 3 W, corpo 0617;18 kΩ 3 W;comprar;
 Q1;1;MOSFET 650 V / 11 A TO-220FP (encapsulamento isolado) MDmesh M2;STF13N65M2;6R190P6 (Infineon, 600 V);"em mãos para os testes; comprar para a versão final";Só em 127 e 220 V~, sem ensaio de curto. Aba de metal (IPP): mica + bucha. Versão final e 264 V~: STF13N65M2.
 HS1;1;Dissipador perfil U TO-220, 18 C/W, parafusado M3, com pinos de solda;FK 224 SA 220 1 (25 × 8,3 × 25,4 mm);FK 224 SA 220 1;comprar;"Espaço na placa: 27,4 × 9,7 mm (perfil U de 25 × 8,3 mm); os vizinhos (R9, R10, R8, D3, R7, D4) ficam fora desse contorno."
 ISO1;0;Kit isolador TO-220 (mica + bucha) - nao necessario com Q1 em TO-220FP;mica TO-220;mica + bucha TO-220;comprar;Só se o 6R190P6 for IPP (aba de metal).
 R9,R10;2;Resistor de sensoriamento 0,68 ohm 1 W (2 em paralelo);0,68 ohm 5 % 1 W;0,68 Ω 1 W;em mãos;
-R7;1;Resistor de gate 10 ohm 1/4 W;10 ohm 5 %;10 Ω;em mãos;
+R7;1;Resistor de gate 10 ohm 1/4 W;10 ohm 5 %;10 Ω;em mãos;Placa B4: deitado ao lado da parede do dissipador do Q1 (0,6 mm de folga): montar antes do dissipador.
 D3;1;Diodo de descarga do gate;1N4148;1N4148;em mãos;
-R8;1;Resistor gate-source 10 kohm;10 kohm 5 %;10 kΩ;em mãos;
+R8;1;Resistor gate-source 10 kohm;10 kohm 5 %;10 kΩ;em mãos;"Placa B4: montado em pé (furos a 2,54 mm), entre o R7 e o D3; o corpo fica no furo de baixo (lado do gate)."
 T1;1;"Transformador flyback E-30/15/14 (ferrite IP12R), Lp = 299 uH, Np 30 / Ns 5 / Naux 7, entreferro total 0,46 mm (espaçador de 0,23 mm, ou ≈ 0,56 mm só na perna central com espraiamento; ajustar por Lp)";núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas;núcleo NEE-30/15/14 IP12R (2 pc, empilhamento duplo do 30/15/7) + carretel horizontal 12 pinos (6+6, passo 5 mm, fileiras a 23 mm) + 2 presilhas;comprar;
 T1w;1;Fio esmaltado 23 AWG (primário e secundário) + 28 AWG (auxiliar);~8 m de 23 AWG + 1 m de 28 AWG;~8 m de 23 AWG + 1 m de 28 AWG;comprar;
 T1i;1;Isolação do transformador: fita de poliéster 3 camadas entre primário e secundário + fita de margem 3 mm nas bordas do carretel (ou fio TIW no secundário);fita poliéster 10 mm + fita de margem 3 mm;fita poliéster 10 mm + fita de margem 3 mm;comprar;
@@ -57,4 +57,4 @@ R19;1;Resistor do LED do opto 866 ohm 1 %;866 ohm 1 %;910 Ω;em mãos;"Vale para
 R20;1;Resistor de polarizacao do TL431 1 kohm;1 kohm 5 %;1 kΩ;em mãos;
 TP1-TP11;11;Ponto de teste (terminal PTH);Keystone 5000 ou pino de header;pino de teste ou barra de pinos;comprar;
 H1-H4;4;Espacador M3 x 10 mm + parafuso e porca;M3;espaçador M3 + parafuso;comprar;
-PCB;1;Placa de circuito impresso face simples, fenolite FR-2 1,6 mm, cobre 35 um, 110 x 100 mm, sem máscara (estanhada ou envernizada);fonte_flyback_12V3A (gerbers/ B.Cu + furação);"placa rev. B3 (08/12): imprimir 04_KiCad/imagens/pcb_B1_impressao_A4.pdf; Gerbers em gerbers_B1_face_simples.zip";comprar;Página 1 do PDF em 100 %, sem espelhar (transferência térmica). Um jumper de fio só (W1, 7,5 mm, na realimentação).
+PCB;1;Placa de circuito impresso face simples, fenolite FR-2 1,6 mm, cobre 35 um, 110 x 100 mm, sem máscara (estanhada ou envernizada);fonte_flyback_12V3A (gerbers/ B.Cu + furação);"placa rev. B4 (09/12): imprimir 04_KiCad/imagens/pcb_B1_impressao_A4.pdf; Gerbers em gerbers_B1_face_simples.zip";comprar;Página 1 do PDF em 100 %, sem espelhar (transferência térmica). Um jumper de fio só (W1, 7,5 mm, na realimentação).

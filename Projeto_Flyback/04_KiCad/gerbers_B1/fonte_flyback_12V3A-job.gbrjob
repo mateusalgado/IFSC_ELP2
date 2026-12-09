@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.7"
     },
-    "CreationDate": "2026-12-08T16:12:32-03:00"
+    "CreationDate": "2026-12-09T18:21:52-03:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "fonte_flyback_12V3A",
       "GUID": "666f6e74-655f-4666-9c79-6261636b5f31",
-      "Revision": "B3"
+      "Revision": "B4"
     },
     "Size": {
       "X": 110.1,

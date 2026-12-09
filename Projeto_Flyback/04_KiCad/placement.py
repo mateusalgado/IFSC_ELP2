@@ -122,7 +122,7 @@ RELAX = []
 # ilhas de terra de SINAL (Aula 08): sob o UC3845 + desacoplamentos e sob o TL431 + divisor. O terra de POTENCIA
 # (PGND_P / SGND_P) e proibido dentro delas: os dois terras so se tocam na estrela (R10.2 no primario, C13- no secundario)
 # malha de terra de SINAL cobre todo o bloco do controle e todo o da realimentacao (pedido do usuario, 23/11)
-ILHA_REFS_P = ["U1", "C3", "C4", "C5", "C6", "C7", "C8", "R11", "R12", "R14", "R7", "D3", "TP6", "TP7", "TP8", "TP9"]
+ILHA_REFS_P = ["U1", "C3", "C4", "C5", "C6", "C7", "C8", "R12", "R14", "R7", "D3", "TP6", "TP7"]
 ILHA_REFS_S = ["U2", "R16", "R17", "R18", "R19", "R20", "C14", "TP11"]
 ILHA_CONTROLE = None   # calculadas em ilhas() a partir das posicoes
 ILHA_REALIM = None

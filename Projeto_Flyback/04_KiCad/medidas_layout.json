@@ -2,17 +2,17 @@
  "comprimento_mm": {
   "/AUX": 7.3,
   "/BULK": 68.5,
-  "/COMP": 40.9,
-  "/CS": 23.5,
+  "/COMP": 48.4,
+  "/CS": 37.8,
   "/DRAIN": 31.6,
-  "/DRV": 7.9,
-  "/GATE": 17.5,
+  "/DRV": 10.2,
+  "/GATE": 12.4,
   "/KA": 20.0,
   "/LEDA": 13.2,
-  "/SW": 30.6,
-  "/VCC": 27.2,
+  "/SW": 19.2,
+  "/VCC": 30.2,
   "/VO": 55.6,
-  "/VREF": 33.2,
+  "/VREF": 31.8,
   "Net-(BR1-Pad2)": 29.4,
   "Net-(BR1-Pad3)": 27.0,
   "Net-(C14-Pad2)": 4.7,
@@ -27,10 +27,10 @@
   "Net-(R1-Pad2)": 1.4,
   "Net-(R3-Pad2)": 48.6,
   "Net-(T1-S2)": 40.6,
-  "Net-(U1-RC)": 5.9,
+  "Net-(U1-RC)": 8.4,
   "Net-(U2-REF)": 17.2,
   "PGND_P": 26.9,
-  "PGND_S": 135.3,
+  "PGND_S": 135.9,
   "SGND_P": 99.9,
   "SGND_S": 26.7
  },
@@ -70,12 +70,12 @@
   "SGND_S": 0.8
  },
  "distancias_mm": {
-  "Q1.G (gate) -> U1.6 (OUT), linha reta": 27.8,
-  "Q1.S (fonte) -> U1.3 (CS), linha reta": 40.5,
-  "Q1.D (dreno) -> U1 (pino mais proximo)": 30.3,
-  "T1.3 (dreno) -> U1 (pino mais proximo)": 32.5,
+  "Q1.G (gate) -> U1.6 (OUT), linha reta": 19.0,
+  "Q1.S (fonte) -> U1.3 (CS), linha reta": 31.3,
+  "Q1.D (dreno) -> U1 (pino mais proximo)": 20.8,
+  "T1.3 (dreno) -> U1 (pino mais proximo)": 26.9,
   "Q1.D (dreno) -> T1.3, linha reta": 13.9,
-  "R10.2 (estrela) -> U1.5 (GND)": 33.3,
+  "R10.2 (estrela) -> U1.5 (GND)": 22.1,
   "C6 (desacoplamento) -> U1.7 (VCC)": 3.5
  },
  "menor_distancia": {
@@ -115,9 +115,9 @@
    "redes": "/AUX / Net-(R3-Pad2)"
   },
   "LV x LV": {
-   "medida_mm": 0.5,
+   "medida_mm": 0.49,
    "exigido_mm": 0.4,
-   "redes": "SGND_P / /VO"
+   "redes": "/VCC / /VREF"
   },
   "LV x LV (area dos pinos TO-220)": {
    "medida_mm": 3.42,

@@ -1,6 +1,6 @@
 # Análise do layout da PCI — face simples (23/11/2026)
 
-> **Rev. B3 (08/12/2026):** o bloco de controle foi refeito, sobrou 1 jumper e há folhas de impressão 1:1. Ver a seção "Rev. B3" no fim; as seções 1 a 5 descrevem a B1.
+> **Rev. B4 (09/12/2026):** o U1 subiu para logo abaixo de R7/D3 (PWM de 28,6 para 22,4 mm) e os componentes do controle foram redistribuídos; 1 jumper (W1). Ver as seções "Rev. B3" e "Rev. B4" no fim; as seções 1 a 5 descrevem a B1.
 
 Placa de **face simples** em fenolite FR-2 1,6 mm, cobre de 35 µm só na face inferior (B.Cu), componentes PTH na face superior, **110 × 100 mm**, sem máscara de solda (estanhar ou envernizar depois da corrosão).
 
@@ -149,3 +149,34 @@ R1 e R2 (descarga do X2) foram para uma fileira entre o choke e o CX1; TP8 (CS) 
 **Impressão.** `imagens/pcb_B1_impressao_A4.pdf` (gerado por `imprime_placa.py`) tem três folhas A4 em escala 1:1, cada uma com uma barra de 100 mm para conferir a escala: (1) cobre para transferência térmica, **sem espelhar**, em duas cópias; (2) cobre visto pelo lado do cobre; (3) lado dos componentes. A imagem `pcb_B1_transferencia` das revisões anteriores saía espelhada, o que daria a placa invertida na transferência térmica; agora sai na vista de cima.
 
 **Pendências antes de corroer:** as da seção 6 (carretel do T1, FK 224, mica do D1) e conferir com o multímetro que cada enrolamento do L1 fica no sentido de 12,5 mm.
+
+## Rev. B4 (09/12/2026): U1 logo abaixo de R7/D3 e controle redistribuído
+
+O gate do Q1 passou a sair para **oeste**, por baixo da parede do dissipador (a trilha fica na face inferior), e não mais para o sul. R7 e D3 ficam deitados lado a lado ao lado do dissipador, e o U1 imediatamente abaixo deles. Esquemático sem mudança de ligação: só o footprint do R8 mudou (em pé, passo 2,54 mm).
+
+| Medida | B3 | B4 |
+|---|---|---|
+| Q1.G → U1.6 (OUT), linha reta | 27,8 mm | **19,0 mm** |
+| Caminho do PWM, U1.6 → R7 → gate (trilhas + corpo do R7) | 28,6 mm | **22,4 mm** |
+| Trilha do gate, de Q1.G até o R7 | 13,1 mm | 8,3 mm |
+| Estrela (R10.2) → U1.5 (GND), linha reta | 33,3 mm | 22,1 mm |
+| C6 → U1.7 (VCC) | 3,5 mm | 3,5 mm |
+| Trilha /SW (fonte do Q1, sensor, R8, R11) | 30,6 mm | 19,2 mm |
+| Trilha /CS (R11 → C3 → pino 3) | 23,5 mm | 37,8 mm |
+| Jumpers de fio | 1 (W1, secundário) | 1 (W1, secundário) |
+| DRC / ERC | 0 erros / 0 violações | 0 erros / 0 violações |
+
+Distâncias entre classes iguais às da B3 (HV × HV 2,59/2,5 mm; HV × LV 2,58/2,5; DRAIN × HV 2,96/2,8; primário × secundário 6,70/6,4).
+
+Como ficou o bloco:
+
+- **PWM:** U1.6 → 6,5 mm de trilha → R7 (deitado, 7,62 mm) → 8,3 mm de trilha → gate. O C6 fica em ponte sobre essa trilha, com uma ilha em cima do pino 7 e a outra em cima do pino 5, como na B3.
+- **R8 (10 kΩ, gate–fonte):** em pé, furos a 2,54 mm, entre o R7 e o D3. O corpo vai no furo de baixo (lado do gate).
+- **R11 (1 kΩ do filtro de CS):** saiu de perto do U1 e foi para junto de R9/R10 (R11.2 a 6 mm do R10.1). O terra de sinal passa por baixo do corpo dele. Por isso a trilha /CS ficou mais longa (37,8 mm); ela corre ao lado da trilha de terra, longe do dreno, e o C3 está colado nos pinos 3 e 2 do U1.
+- **Terra de sinal:** estrela (R10.2) → TP9 → por baixo do R11 → por baixo de D3 e R7 → C6 → pino 5. A ilha de terra de sinal agora cobre também a região de R7/D3.
+- **Em volta do U1:** C7 e R14 a oeste (VREF e COMP), C4 a leste (RC), C3 e C8 ao sul, R12 e TP6 a sudeste. R13, D4, C5, R4, TP5 e TP7 não se moveram.
+- **Pontos de teste:** TP3 (SW) ao norte do R9, TP4 (gate) na ponta do barramento do gate, TP8 (CS) na trilha de CS, TP9 (terra) ao lado da estrela.
+
+O que limita encurtar mais o PWM: o dissipador do Q1 ocupa até y = 48,7 mm a leste de x = 44 mm (nada com corpo cabe ali) e o próprio R7 tem 7,62 mm entre furos.
+
+Montagem: o corpo do R7 fica a 0,6 mm da parede do dissipador HS1. Soldar o R7 antes de fixar o dissipador.

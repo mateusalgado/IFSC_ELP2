@@ -58,6 +58,7 @@ def eng(x, unit):
 FP = dict(
     R="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",        # passo 7,62 mm: menor area, ainda cabe uma trilha sob o corpo
     R_V="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",        # 1/4 W em pe (descarga do X2)
+    R_V254="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",     # 1/4 W em pe, passo 2,54 (R8, entre o gate e o sensor)
     R1W_V="Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",      # 1 W em pe (partida, sensor): dissipa melhor e ocupa 1/2 da area
     R2W_V="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical",     # 2 W em pe (RC do diodo de saida)
     R3W_V="Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical",     # 3 W em pe (grampo RCD: 3 W cada no limite de corrente)
@@ -210,7 +211,7 @@ def trafo_symbol():
 
 
 # ------------------------------------------------------------------ esquematico
-TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B3 (montagem) – 08/12/2026 – IFSC EPO II"
+TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B4 (montagem) – 09/12/2026 – IFSC EPO II"
 GREY = [110, 110, 110, 1]
 
 
@@ -350,9 +351,9 @@ class Sch:
         doc = ["kicad_sch", ["version", 20260101], ["generator", QStr("eeschema")], ["generator_version", QStr("10.0")], ["uuid", QStr(ROOT_UUID)],
                ["paper", QStr("A3")],
                ["title_block", ["title", QStr(TITULO.rsplit(" – ", 1)[0])],     # o campo Title do A3 comporta ~60 caracteres
-                ["date", QStr("2026-12-08")], ["rev", QStr("B3")],
+                ["date", QStr("2026-12-09")], ["rev", QStr("B4")],
                 ["company", QStr("IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")],
-                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B3: pecas da montagem)")]],
+                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B4: pecas da montagem, R8 em pe)")]],
                libs] + self.items + [["sheet_instances", ["path", QStr("/"), ["page", QStr("1")]]]]
         return dumps(doc)
 
@@ -398,7 +399,7 @@ def build():
     s.place("Q1", "Transistor_FET:Q_NMOS_GDS", VAL["Q1"], FP["TO220F"], 236.22, 116.84, 0, fr=(241.3, 115.57, "L"), fv=(241.3, 118.11, "L"))
     s.place("R7", "Device:R", VAL["R7"], FP["R"], 215.9, 116.84, 90, fr=(215.9, 120.02, "C"), fv=(215.9, 121.92, "C"))
     s.place("D3", "Device:D", VAL["D3"], FP["D35"], 215.9, 110.49, 0, fr=(215.9, 106.68, "C"), fv=(215.9, 108.33, "C"))   # K esq, A dir
-    s.place("R8", "Device:R", VAL["R8"], FP["R"], 226.06, 124.46, 0)
+    s.place("R8", "Device:R", VAL["R8"], FP["R_V254"], 226.06, 124.46, 0)
     s.place("R9", "Device:R", VAL["R9"], FP["R1W_V"], 238.76, 142.24, 0)
     s.place("R10", "Device:R", VAL["R10"], FP["R1W_V"], 251.46, 142.24, 0)
     # secundario e filtro de saida
@@ -673,7 +674,7 @@ def build():
     s.frame(230.505, r3y0, 405.13, r3y1, "MECANICOS (dissipadores e furos M3)")
     s.text(TITULO, 15.24, 256.54, 2.54, True)
     s.text("PGND = retorno do primario (- do barramento); SGND = retorno do secundario. Ligados apenas por CY1 (Y1).", 15.24, 262.89, 1.27)
-    s.text("Rev. B3: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
+    s.text("Rev. B4: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
     s.auto_junctions()
     return s
 
