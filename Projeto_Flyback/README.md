@@ -85,7 +85,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 - Em carga leve a simulação fica ≈ 10–25 % abaixo da teoria em V<sub>ds</sub> e I<sub>s,pk</sub> (hipóteses conservadoras do cálculo).
 - A BOM é orçamento de engenharia (preços de referência + provisões), não cotação de compra.
 - Nenhum ensaio de emissões conduzidas; filtro de EMI dimensionado por curva ideal.
-- Layout de face simples na rev. B4 (09/12/2026): U1 logo abaixo de R7/D3 (PWM de 22,4 mm), 1 jumper de fio (`04_KiCad/rotas.json`) e ilhas de passo alternativo para L1, CX1, CX2 e C2. Falta medir o carretel do T1 antes de corroer (`04_KiCad/ANALISE_LAYOUT_B1.md`, seções Rev. B3 e Rev. B4).
+- Layout de face simples na rev. B4 (09/12/2026): U1 logo abaixo de R7/D3 (PWM de 22,4 mm), 1 jumper de fio (`04_KiCad/rotas.json`) e ilhas de passo alternativo para L1, CX1, CX2 e C2. Carretel do T1 conferido em 10/12 (12 pinos, fileiras a 23 mm, passo 5 mm): bate com o footprint (`04_KiCad/ANALISE_LAYOUT_B1.md`, seções Rev. B3 e Rev. B4).
 
 ## Decisão tomada: montar o protótipo (Possibilidade II, 04/11/2026; replanejado em 23/11/2026 com a B1)
 

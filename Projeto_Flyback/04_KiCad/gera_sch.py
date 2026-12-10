@@ -95,7 +95,7 @@ FP = dict(
     TERM="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
     TP="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
     HOLE="MountingHole:MountingHole_3.2mm_M3",
-    TRAFO="fonte:Trafo_EE30_15_14_12pin",                  # E-30/15/14 em carretel horizontal 6+6, fileiras a 23 mm (conferir)
+    TRAFO="fonte:Trafo_EE30_15_14_12pin",                  # E-30/15/14 em carretel horizontal 6+6, fileiras a 23 mm, passo 5 mm (conferido no carretel em 10/12)
 )
 
 # ------------------------------------------------------------------ valores finais

@@ -86,7 +86,7 @@ São todos de baixa tensão e baixa corrente. É a topologia clássica do UC384x
 
 ## 6. Pendências antes de fabricar
 
-1. **Carretel do T1 (E-30/15/14):** o footprint usa um carretel horizontal de 12 pinos (6 + 6), fileiras a 23 mm e passo de 5 mm, conforme dados de distribuidor, sem desenho do fabricante. **Medir o carretel comprado** (número de pinos, passo, distância entre fileiras e diâmetro do pino) e ajustar `fonte.pretty/Trafo_EE30_15_14_12pin.kicad_mod` se for diferente.
+1. **Carretel do T1 (E-30/15/14):** o footprint usa um carretel horizontal de 12 pinos (6 + 6), fileiras a 23 mm e passo de 5 mm, conforme dados de distribuidor, sem desenho do fabricante. **Conferido em 10/12/2026 no carretel comprado:** 12 pinos, 23 mm entre as fileiras, 5 mm entre pinos, corpo plástico de 27 × 27 mm (a placa reserva 33 × 33 mm). O footprint fica como está. Só o diâmetro do pino não foi medido (furo de 1,2 mm).
 2. **FK 224:** conferir a altura do furo M3 e se o TO-220 encosta na base. Q1 e D1 foram posicionados para encostar.
 3. **D1:** a aba é o catodo (+12 V). Montar com mica e bucha no dissipador.
 
@@ -148,7 +148,7 @@ R1 e R2 (descarga do X2) foram para uma fileira entre o choke e o CX1; TP8 (CS) 
 
 **Impressão.** `imagens/pcb_B1_impressao_A4.pdf` (gerado por `imprime_placa.py`) tem três folhas A4 em escala 1:1, cada uma com uma barra de 100 mm para conferir a escala: (1) cobre para transferência térmica, **sem espelhar**, em duas cópias; (2) cobre visto pelo lado do cobre; (3) lado dos componentes. A imagem `pcb_B1_transferencia` das revisões anteriores saía espelhada, o que daria a placa invertida na transferência térmica; agora sai na vista de cima.
 
-**Pendências antes de corroer:** as da seção 6 (carretel do T1, FK 224, mica do D1) e conferir com o multímetro que cada enrolamento do L1 fica no sentido de 12,5 mm.
+**Pendências antes de corroer:** as da seção 6 (FK 224, mica do D1; o carretel do T1 foi conferido em 10/12) e conferir com o multímetro que cada enrolamento do L1 fica no sentido de 12,5 mm.
 
 ## Rev. B4 (09/12/2026): U1 logo abaixo de R7/D3 e controle redistribuído
 
