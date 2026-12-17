@@ -176,14 +176,16 @@ Pior caso (90 VAC, plena carga): Is,pk = 12.7 A, D = 0.397, D2 = 0.542, Ic,rms =
 
 ## L2 enrolado à mão (alternativa ao radial): toroide de pó de ferro, material −26, fio 20 AWG
 
-| Núcleo | Espiras | Máx. em 1 camada | L a 0 A (µH) | H a 3 A (Oe) | µ restante (%) | L a 3 A (µH) | B CC (mT) | DCR (mΩ) | P cobre (mW) | Enrolado: Ø × esp. (mm) | Cabe em 12,3 mm | fc (kHz) | ΔVo (mV) |
+| Núcleo | Espiras | Máx. em 1 camada | L a 0 A (µH) | H a 3 A (Oe) | µ restante (%) | L a 3 A (µH) | B CC (mT) | DCR (mΩ) | P cobre (mW) | Enrolado: Ø × esp. (mm) | Cabe em 23,5 mm | fc (kHz) | ΔVo (mV) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T37-26 | 11 | 15 | 3,45 | 18,0 | 82 | 2,84 | 121 | 6,2 | 56 | 11,3 × 5,0 | sim | 4,4 | 3,1 |
-| T44-26 | 9 | 17 | 3,00 | 12,7 | 89 | 2,66 | 90 | 6,1 | 55 | 12,9 × 5,8 | não | 4,5 | 3,3 |
-| T50-26 | 10 | 24 | 3,30 | 11,8 | 90 | 2,96 | 79 | 7,0 | 63 | 14,4 × 6,6 | não | 4,3 | 2,9 |
+| T44-26 | 9 | 17 | 3,00 | 12,7 | 89 | 2,66 | 90 | 6,1 | 55 | 12,9 × 5,8 | sim | 4,5 | 3,3 |
+| T50-26 | 10 | 24 | 3,30 | 11,8 | 90 | 2,96 | 79 | 7,0 | 63 | 14,4 × 6,6 | sim | 4,3 | 2,9 |
+| T80-26 | 9 | 42 | 3,73 | 6,6 | 95 | 3,55 | 51 | 8,1 | 73 | 21,9 × 8,1 | sim | 3,9 | 2,4 |
 
-- **Núcleo previsto: T37-26** com 11 espiras de 20 AWG em uma camada, montado em pé com os terminais dobrados para o passo de 5 mm; é o único que cabe nos 12,3 mm entre C12 e J2. Com 3 A a indutância cai para 2,8 µH (curva típica do −26, a conferir com medidor LCR), ainda dentro da faixa aceita (2,2 a 4,7 µH).
-- O T50-26 (10 espiras) só entra com a placa rearranjada; núcleos de ferrite sem entreferro (toroide de filtro de modo comum, verde ou azul) não servem: saturam com 3 A CC.
+- **Núcleo usado: T80-26** (o toroide em mãos, amarelo com uma face branca, 21 × 7 mm) com **9 espiras de 20 AWG** em uma camada, espalhadas pela volta toda, montado em pé e atravessado entre C12 e J2 (placa B5), com os dois terminais nos furos de passo 5 mm. Sem carga dá 3,7 µH e com 3 A cai para 3,6 µH (curva típica do −26, a conferir com medidor LCR), dentro da faixa aceita (2,2 a 4,7 µH); DCR ≈ 8 mΩ, 73 mW no cobre.
+- Com 8 espiras ficaria em 2,8 µH e com 10 em 4,4 µH (com 3 A): uma espira a mais ou a menos não tira o filtro da faixa.
+- Os núcleos menores (T37, T44, T50) também serviriam, com o radial comprado ou enrolados; núcleos de ferrite sem entreferro (toroide de filtro de modo comum, cinza ou todo verde) não servem: saturam com 3 A CC.
 
 Figura: assets/saida_ripple.png
 

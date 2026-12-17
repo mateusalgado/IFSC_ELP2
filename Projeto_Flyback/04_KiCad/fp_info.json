@@ -407,36 +407,6 @@
    }
   ]
  },
- "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP": {
-  "w": 10.05,
-  "h": 10.05,
-  "x0": -2.525,
-  "y0": -5.025,
-  "cw": 10.087482,
-  "ch": 10.095028,
-  "cx0": -2.542483,
-  "cy0": -5.047514,
-  "pads": [
-   {
-    "num": "1",
-    "x": 0.0,
-    "y": 0.0,
-    "sx": 2.6,
-    "sy": 2.6,
-    "drill": 1.3,
-    "quadrada": false
-   },
-   {
-    "num": "2",
-    "x": 5.0,
-    "y": 0.0,
-    "sx": 2.6,
-    "sy": 2.6,
-    "drill": 1.3,
-    "quadrada": false
-   }
-  ]
- },
  "MountingHole:MountingHole_3.2mm_M3": {
   "w": 6.95,
   "h": 6.95,
@@ -1042,6 +1012,36 @@
     "sx": 3.0,
     "sy": 3.0,
     "drill": 2.0,
+    "quadrada": false
+   }
+  ]
+ },
+ "fonte:L_Toroide_T80_em_pe_P5.00mm": {
+  "w": 9.62,
+  "h": 23.62,
+  "x0": -2.31,
+  "y0": -5.31,
+  "cw": 8.99,
+  "ch": 17.34,
+  "cx0": -2.045,
+  "cy0": -5.295,
+  "pads": [
+   {
+    "num": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "sx": 2.6,
+    "sy": 2.6,
+    "drill": 1.3,
+    "quadrada": false
+   },
+   {
+    "num": "2",
+    "x": 5.0,
+    "y": 0.0,
+    "sx": 2.6,
+    "sy": 2.6,
+    "drill": 1.3,
     "quadrada": false
    }
   ]

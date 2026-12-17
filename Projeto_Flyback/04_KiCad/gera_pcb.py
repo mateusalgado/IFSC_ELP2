@@ -57,7 +57,7 @@ def build():
     ds.m_TrackMinWidth = FromMM(0.4)
     ds.m_MinThroughDrill = FromMM(0.6)
     ds.SetCopperLayerCount(2)                 # minimo do KiCad; F.Cu so recebe as ilhas dos PTH (regra "face_simples")
-    tb = board.GetTitleBlock(); tb.SetRevision("B4"); tb.SetDate("2026-12-09")   # B4: U1 logo abaixo de R7/D3 (PWM curto), R8 em pe, 1 jumper
+    tb = board.GetTitleBlock(); tb.SetRevision("B5"); tb.SetDate("2026-12-14")   # B5: L2 em toroide de 21 x 7 mm em pe (R16 em pe); B4: U1 logo abaixo de R7/D3, R8 em pe, 1 jumper
     tb.SetTitle("Fonte flyback 12 V / 3 A - UC3845 - face simples"); tb.SetCompany("IFSC - EPO II 2026-2")
     board.SetTitleBlock(tb)
 
@@ -217,7 +217,7 @@ def build():
     x, y, _ = POS["C1"]; silk("450V", x - 3.5, y + 1.0, 0.8, True); silk("DESCARREGAR", x - 3.5, y + 2.4, 0.6)   # dentro do contorno do C1
     silk("PRIMARIO - ALTA TENSAO", 13.0, 2.2, 0.9, True)
     silk("SECUNDARIO 12V", 92.0, 2.2, 1.0, True)
-    silk("FLYBACK 12V 3A UC3845 - IFSC EPO II - REV B4 09/12/2026", 74.0, H - 1.6, 0.7)
+    silk("FLYBACK 12V 3A UC3845 - IFSC EPO II - REV B5 14/12/2026", 74.0, H - 1.6, 0.7)
     pcbnew.SaveBoard(str(out), board)
     print("ok:", out.name, len(fps), "footprints", len(netinfo), "redes")
     try:

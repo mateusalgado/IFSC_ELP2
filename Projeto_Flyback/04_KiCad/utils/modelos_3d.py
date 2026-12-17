@@ -41,3 +41,9 @@ grava("Dissipador_FK224.wrl", [
     caixa(0.0, 2.9, 0.0, 1.2, 7.1, 25.0, ALU),
     caixa(23.8, 2.9, 0.0, 1.2, 7.1, 25.0, ALU),
 ])
+# L2 em toroide T80-26 em pe (disco de 22 x 8,5 mm com o fio; nucleo amarelo aparecendo no meio); centro a 6,5 mm das ilhas
+AMARELO = "0.85 0.75 0.15"
+grava("L_Toroide_T80_em_pe.wrl", [
+    cilindro(2.5, 6.5, 0.0, 22.0, 8.5, COBRE, eixo="x"),
+    cilindro(2.5, 6.5, 5.0, 12.0, 8.7, AMARELO, eixo="x"),
+])

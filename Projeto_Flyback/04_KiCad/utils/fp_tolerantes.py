@@ -119,3 +119,26 @@ def dissipador():
 
 
 dissipador()
+
+
+def toroide():
+    """L2 enrolado em toroide T80-26 (21 x 7 mm; ~22 x 8,5 mm com o fio 20 AWG), em pe e atravessado: mesmas ilhas do radial
+    de passo 5 mm (uma ponta do fio sai por cada face do nucleo). O toroide fica com o centro a 6,5 mm das ilhas (eixo y do
+    footprint); o contorno completo (23,5 x 9,5 mm) vai na serigrafia e o de montagem (F.CrtYd) so cobre a parte baixa,
+    onde ele fica a menos de ~1,5 mm da placa: fora dela passa por cima dos terminais das pecas deitadas."""
+    _, filhos = le(LIBROOT / "Inductor_THT.pretty" / "L_Radial_D9.5mm_P5.00mm_Fastron_07HVP.kicad_mod")
+    filhos = [f for f in filhos if not e_grafico(f, ("F.CrtYd", "F.SilkS", "F.Fab")) and not f.startswith("(model ")]
+    cx, cy, e, r = 2.5, 6.5, 4.75, 11.75           # centro do toroide, meia espessura e raio (com folga)
+    novos = [ret(cx - e + 0.25, cy - r, cx + e - 0.35, cy + 5.5, "F.CrtYd", 0.05),
+             ret(cx - e, cy - r, cx + e, cy + r, "F.Fab", 0.1),
+             ret(cx - e, cy - r, cx + e, cy + r, "F.SilkS", 0.12),
+             linha(cx, cy - r, cx, cy + r, "F.Fab", 0.1)]
+    modelo = ('(model "${KIPRJMOD}/fonte.3dshapes/L_Toroide_T80_em_pe.wrl"\n\t\t(offset\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n'
+              '\t\t(rotate\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t)')
+    grava("L_Toroide_T80_em_pe_P5.00mm", insere(filhos, novos) + [modelo],
+          "Indutor em toroide T80 (21 x 7 mm), 9 espiras de 20 AWG, em pe; ilhas de passo 5 mm, centro do toroide a 6,5 mm delas; "
+          "contorno de 23,5 x 9,5 mm")
+    print("L_Toroide_T80_em_pe_P5.00mm")
+
+
+toroide()

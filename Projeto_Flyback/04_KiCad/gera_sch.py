@@ -58,7 +58,7 @@ def eng(x, unit):
 FP = dict(
     R="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",        # passo 7,62 mm: menor area, ainda cabe uma trilha sob o corpo
     R_V="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",        # 1/4 W em pe (descarga do X2)
-    R_V254="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",     # 1/4 W em pe, passo 2,54 (R8, entre o gate e o sensor)
+    R_V254="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",     # 1/4 W em pe, passo 2,54 (R8, entre o gate e o sensor; R16, fora da sombra do L2)
     R1W_V="Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical",      # 1 W em pe (partida, sensor): dissipa melhor e ocupa 1/2 da area
     R2W_V="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical",     # 2 W em pe (RC do diodo de saida)
     R3W_V="Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P5.08mm_Vertical",     # 3 W em pe (grampo RCD: 3 W cada no limite de corrente)
@@ -91,7 +91,7 @@ FP = dict(
     MOV="fonte:RV_Disc_D15.5mm_W5mm_P7.5mm_Furo1.2",                              # S14K275: disco 14 mm (D 15,5 max)
     NTC="fonte:NTC_Disc_D11mm_W5mm_P7.8mm_Furo1.2",                            # NTC 10R SL10 10003 (17 J, passo 7,8 mm, terminal 0,8 mm)
     CM="fonte:Choke_CM_17x19_ilhas_largas",                                    # choke em maos (corpo 17 x 19 mm): ilhas largas, furar onde o pino cair (utils/fp_tolerantes.py)
-    L_pos="Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",               # 3,3 uH / >= 4 A (DCR 27 mOhm)
+    L_pos="fonte:L_Toroide_T80_em_pe_P5.00mm",                                # 3,3 uH: 9 espiras de 20 AWG em toroide T80-26 (21 x 7 mm), em pe
     TERM="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
     TP="TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
     HOLE="MountingHole:MountingHole_3.2mm_M3",
@@ -211,7 +211,7 @@ def trafo_symbol():
 
 
 # ------------------------------------------------------------------ esquematico
-TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B4 (montagem) – 09/12/2026 – IFSC EPO II"
+TITULO = "Fonte flyback 12 V / 3 A – UC3845 – rev. B5 (montagem) – 14/12/2026 – IFSC EPO II"
 GREY = [110, 110, 110, 1]
 
 
@@ -351,9 +351,9 @@ class Sch:
         doc = ["kicad_sch", ["version", 20260101], ["generator", QStr("eeschema")], ["generator_version", QStr("10.0")], ["uuid", QStr(ROOT_UUID)],
                ["paper", QStr("A3")],
                ["title_block", ["title", QStr(TITULO.rsplit(" – ", 1)[0])],     # o campo Title do A3 comporta ~60 caracteres
-                ["date", QStr("2026-12-09")], ["rev", QStr("B4")],
+                ["date", QStr("2026-12-14")], ["rev", QStr("B5")],
                 ["company", QStr("IFSC EPO II - Eletronica de Potencia II - Mateus Salgado Barboza Costa")],
-                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B4: pecas da montagem, R8 em pe)")]],
+                ["comment", 1, QStr("Gerado por 04_KiCad/gera_sch.py (rev. B5: pecas da montagem, R8 e R16 em pe, L2 em toroide)")]],
                libs] + self.items + [["sheet_instances", ["path", QStr("/"), ["page", QStr("1")]]]]
         return dumps(doc)
 
@@ -428,7 +428,7 @@ def build():
     s.place("R13", "Device:R", VAL["R13"], FP["R"], 121.92, 111.76, 90, fr=(121.92, 108.71, "C"), fv=(121.92, 114.55, "C"))
     s.place("D4", "Device:D", VAL["D4"], FP["D41_762"], 134.62, 111.76, 0, fr=(134.62, 108.2, "C"), fv=(134.62, 114.81, "C"))  # K esq, A dir
     # ============================ REALIMENTACAO ============================
-    s.place("R16", "Device:R", VAL["R16"], FP["R"], 342.9, 132.08, 0)
+    s.place("R16", "Device:R", VAL["R16"], FP["R_V254"], 342.9, 132.08, 0)
     s.place("R17", "Device:R", VAL["R17"], FP["R"], 342.9, 147.32, 0)
     s.place("U2", "fonte:TL431_TI_LP", VAL["U2"], FP["TO92"], 325.12, 139.7, 90, lib_node=tl431_symbol(), mirror="y",
             fr=(318.77, 140.97, "C"), fv=(318.77, 143.51, "C"))                  # K cima, A baixo, REF a direita
@@ -674,7 +674,7 @@ def build():
     s.frame(230.505, r3y0, 405.13, r3y1, "MECANICOS (dissipadores e furos M3)")
     s.text(TITULO, 15.24, 256.54, 2.54, True)
     s.text("PGND = retorno do primario (- do barramento); SGND = retorno do secundario. Ligados apenas por CY1 (Y1).", 15.24, 262.89, 1.27)
-    s.text("Rev. B4: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
+    s.text("Rev. B5: pecas da montagem sobre os valores da B1 (02_Calculos/resultados/*.json). Pontos (.) do T1: P1, S1 e A1 - flyback: secundario e auxiliar em fase.", 15.24, 266.7, 1.27)
     s.auto_junctions()
     return s
 

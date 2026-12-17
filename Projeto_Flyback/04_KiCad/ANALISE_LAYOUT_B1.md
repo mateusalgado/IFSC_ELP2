@@ -1,5 +1,7 @@
 # Análise do layout da PCI — face simples (23/11/2026)
 
+> **Rev. B5 (14/12/2026):** o L2 passou a ser um toroide de 21 × 7 mm enrolado à mão, em pé, e o R16 ficou em pé; o resto é a B4. Ver a seção "Rev. B5" no fim.
+>
 > **Rev. B4 (09/12/2026):** o U1 subiu para logo abaixo de R7/D3 (PWM de 28,6 para 22,4 mm) e os componentes do controle foram redistribuídos; 1 jumper (W1). Ver as seções "Rev. B3" e "Rev. B4" no fim; as seções 1 a 5 descrevem a B1.
 
 Placa de **face simples** em fenolite FR-2 1,6 mm, cobre de 35 µm só na face inferior (B.Cu), componentes PTH na face superior, **110 × 100 mm**, sem máscara de solda (estanhar ou envernizar depois da corrosão).
@@ -180,3 +182,22 @@ Como ficou o bloco:
 O que limita encurtar mais o PWM: o dissipador do Q1 ocupa até y = 48,7 mm a leste de x = 44 mm (nada com corpo cabe ali) e o próprio R7 tem 7,62 mm entre furos.
 
 Montagem: o corpo do R7 fica a 0,6 mm da parede do dissipador HS1. Soldar o R7 antes de fixar o dissipador.
+
+## Rev. B5 (14/12/2026): L2 enrolado em toroide de 21 × 7 mm
+
+O L2 (3,3 µH do pós-filtro) passa a ser enrolado no toroide em mãos: pó de ferro −26 (amarelo com uma face branca), 21 × 7 mm, tamanho T80. Só o canto da saída mudou; primário, controle e o resto do secundário são os da B4.
+
+| Item | B4 | B5 |
+|---|---|---|
+| L2 | radial Ø 9,5 mm, passo 5 mm | toroide T80-26, **9 espiras de 20 AWG**, em pé (`fonte:L_Toroide_T80_em_pe_P5.00mm`) |
+| Ilhas do L2 | (104,5; 76) e (104,5; 81) mm | as mesmas |
+| R16 (9,1 kΩ) | deitado, abaixo do U2 | **em pé**, furos a 2,54 mm, ao lado do U2 |
+| DRC / ERC | 0 erros / 0 violações | 0 erros / 0 violações |
+| Jumpers de fio | 1 (W1) | 1 (W1) |
+
+- **Indutância (`02_Calculos/saida.py`):** 9 espiras dão 3,7 µH sem carga e ≈ 3,6 µH com 3 A; DCR ≈ 8 mΩ. Com 8 espiras ficaria em 2,8 µH e com 10 em 4,4 µH, ainda dentro da faixa de 2,2 a 4,7 µH.
+- **Posição:** o toroide fica em pé e atravessado, entre o C12 e o borne J2, do R19 até a borda direita. A placa reserva 23,5 × 9,5 mm (com o fio ele mede cerca de 22 × 8,5 mm). O centro fica 6,5 mm à esquerda dos dois furos; uma ponta do fio sai por cada face do núcleo e desce para o furo do seu lado.
+- **Por baixo dele** passam só os terminais de baixo do R17 e do R19 e o jumper W1, que são baixos; a parte redonda do toroide já está a mais de 1,8 mm da placa nesses pontos. O R16 deitado ficava no caminho e por isso foi para pé, com o corpo no furo da direita (lado do +12 V).
+- **Trilhas:** a do +12 V ganhou um ramo de 0,8 mm até o R16; nenhuma outra mudou (`guia_controle.json`, rede /VO).
+- **Montagem:** soldar R17, R19, R16 e o jumper W1 antes do toroide. Prender o toroide com uma gota de cola quente ou silicone, porque só os dois fios o seguram.
+- **Fio:** dois fios 23 AWG em paralelo (o mesmo do T1) têm a mesma seção de um 20 AWG e servem no lugar dele.

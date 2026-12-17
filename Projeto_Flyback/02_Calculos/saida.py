@@ -27,15 +27,17 @@ TOROIDES = {
     "T37-26": dict(AL=28.5, le=2.31, Ae=0.064, De=9.53, Di=5.21, h=3.25),
     "T44-26": dict(AL=37.0, le=2.68, Ae=0.099, De=11.2, Di=5.82, h=4.04),
     "T50-26": dict(AL=33.0, le=3.19, Ae=0.112, De=12.7, Di=7.70, h=4.83),
+    "T80-26": dict(AL=46.0, le=5.14, Ae=0.231, De=20.2, Di=12.6, h=6.35, n=9),   # nucleo em maos (21 x 7 mm com a tinta)
 }
+NUCLEO_L2 = "T80-26"
 MU_26 = [(0, 1.00), (5, 0.97), (10, 0.92), (20, 0.80), (30, 0.70), (50, 0.51), (100, 0.27)]   # H (Oe), mu/mu_i: curva tipica do -26 com CC (estimativa)
 FIO_L2 = dict(awg=20, d=0.87, r_m=0.0333)    # 20 AWG: diametro com esmalte (mm), ohm/m a 20 C
-ESPACO_L2 = 12.3    # mm livres na placa entre C12 e o borne J2 (toroide em pe, no plano da borda)
+ESPACO_L2 = 23.5    # mm reservados na placa B5 para o toroide em pe, atravessado (do R19 ate a borda), entre C12 e J2
 
 
 def l2_toroide(nome, n=None):
     t = TOROIDES[nome]
-    n = n or round(math.sqrt(L_POS * 1e9 / t["AL"]))
+    n = n or t.get("n") or round(math.sqrt(L_POS * 1e9 / t["AL"]))
     l0 = t["AL"] * n * n * 1e-9
     h_oe = 0.4 * math.pi * n * IO / t["le"]
     mu = float(np.interp(h_oe, [a for a, _ in MU_26], [b for _, b in MU_26]))
@@ -98,11 +100,15 @@ def main():
                      fmt(r["dcr"] * 1e3, 1), fmt(r["p"] * 1e3, 0), f"{fmt(r['diam'], 1)} × {fmt(r['esp'], 1)}", "sim" if r["cabe"] else "não", fmt(r["fc"] / 1e3, 1), fmt(dvt * 1e3, 1)])
     print(md_table(["Núcleo", "Espiras", "Máx. em 1 camada", "L a 0 A (µH)", f"H a {IO:.0f} A (Oe)", "µ restante (%)", f"L a {IO:.0f} A (µH)", "B CC (mT)",
                     "DCR (mΩ)", "P cobre (mW)", "Enrolado: Ø × esp. (mm)", f"Cabe em {fmt(ESPACO_L2, 1)} mm", "fc (kHz)", "ΔVo (mV)"], rows))
-    print(f"\n- **Núcleo previsto: T37-26** com {l2['T37-26']['n']} espiras de {FIO_L2['awg']} AWG em uma camada, montado em pé com os terminais dobrados para o passo de 5 mm; "
-          f"é o único que cabe nos {fmt(ESPACO_L2, 1)} mm entre C12 e J2. Com {IO:.0f} A a indutância cai para {fmt(l2['T37-26']['L']*1e6, 1)} µH (curva típica do −26, a conferir com medidor LCR), "
-          f"ainda dentro da faixa aceita (2,2 a 4,7 µH).")
-    print("- O T50-26 (10 espiras) só entra com a placa rearranjada; núcleos de ferrite sem entreferro (toroide de filtro de modo comum, verde ou azul) não servem: saturam com 3 A CC.")
-    save("saida", dict(L2_toroide=l2, L2_nucleo="T37-26", escolha=ESCOLHA, n_par=N_PAR, C1=c1, ESR1=esr1, Irip1=c["Irip"] * N_PAR, dv1=dv1, L_pos=L_POS, C_pos=C_POS,
+    rn = l2[NUCLEO_L2]
+    print(f"\n- **Núcleo usado: {NUCLEO_L2}** (o toroide em mãos, amarelo com uma face branca, 21 × 7 mm) com **{rn['n']} espiras de {FIO_L2['awg']} AWG** em uma camada, "
+          f"espalhadas pela volta toda, montado em pé e atravessado entre C12 e J2 (placa B5), com os dois terminais nos furos de passo 5 mm. "
+          f"Sem carga dá {fmt(rn['L0']*1e6, 1)} µH e com {IO:.0f} A cai para {fmt(rn['L']*1e6, 1)} µH (curva típica do −26, a conferir com medidor LCR), "
+          f"dentro da faixa aceita (2,2 a 4,7 µH); DCR ≈ {fmt(rn['dcr']*1e3, 0)} mΩ, {fmt(rn['p']*1e3, 0)} mW no cobre.")
+    print(f"- Com 8 espiras ficaria em {fmt(l2_toroide(NUCLEO_L2, 8)['L']*1e6, 1)} µH e com 10 em {fmt(l2_toroide(NUCLEO_L2, 10)['L']*1e6, 1)} µH (com {IO:.0f} A): uma espira a mais ou a menos não tira o filtro da faixa.")
+    print("- Os núcleos menores (T37, T44, T50) também serviriam, com o radial comprado ou enrolados; núcleos de ferrite sem entreferro "
+          "(toroide de filtro de modo comum, cinza ou todo verde) não servem: saturam com 3 A CC.")
+    save("saida", dict(L2_toroide=l2, L2_nucleo=NUCLEO_L2, escolha=ESCOLHA, n_par=N_PAR, C1=c1, ESR1=esr1, Irip1=c["Irip"] * N_PAR, dv1=dv1, L_pos=L_POS, C_pos=C_POS,
                        ESR_pos=ESR_POS, fc=fc, att_dB=20 * math.log10(att), dv_out=dv2, c_min=c_min, esr_max=esr_max, candidatos=res))
 
     t = np.linspace(0, 2 * T, 2000); tt = t % T

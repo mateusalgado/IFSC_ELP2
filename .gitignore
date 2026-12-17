@@ -22,3 +22,5 @@ Projeto_Flyback/04_KiCad/variantes/
 Projeto_Flyback/04_KiCad/teste_regras/
 # KiCad: historico local do editor
 .history/
+# KiCad: copia de seguranca criada pelo "Restaurar" do historico local (igual aos arquivos do projeto)
+_restore_backup_*/

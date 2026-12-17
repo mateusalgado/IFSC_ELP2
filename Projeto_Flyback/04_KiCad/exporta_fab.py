@@ -70,6 +70,7 @@ print("Gerbers:", [f.name for f in sorted(GB.iterdir())], "->", z.name)
 # 4. imagens
 for nome, camadas, extra in (("pcb_B1_cobre", "B.Cu,Edge.Cuts", ["--mirror"]),
                              ("pcb_B1_serigrafia", "F.Silkscreen,F.Courtyard,Edge.Cuts", []),
+                             ("pcb_B1_topo_pb", "F.Silkscreen,Edge.Cuts", ["--black-and-white"]),            # lado de cima em preto, para prensar (imprime_placa.py espelha)
                              ("pcb_B1_completa", "B.Cu,F.Silkscreen,Edge.Cuts", []),
                              ("pcb_B1_transferencia", "B.Cu,Edge.Cuts", ["--black-and-white"])):   # sem espelho: o papel vira sobre o cobre
     out = IMG / f"{nome}.svg"
