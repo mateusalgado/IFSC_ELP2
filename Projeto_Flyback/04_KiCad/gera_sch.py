@@ -121,7 +121,10 @@ VAL.update(
     U1="UC3845AN", Q1="6R190P6", D1="MUR1020CT", D4="UF4007", BR1="GBU08L",
     RV1="07D431K", RT1="NTC 10D-11", C1="220u 450V", C2="33n 1600V", C7="100n", CX2="68n X2",
     U3="PC817", R12="6.2k", R16="9.1k", R17="2.4k", R18="22k", R19="910",
+    F1="F 2.5A 250V",                                  # fusível rápido de vidro (ensaios só em 127 e 220 V~)
+    CY1=eng(em["C_Y"], "F") + " Y1 NM",                # NM = não montado no protótipo (símbolo marcado DNP)
 )
+DNP = {"CY1"}
 
 # ------------------------------------------------------------------ simbolos
 _cache = {}
@@ -267,7 +270,7 @@ class Sch:
         hv = [["hide", "yes"]] if hide_val else []
         sym = ["symbol", ["lib_id", QStr(lib_id)], ["at", x, y, rot]] + ([["mirror", mirror]] if mirror else []) + [
                ["unit", 1], ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"],
-               ["on_board", "yes"], ["dnp", "no"], ["uuid", U()],
+               ["on_board", "yes"], ["dnp", "yes" if ref in DNP else "no"], ["uuid", U()],
                ["property", QStr("Reference"), QStr(ref), ["at", fr[0], fr[1], prot]] + hide_ref + [["effects", ["font", ["size", 1.27, 1.27]]] + just(fr[2])],
                ["property", QStr("Value"), QStr(value), ["at", fv[0], fv[1], prot]] + hv + [["effects", ["font", ["size", 1.0, 1.0]]] + just(fv[2])],
                ["property", QStr("Footprint"), QStr(footprint), ["at", x, y, 0], ["hide", "yes"], ["effects", ["font", ["size", 1.27, 1.27]]]],

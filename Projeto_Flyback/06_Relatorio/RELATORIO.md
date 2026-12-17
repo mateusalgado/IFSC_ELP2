@@ -1427,7 +1427,7 @@ A tabela 28a dá os valores simulados nos pontos de regime, para a comparação 
 
 ### 6.1 Esquemático
 
-O esquemático (figura 26) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação. O ERC termina com 0 violações (`erc.json`, 2026-12-14). *Netlist*, lista de materiais, ficha do transformador e esquemático LTspice (figura 15) partem da mesma ligação. A figura mostra a revisão B5, com os valores das peças montadas no protótipo (substituições na seção 7.1).
+O esquemático (figura 26) tem 54 componentes elétricos, 2 dissipadores FK 224, 11 pontos de teste e 4 furos de fixação. O ERC termina com 0 violações (`erc.json`, 2026-12-14). *Netlist*, lista de materiais, ficha do transformador e esquemático LTspice (figura 15) partem da mesma ligação. A figura mostra a revisão B5, com os valores das peças montadas no protótipo (substituições na seção 7.1); o CY1, não montado, aparece riscado (NM).
 
 <div class="rot">
 
@@ -1568,7 +1568,7 @@ A Possibilidade II do enunciado [2] pede o protótipo e os resultados experiment
 
 A placa é a revisão B5 do layout (seção 6), feita por transferência térmica em fenolite de face simples. A montagem terminou em 17/12/2026 (figuras 32 e 33). Antes de energizar, a continuidade das trilhas, a ausência de curto entre ilhas vizinhas e os componentes foram conferidos com multímetro.
 
-O enunciado (Obs. 2) permite trocar componentes por outros de função semelhante, conforme a disponibilidade. A tabela 33 lista as trocas que mudam o que se espera medir. A lista completa das peças montadas está em `08_Montagem/BOM_MONTAGEM_B2.md`. O esquemático da figura 26 traz os valores montados de C1, R12, R16 e R17; F1, RT1 e CY1 aparecem nele como no projeto.
+O enunciado (Obs. 2) permite trocar componentes por outros de função semelhante, conforme a disponibilidade. A tabela 33 lista as trocas que mudam o que se espera medir. A lista completa das peças montadas está em `08_Montagem/BOM_MONTAGEM_B2.md`. O esquemático da figura 26 traz essas peças; o CY1 aparece riscado e com a marca NM (não montado).
 
 **Tabela 33 – Peças do protótipo diferentes do projeto e efeito no ensaio.**
 

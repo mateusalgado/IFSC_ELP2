@@ -7,7 +7,7 @@
  },
  {
   "ref": "F1",
-  "value": "T 2A 300V TR5",
+  "value": "F 2.5A 250V",
   "footprint": "Fuse:Fuseholder_TR5_Littelfuse_No560_No460",
   "lib_id": "Device:Fuse"
  },
@@ -319,7 +319,7 @@
  },
  {
   "ref": "CY1",
-  "value": "2.2nF Y1",
+  "value": "2.2nF Y1 NM",
   "footprint": "Capacitor_THT:C_Disc_D12.5mm_W5.0mm_P10.00mm",
   "lib_id": "Device:C"
  },

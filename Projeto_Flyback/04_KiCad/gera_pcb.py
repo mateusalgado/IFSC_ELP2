@@ -83,6 +83,8 @@ def build():
         if m is None:
             print("footprint nao encontrado:", fp); continue
         m.SetFPID(pcbnew.LIB_ID(lib, name)); m.SetReference(ref); m.SetValue(value)
+        if value.endswith(" NM"):          # NM = não montado no protótipo (igual ao DNP do símbolo no esquemático)
+            m.SetDNP(True)
         x, y, rot = POS.get(ref, (W / 2, H / 2, 0))
         m.SetPosition(mm(x, y)); m.SetOrientationDegrees(rot)
         for pad in m.Pads():

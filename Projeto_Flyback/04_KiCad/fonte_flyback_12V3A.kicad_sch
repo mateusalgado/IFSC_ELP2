@@ -5048,7 +5048,7 @@
         )
       )
     )
-    (property "Value" "T 2A 300V TR5"
+    (property "Value" "F 2.5A 250V"
       (at 43.18 54.61 270)
       (effects
         (font
@@ -8187,7 +8187,7 @@
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
-    (dnp no)
+    (dnp yes)
     (uuid "e6d64d56-f379-4f32-940c-aac9aed96cc7")
     (property "Reference" "CY1"
       (at 279.4 64.77 0)
@@ -8197,7 +8197,7 @@
         )
       )
     )
-    (property "Value" "2.2nF Y1"
+    (property "Value" "2.2nF Y1 NM"
       (at 280.67 67.31 0)
       (effects
         (font

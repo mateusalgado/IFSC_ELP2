@@ -15766,7 +15766,7 @@
 				)
 			)
 		)
-		(property "Value" "T 2A 300V TR5"
+		(property "Value" "F 2.5A 250V"
 			(at 2.39 7.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23591,7 +23591,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2nF Y1"
+		(property "Value" "2.2nF Y1 NM"
 			(at 5 3.75 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23637,7 +23637,7 @@
 				)
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.37 -2.62)
