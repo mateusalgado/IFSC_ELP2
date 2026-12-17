@@ -70,11 +70,11 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 | Escolha do driver | ✔ | saída totem-pole do UC3845 |
 | Transistor: perdas e dissipador | ✔ (B1: Fischer FK 224) | `semicondutores.py` |
 | Lista de materiais com part number e custo (com PCI) | ✔ (B1: 59 itens, US$ 43,25 / 25,01) | `05_BOM_Custo` |
-| Layout da PCI (potência + comando) | **rev. B4 (09/12/2026), face simples**: DRC com 0 erros, 1 jumper de fio; folhas de impressão 1:1 em `04_KiCad/imagens/pcb_B1_impressao_A4.pdf` | `04_KiCad` |
+| Layout da PCI (potência + comando) | **rev. B5 (14/12/2026), face simples**: DRC com 0 erros, 1 jumper de fio; folhas de impressão 1:1 em `04_KiCad/imagens/pcb_B1_impressao_A4.pdf` | `04_KiCad` |
 | Relatório nas 6 seções | ✔ (atualização para B1 em andamento) | `06_Relatorio` |
 | Apresentação | ✔ (B1) | `07_Apresentacao` |
 | Tarefa Extra | ☐ opcional (Possibilidade II escolhida); modelo pronto em `09_Tarefa_Extra` |
-| **Protótipo (Possibilidade II)** | **em andamento** — decisão de 04/11/2026, replanejado em 23/11 (B1); pedido `08_Montagem/PEDIDO_COMPRA.md` (B1), cronograma `CRONOGRAMA.md`, registro `REGISTRO_MEDICOES.md`; placa B1 de face simples (Gerbers de 2 camadas superados); T1 no E-30/15/14 com 30/5/7 (um T1 enrolado num E-30/15/7 deve ser refeito) |
+| **Protótipo (Possibilidade II)** | **montado em 17/12/2026** (layout rev. B5, placa de face simples por transferência térmica; peças montadas em `08_Montagem/BOM_MONTAGEM_B2.md`). Ensaios: roteiro `08_Montagem/GUIA_ENSAIO_BANCADA.md`, medições em `08_Montagem/medicoes.json`, telas do osciloscópio em `08_Montagem/medicoes/osc/`; a seção 7 do relatório compara teoria × simulação × bancada a cada geração |
 
 ## Limitações conhecidas (B1)
 
@@ -85,7 +85,7 @@ Revisão B (novembro/2026) em resposta ao parecer técnico `REVISAO_TECNICA_V1.p
 - Em carga leve a simulação fica ≈ 10–25 % abaixo da teoria em V<sub>ds</sub> e I<sub>s,pk</sub> (hipóteses conservadoras do cálculo).
 - A BOM é orçamento de engenharia (preços de referência + provisões), não cotação de compra.
 - Nenhum ensaio de emissões conduzidas; filtro de EMI dimensionado por curva ideal.
-- Layout de face simples na rev. B4 (09/12/2026): U1 logo abaixo de R7/D3 (PWM de 22,4 mm), 1 jumper de fio (`04_KiCad/rotas.json`) e ilhas de passo alternativo para L1, CX1, CX2 e C2. Carretel do T1 conferido em 10/12 (12 pinos, fileiras a 23 mm, passo 5 mm): bate com o footprint (`04_KiCad/ANALISE_LAYOUT_B1.md`, seções Rev. B3 e Rev. B4).
+- Layout de face simples na rev. B5 (14/12/2026): L2 enrolado em toroide T80-26 de 21 × 7 mm (9 espiras de 20 AWG, em pé) e R16 em pé; da rev. B4 (09/12): U1 logo abaixo de R7/D3 (PWM de 22,4 mm), 1 jumper de fio (`04_KiCad/rotas.json`) e ilhas de passo alternativo para L1, CX1, CX2 e C2. Carretel do T1 conferido em 10/12 (12 pinos, fileiras a 23 mm, passo 5 mm): bate com o footprint (`04_KiCad/ANALISE_LAYOUT_B1.md`, seções Rev. B3, B4 e B5).
 
 ## Decisão tomada: montar o protótipo (Possibilidade II, 04/11/2026; replanejado em 23/11/2026 com a B1)
 
@@ -113,9 +113,8 @@ wsl -d Ubuntu -- bash -c 'cd /mnt/c/.../Projeto_Flyback/04_KiCad && python3 gera
 # BOM, tabelas, relatório
 wsl -d Ubuntu -- bash -c 'cd /mnt/c/.../Projeto_Flyback/05_BOM_Custo && python3 bom.py'
 "C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\diagrama_blocos.py
-"C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\gera_tabelas.py
-"C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\preenche_relatorio.py
-"C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\build.py
+# relatório num comando: tabelas -> seção 7 (medicoes.json + telas do osciloscópio) -> preenche o template -> conferência -> HTML e PDF
+"C:\Program Files\KiCad\10.0\bin\python.exe" 06_Relatorio\gera_relatorio.py
 # montagem: guia (template → valores da simulação/cálculo) e pedido de compra (da BOM)
 "C:\Program Files\KiCad\10.0\bin\python.exe" 08_Montagem\preenche_guia.py
 "C:\Program Files\KiCad\10.0\bin\python.exe" 08_Montagem\pedido_compra.py

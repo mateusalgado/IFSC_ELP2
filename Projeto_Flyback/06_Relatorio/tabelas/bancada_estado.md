@@ -1,0 +1,1 @@
+**Situação em 17/12/2026:** protótipo montado e conferido com multímetro; nenhuma grandeza energizada foi medida ainda. As colunas [M] das tabelas 35 a 38 e as telas do osciloscópio são preenchidas a partir de `08_Montagem/medicoes.json` e de `08_Montagem/medicoes/osc/` a cada geração do relatório.

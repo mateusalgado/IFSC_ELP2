@@ -1,0 +1,178 @@
+{
+ "_como_preencher": "Medicoes do prototipo montado em 17/12/2026 (roteiro: GUIA_ENSAIO_BANCADA.md). null = ainda nao medido. Unidades: V, A, W, mV, kHz, ms, s, graus C, uH. tp3_pk = pico da tensao em TP3 (ou TP8), em volts: o relatorio divide por 0,34 ohm. Telas do osciloscopio em 08_Montagem/medicoes/osc/Cnn_nome.png. Depois: gera_relatorio.py.",
+ "identificacao": {
+  "data": null,
+  "bancada": null,
+  "osciloscopio": null,
+  "ponteira_dreno": null,
+  "multimetro": null,
+  "wattimetro": null,
+  "carga": null
+ },
+ "montagem": {
+  "r5_r6": null,
+  "dissipador_q1": null,
+  "dissipador_d1": null,
+  "isolacao_q1": null,
+  "isolacao_d1": null,
+  "l2_espiras": null,
+  "u3_rank": null
+ },
+ "trafo": {
+  "lp_uH": null,
+  "llk_uH": null,
+  "relacao_sec_V_5V": null,
+  "relacao_aux_V_5V": null
+ },
+ "controle_15V": {
+  "vref": null,
+  "f_osc_kHz": null,
+  "fsw_kHz": null,
+  "duty_max_pct": null,
+  "icc_mA": null
+ },
+ "regime": {
+  "90V_100pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "127V_10pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "127V_50pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "127V_100pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "220V_5pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "220V_10pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "220V_50pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  },
+  "220V_100pct": {
+   "vo": null,
+   "io": null,
+   "pin": null,
+   "vbulk_min": null,
+   "vcc": null,
+   "comp": null,
+   "tp3_pk": null,
+   "vds_max": null,
+   "vd_rev": null,
+   "vo_pp_mV": null,
+   "fsw_kHz": null
+  }
+ },
+ "partida": {
+  "127V": {
+   "t_vo_ms": null,
+   "vo_max": null,
+   "t_uvlo_s": null,
+   "vcc_min": null
+  },
+  "220V": {
+   "t_vo_ms": null,
+   "vo_max": null,
+   "t_uvlo_s": null,
+   "vcc_min": null
+  }
+ },
+ "degrau": {
+  "127V": {
+   "subida_mV": null,
+   "descida_mV": null,
+   "retorno_ms": null,
+   "oscilacao": null
+  },
+  "220V": {
+   "subida_mV": null,
+   "descida_mV": null,
+   "retorno_ms": null,
+   "oscilacao": null
+  }
+ },
+ "termico_220V_3A_30min": {
+  "ta": null,
+  "q1": null,
+  "d1": null,
+  "t1": null,
+  "r5_r6": null,
+  "r15": null,
+  "capacitores": null
+ },
+ "ocorrencias": []
+}

@@ -1,0 +1,1 @@
+Telas do osciloscopio do prototipo. Nome: Cnn_descricao.png (codigos C01 a C15 do GUIA_ENSAIO_BANCADA.md).

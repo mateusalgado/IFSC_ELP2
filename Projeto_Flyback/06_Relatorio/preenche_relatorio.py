@@ -83,7 +83,7 @@ t90 = tab["90_100"]; t264 = tab["264_100"]
 d = lambda a, b: f"{100 * (b - a) / a:+.1f} %".replace(".", ",")
 analise = (f"A tensão de saída fica entre {f(min(vo), 3)} e {f(max(vo), 3)} V em toda a faixa (regulação de linha e carga < 0,1 %). Em 90 V~ com plena carga, a corrente de pico do primário difere {d(t90['ip_t'], t90['ip_s'])} da teoria "
            f"(limiar efetivo do comparador e atraso do filtro), I<sub>s,pk</sub> {d(t90['ispk_t'], t90['ispk_s'])}, I<sub>s,rms</sub> {d(t90['isrms_t'], t90['isrms_s'])} (a teoria integra o triângulo ideal no vale de V<sub>bulk</sub>) "
-           f"e V<sub>ds</sub> {d(t264["vds_t"], t264["vds_s"])} em 264 V~ com plena carga (grampo real abaixo de 1,8·V<sub>r</sub>).")
+           f"e V<sub>ds</sub> {d(t264['vds_t'], t264['vds_s'])} em 264 V~ com plena carga (grampo real abaixo de 1,8·V<sub>r</sub>).")
 orc = "\n".join(f"| {k.rstrip('V')} | " + " | ".join(f(v["itens"][i]) for i in ("MOSFET", "diodo", "ponte", "transformador", "snubber", "RC_diodo", "Rsense", "startup", "capacitores_saida", "NTC", "indutor_LC", "UC3845")) + f" | {f(v['total'])} | {f(100 * v['eta'], 1)} |" for k, v in sm["orcamento"].items())
 hic = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |" for r in uc["partida"]["hiccup"])
 start_tab = "\n".join(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} |" for r in uc["partida"]["tabela"]) if isinstance(uc["partida"].get("tabela"), list) and uc["partida"]["tabela"] and isinstance(uc["partida"]["tabela"][0], (list, tuple)) else ""
